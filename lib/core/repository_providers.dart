@@ -6,8 +6,11 @@ import 'package:tithi/features/cycle_engine/data/drift_cycle_repository.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle_repository.dart';
 import 'package:tithi/features/daily_log/data/drift_day_log_repository.dart';
+import 'package:tithi/features/daily_log/data/drift_pain_repository.dart';
+import 'package:tithi/features/daily_log/domain/daily_log_service.dart';
 import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/daily_log/domain/day_log_repository.dart';
+import 'package:tithi/features/daily_log/domain/pain.dart';
 import 'package:tithi/features/medications/data/drift_medication_repository.dart';
 import 'package:tithi/features/medications/domain/medication.dart';
 import 'package:tithi/features/medications/domain/medication_repository.dart';
@@ -68,4 +71,38 @@ final symptomTypesProvider = StreamProvider<List<SymptomType>>(
 
 final activeMedicationsProvider = StreamProvider<List<Medication>>(
   (ref) => ref.watch(medicationRepositoryProvider).watchAll(activeOnly: true),
+);
+
+final painRepositoryProvider = Provider<PainRepository>(
+  (ref) => DriftPainRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// Saves a day and keeps periods in step with the logged flow.
+final dailyLogServiceProvider = Provider<DailyLogService>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return DailyLogService(
+    dayLogs: ref.watch(dayLogRepositoryProvider),
+    cycles: ref.watch(cycleRepositoryProvider),
+    transaction: <T>(action) => db.transaction(action),
+  );
+});
+
+final dayLogProvider = StreamProvider.family<DayLog?, LocalDate>(
+  (ref, date) => ref.watch(dayLogRepositoryProvider).watchDay(date),
+);
+
+/// Day logs from the first to the second date, inclusive.
+final dayLogsInRangeProvider =
+    StreamProvider.family<List<DayLog>, (LocalDate, LocalDate)>(
+      (ref, range) =>
+          ref.watch(dayLogRepositoryProvider).watchRange(range.$1, range.$2),
+    );
+
+final symptomLogsForDayProvider =
+    StreamProvider.family<List<SymptomLog>, LocalDate>(
+      (ref, date) => ref.watch(symptomRepositoryProvider).watchDay(date),
+    );
+
+final painForDayProvider = StreamProvider.family<List<PainLog>, LocalDate>(
+  (ref, date) => ref.watch(painRepositoryProvider).watchDay(date),
 );

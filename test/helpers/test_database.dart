@@ -13,3 +13,10 @@ AppDatabase newTestDatabase() {
     ),
   );
 }
+
+/// Closes [db] after a test. When a widget test fails midway, a write can
+/// be left waiting in the test's fake-async zone and close() would wait for
+/// it forever, hiding every later test behind a hang. The in-memory
+/// database is thrown away either way, so give up after a moment.
+Future<void> closeTestDatabase(AppDatabase db) =>
+    db.close().timeout(const Duration(seconds: 2), onTimeout: () {});

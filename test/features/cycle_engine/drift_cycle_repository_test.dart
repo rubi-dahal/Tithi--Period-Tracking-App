@@ -15,7 +15,7 @@ void main() {
     db = newTestDatabase();
     repo = DriftCycleRepository(db);
   });
-  tearDown(() => db.close());
+  tearDown(() => closeTestDatabase(db));
 
   final jan1 = LocalDate(2026, 1, 1);
   final jan29 = LocalDate(2026, 1, 29);

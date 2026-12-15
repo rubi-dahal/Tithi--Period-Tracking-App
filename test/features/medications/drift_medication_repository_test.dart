@@ -17,7 +17,7 @@ void main() {
     db = newTestDatabase();
     repo = DriftMedicationRepository(db);
   });
-  tearDown(() => db.close());
+  tearDown(() => closeTestDatabase(db));
 
   Medication pill() => Medication(
     name: 'Pill',

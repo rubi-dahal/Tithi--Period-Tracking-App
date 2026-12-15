@@ -35,10 +35,12 @@ jobs:
       - name: Generated code is up to date
         run: |
           dart run build_runner build
-          git diff --exit-code -- '*.g.dart'
+          flutter gen-l10n
+          git diff --exit-code -- '*.g.dart' '*.steps.dart' lib/l10n/gen
+          test -z "$(git status --porcelain -- lib/l10n/gen)"
 
       - name: Formatting
-        run: dart format --output=none --set-exit-if-changed lib test integration_test
+        run: dart format --output=none --set-exit-if-changed lib test integration_test test_driver
 
       - name: Analyze
         run: flutter analyze

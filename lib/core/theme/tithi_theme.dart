@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/theme/tithi_colors.dart';
 
-/// Material 3 themes for the default "Dusk" palette. The bundled Fraunces
-/// and Inter fonts and the other selectable themes arrive in Phase 3.
+/// Material 3 themes for the default "Dusk" palette, with the bundled
+/// Fraunces (display) and Inter (body) fonts. The other selectable themes
+/// (Sage Night, High Contrast) arrive with the settings work in Phase 9.
 abstract final class TithiTheme {
   static ThemeData light() {
     const scheme = ColorScheme(
@@ -62,10 +63,50 @@ abstract final class TithiTheme {
     return _build(scheme, PhaseColors.dark);
   }
 
+  static const String bodyFont = 'Inter';
+  static const String displayFont = 'Fraunces';
+  static const List<String> fallbackFonts = ['NotoSansDevanagari'];
+
+  /// Inter for UI text, Fraunces for display and headlines. Both are
+  /// variable fonts, so each style also sets the matching 'wght' axis.
+  static TextTheme _textTheme(TextTheme base, Color onSurface) {
+    TextStyle style(TextStyle? s, String family) {
+      final weight = (s?.fontWeight ?? FontWeight.w400).value.toDouble();
+      return (s ?? const TextStyle()).copyWith(
+        fontFamily: family,
+        fontFamilyFallback: fallbackFonts,
+        fontVariations: [FontVariation.weight(weight)],
+        color: onSurface,
+      );
+    }
+
+    return TextTheme(
+      displayLarge: style(base.displayLarge, displayFont),
+      displayMedium: style(base.displayMedium, displayFont),
+      displaySmall: style(base.displaySmall, displayFont),
+      headlineLarge: style(base.headlineLarge, displayFont),
+      headlineMedium: style(base.headlineMedium, displayFont),
+      headlineSmall: style(base.headlineSmall, displayFont),
+      titleLarge: style(base.titleLarge, displayFont),
+      titleMedium: style(base.titleMedium, bodyFont),
+      titleSmall: style(base.titleSmall, bodyFont),
+      bodyLarge: style(base.bodyLarge, bodyFont),
+      bodyMedium: style(base.bodyMedium, bodyFont),
+      bodySmall: style(base.bodySmall, bodyFont),
+      labelLarge: style(base.labelLarge, bodyFont),
+      labelMedium: style(base.labelMedium, bodyFont),
+      labelSmall: style(base.labelSmall, bodyFont),
+    );
+  }
+
   static ThemeData _build(ColorScheme scheme, PhaseColors phases) {
+    final base = ThemeData(useMaterial3: true, brightness: scheme.brightness);
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      fontFamily: bodyFont,
+      fontFamilyFallback: fallbackFonts,
+      textTheme: _textTheme(base.textTheme, scheme.onSurface),
       scaffoldBackgroundColor: scheme.surface,
       extensions: [phases],
       visualDensity: VisualDensity.standard,

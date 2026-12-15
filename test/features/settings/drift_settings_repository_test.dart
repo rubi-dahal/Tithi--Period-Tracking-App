@@ -13,7 +13,7 @@ void main() {
     db = newTestDatabase();
     repo = DriftSettingsRepository(db);
   });
-  tearDown(() => db.close());
+  tearDown(() => closeTestDatabase(db));
 
   test('a new database has default settings', () async {
     expect(await repo.get(), const AppSettings());

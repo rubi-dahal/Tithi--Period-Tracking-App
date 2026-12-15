@@ -1,66 +1,117 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:tithi/app/app.dart';
 import 'package:tithi/core/database/app_database.dart';
-import 'package:tithi/core/database/database_providers.dart';
-import 'package:tithi/core/time/clock.dart';
+import 'package:tithi/features/settings/domain/app_settings.dart';
 
+import '../../helpers/app_harness.dart';
 import '../../helpers/test_database.dart';
 
 void main() {
   late AppDatabase db;
 
   setUp(() => db = newTestDatabase());
-  tearDown(() => db.close());
+  tearDown(() => closeTestDatabase(db));
 
-  Widget app() => ProviderScope(
-    overrides: [
-      appDatabaseProvider.overrideWithValue(db),
-      clockProvider.overrideWithValue(FixedClock(DateTime(2026, 12, 15, 10))),
-    ],
-    child: const TithiApp(),
-  );
-
-  testWidgets('shows the empty state and the privacy note', (tester) async {
-    await tester.pumpWidget(app());
-    await tester.pumpAndSettle();
-    expect(find.text('Tithi'), findsOneWidget);
-    expect(find.text('No periods logged yet.'), findsOneWidget);
-    expect(find.textContaining('encrypted'), findsOneWidget);
+  testWidgets('with nothing logged, invites the first log', (tester) async {
+    await seed(tester, db);
+    await pumpTithi(tester, db);
+    expect(find.text('Tuesday, December 15'), findsOneWidget);
+    expect(find.text('Log your period to begin'), findsOneWidget);
+    expect(find.byKey(const Key('logToday')), findsOneWidget);
+    expect(find.text('Log today'), findsOneWidget);
+    expect(find.byKey(const Key('nextPeriodCard')), findsNothing);
   });
 
-  testWidgets('logging a period start updates the summary', (tester) async {
-    await tester.pumpWidget(app());
-    await tester.pumpAndSettle();
+  testWidgets('with regular cycles, shows day, phase, range, confidence, '
+      'fertile window and tips', (tester) async {
+    await seed(tester, db, periodStarts: regularStarts());
+    await pumpTithi(tester, db);
 
-    await tester.tap(find.byKey(const Key('logPeriodToday')));
-    await tester.pumpAndSettle();
+    expect(find.text('Day 11'), findsOneWidget);
+    expect(find.text('Follicular phase'), findsOneWidget);
+    expect(find.byKey(const Key('nextPeriodCard')), findsOneWidget);
+    expect(find.textContaining('Likely'), findsOneWidget);
+    expect(find.text('In about 18 days'), findsOneWidget);
+    expect(find.text('Medium confidence'), findsOneWidget);
+    expect(find.text('Based on your last 3 cycles.'), findsOneWidget);
 
-    expect(find.text('1 period logged'), findsOneWidget);
-    expect(find.text('Latest start: 2026-12-15'), findsOneWidget);
-    expect(find.text('Period start saved'), findsOneWidget);
+    await tester.scrollUntilVisible(find.byKey(const Key('fertileCard')), 200);
+    expect(
+      find.text('An estimate only. Not a method of contraception.'),
+      findsOneWidget,
+    );
+    await tester.scrollUntilVisible(find.byKey(const Key('tipsCard')), 200);
+    expect(find.text('For this phase'), findsOneWidget);
   });
 
-  testWidgets('logging twice on the same day is refused politely', (
+  testWidgets('the moon carries a screen-reader description', (tester) async {
+    await seed(tester, db, periodStarts: regularStarts());
+    await pumpTithi(tester, db);
+    expect(
+      find.bySemanticsLabel('Cycle day 11, Follicular phase'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('one cycle logged: cold-start explanation', (tester) async {
+    await seed(tester, db, periodStarts: [testToday.addDays(-3)]);
+    await pumpTithi(tester, db);
+    expect(find.text('Day 4'), findsOneWidget);
+    expect(find.text('Menstrual phase'), findsOneWidget);
+    expect(
+      find.textContaining('Predictions get more personal'),
+      findsOneWidget,
+    );
+    expect(find.text('Low confidence'), findsOneWidget);
+  });
+
+  testWidgets('a late period gets a gentle note, never a diagnosis', (
     tester,
   ) async {
-    await tester.pumpWidget(app());
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('logPeriodToday')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('logPeriodToday')));
-    await tester.pumpAndSettle();
-    expect(find.text('Already logged for today'), findsOneWidget);
-    expect(find.text('1 period logged'), findsOneWidget);
+    await seed(
+      tester,
+      db,
+      periodStarts: [
+        for (var i = 3; i >= 0; i--) testToday.addDays(-40 - 28 * i),
+      ],
+    );
+    await pumpTithi(tester, db);
+    expect(find.byKey(const Key('lateCard')), findsOneWidget);
+    expect(find.textContaining('later than expected'), findsOneWidget);
+    expect(find.textContaining('This is not a diagnosis.'), findsOneWidget);
+  });
+
+  testWidgets('pregnancy pauses predictions', (tester) async {
+    await seed(
+      tester,
+      db,
+      stage: LifeStage.pregnancy,
+      periodStarts: regularStarts(),
+    );
+    await pumpTithi(tester, db);
+    expect(find.text('Predictions are paused'), findsOneWidget);
+    expect(find.byKey(const Key('nextPeriodCard')), findsNothing);
+    expect(find.byKey(const Key('fertileCard')), findsNothing);
+  });
+
+  testWidgets('menopause mode does not predict', (tester) async {
+    await seed(
+      tester,
+      db,
+      stage: LifeStage.menopause,
+      periodStarts: regularStarts(),
+    );
+    await pumpTithi(tester, db);
+    expect(find.text('Menopause mode'), findsOneWidget);
+    expect(find.byKey(const Key('nextPeriodCard')), findsNothing);
   });
 
   testWidgets('renders in dark mode', (tester) async {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-    await tester.pumpWidget(app());
-    await tester.pumpAndSettle();
-    final context = tester.element(find.text('No periods logged yet.'));
+    await seed(tester, db, periodStarts: regularStarts());
+    await pumpTithi(tester, db);
+    final context = tester.element(find.byKey(const Key('nextPeriodCard')));
     expect(Theme.of(context).brightness, Brightness.dark);
   });
 }

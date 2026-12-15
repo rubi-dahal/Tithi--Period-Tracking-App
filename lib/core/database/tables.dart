@@ -6,6 +6,7 @@
 import 'package:drift/drift.dart';
 import 'package:tithi/core/database/converters.dart';
 import 'package:tithi/features/daily_log/domain/day_log.dart';
+import 'package:tithi/features/daily_log/domain/pain.dart';
 import 'package:tithi/features/medications/domain/medication.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
@@ -166,4 +167,19 @@ class SettingsEntries extends Table {
 
   @override
   Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Added in schema v2 (Phase 3): the pain map.
+@DataClassName('PainLogRow')
+class PainLogs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get date => integer().map(const LocalDateConverter())();
+  TextColumn get region => textEnum<BodyRegion>()();
+  IntColumn get intensity =>
+      integer().check(intensity.isBetweenValues(1, 10))();
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {date, region},
+  ];
 }

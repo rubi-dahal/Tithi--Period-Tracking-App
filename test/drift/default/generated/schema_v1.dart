@@ -4,7 +4,7 @@
 //
 import 'package:drift/drift.dart';
 
-class Cycles extends Table with TableInfo {
+class Cycles extends Table with TableInfo<Cycles, CyclesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -68,8 +68,30 @@ class Cycles extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  CyclesData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CyclesData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}start_date'],
+      )!,
+      periodEndDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}period_end_date'],
+      ),
+      excludeFromStats: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}exclude_from_stats'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+    );
   }
 
   @override
@@ -85,7 +107,213 @@ class Cycles extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class DayLogs extends Table with TableInfo {
+class CyclesData extends DataClass implements Insertable<CyclesData> {
+  final int id;
+  final int startDate;
+  final int? periodEndDate;
+  final int excludeFromStats;
+  final String? note;
+  const CyclesData({
+    required this.id,
+    required this.startDate,
+    this.periodEndDate,
+    required this.excludeFromStats,
+    this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['start_date'] = Variable<int>(startDate);
+    if (!nullToAbsent || periodEndDate != null) {
+      map['period_end_date'] = Variable<int>(periodEndDate);
+    }
+    map['exclude_from_stats'] = Variable<int>(excludeFromStats);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    return map;
+  }
+
+  CyclesCompanion toCompanion(bool nullToAbsent) {
+    return CyclesCompanion(
+      id: Value(id),
+      startDate: Value(startDate),
+      periodEndDate: periodEndDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(periodEndDate),
+      excludeFromStats: Value(excludeFromStats),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+    );
+  }
+
+  factory CyclesData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CyclesData(
+      id: serializer.fromJson<int>(json['id']),
+      startDate: serializer.fromJson<int>(json['startDate']),
+      periodEndDate: serializer.fromJson<int?>(json['periodEndDate']),
+      excludeFromStats: serializer.fromJson<int>(json['excludeFromStats']),
+      note: serializer.fromJson<String?>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'startDate': serializer.toJson<int>(startDate),
+      'periodEndDate': serializer.toJson<int?>(periodEndDate),
+      'excludeFromStats': serializer.toJson<int>(excludeFromStats),
+      'note': serializer.toJson<String?>(note),
+    };
+  }
+
+  CyclesData copyWith({
+    int? id,
+    int? startDate,
+    Value<int?> periodEndDate = const Value.absent(),
+    int? excludeFromStats,
+    Value<String?> note = const Value.absent(),
+  }) => CyclesData(
+    id: id ?? this.id,
+    startDate: startDate ?? this.startDate,
+    periodEndDate: periodEndDate.present
+        ? periodEndDate.value
+        : this.periodEndDate,
+    excludeFromStats: excludeFromStats ?? this.excludeFromStats,
+    note: note.present ? note.value : this.note,
+  );
+  CyclesData copyWithCompanion(CyclesCompanion data) {
+    return CyclesData(
+      id: data.id.present ? data.id.value : this.id,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      periodEndDate: data.periodEndDate.present
+          ? data.periodEndDate.value
+          : this.periodEndDate,
+      excludeFromStats: data.excludeFromStats.present
+          ? data.excludeFromStats.value
+          : this.excludeFromStats,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CyclesData(')
+          ..write('id: $id, ')
+          ..write('startDate: $startDate, ')
+          ..write('periodEndDate: $periodEndDate, ')
+          ..write('excludeFromStats: $excludeFromStats, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, startDate, periodEndDate, excludeFromStats, note);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CyclesData &&
+          other.id == this.id &&
+          other.startDate == this.startDate &&
+          other.periodEndDate == this.periodEndDate &&
+          other.excludeFromStats == this.excludeFromStats &&
+          other.note == this.note);
+}
+
+class CyclesCompanion extends UpdateCompanion<CyclesData> {
+  final Value<int> id;
+  final Value<int> startDate;
+  final Value<int?> periodEndDate;
+  final Value<int> excludeFromStats;
+  final Value<String?> note;
+  const CyclesCompanion({
+    this.id = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.periodEndDate = const Value.absent(),
+    this.excludeFromStats = const Value.absent(),
+    this.note = const Value.absent(),
+  });
+  CyclesCompanion.insert({
+    this.id = const Value.absent(),
+    required int startDate,
+    this.periodEndDate = const Value.absent(),
+    this.excludeFromStats = const Value.absent(),
+    this.note = const Value.absent(),
+  }) : startDate = Value(startDate);
+  static Insertable<CyclesData> custom({
+    Expression<int>? id,
+    Expression<int>? startDate,
+    Expression<int>? periodEndDate,
+    Expression<int>? excludeFromStats,
+    Expression<String>? note,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (startDate != null) 'start_date': startDate,
+      if (periodEndDate != null) 'period_end_date': periodEndDate,
+      if (excludeFromStats != null) 'exclude_from_stats': excludeFromStats,
+      if (note != null) 'note': note,
+    });
+  }
+
+  CyclesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? startDate,
+    Value<int?>? periodEndDate,
+    Value<int>? excludeFromStats,
+    Value<String?>? note,
+  }) {
+    return CyclesCompanion(
+      id: id ?? this.id,
+      startDate: startDate ?? this.startDate,
+      periodEndDate: periodEndDate ?? this.periodEndDate,
+      excludeFromStats: excludeFromStats ?? this.excludeFromStats,
+      note: note ?? this.note,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<int>(startDate.value);
+    }
+    if (periodEndDate.present) {
+      map['period_end_date'] = Variable<int>(periodEndDate.value);
+    }
+    if (excludeFromStats.present) {
+      map['exclude_from_stats'] = Variable<int>(excludeFromStats.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CyclesCompanion(')
+          ..write('id: $id, ')
+          ..write('startDate: $startDate, ')
+          ..write('periodEndDate: $periodEndDate, ')
+          ..write('excludeFromStats: $excludeFromStats, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class DayLogs extends Table with TableInfo<DayLogs, DayLogsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -218,8 +446,62 @@ class DayLogs extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {date};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  DayLogsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DayLogsData(
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}date'],
+      )!,
+      flow: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}flow'],
+      ),
+      mood: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}mood'],
+      ),
+      energy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}energy'],
+      ),
+      stress: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}stress'],
+      ),
+      libido: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}libido'],
+      ),
+      sleepHours: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}sleep_hours'],
+      ),
+      sleepQuality: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sleep_quality'],
+      ),
+      discharge: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}discharge'],
+      ),
+      bbtCelsius: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}bbt_celsius'],
+      ),
+      ovulationTest: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}ovulation_test'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
   }
 
   @override
@@ -233,7 +515,441 @@ class DayLogs extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class SymptomTypes extends Table with TableInfo {
+class DayLogsData extends DataClass implements Insertable<DayLogsData> {
+  final int date;
+  final String? flow;
+  final int? mood;
+  final int? energy;
+  final int? stress;
+  final int? libido;
+  final double? sleepHours;
+  final int? sleepQuality;
+  final String? discharge;
+  final double? bbtCelsius;
+  final String? ovulationTest;
+  final String? notes;
+  final int updatedAt;
+  const DayLogsData({
+    required this.date,
+    this.flow,
+    this.mood,
+    this.energy,
+    this.stress,
+    this.libido,
+    this.sleepHours,
+    this.sleepQuality,
+    this.discharge,
+    this.bbtCelsius,
+    this.ovulationTest,
+    this.notes,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['date'] = Variable<int>(date);
+    if (!nullToAbsent || flow != null) {
+      map['flow'] = Variable<String>(flow);
+    }
+    if (!nullToAbsent || mood != null) {
+      map['mood'] = Variable<int>(mood);
+    }
+    if (!nullToAbsent || energy != null) {
+      map['energy'] = Variable<int>(energy);
+    }
+    if (!nullToAbsent || stress != null) {
+      map['stress'] = Variable<int>(stress);
+    }
+    if (!nullToAbsent || libido != null) {
+      map['libido'] = Variable<int>(libido);
+    }
+    if (!nullToAbsent || sleepHours != null) {
+      map['sleep_hours'] = Variable<double>(sleepHours);
+    }
+    if (!nullToAbsent || sleepQuality != null) {
+      map['sleep_quality'] = Variable<int>(sleepQuality);
+    }
+    if (!nullToAbsent || discharge != null) {
+      map['discharge'] = Variable<String>(discharge);
+    }
+    if (!nullToAbsent || bbtCelsius != null) {
+      map['bbt_celsius'] = Variable<double>(bbtCelsius);
+    }
+    if (!nullToAbsent || ovulationTest != null) {
+      map['ovulation_test'] = Variable<String>(ovulationTest);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['updated_at'] = Variable<int>(updatedAt);
+    return map;
+  }
+
+  DayLogsCompanion toCompanion(bool nullToAbsent) {
+    return DayLogsCompanion(
+      date: Value(date),
+      flow: flow == null && nullToAbsent ? const Value.absent() : Value(flow),
+      mood: mood == null && nullToAbsent ? const Value.absent() : Value(mood),
+      energy: energy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(energy),
+      stress: stress == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stress),
+      libido: libido == null && nullToAbsent
+          ? const Value.absent()
+          : Value(libido),
+      sleepHours: sleepHours == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sleepHours),
+      sleepQuality: sleepQuality == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sleepQuality),
+      discharge: discharge == null && nullToAbsent
+          ? const Value.absent()
+          : Value(discharge),
+      bbtCelsius: bbtCelsius == null && nullToAbsent
+          ? const Value.absent()
+          : Value(bbtCelsius),
+      ovulationTest: ovulationTest == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ovulationTest),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory DayLogsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DayLogsData(
+      date: serializer.fromJson<int>(json['date']),
+      flow: serializer.fromJson<String?>(json['flow']),
+      mood: serializer.fromJson<int?>(json['mood']),
+      energy: serializer.fromJson<int?>(json['energy']),
+      stress: serializer.fromJson<int?>(json['stress']),
+      libido: serializer.fromJson<int?>(json['libido']),
+      sleepHours: serializer.fromJson<double?>(json['sleepHours']),
+      sleepQuality: serializer.fromJson<int?>(json['sleepQuality']),
+      discharge: serializer.fromJson<String?>(json['discharge']),
+      bbtCelsius: serializer.fromJson<double?>(json['bbtCelsius']),
+      ovulationTest: serializer.fromJson<String?>(json['ovulationTest']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      updatedAt: serializer.fromJson<int>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'date': serializer.toJson<int>(date),
+      'flow': serializer.toJson<String?>(flow),
+      'mood': serializer.toJson<int?>(mood),
+      'energy': serializer.toJson<int?>(energy),
+      'stress': serializer.toJson<int?>(stress),
+      'libido': serializer.toJson<int?>(libido),
+      'sleepHours': serializer.toJson<double?>(sleepHours),
+      'sleepQuality': serializer.toJson<int?>(sleepQuality),
+      'discharge': serializer.toJson<String?>(discharge),
+      'bbtCelsius': serializer.toJson<double?>(bbtCelsius),
+      'ovulationTest': serializer.toJson<String?>(ovulationTest),
+      'notes': serializer.toJson<String?>(notes),
+      'updatedAt': serializer.toJson<int>(updatedAt),
+    };
+  }
+
+  DayLogsData copyWith({
+    int? date,
+    Value<String?> flow = const Value.absent(),
+    Value<int?> mood = const Value.absent(),
+    Value<int?> energy = const Value.absent(),
+    Value<int?> stress = const Value.absent(),
+    Value<int?> libido = const Value.absent(),
+    Value<double?> sleepHours = const Value.absent(),
+    Value<int?> sleepQuality = const Value.absent(),
+    Value<String?> discharge = const Value.absent(),
+    Value<double?> bbtCelsius = const Value.absent(),
+    Value<String?> ovulationTest = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    int? updatedAt,
+  }) => DayLogsData(
+    date: date ?? this.date,
+    flow: flow.present ? flow.value : this.flow,
+    mood: mood.present ? mood.value : this.mood,
+    energy: energy.present ? energy.value : this.energy,
+    stress: stress.present ? stress.value : this.stress,
+    libido: libido.present ? libido.value : this.libido,
+    sleepHours: sleepHours.present ? sleepHours.value : this.sleepHours,
+    sleepQuality: sleepQuality.present ? sleepQuality.value : this.sleepQuality,
+    discharge: discharge.present ? discharge.value : this.discharge,
+    bbtCelsius: bbtCelsius.present ? bbtCelsius.value : this.bbtCelsius,
+    ovulationTest: ovulationTest.present
+        ? ovulationTest.value
+        : this.ovulationTest,
+    notes: notes.present ? notes.value : this.notes,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  DayLogsData copyWithCompanion(DayLogsCompanion data) {
+    return DayLogsData(
+      date: data.date.present ? data.date.value : this.date,
+      flow: data.flow.present ? data.flow.value : this.flow,
+      mood: data.mood.present ? data.mood.value : this.mood,
+      energy: data.energy.present ? data.energy.value : this.energy,
+      stress: data.stress.present ? data.stress.value : this.stress,
+      libido: data.libido.present ? data.libido.value : this.libido,
+      sleepHours: data.sleepHours.present
+          ? data.sleepHours.value
+          : this.sleepHours,
+      sleepQuality: data.sleepQuality.present
+          ? data.sleepQuality.value
+          : this.sleepQuality,
+      discharge: data.discharge.present ? data.discharge.value : this.discharge,
+      bbtCelsius: data.bbtCelsius.present
+          ? data.bbtCelsius.value
+          : this.bbtCelsius,
+      ovulationTest: data.ovulationTest.present
+          ? data.ovulationTest.value
+          : this.ovulationTest,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DayLogsData(')
+          ..write('date: $date, ')
+          ..write('flow: $flow, ')
+          ..write('mood: $mood, ')
+          ..write('energy: $energy, ')
+          ..write('stress: $stress, ')
+          ..write('libido: $libido, ')
+          ..write('sleepHours: $sleepHours, ')
+          ..write('sleepQuality: $sleepQuality, ')
+          ..write('discharge: $discharge, ')
+          ..write('bbtCelsius: $bbtCelsius, ')
+          ..write('ovulationTest: $ovulationTest, ')
+          ..write('notes: $notes, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    date,
+    flow,
+    mood,
+    energy,
+    stress,
+    libido,
+    sleepHours,
+    sleepQuality,
+    discharge,
+    bbtCelsius,
+    ovulationTest,
+    notes,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DayLogsData &&
+          other.date == this.date &&
+          other.flow == this.flow &&
+          other.mood == this.mood &&
+          other.energy == this.energy &&
+          other.stress == this.stress &&
+          other.libido == this.libido &&
+          other.sleepHours == this.sleepHours &&
+          other.sleepQuality == this.sleepQuality &&
+          other.discharge == this.discharge &&
+          other.bbtCelsius == this.bbtCelsius &&
+          other.ovulationTest == this.ovulationTest &&
+          other.notes == this.notes &&
+          other.updatedAt == this.updatedAt);
+}
+
+class DayLogsCompanion extends UpdateCompanion<DayLogsData> {
+  final Value<int> date;
+  final Value<String?> flow;
+  final Value<int?> mood;
+  final Value<int?> energy;
+  final Value<int?> stress;
+  final Value<int?> libido;
+  final Value<double?> sleepHours;
+  final Value<int?> sleepQuality;
+  final Value<String?> discharge;
+  final Value<double?> bbtCelsius;
+  final Value<String?> ovulationTest;
+  final Value<String?> notes;
+  final Value<int> updatedAt;
+  const DayLogsCompanion({
+    this.date = const Value.absent(),
+    this.flow = const Value.absent(),
+    this.mood = const Value.absent(),
+    this.energy = const Value.absent(),
+    this.stress = const Value.absent(),
+    this.libido = const Value.absent(),
+    this.sleepHours = const Value.absent(),
+    this.sleepQuality = const Value.absent(),
+    this.discharge = const Value.absent(),
+    this.bbtCelsius = const Value.absent(),
+    this.ovulationTest = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  DayLogsCompanion.insert({
+    this.date = const Value.absent(),
+    this.flow = const Value.absent(),
+    this.mood = const Value.absent(),
+    this.energy = const Value.absent(),
+    this.stress = const Value.absent(),
+    this.libido = const Value.absent(),
+    this.sleepHours = const Value.absent(),
+    this.sleepQuality = const Value.absent(),
+    this.discharge = const Value.absent(),
+    this.bbtCelsius = const Value.absent(),
+    this.ovulationTest = const Value.absent(),
+    this.notes = const Value.absent(),
+    required int updatedAt,
+  }) : updatedAt = Value(updatedAt);
+  static Insertable<DayLogsData> custom({
+    Expression<int>? date,
+    Expression<String>? flow,
+    Expression<int>? mood,
+    Expression<int>? energy,
+    Expression<int>? stress,
+    Expression<int>? libido,
+    Expression<double>? sleepHours,
+    Expression<int>? sleepQuality,
+    Expression<String>? discharge,
+    Expression<double>? bbtCelsius,
+    Expression<String>? ovulationTest,
+    Expression<String>? notes,
+    Expression<int>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (date != null) 'date': date,
+      if (flow != null) 'flow': flow,
+      if (mood != null) 'mood': mood,
+      if (energy != null) 'energy': energy,
+      if (stress != null) 'stress': stress,
+      if (libido != null) 'libido': libido,
+      if (sleepHours != null) 'sleep_hours': sleepHours,
+      if (sleepQuality != null) 'sleep_quality': sleepQuality,
+      if (discharge != null) 'discharge': discharge,
+      if (bbtCelsius != null) 'bbt_celsius': bbtCelsius,
+      if (ovulationTest != null) 'ovulation_test': ovulationTest,
+      if (notes != null) 'notes': notes,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  DayLogsCompanion copyWith({
+    Value<int>? date,
+    Value<String?>? flow,
+    Value<int?>? mood,
+    Value<int?>? energy,
+    Value<int?>? stress,
+    Value<int?>? libido,
+    Value<double?>? sleepHours,
+    Value<int?>? sleepQuality,
+    Value<String?>? discharge,
+    Value<double?>? bbtCelsius,
+    Value<String?>? ovulationTest,
+    Value<String?>? notes,
+    Value<int>? updatedAt,
+  }) {
+    return DayLogsCompanion(
+      date: date ?? this.date,
+      flow: flow ?? this.flow,
+      mood: mood ?? this.mood,
+      energy: energy ?? this.energy,
+      stress: stress ?? this.stress,
+      libido: libido ?? this.libido,
+      sleepHours: sleepHours ?? this.sleepHours,
+      sleepQuality: sleepQuality ?? this.sleepQuality,
+      discharge: discharge ?? this.discharge,
+      bbtCelsius: bbtCelsius ?? this.bbtCelsius,
+      ovulationTest: ovulationTest ?? this.ovulationTest,
+      notes: notes ?? this.notes,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (date.present) {
+      map['date'] = Variable<int>(date.value);
+    }
+    if (flow.present) {
+      map['flow'] = Variable<String>(flow.value);
+    }
+    if (mood.present) {
+      map['mood'] = Variable<int>(mood.value);
+    }
+    if (energy.present) {
+      map['energy'] = Variable<int>(energy.value);
+    }
+    if (stress.present) {
+      map['stress'] = Variable<int>(stress.value);
+    }
+    if (libido.present) {
+      map['libido'] = Variable<int>(libido.value);
+    }
+    if (sleepHours.present) {
+      map['sleep_hours'] = Variable<double>(sleepHours.value);
+    }
+    if (sleepQuality.present) {
+      map['sleep_quality'] = Variable<int>(sleepQuality.value);
+    }
+    if (discharge.present) {
+      map['discharge'] = Variable<String>(discharge.value);
+    }
+    if (bbtCelsius.present) {
+      map['bbt_celsius'] = Variable<double>(bbtCelsius.value);
+    }
+    if (ovulationTest.present) {
+      map['ovulation_test'] = Variable<String>(ovulationTest.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<int>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DayLogsCompanion(')
+          ..write('date: $date, ')
+          ..write('flow: $flow, ')
+          ..write('mood: $mood, ')
+          ..write('energy: $energy, ')
+          ..write('stress: $stress, ')
+          ..write('libido: $libido, ')
+          ..write('sleepHours: $sleepHours, ')
+          ..write('sleepQuality: $sleepQuality, ')
+          ..write('discharge: $discharge, ')
+          ..write('bbtCelsius: $bbtCelsius, ')
+          ..write('ovulationTest: $ovulationTest, ')
+          ..write('notes: $notes, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class SymptomTypes extends Table
+    with TableInfo<SymptomTypes, SymptomTypesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -316,8 +1032,38 @@ class SymptomTypes extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  SymptomTypesData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SymptomTypesData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      code: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}code'],
+      )!,
+      label: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label'],
+      ),
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      isCustom: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}is_custom'],
+      )!,
+      isArchived: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}is_archived'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+    );
   }
 
   @override
@@ -329,7 +1075,253 @@ class SymptomTypes extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class SymptomLogs extends Table with TableInfo {
+class SymptomTypesData extends DataClass
+    implements Insertable<SymptomTypesData> {
+  final int id;
+  final String code;
+  final String? label;
+  final String category;
+  final int isCustom;
+  final int isArchived;
+  final int sortOrder;
+  const SymptomTypesData({
+    required this.id,
+    required this.code,
+    this.label,
+    required this.category,
+    required this.isCustom,
+    required this.isArchived,
+    required this.sortOrder,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['code'] = Variable<String>(code);
+    if (!nullToAbsent || label != null) {
+      map['label'] = Variable<String>(label);
+    }
+    map['category'] = Variable<String>(category);
+    map['is_custom'] = Variable<int>(isCustom);
+    map['is_archived'] = Variable<int>(isArchived);
+    map['sort_order'] = Variable<int>(sortOrder);
+    return map;
+  }
+
+  SymptomTypesCompanion toCompanion(bool nullToAbsent) {
+    return SymptomTypesCompanion(
+      id: Value(id),
+      code: Value(code),
+      label: label == null && nullToAbsent
+          ? const Value.absent()
+          : Value(label),
+      category: Value(category),
+      isCustom: Value(isCustom),
+      isArchived: Value(isArchived),
+      sortOrder: Value(sortOrder),
+    );
+  }
+
+  factory SymptomTypesData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SymptomTypesData(
+      id: serializer.fromJson<int>(json['id']),
+      code: serializer.fromJson<String>(json['code']),
+      label: serializer.fromJson<String?>(json['label']),
+      category: serializer.fromJson<String>(json['category']),
+      isCustom: serializer.fromJson<int>(json['isCustom']),
+      isArchived: serializer.fromJson<int>(json['isArchived']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'code': serializer.toJson<String>(code),
+      'label': serializer.toJson<String?>(label),
+      'category': serializer.toJson<String>(category),
+      'isCustom': serializer.toJson<int>(isCustom),
+      'isArchived': serializer.toJson<int>(isArchived),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+    };
+  }
+
+  SymptomTypesData copyWith({
+    int? id,
+    String? code,
+    Value<String?> label = const Value.absent(),
+    String? category,
+    int? isCustom,
+    int? isArchived,
+    int? sortOrder,
+  }) => SymptomTypesData(
+    id: id ?? this.id,
+    code: code ?? this.code,
+    label: label.present ? label.value : this.label,
+    category: category ?? this.category,
+    isCustom: isCustom ?? this.isCustom,
+    isArchived: isArchived ?? this.isArchived,
+    sortOrder: sortOrder ?? this.sortOrder,
+  );
+  SymptomTypesData copyWithCompanion(SymptomTypesCompanion data) {
+    return SymptomTypesData(
+      id: data.id.present ? data.id.value : this.id,
+      code: data.code.present ? data.code.value : this.code,
+      label: data.label.present ? data.label.value : this.label,
+      category: data.category.present ? data.category.value : this.category,
+      isCustom: data.isCustom.present ? data.isCustom.value : this.isCustom,
+      isArchived: data.isArchived.present
+          ? data.isArchived.value
+          : this.isArchived,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SymptomTypesData(')
+          ..write('id: $id, ')
+          ..write('code: $code, ')
+          ..write('label: $label, ')
+          ..write('category: $category, ')
+          ..write('isCustom: $isCustom, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('sortOrder: $sortOrder')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, code, label, category, isCustom, isArchived, sortOrder);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SymptomTypesData &&
+          other.id == this.id &&
+          other.code == this.code &&
+          other.label == this.label &&
+          other.category == this.category &&
+          other.isCustom == this.isCustom &&
+          other.isArchived == this.isArchived &&
+          other.sortOrder == this.sortOrder);
+}
+
+class SymptomTypesCompanion extends UpdateCompanion<SymptomTypesData> {
+  final Value<int> id;
+  final Value<String> code;
+  final Value<String?> label;
+  final Value<String> category;
+  final Value<int> isCustom;
+  final Value<int> isArchived;
+  final Value<int> sortOrder;
+  const SymptomTypesCompanion({
+    this.id = const Value.absent(),
+    this.code = const Value.absent(),
+    this.label = const Value.absent(),
+    this.category = const Value.absent(),
+    this.isCustom = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+  });
+  SymptomTypesCompanion.insert({
+    this.id = const Value.absent(),
+    required String code,
+    this.label = const Value.absent(),
+    required String category,
+    this.isCustom = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+  }) : code = Value(code),
+       category = Value(category);
+  static Insertable<SymptomTypesData> custom({
+    Expression<int>? id,
+    Expression<String>? code,
+    Expression<String>? label,
+    Expression<String>? category,
+    Expression<int>? isCustom,
+    Expression<int>? isArchived,
+    Expression<int>? sortOrder,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (code != null) 'code': code,
+      if (label != null) 'label': label,
+      if (category != null) 'category': category,
+      if (isCustom != null) 'is_custom': isCustom,
+      if (isArchived != null) 'is_archived': isArchived,
+      if (sortOrder != null) 'sort_order': sortOrder,
+    });
+  }
+
+  SymptomTypesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? code,
+    Value<String?>? label,
+    Value<String>? category,
+    Value<int>? isCustom,
+    Value<int>? isArchived,
+    Value<int>? sortOrder,
+  }) {
+    return SymptomTypesCompanion(
+      id: id ?? this.id,
+      code: code ?? this.code,
+      label: label ?? this.label,
+      category: category ?? this.category,
+      isCustom: isCustom ?? this.isCustom,
+      isArchived: isArchived ?? this.isArchived,
+      sortOrder: sortOrder ?? this.sortOrder,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (isCustom.present) {
+      map['is_custom'] = Variable<int>(isCustom.value);
+    }
+    if (isArchived.present) {
+      map['is_archived'] = Variable<int>(isArchived.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SymptomTypesCompanion(')
+          ..write('id: $id, ')
+          ..write('code: $code, ')
+          ..write('label: $label, ')
+          ..write('category: $category, ')
+          ..write('isCustom: $isCustom, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('sortOrder: $sortOrder')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class SymptomLogs extends Table with TableInfo<SymptomLogs, SymptomLogsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -382,8 +1374,26 @@ class SymptomLogs extends Table with TableInfo {
     {date, symptomTypeId},
   ];
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  SymptomLogsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SymptomLogsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}date'],
+      )!,
+      symptomTypeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}symptom_type_id'],
+      )!,
+      severity: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}severity'],
+      )!,
+    );
   }
 
   @override
@@ -399,7 +1409,182 @@ class SymptomLogs extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class Medications extends Table with TableInfo {
+class SymptomLogsData extends DataClass implements Insertable<SymptomLogsData> {
+  final int id;
+  final int date;
+  final int symptomTypeId;
+  final int severity;
+  const SymptomLogsData({
+    required this.id,
+    required this.date,
+    required this.symptomTypeId,
+    required this.severity,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['date'] = Variable<int>(date);
+    map['symptom_type_id'] = Variable<int>(symptomTypeId);
+    map['severity'] = Variable<int>(severity);
+    return map;
+  }
+
+  SymptomLogsCompanion toCompanion(bool nullToAbsent) {
+    return SymptomLogsCompanion(
+      id: Value(id),
+      date: Value(date),
+      symptomTypeId: Value(symptomTypeId),
+      severity: Value(severity),
+    );
+  }
+
+  factory SymptomLogsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SymptomLogsData(
+      id: serializer.fromJson<int>(json['id']),
+      date: serializer.fromJson<int>(json['date']),
+      symptomTypeId: serializer.fromJson<int>(json['symptomTypeId']),
+      severity: serializer.fromJson<int>(json['severity']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'date': serializer.toJson<int>(date),
+      'symptomTypeId': serializer.toJson<int>(symptomTypeId),
+      'severity': serializer.toJson<int>(severity),
+    };
+  }
+
+  SymptomLogsData copyWith({
+    int? id,
+    int? date,
+    int? symptomTypeId,
+    int? severity,
+  }) => SymptomLogsData(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    symptomTypeId: symptomTypeId ?? this.symptomTypeId,
+    severity: severity ?? this.severity,
+  );
+  SymptomLogsData copyWithCompanion(SymptomLogsCompanion data) {
+    return SymptomLogsData(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      symptomTypeId: data.symptomTypeId.present
+          ? data.symptomTypeId.value
+          : this.symptomTypeId,
+      severity: data.severity.present ? data.severity.value : this.severity,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SymptomLogsData(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('symptomTypeId: $symptomTypeId, ')
+          ..write('severity: $severity')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, date, symptomTypeId, severity);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SymptomLogsData &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.symptomTypeId == this.symptomTypeId &&
+          other.severity == this.severity);
+}
+
+class SymptomLogsCompanion extends UpdateCompanion<SymptomLogsData> {
+  final Value<int> id;
+  final Value<int> date;
+  final Value<int> symptomTypeId;
+  final Value<int> severity;
+  const SymptomLogsCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.symptomTypeId = const Value.absent(),
+    this.severity = const Value.absent(),
+  });
+  SymptomLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required int date,
+    required int symptomTypeId,
+    required int severity,
+  }) : date = Value(date),
+       symptomTypeId = Value(symptomTypeId),
+       severity = Value(severity);
+  static Insertable<SymptomLogsData> custom({
+    Expression<int>? id,
+    Expression<int>? date,
+    Expression<int>? symptomTypeId,
+    Expression<int>? severity,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (symptomTypeId != null) 'symptom_type_id': symptomTypeId,
+      if (severity != null) 'severity': severity,
+    });
+  }
+
+  SymptomLogsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? date,
+    Value<int>? symptomTypeId,
+    Value<int>? severity,
+  }) {
+    return SymptomLogsCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      symptomTypeId: symptomTypeId ?? this.symptomTypeId,
+      severity: severity ?? this.severity,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<int>(date.value);
+    }
+    if (symptomTypeId.present) {
+      map['symptom_type_id'] = Variable<int>(symptomTypeId.value);
+    }
+    if (severity.present) {
+      map['severity'] = Variable<int>(severity.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SymptomLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('symptomTypeId: $symptomTypeId, ')
+          ..write('severity: $severity')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class Medications extends Table with TableInfo<Medications, MedicationsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -489,8 +1674,42 @@ class Medications extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  MedicationsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedicationsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      scheduleJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_json'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}start_date'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}end_date'],
+      ),
+      active: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}active'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+    );
   }
 
   @override
@@ -502,7 +1721,289 @@ class Medications extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class MedicationLogs extends Table with TableInfo {
+class MedicationsData extends DataClass implements Insertable<MedicationsData> {
+  final int id;
+  final String name;
+  final String kind;
+  final String scheduleJson;
+  final int startDate;
+  final int? endDate;
+  final int active;
+  final String? notes;
+  const MedicationsData({
+    required this.id,
+    required this.name,
+    required this.kind,
+    required this.scheduleJson,
+    required this.startDate,
+    this.endDate,
+    required this.active,
+    this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    map['kind'] = Variable<String>(kind);
+    map['schedule_json'] = Variable<String>(scheduleJson);
+    map['start_date'] = Variable<int>(startDate);
+    if (!nullToAbsent || endDate != null) {
+      map['end_date'] = Variable<int>(endDate);
+    }
+    map['active'] = Variable<int>(active);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    return map;
+  }
+
+  MedicationsCompanion toCompanion(bool nullToAbsent) {
+    return MedicationsCompanion(
+      id: Value(id),
+      name: Value(name),
+      kind: Value(kind),
+      scheduleJson: Value(scheduleJson),
+      startDate: Value(startDate),
+      endDate: endDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDate),
+      active: Value(active),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+    );
+  }
+
+  factory MedicationsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedicationsData(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      kind: serializer.fromJson<String>(json['kind']),
+      scheduleJson: serializer.fromJson<String>(json['scheduleJson']),
+      startDate: serializer.fromJson<int>(json['startDate']),
+      endDate: serializer.fromJson<int?>(json['endDate']),
+      active: serializer.fromJson<int>(json['active']),
+      notes: serializer.fromJson<String?>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'kind': serializer.toJson<String>(kind),
+      'scheduleJson': serializer.toJson<String>(scheduleJson),
+      'startDate': serializer.toJson<int>(startDate),
+      'endDate': serializer.toJson<int?>(endDate),
+      'active': serializer.toJson<int>(active),
+      'notes': serializer.toJson<String?>(notes),
+    };
+  }
+
+  MedicationsData copyWith({
+    int? id,
+    String? name,
+    String? kind,
+    String? scheduleJson,
+    int? startDate,
+    Value<int?> endDate = const Value.absent(),
+    int? active,
+    Value<String?> notes = const Value.absent(),
+  }) => MedicationsData(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    kind: kind ?? this.kind,
+    scheduleJson: scheduleJson ?? this.scheduleJson,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate.present ? endDate.value : this.endDate,
+    active: active ?? this.active,
+    notes: notes.present ? notes.value : this.notes,
+  );
+  MedicationsData copyWithCompanion(MedicationsCompanion data) {
+    return MedicationsData(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      scheduleJson: data.scheduleJson.present
+          ? data.scheduleJson.value
+          : this.scheduleJson,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      active: data.active.present ? data.active.value : this.active,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationsData(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('scheduleJson: $scheduleJson, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('active: $active, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    kind,
+    scheduleJson,
+    startDate,
+    endDate,
+    active,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedicationsData &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.kind == this.kind &&
+          other.scheduleJson == this.scheduleJson &&
+          other.startDate == this.startDate &&
+          other.endDate == this.endDate &&
+          other.active == this.active &&
+          other.notes == this.notes);
+}
+
+class MedicationsCompanion extends UpdateCompanion<MedicationsData> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<String> kind;
+  final Value<String> scheduleJson;
+  final Value<int> startDate;
+  final Value<int?> endDate;
+  final Value<int> active;
+  final Value<String?> notes;
+  const MedicationsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.scheduleJson = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.active = const Value.absent(),
+    this.notes = const Value.absent(),
+  });
+  MedicationsCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    required String kind,
+    required String scheduleJson,
+    required int startDate,
+    this.endDate = const Value.absent(),
+    this.active = const Value.absent(),
+    this.notes = const Value.absent(),
+  }) : name = Value(name),
+       kind = Value(kind),
+       scheduleJson = Value(scheduleJson),
+       startDate = Value(startDate);
+  static Insertable<MedicationsData> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<String>? kind,
+    Expression<String>? scheduleJson,
+    Expression<int>? startDate,
+    Expression<int>? endDate,
+    Expression<int>? active,
+    Expression<String>? notes,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (kind != null) 'kind': kind,
+      if (scheduleJson != null) 'schedule_json': scheduleJson,
+      if (startDate != null) 'start_date': startDate,
+      if (endDate != null) 'end_date': endDate,
+      if (active != null) 'active': active,
+      if (notes != null) 'notes': notes,
+    });
+  }
+
+  MedicationsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<String>? kind,
+    Value<String>? scheduleJson,
+    Value<int>? startDate,
+    Value<int?>? endDate,
+    Value<int>? active,
+    Value<String?>? notes,
+  }) {
+    return MedicationsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      kind: kind ?? this.kind,
+      scheduleJson: scheduleJson ?? this.scheduleJson,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      active: active ?? this.active,
+      notes: notes ?? this.notes,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (scheduleJson.present) {
+      map['schedule_json'] = Variable<String>(scheduleJson.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<int>(startDate.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<int>(endDate.value);
+    }
+    if (active.present) {
+      map['active'] = Variable<int>(active.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('scheduleJson: $scheduleJson, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('active: $active, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class MedicationLogs extends Table
+    with TableInfo<MedicationLogs, MedicationLogsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -578,8 +2079,34 @@ class MedicationLogs extends Table with TableInfo {
     {medicationId, date, doseIndex},
   ];
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  MedicationLogsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedicationLogsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      medicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}medication_id'],
+      )!,
+      date: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}date'],
+      )!,
+      doseIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}dose_index'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      takenAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}taken_at'],
+      ),
+    );
   }
 
   @override
@@ -595,7 +2122,232 @@ class MedicationLogs extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class Settings extends Table with TableInfo {
+class MedicationLogsData extends DataClass
+    implements Insertable<MedicationLogsData> {
+  final int id;
+  final int medicationId;
+  final int date;
+  final int doseIndex;
+  final String status;
+  final int? takenAt;
+  const MedicationLogsData({
+    required this.id,
+    required this.medicationId,
+    required this.date,
+    required this.doseIndex,
+    required this.status,
+    this.takenAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['medication_id'] = Variable<int>(medicationId);
+    map['date'] = Variable<int>(date);
+    map['dose_index'] = Variable<int>(doseIndex);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || takenAt != null) {
+      map['taken_at'] = Variable<int>(takenAt);
+    }
+    return map;
+  }
+
+  MedicationLogsCompanion toCompanion(bool nullToAbsent) {
+    return MedicationLogsCompanion(
+      id: Value(id),
+      medicationId: Value(medicationId),
+      date: Value(date),
+      doseIndex: Value(doseIndex),
+      status: Value(status),
+      takenAt: takenAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(takenAt),
+    );
+  }
+
+  factory MedicationLogsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedicationLogsData(
+      id: serializer.fromJson<int>(json['id']),
+      medicationId: serializer.fromJson<int>(json['medicationId']),
+      date: serializer.fromJson<int>(json['date']),
+      doseIndex: serializer.fromJson<int>(json['doseIndex']),
+      status: serializer.fromJson<String>(json['status']),
+      takenAt: serializer.fromJson<int?>(json['takenAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'medicationId': serializer.toJson<int>(medicationId),
+      'date': serializer.toJson<int>(date),
+      'doseIndex': serializer.toJson<int>(doseIndex),
+      'status': serializer.toJson<String>(status),
+      'takenAt': serializer.toJson<int?>(takenAt),
+    };
+  }
+
+  MedicationLogsData copyWith({
+    int? id,
+    int? medicationId,
+    int? date,
+    int? doseIndex,
+    String? status,
+    Value<int?> takenAt = const Value.absent(),
+  }) => MedicationLogsData(
+    id: id ?? this.id,
+    medicationId: medicationId ?? this.medicationId,
+    date: date ?? this.date,
+    doseIndex: doseIndex ?? this.doseIndex,
+    status: status ?? this.status,
+    takenAt: takenAt.present ? takenAt.value : this.takenAt,
+  );
+  MedicationLogsData copyWithCompanion(MedicationLogsCompanion data) {
+    return MedicationLogsData(
+      id: data.id.present ? data.id.value : this.id,
+      medicationId: data.medicationId.present
+          ? data.medicationId.value
+          : this.medicationId,
+      date: data.date.present ? data.date.value : this.date,
+      doseIndex: data.doseIndex.present ? data.doseIndex.value : this.doseIndex,
+      status: data.status.present ? data.status.value : this.status,
+      takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationLogsData(')
+          ..write('id: $id, ')
+          ..write('medicationId: $medicationId, ')
+          ..write('date: $date, ')
+          ..write('doseIndex: $doseIndex, ')
+          ..write('status: $status, ')
+          ..write('takenAt: $takenAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, medicationId, date, doseIndex, status, takenAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedicationLogsData &&
+          other.id == this.id &&
+          other.medicationId == this.medicationId &&
+          other.date == this.date &&
+          other.doseIndex == this.doseIndex &&
+          other.status == this.status &&
+          other.takenAt == this.takenAt);
+}
+
+class MedicationLogsCompanion extends UpdateCompanion<MedicationLogsData> {
+  final Value<int> id;
+  final Value<int> medicationId;
+  final Value<int> date;
+  final Value<int> doseIndex;
+  final Value<String> status;
+  final Value<int?> takenAt;
+  const MedicationLogsCompanion({
+    this.id = const Value.absent(),
+    this.medicationId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.doseIndex = const Value.absent(),
+    this.status = const Value.absent(),
+    this.takenAt = const Value.absent(),
+  });
+  MedicationLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required int medicationId,
+    required int date,
+    this.doseIndex = const Value.absent(),
+    required String status,
+    this.takenAt = const Value.absent(),
+  }) : medicationId = Value(medicationId),
+       date = Value(date),
+       status = Value(status);
+  static Insertable<MedicationLogsData> custom({
+    Expression<int>? id,
+    Expression<int>? medicationId,
+    Expression<int>? date,
+    Expression<int>? doseIndex,
+    Expression<String>? status,
+    Expression<int>? takenAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (medicationId != null) 'medication_id': medicationId,
+      if (date != null) 'date': date,
+      if (doseIndex != null) 'dose_index': doseIndex,
+      if (status != null) 'status': status,
+      if (takenAt != null) 'taken_at': takenAt,
+    });
+  }
+
+  MedicationLogsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? medicationId,
+    Value<int>? date,
+    Value<int>? doseIndex,
+    Value<String>? status,
+    Value<int?>? takenAt,
+  }) {
+    return MedicationLogsCompanion(
+      id: id ?? this.id,
+      medicationId: medicationId ?? this.medicationId,
+      date: date ?? this.date,
+      doseIndex: doseIndex ?? this.doseIndex,
+      status: status ?? this.status,
+      takenAt: takenAt ?? this.takenAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (medicationId.present) {
+      map['medication_id'] = Variable<int>(medicationId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<int>(date.value);
+    }
+    if (doseIndex.present) {
+      map['dose_index'] = Variable<int>(doseIndex.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (takenAt.present) {
+      map['taken_at'] = Variable<int>(takenAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('medicationId: $medicationId, ')
+          ..write('date: $date, ')
+          ..write('doseIndex: $doseIndex, ')
+          ..write('status: $status, ')
+          ..write('takenAt: $takenAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class Settings extends Table with TableInfo<Settings, SettingsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -753,8 +2505,66 @@ class Settings extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  SettingsData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SettingsData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      onboardingDone: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}onboarding_done'],
+      )!,
+      averageCycleLength: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}average_cycle_length'],
+      )!,
+      averagePeriodLength: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}average_period_length'],
+      )!,
+      lifeStage: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}life_stage'],
+      )!,
+      conditionModes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}condition_modes'],
+      )!,
+      theme: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}theme'],
+      )!,
+      themeMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}theme_mode'],
+      )!,
+      discreetMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}discreet_mode'],
+      )!,
+      lockType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}lock_type'],
+      )!,
+      autoLockSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}auto_lock_seconds'],
+      )!,
+      temperatureUnit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}temperature_unit'],
+      )!,
+      localeCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locale_code'],
+      ),
+      aiAssistantEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ai_assistant_enabled'],
+      )!,
+    );
   }
 
   @override
@@ -766,6 +2576,439 @@ class Settings extends Table with TableInfo {
   List<String> get customConstraints => const ['PRIMARY KEY (id)'];
   @override
   bool get dontWriteConstraints => true;
+}
+
+class SettingsData extends DataClass implements Insertable<SettingsData> {
+  final int id;
+  final int onboardingDone;
+  final int averageCycleLength;
+  final int averagePeriodLength;
+  final String lifeStage;
+  final String conditionModes;
+  final String theme;
+  final String themeMode;
+  final int discreetMode;
+  final String lockType;
+  final int autoLockSeconds;
+  final String temperatureUnit;
+  final String? localeCode;
+  final int aiAssistantEnabled;
+  const SettingsData({
+    required this.id,
+    required this.onboardingDone,
+    required this.averageCycleLength,
+    required this.averagePeriodLength,
+    required this.lifeStage,
+    required this.conditionModes,
+    required this.theme,
+    required this.themeMode,
+    required this.discreetMode,
+    required this.lockType,
+    required this.autoLockSeconds,
+    required this.temperatureUnit,
+    this.localeCode,
+    required this.aiAssistantEnabled,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['onboarding_done'] = Variable<int>(onboardingDone);
+    map['average_cycle_length'] = Variable<int>(averageCycleLength);
+    map['average_period_length'] = Variable<int>(averagePeriodLength);
+    map['life_stage'] = Variable<String>(lifeStage);
+    map['condition_modes'] = Variable<String>(conditionModes);
+    map['theme'] = Variable<String>(theme);
+    map['theme_mode'] = Variable<String>(themeMode);
+    map['discreet_mode'] = Variable<int>(discreetMode);
+    map['lock_type'] = Variable<String>(lockType);
+    map['auto_lock_seconds'] = Variable<int>(autoLockSeconds);
+    map['temperature_unit'] = Variable<String>(temperatureUnit);
+    if (!nullToAbsent || localeCode != null) {
+      map['locale_code'] = Variable<String>(localeCode);
+    }
+    map['ai_assistant_enabled'] = Variable<int>(aiAssistantEnabled);
+    return map;
+  }
+
+  SettingsCompanion toCompanion(bool nullToAbsent) {
+    return SettingsCompanion(
+      id: Value(id),
+      onboardingDone: Value(onboardingDone),
+      averageCycleLength: Value(averageCycleLength),
+      averagePeriodLength: Value(averagePeriodLength),
+      lifeStage: Value(lifeStage),
+      conditionModes: Value(conditionModes),
+      theme: Value(theme),
+      themeMode: Value(themeMode),
+      discreetMode: Value(discreetMode),
+      lockType: Value(lockType),
+      autoLockSeconds: Value(autoLockSeconds),
+      temperatureUnit: Value(temperatureUnit),
+      localeCode: localeCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(localeCode),
+      aiAssistantEnabled: Value(aiAssistantEnabled),
+    );
+  }
+
+  factory SettingsData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SettingsData(
+      id: serializer.fromJson<int>(json['id']),
+      onboardingDone: serializer.fromJson<int>(json['onboardingDone']),
+      averageCycleLength: serializer.fromJson<int>(json['averageCycleLength']),
+      averagePeriodLength: serializer.fromJson<int>(
+        json['averagePeriodLength'],
+      ),
+      lifeStage: serializer.fromJson<String>(json['lifeStage']),
+      conditionModes: serializer.fromJson<String>(json['conditionModes']),
+      theme: serializer.fromJson<String>(json['theme']),
+      themeMode: serializer.fromJson<String>(json['themeMode']),
+      discreetMode: serializer.fromJson<int>(json['discreetMode']),
+      lockType: serializer.fromJson<String>(json['lockType']),
+      autoLockSeconds: serializer.fromJson<int>(json['autoLockSeconds']),
+      temperatureUnit: serializer.fromJson<String>(json['temperatureUnit']),
+      localeCode: serializer.fromJson<String?>(json['localeCode']),
+      aiAssistantEnabled: serializer.fromJson<int>(json['aiAssistantEnabled']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'onboardingDone': serializer.toJson<int>(onboardingDone),
+      'averageCycleLength': serializer.toJson<int>(averageCycleLength),
+      'averagePeriodLength': serializer.toJson<int>(averagePeriodLength),
+      'lifeStage': serializer.toJson<String>(lifeStage),
+      'conditionModes': serializer.toJson<String>(conditionModes),
+      'theme': serializer.toJson<String>(theme),
+      'themeMode': serializer.toJson<String>(themeMode),
+      'discreetMode': serializer.toJson<int>(discreetMode),
+      'lockType': serializer.toJson<String>(lockType),
+      'autoLockSeconds': serializer.toJson<int>(autoLockSeconds),
+      'temperatureUnit': serializer.toJson<String>(temperatureUnit),
+      'localeCode': serializer.toJson<String?>(localeCode),
+      'aiAssistantEnabled': serializer.toJson<int>(aiAssistantEnabled),
+    };
+  }
+
+  SettingsData copyWith({
+    int? id,
+    int? onboardingDone,
+    int? averageCycleLength,
+    int? averagePeriodLength,
+    String? lifeStage,
+    String? conditionModes,
+    String? theme,
+    String? themeMode,
+    int? discreetMode,
+    String? lockType,
+    int? autoLockSeconds,
+    String? temperatureUnit,
+    Value<String?> localeCode = const Value.absent(),
+    int? aiAssistantEnabled,
+  }) => SettingsData(
+    id: id ?? this.id,
+    onboardingDone: onboardingDone ?? this.onboardingDone,
+    averageCycleLength: averageCycleLength ?? this.averageCycleLength,
+    averagePeriodLength: averagePeriodLength ?? this.averagePeriodLength,
+    lifeStage: lifeStage ?? this.lifeStage,
+    conditionModes: conditionModes ?? this.conditionModes,
+    theme: theme ?? this.theme,
+    themeMode: themeMode ?? this.themeMode,
+    discreetMode: discreetMode ?? this.discreetMode,
+    lockType: lockType ?? this.lockType,
+    autoLockSeconds: autoLockSeconds ?? this.autoLockSeconds,
+    temperatureUnit: temperatureUnit ?? this.temperatureUnit,
+    localeCode: localeCode.present ? localeCode.value : this.localeCode,
+    aiAssistantEnabled: aiAssistantEnabled ?? this.aiAssistantEnabled,
+  );
+  SettingsData copyWithCompanion(SettingsCompanion data) {
+    return SettingsData(
+      id: data.id.present ? data.id.value : this.id,
+      onboardingDone: data.onboardingDone.present
+          ? data.onboardingDone.value
+          : this.onboardingDone,
+      averageCycleLength: data.averageCycleLength.present
+          ? data.averageCycleLength.value
+          : this.averageCycleLength,
+      averagePeriodLength: data.averagePeriodLength.present
+          ? data.averagePeriodLength.value
+          : this.averagePeriodLength,
+      lifeStage: data.lifeStage.present ? data.lifeStage.value : this.lifeStage,
+      conditionModes: data.conditionModes.present
+          ? data.conditionModes.value
+          : this.conditionModes,
+      theme: data.theme.present ? data.theme.value : this.theme,
+      themeMode: data.themeMode.present ? data.themeMode.value : this.themeMode,
+      discreetMode: data.discreetMode.present
+          ? data.discreetMode.value
+          : this.discreetMode,
+      lockType: data.lockType.present ? data.lockType.value : this.lockType,
+      autoLockSeconds: data.autoLockSeconds.present
+          ? data.autoLockSeconds.value
+          : this.autoLockSeconds,
+      temperatureUnit: data.temperatureUnit.present
+          ? data.temperatureUnit.value
+          : this.temperatureUnit,
+      localeCode: data.localeCode.present
+          ? data.localeCode.value
+          : this.localeCode,
+      aiAssistantEnabled: data.aiAssistantEnabled.present
+          ? data.aiAssistantEnabled.value
+          : this.aiAssistantEnabled,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SettingsData(')
+          ..write('id: $id, ')
+          ..write('onboardingDone: $onboardingDone, ')
+          ..write('averageCycleLength: $averageCycleLength, ')
+          ..write('averagePeriodLength: $averagePeriodLength, ')
+          ..write('lifeStage: $lifeStage, ')
+          ..write('conditionModes: $conditionModes, ')
+          ..write('theme: $theme, ')
+          ..write('themeMode: $themeMode, ')
+          ..write('discreetMode: $discreetMode, ')
+          ..write('lockType: $lockType, ')
+          ..write('autoLockSeconds: $autoLockSeconds, ')
+          ..write('temperatureUnit: $temperatureUnit, ')
+          ..write('localeCode: $localeCode, ')
+          ..write('aiAssistantEnabled: $aiAssistantEnabled')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    onboardingDone,
+    averageCycleLength,
+    averagePeriodLength,
+    lifeStage,
+    conditionModes,
+    theme,
+    themeMode,
+    discreetMode,
+    lockType,
+    autoLockSeconds,
+    temperatureUnit,
+    localeCode,
+    aiAssistantEnabled,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SettingsData &&
+          other.id == this.id &&
+          other.onboardingDone == this.onboardingDone &&
+          other.averageCycleLength == this.averageCycleLength &&
+          other.averagePeriodLength == this.averagePeriodLength &&
+          other.lifeStage == this.lifeStage &&
+          other.conditionModes == this.conditionModes &&
+          other.theme == this.theme &&
+          other.themeMode == this.themeMode &&
+          other.discreetMode == this.discreetMode &&
+          other.lockType == this.lockType &&
+          other.autoLockSeconds == this.autoLockSeconds &&
+          other.temperatureUnit == this.temperatureUnit &&
+          other.localeCode == this.localeCode &&
+          other.aiAssistantEnabled == this.aiAssistantEnabled);
+}
+
+class SettingsCompanion extends UpdateCompanion<SettingsData> {
+  final Value<int> id;
+  final Value<int> onboardingDone;
+  final Value<int> averageCycleLength;
+  final Value<int> averagePeriodLength;
+  final Value<String> lifeStage;
+  final Value<String> conditionModes;
+  final Value<String> theme;
+  final Value<String> themeMode;
+  final Value<int> discreetMode;
+  final Value<String> lockType;
+  final Value<int> autoLockSeconds;
+  final Value<String> temperatureUnit;
+  final Value<String?> localeCode;
+  final Value<int> aiAssistantEnabled;
+  const SettingsCompanion({
+    this.id = const Value.absent(),
+    this.onboardingDone = const Value.absent(),
+    this.averageCycleLength = const Value.absent(),
+    this.averagePeriodLength = const Value.absent(),
+    this.lifeStage = const Value.absent(),
+    this.conditionModes = const Value.absent(),
+    this.theme = const Value.absent(),
+    this.themeMode = const Value.absent(),
+    this.discreetMode = const Value.absent(),
+    this.lockType = const Value.absent(),
+    this.autoLockSeconds = const Value.absent(),
+    this.temperatureUnit = const Value.absent(),
+    this.localeCode = const Value.absent(),
+    this.aiAssistantEnabled = const Value.absent(),
+  });
+  SettingsCompanion.insert({
+    this.id = const Value.absent(),
+    this.onboardingDone = const Value.absent(),
+    this.averageCycleLength = const Value.absent(),
+    this.averagePeriodLength = const Value.absent(),
+    this.lifeStage = const Value.absent(),
+    this.conditionModes = const Value.absent(),
+    this.theme = const Value.absent(),
+    this.themeMode = const Value.absent(),
+    this.discreetMode = const Value.absent(),
+    this.lockType = const Value.absent(),
+    this.autoLockSeconds = const Value.absent(),
+    this.temperatureUnit = const Value.absent(),
+    this.localeCode = const Value.absent(),
+    this.aiAssistantEnabled = const Value.absent(),
+  });
+  static Insertable<SettingsData> custom({
+    Expression<int>? id,
+    Expression<int>? onboardingDone,
+    Expression<int>? averageCycleLength,
+    Expression<int>? averagePeriodLength,
+    Expression<String>? lifeStage,
+    Expression<String>? conditionModes,
+    Expression<String>? theme,
+    Expression<String>? themeMode,
+    Expression<int>? discreetMode,
+    Expression<String>? lockType,
+    Expression<int>? autoLockSeconds,
+    Expression<String>? temperatureUnit,
+    Expression<String>? localeCode,
+    Expression<int>? aiAssistantEnabled,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (onboardingDone != null) 'onboarding_done': onboardingDone,
+      if (averageCycleLength != null)
+        'average_cycle_length': averageCycleLength,
+      if (averagePeriodLength != null)
+        'average_period_length': averagePeriodLength,
+      if (lifeStage != null) 'life_stage': lifeStage,
+      if (conditionModes != null) 'condition_modes': conditionModes,
+      if (theme != null) 'theme': theme,
+      if (themeMode != null) 'theme_mode': themeMode,
+      if (discreetMode != null) 'discreet_mode': discreetMode,
+      if (lockType != null) 'lock_type': lockType,
+      if (autoLockSeconds != null) 'auto_lock_seconds': autoLockSeconds,
+      if (temperatureUnit != null) 'temperature_unit': temperatureUnit,
+      if (localeCode != null) 'locale_code': localeCode,
+      if (aiAssistantEnabled != null)
+        'ai_assistant_enabled': aiAssistantEnabled,
+    });
+  }
+
+  SettingsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? onboardingDone,
+    Value<int>? averageCycleLength,
+    Value<int>? averagePeriodLength,
+    Value<String>? lifeStage,
+    Value<String>? conditionModes,
+    Value<String>? theme,
+    Value<String>? themeMode,
+    Value<int>? discreetMode,
+    Value<String>? lockType,
+    Value<int>? autoLockSeconds,
+    Value<String>? temperatureUnit,
+    Value<String?>? localeCode,
+    Value<int>? aiAssistantEnabled,
+  }) {
+    return SettingsCompanion(
+      id: id ?? this.id,
+      onboardingDone: onboardingDone ?? this.onboardingDone,
+      averageCycleLength: averageCycleLength ?? this.averageCycleLength,
+      averagePeriodLength: averagePeriodLength ?? this.averagePeriodLength,
+      lifeStage: lifeStage ?? this.lifeStage,
+      conditionModes: conditionModes ?? this.conditionModes,
+      theme: theme ?? this.theme,
+      themeMode: themeMode ?? this.themeMode,
+      discreetMode: discreetMode ?? this.discreetMode,
+      lockType: lockType ?? this.lockType,
+      autoLockSeconds: autoLockSeconds ?? this.autoLockSeconds,
+      temperatureUnit: temperatureUnit ?? this.temperatureUnit,
+      localeCode: localeCode ?? this.localeCode,
+      aiAssistantEnabled: aiAssistantEnabled ?? this.aiAssistantEnabled,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (onboardingDone.present) {
+      map['onboarding_done'] = Variable<int>(onboardingDone.value);
+    }
+    if (averageCycleLength.present) {
+      map['average_cycle_length'] = Variable<int>(averageCycleLength.value);
+    }
+    if (averagePeriodLength.present) {
+      map['average_period_length'] = Variable<int>(averagePeriodLength.value);
+    }
+    if (lifeStage.present) {
+      map['life_stage'] = Variable<String>(lifeStage.value);
+    }
+    if (conditionModes.present) {
+      map['condition_modes'] = Variable<String>(conditionModes.value);
+    }
+    if (theme.present) {
+      map['theme'] = Variable<String>(theme.value);
+    }
+    if (themeMode.present) {
+      map['theme_mode'] = Variable<String>(themeMode.value);
+    }
+    if (discreetMode.present) {
+      map['discreet_mode'] = Variable<int>(discreetMode.value);
+    }
+    if (lockType.present) {
+      map['lock_type'] = Variable<String>(lockType.value);
+    }
+    if (autoLockSeconds.present) {
+      map['auto_lock_seconds'] = Variable<int>(autoLockSeconds.value);
+    }
+    if (temperatureUnit.present) {
+      map['temperature_unit'] = Variable<String>(temperatureUnit.value);
+    }
+    if (localeCode.present) {
+      map['locale_code'] = Variable<String>(localeCode.value);
+    }
+    if (aiAssistantEnabled.present) {
+      map['ai_assistant_enabled'] = Variable<int>(aiAssistantEnabled.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SettingsCompanion(')
+          ..write('id: $id, ')
+          ..write('onboardingDone: $onboardingDone, ')
+          ..write('averageCycleLength: $averageCycleLength, ')
+          ..write('averagePeriodLength: $averagePeriodLength, ')
+          ..write('lifeStage: $lifeStage, ')
+          ..write('conditionModes: $conditionModes, ')
+          ..write('theme: $theme, ')
+          ..write('themeMode: $themeMode, ')
+          ..write('discreetMode: $discreetMode, ')
+          ..write('lockType: $lockType, ')
+          ..write('autoLockSeconds: $autoLockSeconds, ')
+          ..write('temperatureUnit: $temperatureUnit, ')
+          ..write('localeCode: $localeCode, ')
+          ..write('aiAssistantEnabled: $aiAssistantEnabled')
+          ..write(')'))
+        .toString();
+  }
 }
 
 class DatabaseAtV1 extends GeneratedDatabase {

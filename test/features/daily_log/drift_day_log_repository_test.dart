@@ -16,7 +16,7 @@ void main() {
     db = newTestDatabase();
     repo = DriftDayLogRepository(db, FixedClock(now));
   });
-  tearDown(() => db.close());
+  tearDown(() => closeTestDatabase(db));
 
   final day = LocalDate(2026, 12, 15);
 

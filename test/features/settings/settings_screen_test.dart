@@ -1,0 +1,71 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tithi/core/database/app_database.dart';
+import 'package:tithi/features/settings/data/drift_settings_repository.dart';
+import 'package:tithi/features/settings/domain/app_settings.dart';
+
+import '../../helpers/app_harness.dart';
+import '../../helpers/test_database.dart';
+
+void main() {
+  late AppDatabase db;
+
+  setUp(() => db = newTestDatabase());
+  tearDown(() => closeTestDatabase(db));
+
+  Future<void> openSettings(WidgetTester tester) async {
+    await seed(tester, db);
+    await pumpTithi(tester, db);
+    await tester.tap(find.byKey(const Key('navSettings')));
+    await tester.pumpAndSettle();
+  }
+
+  Future<AppSettings> saved(WidgetTester tester) async =>
+      (await tester.runAsync(() => DriftSettingsRepository(db).get()))!;
+
+  testWidgets('switching to dark theme applies at once', (tester) async {
+    await openSettings(tester);
+    await tester.tap(find.text('Dark'));
+    await tester.pumpAndSettle();
+    expect((await saved(tester)).themeMode, AppThemeMode.dark);
+    final context = tester.element(find.text('Appearance'));
+    expect(Theme.of(context).brightness, Brightness.dark);
+  });
+
+  testWidgets('cycle and period lengths step and save', (tester) async {
+    await openSettings(tester);
+    await tester.tap(find.byTooltip('Increase Typical cycle length'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Decrease Typical period length'));
+    await tester.pumpAndSettle();
+    final s = await saved(tester);
+    expect(s.averageCycleLength, AppSettings.defaultCycleLength + 1);
+    expect(s.averagePeriodLength, AppSettings.defaultPeriodLength - 1);
+  });
+
+  testWidgets('changing mode to pregnancy pauses predictions on Today', (
+    tester,
+  ) async {
+    await openSettings(tester);
+    await scrollTo(tester, find.byKey(const Key('stage_postpartum')));
+    await tester.tap(find.byKey(const Key('stage_pregnancy')));
+    await tester.pumpAndSettle();
+    expect((await saved(tester)).lifeStage, LifeStage.pregnancy);
+
+    await tester.tap(find.byKey(const Key('navToday')));
+    await tester.pumpAndSettle();
+    expect(find.text('Predictions are paused'), findsOneWidget);
+  });
+
+  testWidgets('privacy and medical disclaimer are always visible', (
+    tester,
+  ) async {
+    await openSettings(tester);
+    await scrollTo(tester, find.text('Medical disclaimer'));
+    expect(find.text('Privacy'), findsOneWidget);
+    expect(
+      find.textContaining('not a method of contraception'),
+      findsOneWidget,
+    );
+  });
+}

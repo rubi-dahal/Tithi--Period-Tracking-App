@@ -16,7 +16,7 @@ void main() {
     db = newTestDatabase();
     repo = DriftSymptomRepository(db);
   });
-  tearDown(() => db.close());
+  tearDown(() => closeTestDatabase(db));
 
   Future<int> idOf(String code) async =>
       (await repo.getTypes()).firstWhere((t) => t.code == code).id;

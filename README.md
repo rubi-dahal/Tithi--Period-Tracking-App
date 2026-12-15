@@ -9,7 +9,7 @@
 | **Store title** | Tithi: Period & Cycle Tracker |
 | **Package ID** | `com.tithi.periodtracker` |
 | **Platform** | Android first (code kept iOS-ready) |
-| **Status** | Phase 1 (project setup and data layer) built and tested. Two on-device checks are waiting for a connected phone. |
+| **Status** | Phases 0–3 done: data layer, cycle engine and core UI (onboarding, Today, calendar, daily log, pain map, settings). On-device checks (encryption, 60 fps) are waiting for the phone test. |
 | **Version target** | v1.0, offline app with on-device AI |
 
 > ⚠️ **Medical disclaimer.** Tithi is for information and self-tracking only. It does not diagnose, treat or prevent any condition. It is **not a method of contraception** and must not be used to prevent pregnancy. Always talk to a qualified health professional about your health.
@@ -394,8 +394,8 @@ Tithi **never** asks for location, contacts, camera, microphone or storage. Heal
 | 0 | Planning | Architecture, structure, data model, design, risks | ✅ Done |
 | 1 | Setup & data layer | Flutter project, encrypted database, models, repositories, CI | 🟡 Built; on-device checks pending ([report](docs/PHASE_1_REPORT.md)) |
 | 2 | Cycle engine | Baseline predictor, fertile window, irregular cycles, edge cases | ✅ Done ([report](docs/PHASE_2_REPORT.md)) |
-| 3 | Core UI | Onboarding, home, calendar, daily log, pain map, dark mode | ⏭️ Next |
-| 4 | Extended tracking | All symptoms, wellbeing, fertility signs, meds, products, PMS/PMDD, condition & life-stage modes | ⬜ |
+| 3 | Core UI | Onboarding, home, calendar, daily log, pain map, dark mode | 🟡 Built; on-device checks pending ([report](docs/PHASE_3_REPORT.md)) |
+| 4 | Extended tracking | All symptoms, wellbeing, fertility signs, meds, products, PMS/PMDD, condition & life-stage modes | ⏭️ Next |
 | 5 | Insights & reminders | Pattern detection, alerts, notifications, home widget, planner | ⬜ |
 | 6 | On-device AI | Synthetic data, Layers B–F, evaluation report | ⬜ |
 | 7 | Reports & backup | Doctor PDF, encrypted backup/restore, CSV, partner share | ⬜ |
@@ -453,6 +453,8 @@ Decided in Phase 0 (details in [docs/PHASE_0_PLAN.md](docs/PHASE_0_PLAN.md#6-dec
 | [periodtracker.md](periodtracker.md) | The full product and engineering specification |
 | [docs/PHASE_0_PLAN.md](docs/PHASE_0_PLAN.md) | Architecture, folder structure, data model, design system, risks, decisions |
 | [docs/PHASE_1_REPORT.md](docs/PHASE_1_REPORT.md) | Phase 1 deliverables and Quality Gate results |
+| [docs/PHASE_2_REPORT.md](docs/PHASE_2_REPORT.md) | Phase 2 deliverables and Quality Gate results |
+| [docs/PHASE_3_REPORT.md](docs/PHASE_3_REPORT.md) | Phase 3 deliverables and Quality Gate results |
 | `docs/PRIVACY_POLICY.md` | *(Phase 12)* Privacy policy, ready to host |
 | `docs/DATA_SAFETY.md` | *(Phase 12)* Google Play Data Safety answers |
 | `docs/TEST_MATRIX.md` | *(Phase 10)* Manual device test matrix |

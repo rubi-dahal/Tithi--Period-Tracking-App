@@ -3717,6 +3717,314 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
   }
 }
 
+class $PainLogsTable extends PainLogs
+    with TableInfo<$PainLogsTable, PainLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PainLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, int> date =
+      GeneratedColumn<int>(
+        'date',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<LocalDate>($PainLogsTable.$converterdate);
+  @override
+  late final GeneratedColumnWithTypeConverter<BodyRegion, String> region =
+      GeneratedColumn<String>(
+        'region',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<BodyRegion>($PainLogsTable.$converterregion);
+  static const VerificationMeta _intensityMeta = const VerificationMeta(
+    'intensity',
+  );
+  @override
+  late final GeneratedColumn<int> intensity = GeneratedColumn<int>(
+    'intensity',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(intensity).isBetweenValues(1, 10),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, date, region, intensity];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pain_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PainLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('intensity')) {
+      context.handle(
+        _intensityMeta,
+        intensity.isAcceptableOrUnknown(data['intensity']!, _intensityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_intensityMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {date, region},
+  ];
+  @override
+  PainLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PainLogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      date: $PainLogsTable.$converterdate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}date'],
+        )!,
+      ),
+      region: $PainLogsTable.$converterregion.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}region'],
+        )!,
+      ),
+      intensity: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}intensity'],
+      )!,
+    );
+  }
+
+  @override
+  $PainLogsTable createAlias(String alias) {
+    return $PainLogsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, int> $converterdate =
+      const LocalDateConverter();
+  static JsonTypeConverter2<BodyRegion, String, String> $converterregion =
+      const EnumNameConverter<BodyRegion>(BodyRegion.values);
+}
+
+class PainLogRow extends DataClass implements Insertable<PainLogRow> {
+  final int id;
+  final LocalDate date;
+  final BodyRegion region;
+  final int intensity;
+  const PainLogRow({
+    required this.id,
+    required this.date,
+    required this.region,
+    required this.intensity,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['date'] = Variable<int>($PainLogsTable.$converterdate.toSql(date));
+    }
+    {
+      map['region'] = Variable<String>(
+        $PainLogsTable.$converterregion.toSql(region),
+      );
+    }
+    map['intensity'] = Variable<int>(intensity);
+    return map;
+  }
+
+  PainLogsCompanion toCompanion(bool nullToAbsent) {
+    return PainLogsCompanion(
+      id: Value(id),
+      date: Value(date),
+      region: Value(region),
+      intensity: Value(intensity),
+    );
+  }
+
+  factory PainLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PainLogRow(
+      id: serializer.fromJson<int>(json['id']),
+      date: serializer.fromJson<LocalDate>(json['date']),
+      region: $PainLogsTable.$converterregion.fromJson(
+        serializer.fromJson<String>(json['region']),
+      ),
+      intensity: serializer.fromJson<int>(json['intensity']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'date': serializer.toJson<LocalDate>(date),
+      'region': serializer.toJson<String>(
+        $PainLogsTable.$converterregion.toJson(region),
+      ),
+      'intensity': serializer.toJson<int>(intensity),
+    };
+  }
+
+  PainLogRow copyWith({
+    int? id,
+    LocalDate? date,
+    BodyRegion? region,
+    int? intensity,
+  }) => PainLogRow(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    region: region ?? this.region,
+    intensity: intensity ?? this.intensity,
+  );
+  PainLogRow copyWithCompanion(PainLogsCompanion data) {
+    return PainLogRow(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      region: data.region.present ? data.region.value : this.region,
+      intensity: data.intensity.present ? data.intensity.value : this.intensity,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PainLogRow(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('region: $region, ')
+          ..write('intensity: $intensity')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, date, region, intensity);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PainLogRow &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.region == this.region &&
+          other.intensity == this.intensity);
+}
+
+class PainLogsCompanion extends UpdateCompanion<PainLogRow> {
+  final Value<int> id;
+  final Value<LocalDate> date;
+  final Value<BodyRegion> region;
+  final Value<int> intensity;
+  const PainLogsCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.region = const Value.absent(),
+    this.intensity = const Value.absent(),
+  });
+  PainLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required LocalDate date,
+    required BodyRegion region,
+    required int intensity,
+  }) : date = Value(date),
+       region = Value(region),
+       intensity = Value(intensity);
+  static Insertable<PainLogRow> custom({
+    Expression<int>? id,
+    Expression<int>? date,
+    Expression<String>? region,
+    Expression<int>? intensity,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (region != null) 'region': region,
+      if (intensity != null) 'intensity': intensity,
+    });
+  }
+
+  PainLogsCompanion copyWith({
+    Value<int>? id,
+    Value<LocalDate>? date,
+    Value<BodyRegion>? region,
+    Value<int>? intensity,
+  }) {
+    return PainLogsCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      region: region ?? this.region,
+      intensity: intensity ?? this.intensity,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<int>(
+        $PainLogsTable.$converterdate.toSql(date.value),
+      );
+    }
+    if (region.present) {
+      map['region'] = Variable<String>(
+        $PainLogsTable.$converterregion.toSql(region.value),
+      );
+    }
+    if (intensity.present) {
+      map['intensity'] = Variable<int>(intensity.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PainLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('region: $region, ')
+          ..write('intensity: $intensity')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -3729,6 +4037,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SettingsEntriesTable settingsEntries = $SettingsEntriesTable(
     this,
   );
+  late final $PainLogsTable painLogs = $PainLogsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -3741,6 +4050,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     medications,
     medicationLogs,
     settingsEntries,
+    painLogs,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -6051,6 +6361,187 @@ typedef $$SettingsEntriesTableProcessedTableManager =
       SettingsRow,
       PrefetchHooks Function()
     >;
+typedef $$PainLogsTableCreateCompanionBuilder = PainLogsCompanion Function({
+  Value<int> id,
+  required LocalDate date,
+  required BodyRegion region,
+  required int intensity,
+});
+typedef $$PainLogsTableUpdateCompanionBuilder = PainLogsCompanion Function({
+  Value<int> id,
+  Value<LocalDate> date,
+  Value<BodyRegion> region,
+  Value<int> intensity,
+});
+
+class $$PainLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $PainLogsTable> {
+  $$PainLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LocalDate, LocalDate, int> get date =>
+      $composableBuilder(
+        column: $table.date,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<BodyRegion, BodyRegion, String> get region =>
+      $composableBuilder(
+        column: $table.region,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get intensity => $composableBuilder(
+    column: $table.intensity,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PainLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PainLogsTable> {
+  $$PainLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get region => $composableBuilder(
+    column: $table.region,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get intensity => $composableBuilder(
+    column: $table.intensity,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PainLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PainLogsTable> {
+  $$PainLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<LocalDate, int> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<BodyRegion, String> get region =>
+      $composableBuilder(column: $table.region, builder: (column) => column);
+
+  GeneratedColumn<int> get intensity =>
+      $composableBuilder(column: $table.intensity, builder: (column) => column);
+}
+
+class $$PainLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PainLogsTable,
+          PainLogRow,
+          $$PainLogsTableFilterComposer,
+          $$PainLogsTableOrderingComposer,
+          $$PainLogsTableAnnotationComposer,
+          $$PainLogsTableCreateCompanionBuilder,
+          $$PainLogsTableUpdateCompanionBuilder,
+          (
+            PainLogRow,
+            BaseReferences<_$AppDatabase, $PainLogsTable, PainLogRow>,
+          ),
+          PainLogRow,
+          PrefetchHooks Function()
+        > {
+  $$PainLogsTableTableManager(_$AppDatabase db, $PainLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PainLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PainLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PainLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<LocalDate> date = const Value.absent(),
+                Value<BodyRegion> region = const Value.absent(),
+                Value<int> intensity = const Value.absent(),
+              }) => PainLogsCompanion(
+                id: id,
+                date: date,
+                region: region,
+                intensity: intensity,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required LocalDate date,
+                required BodyRegion region,
+                required int intensity,
+              }) => PainLogsCompanion.insert(
+                id: id,
+                date: date,
+                region: region,
+                intensity: intensity,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PainLogsTable, PainLogRow>(table),
+                  BaseReferences<_$AppDatabase, $PainLogsTable, PainLogRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PainLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PainLogsTable,
+      PainLogRow,
+      $$PainLogsTableFilterComposer,
+      $$PainLogsTableOrderingComposer,
+      $$PainLogsTableAnnotationComposer,
+      $$PainLogsTableCreateCompanionBuilder,
+      $$PainLogsTableUpdateCompanionBuilder,
+      (PainLogRow, BaseReferences<_$AppDatabase, $PainLogsTable, PainLogRow>),
+      PainLogRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6069,4 +6560,6 @@ class $AppDatabaseManager {
       $$MedicationLogsTableTableManager(_db, _db.medicationLogs);
   $$SettingsEntriesTableTableManager get settingsEntries =>
       $$SettingsEntriesTableTableManager(_db, _db.settingsEntries);
+  $$PainLogsTableTableManager get painLogs =>
+      $$PainLogsTableTableManager(_db, _db.painLogs);
 }

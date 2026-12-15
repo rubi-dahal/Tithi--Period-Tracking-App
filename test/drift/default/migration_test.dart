@@ -12,19 +12,20 @@ import 'package:tithi/features/cycle_engine/domain/cycle.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
 
 import 'generated/schema.dart';
+import 'generated/schema_v1.dart' as v1;
 
 /// Schema snapshots live in drift_schemas/. When the schema changes:
-///   1. bump `schemaVersion` and add the step in `onUpgrade`
-///   2. run `dart run drift_dev make-migrations`
-/// That regenerates test/drift/default/generated/ and adds a step-by-step
-/// upgrade test for every version pair next to this file.
+///   1. bump `schemaVersion`, run `dart run drift_dev make-migrations`
+///   2. add the step in `onUpgrade` (app_database.dart)
+///   3. add an upgrade test below that seeds the old version with data and
+///      checks every row survives.
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   late SchemaVerifier verifier;
 
   setUpAll(() => verifier = SchemaVerifier(GeneratedHelper()));
 
-  test('a new install creates exactly the v1 schema snapshot', () async {
+  test('a new install creates exactly the latest schema snapshot', () async {
     final db = AppDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     // Compares every table, column, type and constraint drift expects
@@ -32,11 +33,59 @@ void main() {
     await db.validateDatabaseSchema();
   });
 
-  test('opening a stored v1 database validates against v1', () async {
+  for (final (from, to) in [(1, 2)]) {
+    test('schema upgrades cleanly from v$from to v$to', () async {
+      final schema = await verifier.schemaAt(from);
+      final db = AppDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, to);
+    });
+  }
+
+  test('upgrading v1 → v2 keeps every existing row', () async {
     final schema = await verifier.schemaAt(1);
+
+    final old = v1.DatabaseAtV1(schema.newConnection());
+    await old
+        .into(old.cycles)
+        .insert(
+          v1.CyclesCompanion.insert(
+            startDate: 20500,
+            periodEndDate: const Value(20504),
+            note: const Value('kept'),
+          ),
+        );
+    await old
+        .into(old.dayLogs)
+        .insert(
+          v1.DayLogsCompanion.insert(
+            date: const Value(20501),
+            flow: const Value('heavy'),
+            mood: const Value(2),
+            updatedAt: 1765800000,
+          ),
+        );
+    await old
+        .into(old.settings)
+        .insert(
+          v1.SettingsCompanion.insert(averageCycleLength: const Value(33)),
+        );
+    await old.close();
+
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 1);
+    await verifier.migrateAndValidate(db, 2);
+
+    final cycle = await db.select(db.cycles).getSingle();
+    expect(cycle.startDate, const LocalDate.fromEpochDay(20500));
+    expect(cycle.periodEndDate, const LocalDate.fromEpochDay(20504));
+    expect(cycle.note, 'kept');
+    final day = await db.select(db.dayLogs).getSingle();
+    expect(day.mood, 2);
+    final settings = await db.select(db.settingsEntries).getSingle();
+    expect(settings.averageCycleLength, 33);
+    // The new table exists and is empty.
+    expect(await db.select(db.painLogs).get(), isEmpty);
   });
 
   test(
