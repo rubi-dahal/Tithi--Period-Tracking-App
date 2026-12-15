@@ -1,0 +1,6072 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'app_database.dart';
+
+// ignore_for_file: type=lint
+class $CyclesTable extends Cycles with TableInfo<$CyclesTable, CycleRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CyclesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, int> startDate =
+      GeneratedColumn<int>(
+        'start_date',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+        defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+      ).withConverter<LocalDate>($CyclesTable.$converterstartDate);
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, int> periodEndDate =
+      GeneratedColumn<int>(
+        'period_end_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      ).withConverter<LocalDate?>($CyclesTable.$converterperiodEndDaten);
+  static const VerificationMeta _excludeFromStatsMeta = const VerificationMeta(
+    'excludeFromStats',
+  );
+  @override
+  late final GeneratedColumn<bool> excludeFromStats = GeneratedColumn<bool>(
+    'exclude_from_stats',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("exclude_from_stats" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    startDate,
+    periodEndDate,
+    excludeFromStats,
+    note,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cycles';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CycleRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('exclude_from_stats')) {
+      context.handle(
+        _excludeFromStatsMeta,
+        excludeFromStats.isAcceptableOrUnknown(
+          data['exclude_from_stats']!,
+          _excludeFromStatsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CycleRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CycleRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      startDate: $CyclesTable.$converterstartDate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}start_date'],
+        )!,
+      ),
+      periodEndDate: $CyclesTable.$converterperiodEndDaten.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}period_end_date'],
+        ),
+      ),
+      excludeFromStats: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}exclude_from_stats'],
+      )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+    );
+  }
+
+  @override
+  $CyclesTable createAlias(String alias) {
+    return $CyclesTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, int> $converterstartDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate, int> $converterperiodEndDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, int?> $converterperiodEndDaten =
+      NullAwareTypeConverter.wrap($converterperiodEndDate);
+}
+
+class CycleRow extends DataClass implements Insertable<CycleRow> {
+  final int id;
+  final LocalDate startDate;
+  final LocalDate? periodEndDate;
+  final bool excludeFromStats;
+  final String? note;
+  const CycleRow({
+    required this.id,
+    required this.startDate,
+    this.periodEndDate,
+    required this.excludeFromStats,
+    this.note,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['start_date'] = Variable<int>(
+        $CyclesTable.$converterstartDate.toSql(startDate),
+      );
+    }
+    if (!nullToAbsent || periodEndDate != null) {
+      map['period_end_date'] = Variable<int>(
+        $CyclesTable.$converterperiodEndDaten.toSql(periodEndDate),
+      );
+    }
+    map['exclude_from_stats'] = Variable<bool>(excludeFromStats);
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
+    return map;
+  }
+
+  CyclesCompanion toCompanion(bool nullToAbsent) {
+    return CyclesCompanion(
+      id: Value(id),
+      startDate: Value(startDate),
+      periodEndDate: periodEndDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(periodEndDate),
+      excludeFromStats: Value(excludeFromStats),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+    );
+  }
+
+  factory CycleRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CycleRow(
+      id: serializer.fromJson<int>(json['id']),
+      startDate: serializer.fromJson<LocalDate>(json['startDate']),
+      periodEndDate: serializer.fromJson<LocalDate?>(json['periodEndDate']),
+      excludeFromStats: serializer.fromJson<bool>(json['excludeFromStats']),
+      note: serializer.fromJson<String?>(json['note']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'startDate': serializer.toJson<LocalDate>(startDate),
+      'periodEndDate': serializer.toJson<LocalDate?>(periodEndDate),
+      'excludeFromStats': serializer.toJson<bool>(excludeFromStats),
+      'note': serializer.toJson<String?>(note),
+    };
+  }
+
+  CycleRow copyWith({
+    int? id,
+    LocalDate? startDate,
+    Value<LocalDate?> periodEndDate = const Value.absent(),
+    bool? excludeFromStats,
+    Value<String?> note = const Value.absent(),
+  }) => CycleRow(
+    id: id ?? this.id,
+    startDate: startDate ?? this.startDate,
+    periodEndDate: periodEndDate.present
+        ? periodEndDate.value
+        : this.periodEndDate,
+    excludeFromStats: excludeFromStats ?? this.excludeFromStats,
+    note: note.present ? note.value : this.note,
+  );
+  CycleRow copyWithCompanion(CyclesCompanion data) {
+    return CycleRow(
+      id: data.id.present ? data.id.value : this.id,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      periodEndDate: data.periodEndDate.present
+          ? data.periodEndDate.value
+          : this.periodEndDate,
+      excludeFromStats: data.excludeFromStats.present
+          ? data.excludeFromStats.value
+          : this.excludeFromStats,
+      note: data.note.present ? data.note.value : this.note,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CycleRow(')
+          ..write('id: $id, ')
+          ..write('startDate: $startDate, ')
+          ..write('periodEndDate: $periodEndDate, ')
+          ..write('excludeFromStats: $excludeFromStats, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, startDate, periodEndDate, excludeFromStats, note);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CycleRow &&
+          other.id == this.id &&
+          other.startDate == this.startDate &&
+          other.periodEndDate == this.periodEndDate &&
+          other.excludeFromStats == this.excludeFromStats &&
+          other.note == this.note);
+}
+
+class CyclesCompanion extends UpdateCompanion<CycleRow> {
+  final Value<int> id;
+  final Value<LocalDate> startDate;
+  final Value<LocalDate?> periodEndDate;
+  final Value<bool> excludeFromStats;
+  final Value<String?> note;
+  const CyclesCompanion({
+    this.id = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.periodEndDate = const Value.absent(),
+    this.excludeFromStats = const Value.absent(),
+    this.note = const Value.absent(),
+  });
+  CyclesCompanion.insert({
+    this.id = const Value.absent(),
+    required LocalDate startDate,
+    this.periodEndDate = const Value.absent(),
+    this.excludeFromStats = const Value.absent(),
+    this.note = const Value.absent(),
+  }) : startDate = Value(startDate);
+  static Insertable<CycleRow> custom({
+    Expression<int>? id,
+    Expression<int>? startDate,
+    Expression<int>? periodEndDate,
+    Expression<bool>? excludeFromStats,
+    Expression<String>? note,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (startDate != null) 'start_date': startDate,
+      if (periodEndDate != null) 'period_end_date': periodEndDate,
+      if (excludeFromStats != null) 'exclude_from_stats': excludeFromStats,
+      if (note != null) 'note': note,
+    });
+  }
+
+  CyclesCompanion copyWith({
+    Value<int>? id,
+    Value<LocalDate>? startDate,
+    Value<LocalDate?>? periodEndDate,
+    Value<bool>? excludeFromStats,
+    Value<String?>? note,
+  }) {
+    return CyclesCompanion(
+      id: id ?? this.id,
+      startDate: startDate ?? this.startDate,
+      periodEndDate: periodEndDate ?? this.periodEndDate,
+      excludeFromStats: excludeFromStats ?? this.excludeFromStats,
+      note: note ?? this.note,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<int>(
+        $CyclesTable.$converterstartDate.toSql(startDate.value),
+      );
+    }
+    if (periodEndDate.present) {
+      map['period_end_date'] = Variable<int>(
+        $CyclesTable.$converterperiodEndDaten.toSql(periodEndDate.value),
+      );
+    }
+    if (excludeFromStats.present) {
+      map['exclude_from_stats'] = Variable<bool>(excludeFromStats.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CyclesCompanion(')
+          ..write('id: $id, ')
+          ..write('startDate: $startDate, ')
+          ..write('periodEndDate: $periodEndDate, ')
+          ..write('excludeFromStats: $excludeFromStats, ')
+          ..write('note: $note')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DayLogsTable extends DayLogs with TableInfo<$DayLogsTable, DayLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DayLogsTable(this.attachedDatabase, [this._alias]);
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, int> date =
+      GeneratedColumn<int>(
+        'date',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      ).withConverter<LocalDate>($DayLogsTable.$converterdate);
+  @override
+  late final GeneratedColumnWithTypeConverter<FlowLevel?, String> flow =
+      GeneratedColumn<String>(
+        'flow',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<FlowLevel?>($DayLogsTable.$converterflown);
+  static const VerificationMeta _moodMeta = const VerificationMeta('mood');
+  @override
+  late final GeneratedColumn<int> mood = GeneratedColumn<int>(
+    'mood',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(mood).isBetweenValues(1, 5),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _energyMeta = const VerificationMeta('energy');
+  @override
+  late final GeneratedColumn<int> energy = GeneratedColumn<int>(
+    'energy',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(energy).isBetweenValues(1, 5),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stressMeta = const VerificationMeta('stress');
+  @override
+  late final GeneratedColumn<int> stress = GeneratedColumn<int>(
+    'stress',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(stress).isBetweenValues(1, 5),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _libidoMeta = const VerificationMeta('libido');
+  @override
+  late final GeneratedColumn<int> libido = GeneratedColumn<int>(
+    'libido',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(libido).isBetweenValues(1, 5),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sleepHoursMeta = const VerificationMeta(
+    'sleepHours',
+  );
+  @override
+  late final GeneratedColumn<double> sleepHours = GeneratedColumn<double>(
+    'sleep_hours',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(sleepHours).isBetweenValues(0, 24),
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _sleepQualityMeta = const VerificationMeta(
+    'sleepQuality',
+  );
+  @override
+  late final GeneratedColumn<int> sleepQuality = GeneratedColumn<int>(
+    'sleep_quality',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(sleepQuality).isBetweenValues(1, 5),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DischargeType?, String>
+  discharge = GeneratedColumn<String>(
+    'discharge',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<DischargeType?>($DayLogsTable.$converterdischargen);
+  static const VerificationMeta _bbtCelsiusMeta = const VerificationMeta(
+    'bbtCelsius',
+  );
+  @override
+  late final GeneratedColumn<double> bbtCelsius = GeneratedColumn<double>(
+    'bbt_celsius',
+    aliasedName,
+    true,
+    check: () => ComparableExpr(bbtCelsius).isBetweenValues(34, 43),
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<OvulationTestResult?, String>
+  ovulationTest = GeneratedColumn<String>(
+    'ovulation_test',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  ).withConverter<OvulationTestResult?>($DayLogsTable.$converterovulationTestn);
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    date,
+    flow,
+    mood,
+    energy,
+    stress,
+    libido,
+    sleepHours,
+    sleepQuality,
+    discharge,
+    bbtCelsius,
+    ovulationTest,
+    notes,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'day_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DayLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('mood')) {
+      context.handle(
+        _moodMeta,
+        mood.isAcceptableOrUnknown(data['mood']!, _moodMeta),
+      );
+    }
+    if (data.containsKey('energy')) {
+      context.handle(
+        _energyMeta,
+        energy.isAcceptableOrUnknown(data['energy']!, _energyMeta),
+      );
+    }
+    if (data.containsKey('stress')) {
+      context.handle(
+        _stressMeta,
+        stress.isAcceptableOrUnknown(data['stress']!, _stressMeta),
+      );
+    }
+    if (data.containsKey('libido')) {
+      context.handle(
+        _libidoMeta,
+        libido.isAcceptableOrUnknown(data['libido']!, _libidoMeta),
+      );
+    }
+    if (data.containsKey('sleep_hours')) {
+      context.handle(
+        _sleepHoursMeta,
+        sleepHours.isAcceptableOrUnknown(data['sleep_hours']!, _sleepHoursMeta),
+      );
+    }
+    if (data.containsKey('sleep_quality')) {
+      context.handle(
+        _sleepQualityMeta,
+        sleepQuality.isAcceptableOrUnknown(
+          data['sleep_quality']!,
+          _sleepQualityMeta,
+        ),
+      );
+    }
+    if (data.containsKey('bbt_celsius')) {
+      context.handle(
+        _bbtCelsiusMeta,
+        bbtCelsius.isAcceptableOrUnknown(data['bbt_celsius']!, _bbtCelsiusMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {date};
+  @override
+  DayLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DayLogRow(
+      date: $DayLogsTable.$converterdate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}date'],
+        )!,
+      ),
+      flow: $DayLogsTable.$converterflown.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}flow'],
+        ),
+      ),
+      mood: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}mood'],
+      ),
+      energy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}energy'],
+      ),
+      stress: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}stress'],
+      ),
+      libido: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}libido'],
+      ),
+      sleepHours: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}sleep_hours'],
+      ),
+      sleepQuality: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sleep_quality'],
+      ),
+      discharge: $DayLogsTable.$converterdischargen.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}discharge'],
+        ),
+      ),
+      bbtCelsius: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}bbt_celsius'],
+      ),
+      ovulationTest: $DayLogsTable.$converterovulationTestn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}ovulation_test'],
+        ),
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $DayLogsTable createAlias(String alias) {
+    return $DayLogsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, int> $converterdate =
+      const LocalDateConverter();
+  static JsonTypeConverter2<FlowLevel, String, String> $converterflow =
+      const EnumNameConverter<FlowLevel>(FlowLevel.values);
+  static JsonTypeConverter2<FlowLevel?, String?, String?> $converterflown =
+      JsonTypeConverter2.asNullable($converterflow);
+  static JsonTypeConverter2<DischargeType, String, String> $converterdischarge =
+      const EnumNameConverter<DischargeType>(DischargeType.values);
+  static JsonTypeConverter2<DischargeType?, String?, String?>
+  $converterdischargen = JsonTypeConverter2.asNullable($converterdischarge);
+  static JsonTypeConverter2<OvulationTestResult, String, String>
+  $converterovulationTest = const EnumNameConverter<OvulationTestResult>(
+    OvulationTestResult.values,
+  );
+  static JsonTypeConverter2<OvulationTestResult?, String?, String?>
+  $converterovulationTestn = JsonTypeConverter2.asNullable(
+    $converterovulationTest,
+  );
+}
+
+class DayLogRow extends DataClass implements Insertable<DayLogRow> {
+  final LocalDate date;
+  final FlowLevel? flow;
+  final int? mood;
+  final int? energy;
+  final int? stress;
+  final int? libido;
+  final double? sleepHours;
+  final int? sleepQuality;
+  final DischargeType? discharge;
+  final double? bbtCelsius;
+  final OvulationTestResult? ovulationTest;
+  final String? notes;
+  final DateTime updatedAt;
+  const DayLogRow({
+    required this.date,
+    this.flow,
+    this.mood,
+    this.energy,
+    this.stress,
+    this.libido,
+    this.sleepHours,
+    this.sleepQuality,
+    this.discharge,
+    this.bbtCelsius,
+    this.ovulationTest,
+    this.notes,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    {
+      map['date'] = Variable<int>($DayLogsTable.$converterdate.toSql(date));
+    }
+    if (!nullToAbsent || flow != null) {
+      map['flow'] = Variable<String>($DayLogsTable.$converterflown.toSql(flow));
+    }
+    if (!nullToAbsent || mood != null) {
+      map['mood'] = Variable<int>(mood);
+    }
+    if (!nullToAbsent || energy != null) {
+      map['energy'] = Variable<int>(energy);
+    }
+    if (!nullToAbsent || stress != null) {
+      map['stress'] = Variable<int>(stress);
+    }
+    if (!nullToAbsent || libido != null) {
+      map['libido'] = Variable<int>(libido);
+    }
+    if (!nullToAbsent || sleepHours != null) {
+      map['sleep_hours'] = Variable<double>(sleepHours);
+    }
+    if (!nullToAbsent || sleepQuality != null) {
+      map['sleep_quality'] = Variable<int>(sleepQuality);
+    }
+    if (!nullToAbsent || discharge != null) {
+      map['discharge'] = Variable<String>(
+        $DayLogsTable.$converterdischargen.toSql(discharge),
+      );
+    }
+    if (!nullToAbsent || bbtCelsius != null) {
+      map['bbt_celsius'] = Variable<double>(bbtCelsius);
+    }
+    if (!nullToAbsent || ovulationTest != null) {
+      map['ovulation_test'] = Variable<String>(
+        $DayLogsTable.$converterovulationTestn.toSql(ovulationTest),
+      );
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  DayLogsCompanion toCompanion(bool nullToAbsent) {
+    return DayLogsCompanion(
+      date: Value(date),
+      flow: flow == null && nullToAbsent ? const Value.absent() : Value(flow),
+      mood: mood == null && nullToAbsent ? const Value.absent() : Value(mood),
+      energy: energy == null && nullToAbsent
+          ? const Value.absent()
+          : Value(energy),
+      stress: stress == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stress),
+      libido: libido == null && nullToAbsent
+          ? const Value.absent()
+          : Value(libido),
+      sleepHours: sleepHours == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sleepHours),
+      sleepQuality: sleepQuality == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sleepQuality),
+      discharge: discharge == null && nullToAbsent
+          ? const Value.absent()
+          : Value(discharge),
+      bbtCelsius: bbtCelsius == null && nullToAbsent
+          ? const Value.absent()
+          : Value(bbtCelsius),
+      ovulationTest: ovulationTest == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ovulationTest),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory DayLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DayLogRow(
+      date: serializer.fromJson<LocalDate>(json['date']),
+      flow: $DayLogsTable.$converterflown.fromJson(
+        serializer.fromJson<String?>(json['flow']),
+      ),
+      mood: serializer.fromJson<int?>(json['mood']),
+      energy: serializer.fromJson<int?>(json['energy']),
+      stress: serializer.fromJson<int?>(json['stress']),
+      libido: serializer.fromJson<int?>(json['libido']),
+      sleepHours: serializer.fromJson<double?>(json['sleepHours']),
+      sleepQuality: serializer.fromJson<int?>(json['sleepQuality']),
+      discharge: $DayLogsTable.$converterdischargen.fromJson(
+        serializer.fromJson<String?>(json['discharge']),
+      ),
+      bbtCelsius: serializer.fromJson<double?>(json['bbtCelsius']),
+      ovulationTest: $DayLogsTable.$converterovulationTestn.fromJson(
+        serializer.fromJson<String?>(json['ovulationTest']),
+      ),
+      notes: serializer.fromJson<String?>(json['notes']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'date': serializer.toJson<LocalDate>(date),
+      'flow': serializer.toJson<String?>(
+        $DayLogsTable.$converterflown.toJson(flow),
+      ),
+      'mood': serializer.toJson<int?>(mood),
+      'energy': serializer.toJson<int?>(energy),
+      'stress': serializer.toJson<int?>(stress),
+      'libido': serializer.toJson<int?>(libido),
+      'sleepHours': serializer.toJson<double?>(sleepHours),
+      'sleepQuality': serializer.toJson<int?>(sleepQuality),
+      'discharge': serializer.toJson<String?>(
+        $DayLogsTable.$converterdischargen.toJson(discharge),
+      ),
+      'bbtCelsius': serializer.toJson<double?>(bbtCelsius),
+      'ovulationTest': serializer.toJson<String?>(
+        $DayLogsTable.$converterovulationTestn.toJson(ovulationTest),
+      ),
+      'notes': serializer.toJson<String?>(notes),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  DayLogRow copyWith({
+    LocalDate? date,
+    Value<FlowLevel?> flow = const Value.absent(),
+    Value<int?> mood = const Value.absent(),
+    Value<int?> energy = const Value.absent(),
+    Value<int?> stress = const Value.absent(),
+    Value<int?> libido = const Value.absent(),
+    Value<double?> sleepHours = const Value.absent(),
+    Value<int?> sleepQuality = const Value.absent(),
+    Value<DischargeType?> discharge = const Value.absent(),
+    Value<double?> bbtCelsius = const Value.absent(),
+    Value<OvulationTestResult?> ovulationTest = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    DateTime? updatedAt,
+  }) => DayLogRow(
+    date: date ?? this.date,
+    flow: flow.present ? flow.value : this.flow,
+    mood: mood.present ? mood.value : this.mood,
+    energy: energy.present ? energy.value : this.energy,
+    stress: stress.present ? stress.value : this.stress,
+    libido: libido.present ? libido.value : this.libido,
+    sleepHours: sleepHours.present ? sleepHours.value : this.sleepHours,
+    sleepQuality: sleepQuality.present ? sleepQuality.value : this.sleepQuality,
+    discharge: discharge.present ? discharge.value : this.discharge,
+    bbtCelsius: bbtCelsius.present ? bbtCelsius.value : this.bbtCelsius,
+    ovulationTest: ovulationTest.present
+        ? ovulationTest.value
+        : this.ovulationTest,
+    notes: notes.present ? notes.value : this.notes,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  DayLogRow copyWithCompanion(DayLogsCompanion data) {
+    return DayLogRow(
+      date: data.date.present ? data.date.value : this.date,
+      flow: data.flow.present ? data.flow.value : this.flow,
+      mood: data.mood.present ? data.mood.value : this.mood,
+      energy: data.energy.present ? data.energy.value : this.energy,
+      stress: data.stress.present ? data.stress.value : this.stress,
+      libido: data.libido.present ? data.libido.value : this.libido,
+      sleepHours: data.sleepHours.present
+          ? data.sleepHours.value
+          : this.sleepHours,
+      sleepQuality: data.sleepQuality.present
+          ? data.sleepQuality.value
+          : this.sleepQuality,
+      discharge: data.discharge.present ? data.discharge.value : this.discharge,
+      bbtCelsius: data.bbtCelsius.present
+          ? data.bbtCelsius.value
+          : this.bbtCelsius,
+      ovulationTest: data.ovulationTest.present
+          ? data.ovulationTest.value
+          : this.ovulationTest,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DayLogRow(')
+          ..write('date: $date, ')
+          ..write('flow: $flow, ')
+          ..write('mood: $mood, ')
+          ..write('energy: $energy, ')
+          ..write('stress: $stress, ')
+          ..write('libido: $libido, ')
+          ..write('sleepHours: $sleepHours, ')
+          ..write('sleepQuality: $sleepQuality, ')
+          ..write('discharge: $discharge, ')
+          ..write('bbtCelsius: $bbtCelsius, ')
+          ..write('ovulationTest: $ovulationTest, ')
+          ..write('notes: $notes, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    date,
+    flow,
+    mood,
+    energy,
+    stress,
+    libido,
+    sleepHours,
+    sleepQuality,
+    discharge,
+    bbtCelsius,
+    ovulationTest,
+    notes,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DayLogRow &&
+          other.date == this.date &&
+          other.flow == this.flow &&
+          other.mood == this.mood &&
+          other.energy == this.energy &&
+          other.stress == this.stress &&
+          other.libido == this.libido &&
+          other.sleepHours == this.sleepHours &&
+          other.sleepQuality == this.sleepQuality &&
+          other.discharge == this.discharge &&
+          other.bbtCelsius == this.bbtCelsius &&
+          other.ovulationTest == this.ovulationTest &&
+          other.notes == this.notes &&
+          other.updatedAt == this.updatedAt);
+}
+
+class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
+  final Value<LocalDate> date;
+  final Value<FlowLevel?> flow;
+  final Value<int?> mood;
+  final Value<int?> energy;
+  final Value<int?> stress;
+  final Value<int?> libido;
+  final Value<double?> sleepHours;
+  final Value<int?> sleepQuality;
+  final Value<DischargeType?> discharge;
+  final Value<double?> bbtCelsius;
+  final Value<OvulationTestResult?> ovulationTest;
+  final Value<String?> notes;
+  final Value<DateTime> updatedAt;
+  const DayLogsCompanion({
+    this.date = const Value.absent(),
+    this.flow = const Value.absent(),
+    this.mood = const Value.absent(),
+    this.energy = const Value.absent(),
+    this.stress = const Value.absent(),
+    this.libido = const Value.absent(),
+    this.sleepHours = const Value.absent(),
+    this.sleepQuality = const Value.absent(),
+    this.discharge = const Value.absent(),
+    this.bbtCelsius = const Value.absent(),
+    this.ovulationTest = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  DayLogsCompanion.insert({
+    this.date = const Value.absent(),
+    this.flow = const Value.absent(),
+    this.mood = const Value.absent(),
+    this.energy = const Value.absent(),
+    this.stress = const Value.absent(),
+    this.libido = const Value.absent(),
+    this.sleepHours = const Value.absent(),
+    this.sleepQuality = const Value.absent(),
+    this.discharge = const Value.absent(),
+    this.bbtCelsius = const Value.absent(),
+    this.ovulationTest = const Value.absent(),
+    this.notes = const Value.absent(),
+    required DateTime updatedAt,
+  }) : updatedAt = Value(updatedAt);
+  static Insertable<DayLogRow> custom({
+    Expression<int>? date,
+    Expression<String>? flow,
+    Expression<int>? mood,
+    Expression<int>? energy,
+    Expression<int>? stress,
+    Expression<int>? libido,
+    Expression<double>? sleepHours,
+    Expression<int>? sleepQuality,
+    Expression<String>? discharge,
+    Expression<double>? bbtCelsius,
+    Expression<String>? ovulationTest,
+    Expression<String>? notes,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (date != null) 'date': date,
+      if (flow != null) 'flow': flow,
+      if (mood != null) 'mood': mood,
+      if (energy != null) 'energy': energy,
+      if (stress != null) 'stress': stress,
+      if (libido != null) 'libido': libido,
+      if (sleepHours != null) 'sleep_hours': sleepHours,
+      if (sleepQuality != null) 'sleep_quality': sleepQuality,
+      if (discharge != null) 'discharge': discharge,
+      if (bbtCelsius != null) 'bbt_celsius': bbtCelsius,
+      if (ovulationTest != null) 'ovulation_test': ovulationTest,
+      if (notes != null) 'notes': notes,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  DayLogsCompanion copyWith({
+    Value<LocalDate>? date,
+    Value<FlowLevel?>? flow,
+    Value<int?>? mood,
+    Value<int?>? energy,
+    Value<int?>? stress,
+    Value<int?>? libido,
+    Value<double?>? sleepHours,
+    Value<int?>? sleepQuality,
+    Value<DischargeType?>? discharge,
+    Value<double?>? bbtCelsius,
+    Value<OvulationTestResult?>? ovulationTest,
+    Value<String?>? notes,
+    Value<DateTime>? updatedAt,
+  }) {
+    return DayLogsCompanion(
+      date: date ?? this.date,
+      flow: flow ?? this.flow,
+      mood: mood ?? this.mood,
+      energy: energy ?? this.energy,
+      stress: stress ?? this.stress,
+      libido: libido ?? this.libido,
+      sleepHours: sleepHours ?? this.sleepHours,
+      sleepQuality: sleepQuality ?? this.sleepQuality,
+      discharge: discharge ?? this.discharge,
+      bbtCelsius: bbtCelsius ?? this.bbtCelsius,
+      ovulationTest: ovulationTest ?? this.ovulationTest,
+      notes: notes ?? this.notes,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (date.present) {
+      map['date'] = Variable<int>(
+        $DayLogsTable.$converterdate.toSql(date.value),
+      );
+    }
+    if (flow.present) {
+      map['flow'] = Variable<String>(
+        $DayLogsTable.$converterflown.toSql(flow.value),
+      );
+    }
+    if (mood.present) {
+      map['mood'] = Variable<int>(mood.value);
+    }
+    if (energy.present) {
+      map['energy'] = Variable<int>(energy.value);
+    }
+    if (stress.present) {
+      map['stress'] = Variable<int>(stress.value);
+    }
+    if (libido.present) {
+      map['libido'] = Variable<int>(libido.value);
+    }
+    if (sleepHours.present) {
+      map['sleep_hours'] = Variable<double>(sleepHours.value);
+    }
+    if (sleepQuality.present) {
+      map['sleep_quality'] = Variable<int>(sleepQuality.value);
+    }
+    if (discharge.present) {
+      map['discharge'] = Variable<String>(
+        $DayLogsTable.$converterdischargen.toSql(discharge.value),
+      );
+    }
+    if (bbtCelsius.present) {
+      map['bbt_celsius'] = Variable<double>(bbtCelsius.value);
+    }
+    if (ovulationTest.present) {
+      map['ovulation_test'] = Variable<String>(
+        $DayLogsTable.$converterovulationTestn.toSql(ovulationTest.value),
+      );
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DayLogsCompanion(')
+          ..write('date: $date, ')
+          ..write('flow: $flow, ')
+          ..write('mood: $mood, ')
+          ..write('energy: $energy, ')
+          ..write('stress: $stress, ')
+          ..write('libido: $libido, ')
+          ..write('sleepHours: $sleepHours, ')
+          ..write('sleepQuality: $sleepQuality, ')
+          ..write('discharge: $discharge, ')
+          ..write('bbtCelsius: $bbtCelsius, ')
+          ..write('ovulationTest: $ovulationTest, ')
+          ..write('notes: $notes, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SymptomTypesTable extends SymptomTypes
+    with TableInfo<$SymptomTypesTable, SymptomTypeRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SymptomTypesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _codeMeta = const VerificationMeta('code');
+  @override
+  late final GeneratedColumn<String> code = GeneratedColumn<String>(
+    'code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+    'label',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<SymptomCategory, String>
+  category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<SymptomCategory>($SymptomTypesTable.$convertercategory);
+  static const VerificationMeta _isCustomMeta = const VerificationMeta(
+    'isCustom',
+  );
+  @override
+  late final GeneratedColumn<bool> isCustom = GeneratedColumn<bool>(
+    'is_custom',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_custom" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _isArchivedMeta = const VerificationMeta(
+    'isArchived',
+  );
+  @override
+  late final GeneratedColumn<bool> isArchived = GeneratedColumn<bool>(
+    'is_archived',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_archived" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    code,
+    label,
+    category,
+    isCustom,
+    isArchived,
+    sortOrder,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'symptom_types';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SymptomTypeRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('code')) {
+      context.handle(
+        _codeMeta,
+        code.isAcceptableOrUnknown(data['code']!, _codeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_codeMeta);
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+        _labelMeta,
+        label.isAcceptableOrUnknown(data['label']!, _labelMeta),
+      );
+    }
+    if (data.containsKey('is_custom')) {
+      context.handle(
+        _isCustomMeta,
+        isCustom.isAcceptableOrUnknown(data['is_custom']!, _isCustomMeta),
+      );
+    }
+    if (data.containsKey('is_archived')) {
+      context.handle(
+        _isArchivedMeta,
+        isArchived.isAcceptableOrUnknown(data['is_archived']!, _isArchivedMeta),
+      );
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SymptomTypeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SymptomTypeRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      code: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}code'],
+      )!,
+      label: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label'],
+      ),
+      category: $SymptomTypesTable.$convertercategory.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}category'],
+        )!,
+      ),
+      isCustom: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_custom'],
+      )!,
+      isArchived: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_archived'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+    );
+  }
+
+  @override
+  $SymptomTypesTable createAlias(String alias) {
+    return $SymptomTypesTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<SymptomCategory, String, String>
+  $convertercategory = const EnumNameConverter<SymptomCategory>(
+    SymptomCategory.values,
+  );
+}
+
+class SymptomTypeRow extends DataClass implements Insertable<SymptomTypeRow> {
+  final int id;
+
+  /// Stable identifier: built-in code (`cramps`) or `custom_<id>`.
+  final String code;
+
+  /// User's own name for a custom symptom; null for built-ins.
+  final String? label;
+  final SymptomCategory category;
+  final bool isCustom;
+  final bool isArchived;
+  final int sortOrder;
+  const SymptomTypeRow({
+    required this.id,
+    required this.code,
+    this.label,
+    required this.category,
+    required this.isCustom,
+    required this.isArchived,
+    required this.sortOrder,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['code'] = Variable<String>(code);
+    if (!nullToAbsent || label != null) {
+      map['label'] = Variable<String>(label);
+    }
+    {
+      map['category'] = Variable<String>(
+        $SymptomTypesTable.$convertercategory.toSql(category),
+      );
+    }
+    map['is_custom'] = Variable<bool>(isCustom);
+    map['is_archived'] = Variable<bool>(isArchived);
+    map['sort_order'] = Variable<int>(sortOrder);
+    return map;
+  }
+
+  SymptomTypesCompanion toCompanion(bool nullToAbsent) {
+    return SymptomTypesCompanion(
+      id: Value(id),
+      code: Value(code),
+      label: label == null && nullToAbsent
+          ? const Value.absent()
+          : Value(label),
+      category: Value(category),
+      isCustom: Value(isCustom),
+      isArchived: Value(isArchived),
+      sortOrder: Value(sortOrder),
+    );
+  }
+
+  factory SymptomTypeRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SymptomTypeRow(
+      id: serializer.fromJson<int>(json['id']),
+      code: serializer.fromJson<String>(json['code']),
+      label: serializer.fromJson<String?>(json['label']),
+      category: $SymptomTypesTable.$convertercategory.fromJson(
+        serializer.fromJson<String>(json['category']),
+      ),
+      isCustom: serializer.fromJson<bool>(json['isCustom']),
+      isArchived: serializer.fromJson<bool>(json['isArchived']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'code': serializer.toJson<String>(code),
+      'label': serializer.toJson<String?>(label),
+      'category': serializer.toJson<String>(
+        $SymptomTypesTable.$convertercategory.toJson(category),
+      ),
+      'isCustom': serializer.toJson<bool>(isCustom),
+      'isArchived': serializer.toJson<bool>(isArchived),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+    };
+  }
+
+  SymptomTypeRow copyWith({
+    int? id,
+    String? code,
+    Value<String?> label = const Value.absent(),
+    SymptomCategory? category,
+    bool? isCustom,
+    bool? isArchived,
+    int? sortOrder,
+  }) => SymptomTypeRow(
+    id: id ?? this.id,
+    code: code ?? this.code,
+    label: label.present ? label.value : this.label,
+    category: category ?? this.category,
+    isCustom: isCustom ?? this.isCustom,
+    isArchived: isArchived ?? this.isArchived,
+    sortOrder: sortOrder ?? this.sortOrder,
+  );
+  SymptomTypeRow copyWithCompanion(SymptomTypesCompanion data) {
+    return SymptomTypeRow(
+      id: data.id.present ? data.id.value : this.id,
+      code: data.code.present ? data.code.value : this.code,
+      label: data.label.present ? data.label.value : this.label,
+      category: data.category.present ? data.category.value : this.category,
+      isCustom: data.isCustom.present ? data.isCustom.value : this.isCustom,
+      isArchived: data.isArchived.present
+          ? data.isArchived.value
+          : this.isArchived,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SymptomTypeRow(')
+          ..write('id: $id, ')
+          ..write('code: $code, ')
+          ..write('label: $label, ')
+          ..write('category: $category, ')
+          ..write('isCustom: $isCustom, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('sortOrder: $sortOrder')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, code, label, category, isCustom, isArchived, sortOrder);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SymptomTypeRow &&
+          other.id == this.id &&
+          other.code == this.code &&
+          other.label == this.label &&
+          other.category == this.category &&
+          other.isCustom == this.isCustom &&
+          other.isArchived == this.isArchived &&
+          other.sortOrder == this.sortOrder);
+}
+
+class SymptomTypesCompanion extends UpdateCompanion<SymptomTypeRow> {
+  final Value<int> id;
+  final Value<String> code;
+  final Value<String?> label;
+  final Value<SymptomCategory> category;
+  final Value<bool> isCustom;
+  final Value<bool> isArchived;
+  final Value<int> sortOrder;
+  const SymptomTypesCompanion({
+    this.id = const Value.absent(),
+    this.code = const Value.absent(),
+    this.label = const Value.absent(),
+    this.category = const Value.absent(),
+    this.isCustom = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+  });
+  SymptomTypesCompanion.insert({
+    this.id = const Value.absent(),
+    required String code,
+    this.label = const Value.absent(),
+    required SymptomCategory category,
+    this.isCustom = const Value.absent(),
+    this.isArchived = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+  }) : code = Value(code),
+       category = Value(category);
+  static Insertable<SymptomTypeRow> custom({
+    Expression<int>? id,
+    Expression<String>? code,
+    Expression<String>? label,
+    Expression<String>? category,
+    Expression<bool>? isCustom,
+    Expression<bool>? isArchived,
+    Expression<int>? sortOrder,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (code != null) 'code': code,
+      if (label != null) 'label': label,
+      if (category != null) 'category': category,
+      if (isCustom != null) 'is_custom': isCustom,
+      if (isArchived != null) 'is_archived': isArchived,
+      if (sortOrder != null) 'sort_order': sortOrder,
+    });
+  }
+
+  SymptomTypesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? code,
+    Value<String?>? label,
+    Value<SymptomCategory>? category,
+    Value<bool>? isCustom,
+    Value<bool>? isArchived,
+    Value<int>? sortOrder,
+  }) {
+    return SymptomTypesCompanion(
+      id: id ?? this.id,
+      code: code ?? this.code,
+      label: label ?? this.label,
+      category: category ?? this.category,
+      isCustom: isCustom ?? this.isCustom,
+      isArchived: isArchived ?? this.isArchived,
+      sortOrder: sortOrder ?? this.sortOrder,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (code.present) {
+      map['code'] = Variable<String>(code.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(
+        $SymptomTypesTable.$convertercategory.toSql(category.value),
+      );
+    }
+    if (isCustom.present) {
+      map['is_custom'] = Variable<bool>(isCustom.value);
+    }
+    if (isArchived.present) {
+      map['is_archived'] = Variable<bool>(isArchived.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SymptomTypesCompanion(')
+          ..write('id: $id, ')
+          ..write('code: $code, ')
+          ..write('label: $label, ')
+          ..write('category: $category, ')
+          ..write('isCustom: $isCustom, ')
+          ..write('isArchived: $isArchived, ')
+          ..write('sortOrder: $sortOrder')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SymptomLogsTable extends SymptomLogs
+    with TableInfo<$SymptomLogsTable, SymptomLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SymptomLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, int> date =
+      GeneratedColumn<int>(
+        'date',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<LocalDate>($SymptomLogsTable.$converterdate);
+  static const VerificationMeta _symptomTypeIdMeta = const VerificationMeta(
+    'symptomTypeId',
+  );
+  @override
+  late final GeneratedColumn<int> symptomTypeId = GeneratedColumn<int>(
+    'symptom_type_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES symptom_types (id) ON DELETE RESTRICT',
+    ),
+  );
+  static const VerificationMeta _severityMeta = const VerificationMeta(
+    'severity',
+  );
+  @override
+  late final GeneratedColumn<int> severity = GeneratedColumn<int>(
+    'severity',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(severity).isBetweenValues(1, 3),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, date, symptomTypeId, severity];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'symptom_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SymptomLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('symptom_type_id')) {
+      context.handle(
+        _symptomTypeIdMeta,
+        symptomTypeId.isAcceptableOrUnknown(
+          data['symptom_type_id']!,
+          _symptomTypeIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_symptomTypeIdMeta);
+    }
+    if (data.containsKey('severity')) {
+      context.handle(
+        _severityMeta,
+        severity.isAcceptableOrUnknown(data['severity']!, _severityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_severityMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {date, symptomTypeId},
+  ];
+  @override
+  SymptomLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SymptomLogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      date: $SymptomLogsTable.$converterdate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}date'],
+        )!,
+      ),
+      symptomTypeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}symptom_type_id'],
+      )!,
+      severity: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}severity'],
+      )!,
+    );
+  }
+
+  @override
+  $SymptomLogsTable createAlias(String alias) {
+    return $SymptomLogsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, int> $converterdate =
+      const LocalDateConverter();
+}
+
+class SymptomLogRow extends DataClass implements Insertable<SymptomLogRow> {
+  final int id;
+  final LocalDate date;
+  final int symptomTypeId;
+  final int severity;
+  const SymptomLogRow({
+    required this.id,
+    required this.date,
+    required this.symptomTypeId,
+    required this.severity,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['date'] = Variable<int>($SymptomLogsTable.$converterdate.toSql(date));
+    }
+    map['symptom_type_id'] = Variable<int>(symptomTypeId);
+    map['severity'] = Variable<int>(severity);
+    return map;
+  }
+
+  SymptomLogsCompanion toCompanion(bool nullToAbsent) {
+    return SymptomLogsCompanion(
+      id: Value(id),
+      date: Value(date),
+      symptomTypeId: Value(symptomTypeId),
+      severity: Value(severity),
+    );
+  }
+
+  factory SymptomLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SymptomLogRow(
+      id: serializer.fromJson<int>(json['id']),
+      date: serializer.fromJson<LocalDate>(json['date']),
+      symptomTypeId: serializer.fromJson<int>(json['symptomTypeId']),
+      severity: serializer.fromJson<int>(json['severity']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'date': serializer.toJson<LocalDate>(date),
+      'symptomTypeId': serializer.toJson<int>(symptomTypeId),
+      'severity': serializer.toJson<int>(severity),
+    };
+  }
+
+  SymptomLogRow copyWith({
+    int? id,
+    LocalDate? date,
+    int? symptomTypeId,
+    int? severity,
+  }) => SymptomLogRow(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    symptomTypeId: symptomTypeId ?? this.symptomTypeId,
+    severity: severity ?? this.severity,
+  );
+  SymptomLogRow copyWithCompanion(SymptomLogsCompanion data) {
+    return SymptomLogRow(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      symptomTypeId: data.symptomTypeId.present
+          ? data.symptomTypeId.value
+          : this.symptomTypeId,
+      severity: data.severity.present ? data.severity.value : this.severity,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SymptomLogRow(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('symptomTypeId: $symptomTypeId, ')
+          ..write('severity: $severity')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, date, symptomTypeId, severity);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SymptomLogRow &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.symptomTypeId == this.symptomTypeId &&
+          other.severity == this.severity);
+}
+
+class SymptomLogsCompanion extends UpdateCompanion<SymptomLogRow> {
+  final Value<int> id;
+  final Value<LocalDate> date;
+  final Value<int> symptomTypeId;
+  final Value<int> severity;
+  const SymptomLogsCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.symptomTypeId = const Value.absent(),
+    this.severity = const Value.absent(),
+  });
+  SymptomLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required LocalDate date,
+    required int symptomTypeId,
+    required int severity,
+  }) : date = Value(date),
+       symptomTypeId = Value(symptomTypeId),
+       severity = Value(severity);
+  static Insertable<SymptomLogRow> custom({
+    Expression<int>? id,
+    Expression<int>? date,
+    Expression<int>? symptomTypeId,
+    Expression<int>? severity,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (symptomTypeId != null) 'symptom_type_id': symptomTypeId,
+      if (severity != null) 'severity': severity,
+    });
+  }
+
+  SymptomLogsCompanion copyWith({
+    Value<int>? id,
+    Value<LocalDate>? date,
+    Value<int>? symptomTypeId,
+    Value<int>? severity,
+  }) {
+    return SymptomLogsCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      symptomTypeId: symptomTypeId ?? this.symptomTypeId,
+      severity: severity ?? this.severity,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<int>(
+        $SymptomLogsTable.$converterdate.toSql(date.value),
+      );
+    }
+    if (symptomTypeId.present) {
+      map['symptom_type_id'] = Variable<int>(symptomTypeId.value);
+    }
+    if (severity.present) {
+      map['severity'] = Variable<int>(severity.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SymptomLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('symptomTypeId: $symptomTypeId, ')
+          ..write('severity: $severity')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MedicationsTable extends Medications
+    with TableInfo<$MedicationsTable, MedicationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MedicationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 100,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<MedicationKind, String> kind =
+      GeneratedColumn<String>(
+        'kind',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<MedicationKind>($MedicationsTable.$converterkind);
+  static const VerificationMeta _scheduleJsonMeta = const VerificationMeta(
+    'scheduleJson',
+  );
+  @override
+  late final GeneratedColumn<String> scheduleJson = GeneratedColumn<String>(
+    'schedule_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, int> startDate =
+      GeneratedColumn<int>(
+        'start_date',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<LocalDate>($MedicationsTable.$converterstartDate);
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, int> endDate =
+      GeneratedColumn<int>(
+        'end_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      ).withConverter<LocalDate?>($MedicationsTable.$converterendDaten);
+  static const VerificationMeta _activeMeta = const VerificationMeta('active');
+  @override
+  late final GeneratedColumn<bool> active = GeneratedColumn<bool>(
+    'active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    kind,
+    scheduleJson,
+    startDate,
+    endDate,
+    active,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'medications';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MedicationRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('schedule_json')) {
+      context.handle(
+        _scheduleJsonMeta,
+        scheduleJson.isAcceptableOrUnknown(
+          data['schedule_json']!,
+          _scheduleJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_scheduleJsonMeta);
+    }
+    if (data.containsKey('active')) {
+      context.handle(
+        _activeMeta,
+        active.isAcceptableOrUnknown(data['active']!, _activeMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MedicationRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedicationRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      kind: $MedicationsTable.$converterkind.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}kind'],
+        )!,
+      ),
+      scheduleJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}schedule_json'],
+      )!,
+      startDate: $MedicationsTable.$converterstartDate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}start_date'],
+        )!,
+      ),
+      endDate: $MedicationsTable.$converterendDaten.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}end_date'],
+        ),
+      ),
+      active: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}active'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+    );
+  }
+
+  @override
+  $MedicationsTable createAlias(String alias) {
+    return $MedicationsTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<MedicationKind, String, String> $converterkind =
+      const EnumNameConverter<MedicationKind>(MedicationKind.values);
+  static TypeConverter<LocalDate, int> $converterstartDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate, int> $converterendDate =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, int?> $converterendDaten =
+      NullAwareTypeConverter.wrap($converterendDate);
+}
+
+class MedicationRow extends DataClass implements Insertable<MedicationRow> {
+  final int id;
+  final String name;
+  final MedicationKind kind;
+
+  /// JSON from `MedicationSchedule.toJson()`.
+  final String scheduleJson;
+  final LocalDate startDate;
+  final LocalDate? endDate;
+  final bool active;
+  final String? notes;
+  const MedicationRow({
+    required this.id,
+    required this.name,
+    required this.kind,
+    required this.scheduleJson,
+    required this.startDate,
+    this.endDate,
+    required this.active,
+    this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['name'] = Variable<String>(name);
+    {
+      map['kind'] = Variable<String>(
+        $MedicationsTable.$converterkind.toSql(kind),
+      );
+    }
+    map['schedule_json'] = Variable<String>(scheduleJson);
+    {
+      map['start_date'] = Variable<int>(
+        $MedicationsTable.$converterstartDate.toSql(startDate),
+      );
+    }
+    if (!nullToAbsent || endDate != null) {
+      map['end_date'] = Variable<int>(
+        $MedicationsTable.$converterendDaten.toSql(endDate),
+      );
+    }
+    map['active'] = Variable<bool>(active);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    return map;
+  }
+
+  MedicationsCompanion toCompanion(bool nullToAbsent) {
+    return MedicationsCompanion(
+      id: Value(id),
+      name: Value(name),
+      kind: Value(kind),
+      scheduleJson: Value(scheduleJson),
+      startDate: Value(startDate),
+      endDate: endDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(endDate),
+      active: Value(active),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+    );
+  }
+
+  factory MedicationRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedicationRow(
+      id: serializer.fromJson<int>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      kind: $MedicationsTable.$converterkind.fromJson(
+        serializer.fromJson<String>(json['kind']),
+      ),
+      scheduleJson: serializer.fromJson<String>(json['scheduleJson']),
+      startDate: serializer.fromJson<LocalDate>(json['startDate']),
+      endDate: serializer.fromJson<LocalDate?>(json['endDate']),
+      active: serializer.fromJson<bool>(json['active']),
+      notes: serializer.fromJson<String?>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'name': serializer.toJson<String>(name),
+      'kind': serializer.toJson<String>(
+        $MedicationsTable.$converterkind.toJson(kind),
+      ),
+      'scheduleJson': serializer.toJson<String>(scheduleJson),
+      'startDate': serializer.toJson<LocalDate>(startDate),
+      'endDate': serializer.toJson<LocalDate?>(endDate),
+      'active': serializer.toJson<bool>(active),
+      'notes': serializer.toJson<String?>(notes),
+    };
+  }
+
+  MedicationRow copyWith({
+    int? id,
+    String? name,
+    MedicationKind? kind,
+    String? scheduleJson,
+    LocalDate? startDate,
+    Value<LocalDate?> endDate = const Value.absent(),
+    bool? active,
+    Value<String?> notes = const Value.absent(),
+  }) => MedicationRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    kind: kind ?? this.kind,
+    scheduleJson: scheduleJson ?? this.scheduleJson,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate.present ? endDate.value : this.endDate,
+    active: active ?? this.active,
+    notes: notes.present ? notes.value : this.notes,
+  );
+  MedicationRow copyWithCompanion(MedicationsCompanion data) {
+    return MedicationRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      scheduleJson: data.scheduleJson.present
+          ? data.scheduleJson.value
+          : this.scheduleJson,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      active: data.active.present ? data.active.value : this.active,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('scheduleJson: $scheduleJson, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('active: $active, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    kind,
+    scheduleJson,
+    startDate,
+    endDate,
+    active,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedicationRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.kind == this.kind &&
+          other.scheduleJson == this.scheduleJson &&
+          other.startDate == this.startDate &&
+          other.endDate == this.endDate &&
+          other.active == this.active &&
+          other.notes == this.notes);
+}
+
+class MedicationsCompanion extends UpdateCompanion<MedicationRow> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<MedicationKind> kind;
+  final Value<String> scheduleJson;
+  final Value<LocalDate> startDate;
+  final Value<LocalDate?> endDate;
+  final Value<bool> active;
+  final Value<String?> notes;
+  const MedicationsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.scheduleJson = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.active = const Value.absent(),
+    this.notes = const Value.absent(),
+  });
+  MedicationsCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    required MedicationKind kind,
+    required String scheduleJson,
+    required LocalDate startDate,
+    this.endDate = const Value.absent(),
+    this.active = const Value.absent(),
+    this.notes = const Value.absent(),
+  }) : name = Value(name),
+       kind = Value(kind),
+       scheduleJson = Value(scheduleJson),
+       startDate = Value(startDate);
+  static Insertable<MedicationRow> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<String>? kind,
+    Expression<String>? scheduleJson,
+    Expression<int>? startDate,
+    Expression<int>? endDate,
+    Expression<bool>? active,
+    Expression<String>? notes,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (kind != null) 'kind': kind,
+      if (scheduleJson != null) 'schedule_json': scheduleJson,
+      if (startDate != null) 'start_date': startDate,
+      if (endDate != null) 'end_date': endDate,
+      if (active != null) 'active': active,
+      if (notes != null) 'notes': notes,
+    });
+  }
+
+  MedicationsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<MedicationKind>? kind,
+    Value<String>? scheduleJson,
+    Value<LocalDate>? startDate,
+    Value<LocalDate?>? endDate,
+    Value<bool>? active,
+    Value<String?>? notes,
+  }) {
+    return MedicationsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      kind: kind ?? this.kind,
+      scheduleJson: scheduleJson ?? this.scheduleJson,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      active: active ?? this.active,
+      notes: notes ?? this.notes,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(
+        $MedicationsTable.$converterkind.toSql(kind.value),
+      );
+    }
+    if (scheduleJson.present) {
+      map['schedule_json'] = Variable<String>(scheduleJson.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<int>(
+        $MedicationsTable.$converterstartDate.toSql(startDate.value),
+      );
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<int>(
+        $MedicationsTable.$converterendDaten.toSql(endDate.value),
+      );
+    }
+    if (active.present) {
+      map['active'] = Variable<bool>(active.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('kind: $kind, ')
+          ..write('scheduleJson: $scheduleJson, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('active: $active, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MedicationLogsTable extends MedicationLogs
+    with TableInfo<$MedicationLogsTable, MedicationLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MedicationLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _medicationIdMeta = const VerificationMeta(
+    'medicationId',
+  );
+  @override
+  late final GeneratedColumn<int> medicationId = GeneratedColumn<int>(
+    'medication_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES medications (id) ON DELETE CASCADE',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, int> date =
+      GeneratedColumn<int>(
+        'date',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<LocalDate>($MedicationLogsTable.$converterdate);
+  static const VerificationMeta _doseIndexMeta = const VerificationMeta(
+    'doseIndex',
+  );
+  @override
+  late final GeneratedColumn<int> doseIndex = GeneratedColumn<int>(
+    'dose_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<DoseStatus, String> status =
+      GeneratedColumn<String>(
+        'status',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<DoseStatus>($MedicationLogsTable.$converterstatus);
+  static const VerificationMeta _takenAtMeta = const VerificationMeta(
+    'takenAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> takenAt = GeneratedColumn<DateTime>(
+    'taken_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    medicationId,
+    date,
+    doseIndex,
+    status,
+    takenAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'medication_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MedicationLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('medication_id')) {
+      context.handle(
+        _medicationIdMeta,
+        medicationId.isAcceptableOrUnknown(
+          data['medication_id']!,
+          _medicationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_medicationIdMeta);
+    }
+    if (data.containsKey('dose_index')) {
+      context.handle(
+        _doseIndexMeta,
+        doseIndex.isAcceptableOrUnknown(data['dose_index']!, _doseIndexMeta),
+      );
+    }
+    if (data.containsKey('taken_at')) {
+      context.handle(
+        _takenAtMeta,
+        takenAt.isAcceptableOrUnknown(data['taken_at']!, _takenAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {medicationId, date, doseIndex},
+  ];
+  @override
+  MedicationLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedicationLogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      medicationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}medication_id'],
+      )!,
+      date: $MedicationLogsTable.$converterdate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}date'],
+        )!,
+      ),
+      doseIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}dose_index'],
+      )!,
+      status: $MedicationLogsTable.$converterstatus.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}status'],
+        )!,
+      ),
+      takenAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}taken_at'],
+      ),
+    );
+  }
+
+  @override
+  $MedicationLogsTable createAlias(String alias) {
+    return $MedicationLogsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, int> $converterdate =
+      const LocalDateConverter();
+  static JsonTypeConverter2<DoseStatus, String, String> $converterstatus =
+      const EnumNameConverter<DoseStatus>(DoseStatus.values);
+}
+
+class MedicationLogRow extends DataClass
+    implements Insertable<MedicationLogRow> {
+  final int id;
+  final int medicationId;
+  final LocalDate date;
+  final int doseIndex;
+  final DoseStatus status;
+  final DateTime? takenAt;
+  const MedicationLogRow({
+    required this.id,
+    required this.medicationId,
+    required this.date,
+    required this.doseIndex,
+    required this.status,
+    this.takenAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['medication_id'] = Variable<int>(medicationId);
+    {
+      map['date'] = Variable<int>(
+        $MedicationLogsTable.$converterdate.toSql(date),
+      );
+    }
+    map['dose_index'] = Variable<int>(doseIndex);
+    {
+      map['status'] = Variable<String>(
+        $MedicationLogsTable.$converterstatus.toSql(status),
+      );
+    }
+    if (!nullToAbsent || takenAt != null) {
+      map['taken_at'] = Variable<DateTime>(takenAt);
+    }
+    return map;
+  }
+
+  MedicationLogsCompanion toCompanion(bool nullToAbsent) {
+    return MedicationLogsCompanion(
+      id: Value(id),
+      medicationId: Value(medicationId),
+      date: Value(date),
+      doseIndex: Value(doseIndex),
+      status: Value(status),
+      takenAt: takenAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(takenAt),
+    );
+  }
+
+  factory MedicationLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedicationLogRow(
+      id: serializer.fromJson<int>(json['id']),
+      medicationId: serializer.fromJson<int>(json['medicationId']),
+      date: serializer.fromJson<LocalDate>(json['date']),
+      doseIndex: serializer.fromJson<int>(json['doseIndex']),
+      status: $MedicationLogsTable.$converterstatus.fromJson(
+        serializer.fromJson<String>(json['status']),
+      ),
+      takenAt: serializer.fromJson<DateTime?>(json['takenAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'medicationId': serializer.toJson<int>(medicationId),
+      'date': serializer.toJson<LocalDate>(date),
+      'doseIndex': serializer.toJson<int>(doseIndex),
+      'status': serializer.toJson<String>(
+        $MedicationLogsTable.$converterstatus.toJson(status),
+      ),
+      'takenAt': serializer.toJson<DateTime?>(takenAt),
+    };
+  }
+
+  MedicationLogRow copyWith({
+    int? id,
+    int? medicationId,
+    LocalDate? date,
+    int? doseIndex,
+    DoseStatus? status,
+    Value<DateTime?> takenAt = const Value.absent(),
+  }) => MedicationLogRow(
+    id: id ?? this.id,
+    medicationId: medicationId ?? this.medicationId,
+    date: date ?? this.date,
+    doseIndex: doseIndex ?? this.doseIndex,
+    status: status ?? this.status,
+    takenAt: takenAt.present ? takenAt.value : this.takenAt,
+  );
+  MedicationLogRow copyWithCompanion(MedicationLogsCompanion data) {
+    return MedicationLogRow(
+      id: data.id.present ? data.id.value : this.id,
+      medicationId: data.medicationId.present
+          ? data.medicationId.value
+          : this.medicationId,
+      date: data.date.present ? data.date.value : this.date,
+      doseIndex: data.doseIndex.present ? data.doseIndex.value : this.doseIndex,
+      status: data.status.present ? data.status.value : this.status,
+      takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationLogRow(')
+          ..write('id: $id, ')
+          ..write('medicationId: $medicationId, ')
+          ..write('date: $date, ')
+          ..write('doseIndex: $doseIndex, ')
+          ..write('status: $status, ')
+          ..write('takenAt: $takenAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, medicationId, date, doseIndex, status, takenAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedicationLogRow &&
+          other.id == this.id &&
+          other.medicationId == this.medicationId &&
+          other.date == this.date &&
+          other.doseIndex == this.doseIndex &&
+          other.status == this.status &&
+          other.takenAt == this.takenAt);
+}
+
+class MedicationLogsCompanion extends UpdateCompanion<MedicationLogRow> {
+  final Value<int> id;
+  final Value<int> medicationId;
+  final Value<LocalDate> date;
+  final Value<int> doseIndex;
+  final Value<DoseStatus> status;
+  final Value<DateTime?> takenAt;
+  const MedicationLogsCompanion({
+    this.id = const Value.absent(),
+    this.medicationId = const Value.absent(),
+    this.date = const Value.absent(),
+    this.doseIndex = const Value.absent(),
+    this.status = const Value.absent(),
+    this.takenAt = const Value.absent(),
+  });
+  MedicationLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required int medicationId,
+    required LocalDate date,
+    this.doseIndex = const Value.absent(),
+    required DoseStatus status,
+    this.takenAt = const Value.absent(),
+  }) : medicationId = Value(medicationId),
+       date = Value(date),
+       status = Value(status);
+  static Insertable<MedicationLogRow> custom({
+    Expression<int>? id,
+    Expression<int>? medicationId,
+    Expression<int>? date,
+    Expression<int>? doseIndex,
+    Expression<String>? status,
+    Expression<DateTime>? takenAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (medicationId != null) 'medication_id': medicationId,
+      if (date != null) 'date': date,
+      if (doseIndex != null) 'dose_index': doseIndex,
+      if (status != null) 'status': status,
+      if (takenAt != null) 'taken_at': takenAt,
+    });
+  }
+
+  MedicationLogsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? medicationId,
+    Value<LocalDate>? date,
+    Value<int>? doseIndex,
+    Value<DoseStatus>? status,
+    Value<DateTime?>? takenAt,
+  }) {
+    return MedicationLogsCompanion(
+      id: id ?? this.id,
+      medicationId: medicationId ?? this.medicationId,
+      date: date ?? this.date,
+      doseIndex: doseIndex ?? this.doseIndex,
+      status: status ?? this.status,
+      takenAt: takenAt ?? this.takenAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (medicationId.present) {
+      map['medication_id'] = Variable<int>(medicationId.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<int>(
+        $MedicationLogsTable.$converterdate.toSql(date.value),
+      );
+    }
+    if (doseIndex.present) {
+      map['dose_index'] = Variable<int>(doseIndex.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(
+        $MedicationLogsTable.$converterstatus.toSql(status.value),
+      );
+    }
+    if (takenAt.present) {
+      map['taken_at'] = Variable<DateTime>(takenAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicationLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('medicationId: $medicationId, ')
+          ..write('date: $date, ')
+          ..write('doseIndex: $doseIndex, ')
+          ..write('status: $status, ')
+          ..write('takenAt: $takenAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SettingsEntriesTable extends SettingsEntries
+    with TableInfo<$SettingsEntriesTable, SettingsRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SettingsEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    check: () => id.equals(1),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _onboardingDoneMeta = const VerificationMeta(
+    'onboardingDone',
+  );
+  @override
+  late final GeneratedColumn<bool> onboardingDone = GeneratedColumn<bool>(
+    'onboarding_done',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("onboarding_done" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _averageCycleLengthMeta =
+      const VerificationMeta('averageCycleLength');
+  @override
+  late final GeneratedColumn<int> averageCycleLength = GeneratedColumn<int>(
+    'average_cycle_length',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(
+      averageCycleLength,
+    ).isBetweenValues(AppSettings.minCycleLength, AppSettings.maxCycleLength),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(AppSettings.defaultCycleLength),
+  );
+  static const VerificationMeta _averagePeriodLengthMeta =
+      const VerificationMeta('averagePeriodLength');
+  @override
+  late final GeneratedColumn<int> averagePeriodLength = GeneratedColumn<int>(
+    'average_period_length',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(
+      averagePeriodLength,
+    ).isBetweenValues(AppSettings.minPeriodLength, AppSettings.maxPeriodLength),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(AppSettings.defaultPeriodLength),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LifeStage, String> lifeStage =
+      GeneratedColumn<String>(
+        'life_stage',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(LifeStage.track.name),
+      ).withConverter<LifeStage>($SettingsEntriesTable.$converterlifeStage);
+  @override
+  late final GeneratedColumnWithTypeConverter<Set<ConditionMode>, String>
+  conditionModes =
+      GeneratedColumn<String>(
+        'condition_modes',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(''),
+      ).withConverter<Set<ConditionMode>>(
+        $SettingsEntriesTable.$converterconditionModes,
+      );
+  @override
+  late final GeneratedColumnWithTypeConverter<ThemeChoice, String> theme =
+      GeneratedColumn<String>(
+        'theme',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(ThemeChoice.dusk.name),
+      ).withConverter<ThemeChoice>($SettingsEntriesTable.$convertertheme);
+  @override
+  late final GeneratedColumnWithTypeConverter<AppThemeMode, String> themeMode =
+      GeneratedColumn<String>(
+        'theme_mode',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(AppThemeMode.system.name),
+      ).withConverter<AppThemeMode>($SettingsEntriesTable.$converterthemeMode);
+  static const VerificationMeta _discreetModeMeta = const VerificationMeta(
+    'discreetMode',
+  );
+  @override
+  late final GeneratedColumn<bool> discreetMode = GeneratedColumn<bool>(
+    'discreet_mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("discreet_mode" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LockType, String> lockType =
+      GeneratedColumn<String>(
+        'lock_type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(LockType.none.name),
+      ).withConverter<LockType>($SettingsEntriesTable.$converterlockType);
+  static const VerificationMeta _autoLockSecondsMeta = const VerificationMeta(
+    'autoLockSeconds',
+  );
+  @override
+  late final GeneratedColumn<int> autoLockSeconds = GeneratedColumn<int>(
+    'auto_lock_seconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(60),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<TemperatureUnit, String>
+  temperatureUnit =
+      GeneratedColumn<String>(
+        'temperature_unit',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(TemperatureUnit.celsius.name),
+      ).withConverter<TemperatureUnit>(
+        $SettingsEntriesTable.$convertertemperatureUnit,
+      );
+  static const VerificationMeta _localeCodeMeta = const VerificationMeta(
+    'localeCode',
+  );
+  @override
+  late final GeneratedColumn<String> localeCode = GeneratedColumn<String>(
+    'locale_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _aiAssistantEnabledMeta =
+      const VerificationMeta('aiAssistantEnabled');
+  @override
+  late final GeneratedColumn<bool> aiAssistantEnabled = GeneratedColumn<bool>(
+    'ai_assistant_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("ai_assistant_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    onboardingDone,
+    averageCycleLength,
+    averagePeriodLength,
+    lifeStage,
+    conditionModes,
+    theme,
+    themeMode,
+    discreetMode,
+    lockType,
+    autoLockSeconds,
+    temperatureUnit,
+    localeCode,
+    aiAssistantEnabled,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'settings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SettingsRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('onboarding_done')) {
+      context.handle(
+        _onboardingDoneMeta,
+        onboardingDone.isAcceptableOrUnknown(
+          data['onboarding_done']!,
+          _onboardingDoneMeta,
+        ),
+      );
+    }
+    if (data.containsKey('average_cycle_length')) {
+      context.handle(
+        _averageCycleLengthMeta,
+        averageCycleLength.isAcceptableOrUnknown(
+          data['average_cycle_length']!,
+          _averageCycleLengthMeta,
+        ),
+      );
+    }
+    if (data.containsKey('average_period_length')) {
+      context.handle(
+        _averagePeriodLengthMeta,
+        averagePeriodLength.isAcceptableOrUnknown(
+          data['average_period_length']!,
+          _averagePeriodLengthMeta,
+        ),
+      );
+    }
+    if (data.containsKey('discreet_mode')) {
+      context.handle(
+        _discreetModeMeta,
+        discreetMode.isAcceptableOrUnknown(
+          data['discreet_mode']!,
+          _discreetModeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('auto_lock_seconds')) {
+      context.handle(
+        _autoLockSecondsMeta,
+        autoLockSeconds.isAcceptableOrUnknown(
+          data['auto_lock_seconds']!,
+          _autoLockSecondsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('locale_code')) {
+      context.handle(
+        _localeCodeMeta,
+        localeCode.isAcceptableOrUnknown(data['locale_code']!, _localeCodeMeta),
+      );
+    }
+    if (data.containsKey('ai_assistant_enabled')) {
+      context.handle(
+        _aiAssistantEnabledMeta,
+        aiAssistantEnabled.isAcceptableOrUnknown(
+          data['ai_assistant_enabled']!,
+          _aiAssistantEnabledMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SettingsRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SettingsRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      onboardingDone: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}onboarding_done'],
+      )!,
+      averageCycleLength: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}average_cycle_length'],
+      )!,
+      averagePeriodLength: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}average_period_length'],
+      )!,
+      lifeStage: $SettingsEntriesTable.$converterlifeStage.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}life_stage'],
+        )!,
+      ),
+      conditionModes: $SettingsEntriesTable.$converterconditionModes.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}condition_modes'],
+        )!,
+      ),
+      theme: $SettingsEntriesTable.$convertertheme.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}theme'],
+        )!,
+      ),
+      themeMode: $SettingsEntriesTable.$converterthemeMode.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}theme_mode'],
+        )!,
+      ),
+      discreetMode: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}discreet_mode'],
+      )!,
+      lockType: $SettingsEntriesTable.$converterlockType.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}lock_type'],
+        )!,
+      ),
+      autoLockSeconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}auto_lock_seconds'],
+      )!,
+      temperatureUnit: $SettingsEntriesTable.$convertertemperatureUnit.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}temperature_unit'],
+        )!,
+      ),
+      localeCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}locale_code'],
+      ),
+      aiAssistantEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}ai_assistant_enabled'],
+      )!,
+    );
+  }
+
+  @override
+  $SettingsEntriesTable createAlias(String alias) {
+    return $SettingsEntriesTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<LifeStage, String, String> $converterlifeStage =
+      const EnumNameConverter<LifeStage>(LifeStage.values);
+  static TypeConverter<Set<ConditionMode>, String> $converterconditionModes =
+      const ConditionModesConverter();
+  static JsonTypeConverter2<ThemeChoice, String, String> $convertertheme =
+      const EnumNameConverter<ThemeChoice>(ThemeChoice.values);
+  static JsonTypeConverter2<AppThemeMode, String, String> $converterthemeMode =
+      const EnumNameConverter<AppThemeMode>(AppThemeMode.values);
+  static JsonTypeConverter2<LockType, String, String> $converterlockType =
+      const EnumNameConverter<LockType>(LockType.values);
+  static JsonTypeConverter2<TemperatureUnit, String, String>
+  $convertertemperatureUnit = const EnumNameConverter<TemperatureUnit>(
+    TemperatureUnit.values,
+  );
+}
+
+class SettingsRow extends DataClass implements Insertable<SettingsRow> {
+  final int id;
+  final bool onboardingDone;
+  final int averageCycleLength;
+  final int averagePeriodLength;
+  final LifeStage lifeStage;
+  final Set<ConditionMode> conditionModes;
+  final ThemeChoice theme;
+  final AppThemeMode themeMode;
+  final bool discreetMode;
+  final LockType lockType;
+  final int autoLockSeconds;
+  final TemperatureUnit temperatureUnit;
+  final String? localeCode;
+  final bool aiAssistantEnabled;
+  const SettingsRow({
+    required this.id,
+    required this.onboardingDone,
+    required this.averageCycleLength,
+    required this.averagePeriodLength,
+    required this.lifeStage,
+    required this.conditionModes,
+    required this.theme,
+    required this.themeMode,
+    required this.discreetMode,
+    required this.lockType,
+    required this.autoLockSeconds,
+    required this.temperatureUnit,
+    this.localeCode,
+    required this.aiAssistantEnabled,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['onboarding_done'] = Variable<bool>(onboardingDone);
+    map['average_cycle_length'] = Variable<int>(averageCycleLength);
+    map['average_period_length'] = Variable<int>(averagePeriodLength);
+    {
+      map['life_stage'] = Variable<String>(
+        $SettingsEntriesTable.$converterlifeStage.toSql(lifeStage),
+      );
+    }
+    {
+      map['condition_modes'] = Variable<String>(
+        $SettingsEntriesTable.$converterconditionModes.toSql(conditionModes),
+      );
+    }
+    {
+      map['theme'] = Variable<String>(
+        $SettingsEntriesTable.$convertertheme.toSql(theme),
+      );
+    }
+    {
+      map['theme_mode'] = Variable<String>(
+        $SettingsEntriesTable.$converterthemeMode.toSql(themeMode),
+      );
+    }
+    map['discreet_mode'] = Variable<bool>(discreetMode);
+    {
+      map['lock_type'] = Variable<String>(
+        $SettingsEntriesTable.$converterlockType.toSql(lockType),
+      );
+    }
+    map['auto_lock_seconds'] = Variable<int>(autoLockSeconds);
+    {
+      map['temperature_unit'] = Variable<String>(
+        $SettingsEntriesTable.$convertertemperatureUnit.toSql(temperatureUnit),
+      );
+    }
+    if (!nullToAbsent || localeCode != null) {
+      map['locale_code'] = Variable<String>(localeCode);
+    }
+    map['ai_assistant_enabled'] = Variable<bool>(aiAssistantEnabled);
+    return map;
+  }
+
+  SettingsEntriesCompanion toCompanion(bool nullToAbsent) {
+    return SettingsEntriesCompanion(
+      id: Value(id),
+      onboardingDone: Value(onboardingDone),
+      averageCycleLength: Value(averageCycleLength),
+      averagePeriodLength: Value(averagePeriodLength),
+      lifeStage: Value(lifeStage),
+      conditionModes: Value(conditionModes),
+      theme: Value(theme),
+      themeMode: Value(themeMode),
+      discreetMode: Value(discreetMode),
+      lockType: Value(lockType),
+      autoLockSeconds: Value(autoLockSeconds),
+      temperatureUnit: Value(temperatureUnit),
+      localeCode: localeCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(localeCode),
+      aiAssistantEnabled: Value(aiAssistantEnabled),
+    );
+  }
+
+  factory SettingsRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SettingsRow(
+      id: serializer.fromJson<int>(json['id']),
+      onboardingDone: serializer.fromJson<bool>(json['onboardingDone']),
+      averageCycleLength: serializer.fromJson<int>(json['averageCycleLength']),
+      averagePeriodLength: serializer.fromJson<int>(
+        json['averagePeriodLength'],
+      ),
+      lifeStage: $SettingsEntriesTable.$converterlifeStage.fromJson(
+        serializer.fromJson<String>(json['lifeStage']),
+      ),
+      conditionModes: serializer.fromJson<Set<ConditionMode>>(
+        json['conditionModes'],
+      ),
+      theme: $SettingsEntriesTable.$convertertheme.fromJson(
+        serializer.fromJson<String>(json['theme']),
+      ),
+      themeMode: $SettingsEntriesTable.$converterthemeMode.fromJson(
+        serializer.fromJson<String>(json['themeMode']),
+      ),
+      discreetMode: serializer.fromJson<bool>(json['discreetMode']),
+      lockType: $SettingsEntriesTable.$converterlockType.fromJson(
+        serializer.fromJson<String>(json['lockType']),
+      ),
+      autoLockSeconds: serializer.fromJson<int>(json['autoLockSeconds']),
+      temperatureUnit: $SettingsEntriesTable.$convertertemperatureUnit.fromJson(
+        serializer.fromJson<String>(json['temperatureUnit']),
+      ),
+      localeCode: serializer.fromJson<String?>(json['localeCode']),
+      aiAssistantEnabled: serializer.fromJson<bool>(json['aiAssistantEnabled']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'onboardingDone': serializer.toJson<bool>(onboardingDone),
+      'averageCycleLength': serializer.toJson<int>(averageCycleLength),
+      'averagePeriodLength': serializer.toJson<int>(averagePeriodLength),
+      'lifeStage': serializer.toJson<String>(
+        $SettingsEntriesTable.$converterlifeStage.toJson(lifeStage),
+      ),
+      'conditionModes': serializer.toJson<Set<ConditionMode>>(conditionModes),
+      'theme': serializer.toJson<String>(
+        $SettingsEntriesTable.$convertertheme.toJson(theme),
+      ),
+      'themeMode': serializer.toJson<String>(
+        $SettingsEntriesTable.$converterthemeMode.toJson(themeMode),
+      ),
+      'discreetMode': serializer.toJson<bool>(discreetMode),
+      'lockType': serializer.toJson<String>(
+        $SettingsEntriesTable.$converterlockType.toJson(lockType),
+      ),
+      'autoLockSeconds': serializer.toJson<int>(autoLockSeconds),
+      'temperatureUnit': serializer.toJson<String>(
+        $SettingsEntriesTable.$convertertemperatureUnit.toJson(temperatureUnit),
+      ),
+      'localeCode': serializer.toJson<String?>(localeCode),
+      'aiAssistantEnabled': serializer.toJson<bool>(aiAssistantEnabled),
+    };
+  }
+
+  SettingsRow copyWith({
+    int? id,
+    bool? onboardingDone,
+    int? averageCycleLength,
+    int? averagePeriodLength,
+    LifeStage? lifeStage,
+    Set<ConditionMode>? conditionModes,
+    ThemeChoice? theme,
+    AppThemeMode? themeMode,
+    bool? discreetMode,
+    LockType? lockType,
+    int? autoLockSeconds,
+    TemperatureUnit? temperatureUnit,
+    Value<String?> localeCode = const Value.absent(),
+    bool? aiAssistantEnabled,
+  }) => SettingsRow(
+    id: id ?? this.id,
+    onboardingDone: onboardingDone ?? this.onboardingDone,
+    averageCycleLength: averageCycleLength ?? this.averageCycleLength,
+    averagePeriodLength: averagePeriodLength ?? this.averagePeriodLength,
+    lifeStage: lifeStage ?? this.lifeStage,
+    conditionModes: conditionModes ?? this.conditionModes,
+    theme: theme ?? this.theme,
+    themeMode: themeMode ?? this.themeMode,
+    discreetMode: discreetMode ?? this.discreetMode,
+    lockType: lockType ?? this.lockType,
+    autoLockSeconds: autoLockSeconds ?? this.autoLockSeconds,
+    temperatureUnit: temperatureUnit ?? this.temperatureUnit,
+    localeCode: localeCode.present ? localeCode.value : this.localeCode,
+    aiAssistantEnabled: aiAssistantEnabled ?? this.aiAssistantEnabled,
+  );
+  SettingsRow copyWithCompanion(SettingsEntriesCompanion data) {
+    return SettingsRow(
+      id: data.id.present ? data.id.value : this.id,
+      onboardingDone: data.onboardingDone.present
+          ? data.onboardingDone.value
+          : this.onboardingDone,
+      averageCycleLength: data.averageCycleLength.present
+          ? data.averageCycleLength.value
+          : this.averageCycleLength,
+      averagePeriodLength: data.averagePeriodLength.present
+          ? data.averagePeriodLength.value
+          : this.averagePeriodLength,
+      lifeStage: data.lifeStage.present ? data.lifeStage.value : this.lifeStage,
+      conditionModes: data.conditionModes.present
+          ? data.conditionModes.value
+          : this.conditionModes,
+      theme: data.theme.present ? data.theme.value : this.theme,
+      themeMode: data.themeMode.present ? data.themeMode.value : this.themeMode,
+      discreetMode: data.discreetMode.present
+          ? data.discreetMode.value
+          : this.discreetMode,
+      lockType: data.lockType.present ? data.lockType.value : this.lockType,
+      autoLockSeconds: data.autoLockSeconds.present
+          ? data.autoLockSeconds.value
+          : this.autoLockSeconds,
+      temperatureUnit: data.temperatureUnit.present
+          ? data.temperatureUnit.value
+          : this.temperatureUnit,
+      localeCode: data.localeCode.present
+          ? data.localeCode.value
+          : this.localeCode,
+      aiAssistantEnabled: data.aiAssistantEnabled.present
+          ? data.aiAssistantEnabled.value
+          : this.aiAssistantEnabled,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SettingsRow(')
+          ..write('id: $id, ')
+          ..write('onboardingDone: $onboardingDone, ')
+          ..write('averageCycleLength: $averageCycleLength, ')
+          ..write('averagePeriodLength: $averagePeriodLength, ')
+          ..write('lifeStage: $lifeStage, ')
+          ..write('conditionModes: $conditionModes, ')
+          ..write('theme: $theme, ')
+          ..write('themeMode: $themeMode, ')
+          ..write('discreetMode: $discreetMode, ')
+          ..write('lockType: $lockType, ')
+          ..write('autoLockSeconds: $autoLockSeconds, ')
+          ..write('temperatureUnit: $temperatureUnit, ')
+          ..write('localeCode: $localeCode, ')
+          ..write('aiAssistantEnabled: $aiAssistantEnabled')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    onboardingDone,
+    averageCycleLength,
+    averagePeriodLength,
+    lifeStage,
+    conditionModes,
+    theme,
+    themeMode,
+    discreetMode,
+    lockType,
+    autoLockSeconds,
+    temperatureUnit,
+    localeCode,
+    aiAssistantEnabled,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SettingsRow &&
+          other.id == this.id &&
+          other.onboardingDone == this.onboardingDone &&
+          other.averageCycleLength == this.averageCycleLength &&
+          other.averagePeriodLength == this.averagePeriodLength &&
+          other.lifeStage == this.lifeStage &&
+          other.conditionModes == this.conditionModes &&
+          other.theme == this.theme &&
+          other.themeMode == this.themeMode &&
+          other.discreetMode == this.discreetMode &&
+          other.lockType == this.lockType &&
+          other.autoLockSeconds == this.autoLockSeconds &&
+          other.temperatureUnit == this.temperatureUnit &&
+          other.localeCode == this.localeCode &&
+          other.aiAssistantEnabled == this.aiAssistantEnabled);
+}
+
+class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
+  final Value<int> id;
+  final Value<bool> onboardingDone;
+  final Value<int> averageCycleLength;
+  final Value<int> averagePeriodLength;
+  final Value<LifeStage> lifeStage;
+  final Value<Set<ConditionMode>> conditionModes;
+  final Value<ThemeChoice> theme;
+  final Value<AppThemeMode> themeMode;
+  final Value<bool> discreetMode;
+  final Value<LockType> lockType;
+  final Value<int> autoLockSeconds;
+  final Value<TemperatureUnit> temperatureUnit;
+  final Value<String?> localeCode;
+  final Value<bool> aiAssistantEnabled;
+  const SettingsEntriesCompanion({
+    this.id = const Value.absent(),
+    this.onboardingDone = const Value.absent(),
+    this.averageCycleLength = const Value.absent(),
+    this.averagePeriodLength = const Value.absent(),
+    this.lifeStage = const Value.absent(),
+    this.conditionModes = const Value.absent(),
+    this.theme = const Value.absent(),
+    this.themeMode = const Value.absent(),
+    this.discreetMode = const Value.absent(),
+    this.lockType = const Value.absent(),
+    this.autoLockSeconds = const Value.absent(),
+    this.temperatureUnit = const Value.absent(),
+    this.localeCode = const Value.absent(),
+    this.aiAssistantEnabled = const Value.absent(),
+  });
+  SettingsEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    this.onboardingDone = const Value.absent(),
+    this.averageCycleLength = const Value.absent(),
+    this.averagePeriodLength = const Value.absent(),
+    this.lifeStage = const Value.absent(),
+    this.conditionModes = const Value.absent(),
+    this.theme = const Value.absent(),
+    this.themeMode = const Value.absent(),
+    this.discreetMode = const Value.absent(),
+    this.lockType = const Value.absent(),
+    this.autoLockSeconds = const Value.absent(),
+    this.temperatureUnit = const Value.absent(),
+    this.localeCode = const Value.absent(),
+    this.aiAssistantEnabled = const Value.absent(),
+  });
+  static Insertable<SettingsRow> custom({
+    Expression<int>? id,
+    Expression<bool>? onboardingDone,
+    Expression<int>? averageCycleLength,
+    Expression<int>? averagePeriodLength,
+    Expression<String>? lifeStage,
+    Expression<String>? conditionModes,
+    Expression<String>? theme,
+    Expression<String>? themeMode,
+    Expression<bool>? discreetMode,
+    Expression<String>? lockType,
+    Expression<int>? autoLockSeconds,
+    Expression<String>? temperatureUnit,
+    Expression<String>? localeCode,
+    Expression<bool>? aiAssistantEnabled,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (onboardingDone != null) 'onboarding_done': onboardingDone,
+      if (averageCycleLength != null)
+        'average_cycle_length': averageCycleLength,
+      if (averagePeriodLength != null)
+        'average_period_length': averagePeriodLength,
+      if (lifeStage != null) 'life_stage': lifeStage,
+      if (conditionModes != null) 'condition_modes': conditionModes,
+      if (theme != null) 'theme': theme,
+      if (themeMode != null) 'theme_mode': themeMode,
+      if (discreetMode != null) 'discreet_mode': discreetMode,
+      if (lockType != null) 'lock_type': lockType,
+      if (autoLockSeconds != null) 'auto_lock_seconds': autoLockSeconds,
+      if (temperatureUnit != null) 'temperature_unit': temperatureUnit,
+      if (localeCode != null) 'locale_code': localeCode,
+      if (aiAssistantEnabled != null)
+        'ai_assistant_enabled': aiAssistantEnabled,
+    });
+  }
+
+  SettingsEntriesCompanion copyWith({
+    Value<int>? id,
+    Value<bool>? onboardingDone,
+    Value<int>? averageCycleLength,
+    Value<int>? averagePeriodLength,
+    Value<LifeStage>? lifeStage,
+    Value<Set<ConditionMode>>? conditionModes,
+    Value<ThemeChoice>? theme,
+    Value<AppThemeMode>? themeMode,
+    Value<bool>? discreetMode,
+    Value<LockType>? lockType,
+    Value<int>? autoLockSeconds,
+    Value<TemperatureUnit>? temperatureUnit,
+    Value<String?>? localeCode,
+    Value<bool>? aiAssistantEnabled,
+  }) {
+    return SettingsEntriesCompanion(
+      id: id ?? this.id,
+      onboardingDone: onboardingDone ?? this.onboardingDone,
+      averageCycleLength: averageCycleLength ?? this.averageCycleLength,
+      averagePeriodLength: averagePeriodLength ?? this.averagePeriodLength,
+      lifeStage: lifeStage ?? this.lifeStage,
+      conditionModes: conditionModes ?? this.conditionModes,
+      theme: theme ?? this.theme,
+      themeMode: themeMode ?? this.themeMode,
+      discreetMode: discreetMode ?? this.discreetMode,
+      lockType: lockType ?? this.lockType,
+      autoLockSeconds: autoLockSeconds ?? this.autoLockSeconds,
+      temperatureUnit: temperatureUnit ?? this.temperatureUnit,
+      localeCode: localeCode ?? this.localeCode,
+      aiAssistantEnabled: aiAssistantEnabled ?? this.aiAssistantEnabled,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (onboardingDone.present) {
+      map['onboarding_done'] = Variable<bool>(onboardingDone.value);
+    }
+    if (averageCycleLength.present) {
+      map['average_cycle_length'] = Variable<int>(averageCycleLength.value);
+    }
+    if (averagePeriodLength.present) {
+      map['average_period_length'] = Variable<int>(averagePeriodLength.value);
+    }
+    if (lifeStage.present) {
+      map['life_stage'] = Variable<String>(
+        $SettingsEntriesTable.$converterlifeStage.toSql(lifeStage.value),
+      );
+    }
+    if (conditionModes.present) {
+      map['condition_modes'] = Variable<String>(
+        $SettingsEntriesTable.$converterconditionModes.toSql(
+          conditionModes.value,
+        ),
+      );
+    }
+    if (theme.present) {
+      map['theme'] = Variable<String>(
+        $SettingsEntriesTable.$convertertheme.toSql(theme.value),
+      );
+    }
+    if (themeMode.present) {
+      map['theme_mode'] = Variable<String>(
+        $SettingsEntriesTable.$converterthemeMode.toSql(themeMode.value),
+      );
+    }
+    if (discreetMode.present) {
+      map['discreet_mode'] = Variable<bool>(discreetMode.value);
+    }
+    if (lockType.present) {
+      map['lock_type'] = Variable<String>(
+        $SettingsEntriesTable.$converterlockType.toSql(lockType.value),
+      );
+    }
+    if (autoLockSeconds.present) {
+      map['auto_lock_seconds'] = Variable<int>(autoLockSeconds.value);
+    }
+    if (temperatureUnit.present) {
+      map['temperature_unit'] = Variable<String>(
+        $SettingsEntriesTable.$convertertemperatureUnit.toSql(
+          temperatureUnit.value,
+        ),
+      );
+    }
+    if (localeCode.present) {
+      map['locale_code'] = Variable<String>(localeCode.value);
+    }
+    if (aiAssistantEnabled.present) {
+      map['ai_assistant_enabled'] = Variable<bool>(aiAssistantEnabled.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SettingsEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('onboardingDone: $onboardingDone, ')
+          ..write('averageCycleLength: $averageCycleLength, ')
+          ..write('averagePeriodLength: $averagePeriodLength, ')
+          ..write('lifeStage: $lifeStage, ')
+          ..write('conditionModes: $conditionModes, ')
+          ..write('theme: $theme, ')
+          ..write('themeMode: $themeMode, ')
+          ..write('discreetMode: $discreetMode, ')
+          ..write('lockType: $lockType, ')
+          ..write('autoLockSeconds: $autoLockSeconds, ')
+          ..write('temperatureUnit: $temperatureUnit, ')
+          ..write('localeCode: $localeCode, ')
+          ..write('aiAssistantEnabled: $aiAssistantEnabled')
+          ..write(')'))
+        .toString();
+  }
+}
+
+abstract class _$AppDatabase extends GeneratedDatabase {
+  _$AppDatabase(QueryExecutor e) : super(e);
+  $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $CyclesTable cycles = $CyclesTable(this);
+  late final $DayLogsTable dayLogs = $DayLogsTable(this);
+  late final $SymptomTypesTable symptomTypes = $SymptomTypesTable(this);
+  late final $SymptomLogsTable symptomLogs = $SymptomLogsTable(this);
+  late final $MedicationsTable medications = $MedicationsTable(this);
+  late final $MedicationLogsTable medicationLogs = $MedicationLogsTable(this);
+  late final $SettingsEntriesTable settingsEntries = $SettingsEntriesTable(
+    this,
+  );
+  @override
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  @override
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    cycles,
+    dayLogs,
+    symptomTypes,
+    symptomLogs,
+    medications,
+    medicationLogs,
+    settingsEntries,
+  ];
+  @override
+  StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'medications',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('medication_logs', kind: UpdateKind.delete)],
+    ),
+  ]);
+}
+
+typedef $$CyclesTableCreateCompanionBuilder = CyclesCompanion Function({
+  Value<int> id,
+  required LocalDate startDate,
+  Value<LocalDate?> periodEndDate,
+  Value<bool> excludeFromStats,
+  Value<String?> note,
+});
+typedef $$CyclesTableUpdateCompanionBuilder = CyclesCompanion Function({
+  Value<int> id,
+  Value<LocalDate> startDate,
+  Value<LocalDate?> periodEndDate,
+  Value<bool> excludeFromStats,
+  Value<String?> note,
+});
+
+class $$CyclesTableFilterComposer
+    extends Composer<_$AppDatabase, $CyclesTable> {
+  $$CyclesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LocalDate, LocalDate, int> get startDate =>
+      $composableBuilder(
+        column: $table.startDate,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<LocalDate?, LocalDate, int>
+  get periodEndDate => $composableBuilder(
+    column: $table.periodEndDate,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<bool> get excludeFromStats => $composableBuilder(
+    column: $table.excludeFromStats,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CyclesTableOrderingComposer
+    extends Composer<_$AppDatabase, $CyclesTable> {
+  $$CyclesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get periodEndDate => $composableBuilder(
+    column: $table.periodEndDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get excludeFromStats => $composableBuilder(
+    column: $table.excludeFromStats,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CyclesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CyclesTable> {
+  $$CyclesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<LocalDate, int> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<LocalDate?, int> get periodEndDate =>
+      $composableBuilder(
+        column: $table.periodEndDate,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<bool> get excludeFromStats => $composableBuilder(
+    column: $table.excludeFromStats,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+}
+
+class $$CyclesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CyclesTable,
+          CycleRow,
+          $$CyclesTableFilterComposer,
+          $$CyclesTableOrderingComposer,
+          $$CyclesTableAnnotationComposer,
+          $$CyclesTableCreateCompanionBuilder,
+          $$CyclesTableUpdateCompanionBuilder,
+          (CycleRow, BaseReferences<_$AppDatabase, $CyclesTable, CycleRow>),
+          CycleRow,
+          PrefetchHooks Function()
+        > {
+  $$CyclesTableTableManager(_$AppDatabase db, $CyclesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CyclesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CyclesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CyclesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<LocalDate> startDate = const Value.absent(),
+                Value<LocalDate?> periodEndDate = const Value.absent(),
+                Value<bool> excludeFromStats = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+              }) => CyclesCompanion(
+                id: id,
+                startDate: startDate,
+                periodEndDate: periodEndDate,
+                excludeFromStats: excludeFromStats,
+                note: note,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required LocalDate startDate,
+                Value<LocalDate?> periodEndDate = const Value.absent(),
+                Value<bool> excludeFromStats = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+              }) => CyclesCompanion.insert(
+                id: id,
+                startDate: startDate,
+                periodEndDate: periodEndDate,
+                excludeFromStats: excludeFromStats,
+                note: note,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CyclesTable, CycleRow>(table),
+                  BaseReferences<_$AppDatabase, $CyclesTable, CycleRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CyclesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CyclesTable,
+      CycleRow,
+      $$CyclesTableFilterComposer,
+      $$CyclesTableOrderingComposer,
+      $$CyclesTableAnnotationComposer,
+      $$CyclesTableCreateCompanionBuilder,
+      $$CyclesTableUpdateCompanionBuilder,
+      (CycleRow, BaseReferences<_$AppDatabase, $CyclesTable, CycleRow>),
+      CycleRow,
+      PrefetchHooks Function()
+    >;
+typedef $$DayLogsTableCreateCompanionBuilder = DayLogsCompanion Function({
+  Value<LocalDate> date,
+  Value<FlowLevel?> flow,
+  Value<int?> mood,
+  Value<int?> energy,
+  Value<int?> stress,
+  Value<int?> libido,
+  Value<double?> sleepHours,
+  Value<int?> sleepQuality,
+  Value<DischargeType?> discharge,
+  Value<double?> bbtCelsius,
+  Value<OvulationTestResult?> ovulationTest,
+  Value<String?> notes,
+  required DateTime updatedAt,
+});
+typedef $$DayLogsTableUpdateCompanionBuilder = DayLogsCompanion Function({
+  Value<LocalDate> date,
+  Value<FlowLevel?> flow,
+  Value<int?> mood,
+  Value<int?> energy,
+  Value<int?> stress,
+  Value<int?> libido,
+  Value<double?> sleepHours,
+  Value<int?> sleepQuality,
+  Value<DischargeType?> discharge,
+  Value<double?> bbtCelsius,
+  Value<OvulationTestResult?> ovulationTest,
+  Value<String?> notes,
+  Value<DateTime> updatedAt,
+});
+
+class $$DayLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $DayLogsTable> {
+  $$DayLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnWithTypeConverterFilters<LocalDate, LocalDate, int> get date =>
+      $composableBuilder(
+        column: $table.date,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<FlowLevel?, FlowLevel, String> get flow =>
+      $composableBuilder(
+        column: $table.flow,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get mood => $composableBuilder(
+    column: $table.mood,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get energy => $composableBuilder(
+    column: $table.energy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get stress => $composableBuilder(
+    column: $table.stress,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get libido => $composableBuilder(
+    column: $table.libido,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get sleepHours => $composableBuilder(
+    column: $table.sleepHours,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sleepQuality => $composableBuilder(
+    column: $table.sleepQuality,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DischargeType?, DischargeType, String>
+  get discharge => $composableBuilder(
+    column: $table.discharge,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<double> get bbtCelsius => $composableBuilder(
+    column: $table.bbtCelsius,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<
+    OvulationTestResult?,
+    OvulationTestResult,
+    String
+  >
+  get ovulationTest => $composableBuilder(
+    column: $table.ovulationTest,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DayLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $DayLogsTable> {
+  $$DayLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get flow => $composableBuilder(
+    column: $table.flow,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get mood => $composableBuilder(
+    column: $table.mood,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get energy => $composableBuilder(
+    column: $table.energy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get stress => $composableBuilder(
+    column: $table.stress,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get libido => $composableBuilder(
+    column: $table.libido,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get sleepHours => $composableBuilder(
+    column: $table.sleepHours,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sleepQuality => $composableBuilder(
+    column: $table.sleepQuality,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get discharge => $composableBuilder(
+    column: $table.discharge,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get bbtCelsius => $composableBuilder(
+    column: $table.bbtCelsius,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get ovulationTest => $composableBuilder(
+    column: $table.ovulationTest,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DayLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DayLogsTable> {
+  $$DayLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumnWithTypeConverter<LocalDate, int> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<FlowLevel?, String> get flow =>
+      $composableBuilder(column: $table.flow, builder: (column) => column);
+
+  GeneratedColumn<int> get mood =>
+      $composableBuilder(column: $table.mood, builder: (column) => column);
+
+  GeneratedColumn<int> get energy =>
+      $composableBuilder(column: $table.energy, builder: (column) => column);
+
+  GeneratedColumn<int> get stress =>
+      $composableBuilder(column: $table.stress, builder: (column) => column);
+
+  GeneratedColumn<int> get libido =>
+      $composableBuilder(column: $table.libido, builder: (column) => column);
+
+  GeneratedColumn<double> get sleepHours => $composableBuilder(
+    column: $table.sleepHours,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sleepQuality => $composableBuilder(
+    column: $table.sleepQuality,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<DischargeType?, String> get discharge =>
+      $composableBuilder(column: $table.discharge, builder: (column) => column);
+
+  GeneratedColumn<double> get bbtCelsius => $composableBuilder(
+    column: $table.bbtCelsius,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<OvulationTestResult?, String>
+  get ovulationTest => $composableBuilder(
+    column: $table.ovulationTest,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$DayLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DayLogsTable,
+          DayLogRow,
+          $$DayLogsTableFilterComposer,
+          $$DayLogsTableOrderingComposer,
+          $$DayLogsTableAnnotationComposer,
+          $$DayLogsTableCreateCompanionBuilder,
+          $$DayLogsTableUpdateCompanionBuilder,
+          (DayLogRow, BaseReferences<_$AppDatabase, $DayLogsTable, DayLogRow>),
+          DayLogRow,
+          PrefetchHooks Function()
+        > {
+  $$DayLogsTableTableManager(_$AppDatabase db, $DayLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DayLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DayLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DayLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<LocalDate> date = const Value.absent(),
+                Value<FlowLevel?> flow = const Value.absent(),
+                Value<int?> mood = const Value.absent(),
+                Value<int?> energy = const Value.absent(),
+                Value<int?> stress = const Value.absent(),
+                Value<int?> libido = const Value.absent(),
+                Value<double?> sleepHours = const Value.absent(),
+                Value<int?> sleepQuality = const Value.absent(),
+                Value<DischargeType?> discharge = const Value.absent(),
+                Value<double?> bbtCelsius = const Value.absent(),
+                Value<OvulationTestResult?> ovulationTest =
+                    const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => DayLogsCompanion(
+                date: date,
+                flow: flow,
+                mood: mood,
+                energy: energy,
+                stress: stress,
+                libido: libido,
+                sleepHours: sleepHours,
+                sleepQuality: sleepQuality,
+                discharge: discharge,
+                bbtCelsius: bbtCelsius,
+                ovulationTest: ovulationTest,
+                notes: notes,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<LocalDate> date = const Value.absent(),
+                Value<FlowLevel?> flow = const Value.absent(),
+                Value<int?> mood = const Value.absent(),
+                Value<int?> energy = const Value.absent(),
+                Value<int?> stress = const Value.absent(),
+                Value<int?> libido = const Value.absent(),
+                Value<double?> sleepHours = const Value.absent(),
+                Value<int?> sleepQuality = const Value.absent(),
+                Value<DischargeType?> discharge = const Value.absent(),
+                Value<double?> bbtCelsius = const Value.absent(),
+                Value<OvulationTestResult?> ovulationTest =
+                    const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                required DateTime updatedAt,
+              }) => DayLogsCompanion.insert(
+                date: date,
+                flow: flow,
+                mood: mood,
+                energy: energy,
+                stress: stress,
+                libido: libido,
+                sleepHours: sleepHours,
+                sleepQuality: sleepQuality,
+                discharge: discharge,
+                bbtCelsius: bbtCelsius,
+                ovulationTest: ovulationTest,
+                notes: notes,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DayLogsTable, DayLogRow>(table),
+                  BaseReferences<_$AppDatabase, $DayLogsTable, DayLogRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DayLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DayLogsTable,
+      DayLogRow,
+      $$DayLogsTableFilterComposer,
+      $$DayLogsTableOrderingComposer,
+      $$DayLogsTableAnnotationComposer,
+      $$DayLogsTableCreateCompanionBuilder,
+      $$DayLogsTableUpdateCompanionBuilder,
+      (DayLogRow, BaseReferences<_$AppDatabase, $DayLogsTable, DayLogRow>),
+      DayLogRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SymptomTypesTableCreateCompanionBuilder =
+    SymptomTypesCompanion Function({
+      Value<int> id,
+      required String code,
+      Value<String?> label,
+      required SymptomCategory category,
+      Value<bool> isCustom,
+      Value<bool> isArchived,
+      Value<int> sortOrder,
+    });
+typedef $$SymptomTypesTableUpdateCompanionBuilder =
+    SymptomTypesCompanion Function({
+      Value<int> id,
+      Value<String> code,
+      Value<String?> label,
+      Value<SymptomCategory> category,
+      Value<bool> isCustom,
+      Value<bool> isArchived,
+      Value<int> sortOrder,
+    });
+
+final class $$SymptomTypesTableReferences
+    extends BaseReferences<_$AppDatabase, $SymptomTypesTable, SymptomTypeRow> {
+  $$SymptomTypesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$SymptomLogsTable, List<SymptomLogRow>>
+  _symptomLogsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.symptomLogs,
+    aliasName: 'symptom_types__id__symptom_logs__symptom_type_id',
+  );
+
+  $$SymptomLogsTableProcessedTableManager get symptomLogsRefs {
+    final manager = $$SymptomLogsTableTableManager(
+      $_db,
+      $_db.symptomLogs,
+    ).filter((f) => f.symptomTypeId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_symptomLogsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$SymptomTypesTableFilterComposer
+    extends Composer<_$AppDatabase, $SymptomTypesTable> {
+  $$SymptomTypesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<SymptomCategory, SymptomCategory, String>
+  get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<bool> get isCustom => $composableBuilder(
+    column: $table.isCustom,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> symptomLogsRefs(
+    Expression<bool> Function($$SymptomLogsTableFilterComposer f) f,
+  ) {
+    final $$SymptomLogsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.symptomLogs,
+      getReferencedColumn: (t) => t.symptomTypeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SymptomLogsTableFilterComposer(
+            $db: $db,
+            $table: $db.symptomLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$SymptomTypesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SymptomTypesTable> {
+  $$SymptomTypesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get code => $composableBuilder(
+    column: $table.code,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isCustom => $composableBuilder(
+    column: $table.isCustom,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SymptomTypesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SymptomTypesTable> {
+  $$SymptomTypesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get code =>
+      $composableBuilder(column: $table.code, builder: (column) => column);
+
+  GeneratedColumn<String> get label =>
+      $composableBuilder(column: $table.label, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<SymptomCategory, String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<bool> get isCustom =>
+      $composableBuilder(column: $table.isCustom, builder: (column) => column);
+
+  GeneratedColumn<bool> get isArchived => $composableBuilder(
+    column: $table.isArchived,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  Expression<T> symptomLogsRefs<T extends Object>(
+    Expression<T> Function($$SymptomLogsTableAnnotationComposer a) f,
+  ) {
+    final $$SymptomLogsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.symptomLogs,
+      getReferencedColumn: (t) => t.symptomTypeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SymptomLogsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.symptomLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$SymptomTypesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SymptomTypesTable,
+          SymptomTypeRow,
+          $$SymptomTypesTableFilterComposer,
+          $$SymptomTypesTableOrderingComposer,
+          $$SymptomTypesTableAnnotationComposer,
+          $$SymptomTypesTableCreateCompanionBuilder,
+          $$SymptomTypesTableUpdateCompanionBuilder,
+          (SymptomTypeRow, $$SymptomTypesTableReferences),
+          SymptomTypeRow,
+          PrefetchHooks Function({bool symptomLogsRefs})
+        > {
+  $$SymptomTypesTableTableManager(_$AppDatabase db, $SymptomTypesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SymptomTypesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SymptomTypesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SymptomTypesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> code = const Value.absent(),
+                Value<String?> label = const Value.absent(),
+                Value<SymptomCategory> category = const Value.absent(),
+                Value<bool> isCustom = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+              }) => SymptomTypesCompanion(
+                id: id,
+                code: code,
+                label: label,
+                category: category,
+                isCustom: isCustom,
+                isArchived: isArchived,
+                sortOrder: sortOrder,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String code,
+                Value<String?> label = const Value.absent(),
+                required SymptomCategory category,
+                Value<bool> isCustom = const Value.absent(),
+                Value<bool> isArchived = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+              }) => SymptomTypesCompanion.insert(
+                id: id,
+                code: code,
+                label: label,
+                category: category,
+                isCustom: isCustom,
+                isArchived: isArchived,
+                sortOrder: sortOrder,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SymptomTypesTable, SymptomTypeRow>(table),
+                  $$SymptomTypesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({symptomLogsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (symptomLogsRefs) db.symptomLogs],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (symptomLogsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      SymptomTypeRow,
+                      $SymptomTypesTable,
+                      SymptomLogRow,
+                      $SymptomLogsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$SymptomTypesTableReferences
+                          ._symptomLogsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$SymptomTypesTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).symptomLogsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'symptom_type_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$SymptomTypesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SymptomTypesTable,
+      SymptomTypeRow,
+      $$SymptomTypesTableFilterComposer,
+      $$SymptomTypesTableOrderingComposer,
+      $$SymptomTypesTableAnnotationComposer,
+      $$SymptomTypesTableCreateCompanionBuilder,
+      $$SymptomTypesTableUpdateCompanionBuilder,
+      (SymptomTypeRow, $$SymptomTypesTableReferences),
+      SymptomTypeRow,
+      PrefetchHooks Function({bool symptomLogsRefs})
+    >;
+typedef $$SymptomLogsTableCreateCompanionBuilder =
+    SymptomLogsCompanion Function({
+      Value<int> id,
+      required LocalDate date,
+      required int symptomTypeId,
+      required int severity,
+    });
+typedef $$SymptomLogsTableUpdateCompanionBuilder =
+    SymptomLogsCompanion Function({
+      Value<int> id,
+      Value<LocalDate> date,
+      Value<int> symptomTypeId,
+      Value<int> severity,
+    });
+
+final class $$SymptomLogsTableReferences
+    extends BaseReferences<_$AppDatabase, $SymptomLogsTable, SymptomLogRow> {
+  $$SymptomLogsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $SymptomTypesTable _symptomTypeIdTable(_$AppDatabase db) => db
+      .symptomTypes
+      .createAlias('symptom_logs__symptom_type_id__symptom_types__id');
+
+  $$SymptomTypesTableProcessedTableManager get symptomTypeId {
+    final $_column = $_itemColumn<int>('symptom_type_id')!;
+
+    final manager = $$SymptomTypesTableTableManager(
+      $_db,
+      $_db.symptomTypes,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_symptomTypeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SymptomLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $SymptomLogsTable> {
+  $$SymptomLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LocalDate, LocalDate, int> get date =>
+      $composableBuilder(
+        column: $table.date,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get severity => $composableBuilder(
+    column: $table.severity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$SymptomTypesTableFilterComposer get symptomTypeId {
+    final $$SymptomTypesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.symptomTypeId,
+      referencedTable: $db.symptomTypes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SymptomTypesTableFilterComposer(
+            $db: $db,
+            $table: $db.symptomTypes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SymptomLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SymptomLogsTable> {
+  $$SymptomLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get severity => $composableBuilder(
+    column: $table.severity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$SymptomTypesTableOrderingComposer get symptomTypeId {
+    final $$SymptomTypesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.symptomTypeId,
+      referencedTable: $db.symptomTypes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SymptomTypesTableOrderingComposer(
+            $db: $db,
+            $table: $db.symptomTypes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SymptomLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SymptomLogsTable> {
+  $$SymptomLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<LocalDate, int> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get severity =>
+      $composableBuilder(column: $table.severity, builder: (column) => column);
+
+  $$SymptomTypesTableAnnotationComposer get symptomTypeId {
+    final $$SymptomTypesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.symptomTypeId,
+      referencedTable: $db.symptomTypes,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SymptomTypesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.symptomTypes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SymptomLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SymptomLogsTable,
+          SymptomLogRow,
+          $$SymptomLogsTableFilterComposer,
+          $$SymptomLogsTableOrderingComposer,
+          $$SymptomLogsTableAnnotationComposer,
+          $$SymptomLogsTableCreateCompanionBuilder,
+          $$SymptomLogsTableUpdateCompanionBuilder,
+          (SymptomLogRow, $$SymptomLogsTableReferences),
+          SymptomLogRow,
+          PrefetchHooks Function({bool symptomTypeId})
+        > {
+  $$SymptomLogsTableTableManager(_$AppDatabase db, $SymptomLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SymptomLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SymptomLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SymptomLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<LocalDate> date = const Value.absent(),
+                Value<int> symptomTypeId = const Value.absent(),
+                Value<int> severity = const Value.absent(),
+              }) => SymptomLogsCompanion(
+                id: id,
+                date: date,
+                symptomTypeId: symptomTypeId,
+                severity: severity,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required LocalDate date,
+                required int symptomTypeId,
+                required int severity,
+              }) => SymptomLogsCompanion.insert(
+                id: id,
+                date: date,
+                symptomTypeId: symptomTypeId,
+                severity: severity,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SymptomLogsTable, SymptomLogRow>(table),
+                  $$SymptomLogsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({symptomTypeId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (symptomTypeId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.symptomTypeId,
+                        referencedTable: $$SymptomLogsTableReferences
+                            ._symptomTypeIdTable(db),
+                        referencedColumn: $$SymptomLogsTableReferences
+                            ._symptomTypeIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$SymptomLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SymptomLogsTable,
+      SymptomLogRow,
+      $$SymptomLogsTableFilterComposer,
+      $$SymptomLogsTableOrderingComposer,
+      $$SymptomLogsTableAnnotationComposer,
+      $$SymptomLogsTableCreateCompanionBuilder,
+      $$SymptomLogsTableUpdateCompanionBuilder,
+      (SymptomLogRow, $$SymptomLogsTableReferences),
+      SymptomLogRow,
+      PrefetchHooks Function({bool symptomTypeId})
+    >;
+typedef $$MedicationsTableCreateCompanionBuilder =
+    MedicationsCompanion Function({
+      Value<int> id,
+      required String name,
+      required MedicationKind kind,
+      required String scheduleJson,
+      required LocalDate startDate,
+      Value<LocalDate?> endDate,
+      Value<bool> active,
+      Value<String?> notes,
+    });
+typedef $$MedicationsTableUpdateCompanionBuilder =
+    MedicationsCompanion Function({
+      Value<int> id,
+      Value<String> name,
+      Value<MedicationKind> kind,
+      Value<String> scheduleJson,
+      Value<LocalDate> startDate,
+      Value<LocalDate?> endDate,
+      Value<bool> active,
+      Value<String?> notes,
+    });
+
+final class $$MedicationsTableReferences
+    extends BaseReferences<_$AppDatabase, $MedicationsTable, MedicationRow> {
+  $$MedicationsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$MedicationLogsTable, List<MedicationLogRow>>
+  _medicationLogsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.medicationLogs,
+    aliasName: 'medications__id__medication_logs__medication_id',
+  );
+
+  $$MedicationLogsTableProcessedTableManager get medicationLogsRefs {
+    final manager = $$MedicationLogsTableTableManager(
+      $_db,
+      $_db.medicationLogs,
+    ).filter((f) => f.medicationId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_medicationLogsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$MedicationsTableFilterComposer
+    extends Composer<_$AppDatabase, $MedicationsTable> {
+  $$MedicationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<MedicationKind, MedicationKind, String>
+  get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get scheduleJson => $composableBuilder(
+    column: $table.scheduleJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LocalDate, LocalDate, int> get startDate =>
+      $composableBuilder(
+        column: $table.startDate,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<LocalDate?, LocalDate, int> get endDate =>
+      $composableBuilder(
+        column: $table.endDate,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> medicationLogsRefs(
+    Expression<bool> Function($$MedicationLogsTableFilterComposer f) f,
+  ) {
+    final $$MedicationLogsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.medicationLogs,
+      getReferencedColumn: (t) => t.medicationId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicationLogsTableFilterComposer(
+            $db: $db,
+            $table: $db.medicationLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MedicationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MedicationsTable> {
+  $$MedicationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheduleJson => $composableBuilder(
+    column: $table.scheduleJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get active => $composableBuilder(
+    column: $table.active,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$MedicationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MedicationsTable> {
+  $$MedicationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<MedicationKind, String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get scheduleJson => $composableBuilder(
+    column: $table.scheduleJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<LocalDate, int> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<LocalDate?, int> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<bool> get active =>
+      $composableBuilder(column: $table.active, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  Expression<T> medicationLogsRefs<T extends Object>(
+    Expression<T> Function($$MedicationLogsTableAnnotationComposer a) f,
+  ) {
+    final $$MedicationLogsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.medicationLogs,
+      getReferencedColumn: (t) => t.medicationId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicationLogsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.medicationLogs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$MedicationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MedicationsTable,
+          MedicationRow,
+          $$MedicationsTableFilterComposer,
+          $$MedicationsTableOrderingComposer,
+          $$MedicationsTableAnnotationComposer,
+          $$MedicationsTableCreateCompanionBuilder,
+          $$MedicationsTableUpdateCompanionBuilder,
+          (MedicationRow, $$MedicationsTableReferences),
+          MedicationRow,
+          PrefetchHooks Function({bool medicationLogsRefs})
+        > {
+  $$MedicationsTableTableManager(_$AppDatabase db, $MedicationsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MedicationsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MedicationsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MedicationsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<MedicationKind> kind = const Value.absent(),
+                Value<String> scheduleJson = const Value.absent(),
+                Value<LocalDate> startDate = const Value.absent(),
+                Value<LocalDate?> endDate = const Value.absent(),
+                Value<bool> active = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+              }) => MedicationsCompanion(
+                id: id,
+                name: name,
+                kind: kind,
+                scheduleJson: scheduleJson,
+                startDate: startDate,
+                endDate: endDate,
+                active: active,
+                notes: notes,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String name,
+                required MedicationKind kind,
+                required String scheduleJson,
+                required LocalDate startDate,
+                Value<LocalDate?> endDate = const Value.absent(),
+                Value<bool> active = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+              }) => MedicationsCompanion.insert(
+                id: id,
+                name: name,
+                kind: kind,
+                scheduleJson: scheduleJson,
+                startDate: startDate,
+                endDate: endDate,
+                active: active,
+                notes: notes,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MedicationsTable, MedicationRow>(table),
+                  $$MedicationsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({medicationLogsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (medicationLogsRefs) db.medicationLogs,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (medicationLogsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      MedicationRow,
+                      $MedicationsTable,
+                      MedicationLogRow,
+                      $MedicationLogsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$MedicationsTableReferences
+                          ._medicationLogsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$MedicationsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).medicationLogsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'medication_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MedicationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MedicationsTable,
+      MedicationRow,
+      $$MedicationsTableFilterComposer,
+      $$MedicationsTableOrderingComposer,
+      $$MedicationsTableAnnotationComposer,
+      $$MedicationsTableCreateCompanionBuilder,
+      $$MedicationsTableUpdateCompanionBuilder,
+      (MedicationRow, $$MedicationsTableReferences),
+      MedicationRow,
+      PrefetchHooks Function({bool medicationLogsRefs})
+    >;
+typedef $$MedicationLogsTableCreateCompanionBuilder =
+    MedicationLogsCompanion Function({
+      Value<int> id,
+      required int medicationId,
+      required LocalDate date,
+      Value<int> doseIndex,
+      required DoseStatus status,
+      Value<DateTime?> takenAt,
+    });
+typedef $$MedicationLogsTableUpdateCompanionBuilder =
+    MedicationLogsCompanion Function({
+      Value<int> id,
+      Value<int> medicationId,
+      Value<LocalDate> date,
+      Value<int> doseIndex,
+      Value<DoseStatus> status,
+      Value<DateTime?> takenAt,
+    });
+
+final class $$MedicationLogsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $MedicationLogsTable, MedicationLogRow> {
+  $$MedicationLogsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $MedicationsTable _medicationIdTable(_$AppDatabase db) => db
+      .medications
+      .createAlias('medication_logs__medication_id__medications__id');
+
+  $$MedicationsTableProcessedTableManager get medicationId {
+    final $_column = $_itemColumn<int>('medication_id')!;
+
+    final manager = $$MedicationsTableTableManager(
+      $_db,
+      $_db.medications,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_medicationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$MedicationLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $MedicationLogsTable> {
+  $$MedicationLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LocalDate, LocalDate, int> get date =>
+      $composableBuilder(
+        column: $table.date,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get doseIndex => $composableBuilder(
+    column: $table.doseIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<DoseStatus, DoseStatus, String> get status =>
+      $composableBuilder(
+        column: $table.status,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$MedicationsTableFilterComposer get medicationId {
+    final $$MedicationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.medicationId,
+      referencedTable: $db.medications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicationsTableFilterComposer(
+            $db: $db,
+            $table: $db.medications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicationLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $MedicationLogsTable> {
+  $$MedicationLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get doseIndex => $composableBuilder(
+    column: $table.doseIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$MedicationsTableOrderingComposer get medicationId {
+    final $$MedicationsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.medicationId,
+      referencedTable: $db.medications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicationsTableOrderingComposer(
+            $db: $db,
+            $table: $db.medications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicationLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MedicationLogsTable> {
+  $$MedicationLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<LocalDate, int> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<int> get doseIndex =>
+      $composableBuilder(column: $table.doseIndex, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<DoseStatus, String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get takenAt =>
+      $composableBuilder(column: $table.takenAt, builder: (column) => column);
+
+  $$MedicationsTableAnnotationComposer get medicationId {
+    final $$MedicationsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.medicationId,
+      referencedTable: $db.medications,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicationsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.medications,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicationLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MedicationLogsTable,
+          MedicationLogRow,
+          $$MedicationLogsTableFilterComposer,
+          $$MedicationLogsTableOrderingComposer,
+          $$MedicationLogsTableAnnotationComposer,
+          $$MedicationLogsTableCreateCompanionBuilder,
+          $$MedicationLogsTableUpdateCompanionBuilder,
+          (MedicationLogRow, $$MedicationLogsTableReferences),
+          MedicationLogRow,
+          PrefetchHooks Function({bool medicationId})
+        > {
+  $$MedicationLogsTableTableManager(
+    _$AppDatabase db,
+    $MedicationLogsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MedicationLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MedicationLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MedicationLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> medicationId = const Value.absent(),
+                Value<LocalDate> date = const Value.absent(),
+                Value<int> doseIndex = const Value.absent(),
+                Value<DoseStatus> status = const Value.absent(),
+                Value<DateTime?> takenAt = const Value.absent(),
+              }) => MedicationLogsCompanion(
+                id: id,
+                medicationId: medicationId,
+                date: date,
+                doseIndex: doseIndex,
+                status: status,
+                takenAt: takenAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int medicationId,
+                required LocalDate date,
+                Value<int> doseIndex = const Value.absent(),
+                required DoseStatus status,
+                Value<DateTime?> takenAt = const Value.absent(),
+              }) => MedicationLogsCompanion.insert(
+                id: id,
+                medicationId: medicationId,
+                date: date,
+                doseIndex: doseIndex,
+                status: status,
+                takenAt: takenAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MedicationLogsTable, MedicationLogRow>(table),
+                  $$MedicationLogsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({medicationId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (medicationId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.medicationId,
+                        referencedTable: $$MedicationLogsTableReferences
+                            ._medicationIdTable(db),
+                        referencedColumn: $$MedicationLogsTableReferences
+                            ._medicationIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MedicationLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MedicationLogsTable,
+      MedicationLogRow,
+      $$MedicationLogsTableFilterComposer,
+      $$MedicationLogsTableOrderingComposer,
+      $$MedicationLogsTableAnnotationComposer,
+      $$MedicationLogsTableCreateCompanionBuilder,
+      $$MedicationLogsTableUpdateCompanionBuilder,
+      (MedicationLogRow, $$MedicationLogsTableReferences),
+      MedicationLogRow,
+      PrefetchHooks Function({bool medicationId})
+    >;
+typedef $$SettingsEntriesTableCreateCompanionBuilder =
+    SettingsEntriesCompanion Function({
+      Value<int> id,
+      Value<bool> onboardingDone,
+      Value<int> averageCycleLength,
+      Value<int> averagePeriodLength,
+      Value<LifeStage> lifeStage,
+      Value<Set<ConditionMode>> conditionModes,
+      Value<ThemeChoice> theme,
+      Value<AppThemeMode> themeMode,
+      Value<bool> discreetMode,
+      Value<LockType> lockType,
+      Value<int> autoLockSeconds,
+      Value<TemperatureUnit> temperatureUnit,
+      Value<String?> localeCode,
+      Value<bool> aiAssistantEnabled,
+    });
+typedef $$SettingsEntriesTableUpdateCompanionBuilder =
+    SettingsEntriesCompanion Function({
+      Value<int> id,
+      Value<bool> onboardingDone,
+      Value<int> averageCycleLength,
+      Value<int> averagePeriodLength,
+      Value<LifeStage> lifeStage,
+      Value<Set<ConditionMode>> conditionModes,
+      Value<ThemeChoice> theme,
+      Value<AppThemeMode> themeMode,
+      Value<bool> discreetMode,
+      Value<LockType> lockType,
+      Value<int> autoLockSeconds,
+      Value<TemperatureUnit> temperatureUnit,
+      Value<String?> localeCode,
+      Value<bool> aiAssistantEnabled,
+    });
+
+class $$SettingsEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $SettingsEntriesTable> {
+  $$SettingsEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get onboardingDone => $composableBuilder(
+    column: $table.onboardingDone,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get averageCycleLength => $composableBuilder(
+    column: $table.averageCycleLength,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get averagePeriodLength => $composableBuilder(
+    column: $table.averagePeriodLength,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LifeStage, LifeStage, String> get lifeStage =>
+      $composableBuilder(
+        column: $table.lifeStage,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<Set<ConditionMode>, Set<ConditionMode>, String>
+  get conditionModes => $composableBuilder(
+    column: $table.conditionModes,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<ThemeChoice, ThemeChoice, String> get theme =>
+      $composableBuilder(
+        column: $table.theme,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<AppThemeMode, AppThemeMode, String>
+  get themeMode => $composableBuilder(
+    column: $table.themeMode,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<bool> get discreetMode => $composableBuilder(
+    column: $table.discreetMode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LockType, LockType, String> get lockType =>
+      $composableBuilder(
+        column: $table.lockType,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<int> get autoLockSeconds => $composableBuilder(
+    column: $table.autoLockSeconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<TemperatureUnit, TemperatureUnit, String>
+  get temperatureUnit => $composableBuilder(
+    column: $table.temperatureUnit,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get localeCode => $composableBuilder(
+    column: $table.localeCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get aiAssistantEnabled => $composableBuilder(
+    column: $table.aiAssistantEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SettingsEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SettingsEntriesTable> {
+  $$SettingsEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get onboardingDone => $composableBuilder(
+    column: $table.onboardingDone,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get averageCycleLength => $composableBuilder(
+    column: $table.averageCycleLength,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get averagePeriodLength => $composableBuilder(
+    column: $table.averagePeriodLength,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lifeStage => $composableBuilder(
+    column: $table.lifeStage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get conditionModes => $composableBuilder(
+    column: $table.conditionModes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get theme => $composableBuilder(
+    column: $table.theme,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get themeMode => $composableBuilder(
+    column: $table.themeMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get discreetMode => $composableBuilder(
+    column: $table.discreetMode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lockType => $composableBuilder(
+    column: $table.lockType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get autoLockSeconds => $composableBuilder(
+    column: $table.autoLockSeconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get temperatureUnit => $composableBuilder(
+    column: $table.temperatureUnit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localeCode => $composableBuilder(
+    column: $table.localeCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get aiAssistantEnabled => $composableBuilder(
+    column: $table.aiAssistantEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SettingsEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SettingsEntriesTable> {
+  $$SettingsEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<bool> get onboardingDone => $composableBuilder(
+    column: $table.onboardingDone,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get averageCycleLength => $composableBuilder(
+    column: $table.averageCycleLength,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get averagePeriodLength => $composableBuilder(
+    column: $table.averagePeriodLength,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<LifeStage, String> get lifeStage =>
+      $composableBuilder(column: $table.lifeStage, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<Set<ConditionMode>, String>
+  get conditionModes => $composableBuilder(
+    column: $table.conditionModes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<ThemeChoice, String> get theme =>
+      $composableBuilder(column: $table.theme, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<AppThemeMode, String> get themeMode =>
+      $composableBuilder(column: $table.themeMode, builder: (column) => column);
+
+  GeneratedColumn<bool> get discreetMode => $composableBuilder(
+    column: $table.discreetMode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<LockType, String> get lockType =>
+      $composableBuilder(column: $table.lockType, builder: (column) => column);
+
+  GeneratedColumn<int> get autoLockSeconds => $composableBuilder(
+    column: $table.autoLockSeconds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<TemperatureUnit, String>
+  get temperatureUnit => $composableBuilder(
+    column: $table.temperatureUnit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get localeCode => $composableBuilder(
+    column: $table.localeCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get aiAssistantEnabled => $composableBuilder(
+    column: $table.aiAssistantEnabled,
+    builder: (column) => column,
+  );
+}
+
+class $$SettingsEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SettingsEntriesTable,
+          SettingsRow,
+          $$SettingsEntriesTableFilterComposer,
+          $$SettingsEntriesTableOrderingComposer,
+          $$SettingsEntriesTableAnnotationComposer,
+          $$SettingsEntriesTableCreateCompanionBuilder,
+          $$SettingsEntriesTableUpdateCompanionBuilder,
+          (
+            SettingsRow,
+            BaseReferences<_$AppDatabase, $SettingsEntriesTable, SettingsRow>,
+          ),
+          SettingsRow,
+          PrefetchHooks Function()
+        > {
+  $$SettingsEntriesTableTableManager(
+    _$AppDatabase db,
+    $SettingsEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SettingsEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SettingsEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SettingsEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<bool> onboardingDone = const Value.absent(),
+                Value<int> averageCycleLength = const Value.absent(),
+                Value<int> averagePeriodLength = const Value.absent(),
+                Value<LifeStage> lifeStage = const Value.absent(),
+                Value<Set<ConditionMode>> conditionModes = const Value.absent(),
+                Value<ThemeChoice> theme = const Value.absent(),
+                Value<AppThemeMode> themeMode = const Value.absent(),
+                Value<bool> discreetMode = const Value.absent(),
+                Value<LockType> lockType = const Value.absent(),
+                Value<int> autoLockSeconds = const Value.absent(),
+                Value<TemperatureUnit> temperatureUnit = const Value.absent(),
+                Value<String?> localeCode = const Value.absent(),
+                Value<bool> aiAssistantEnabled = const Value.absent(),
+              }) => SettingsEntriesCompanion(
+                id: id,
+                onboardingDone: onboardingDone,
+                averageCycleLength: averageCycleLength,
+                averagePeriodLength: averagePeriodLength,
+                lifeStage: lifeStage,
+                conditionModes: conditionModes,
+                theme: theme,
+                themeMode: themeMode,
+                discreetMode: discreetMode,
+                lockType: lockType,
+                autoLockSeconds: autoLockSeconds,
+                temperatureUnit: temperatureUnit,
+                localeCode: localeCode,
+                aiAssistantEnabled: aiAssistantEnabled,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<bool> onboardingDone = const Value.absent(),
+                Value<int> averageCycleLength = const Value.absent(),
+                Value<int> averagePeriodLength = const Value.absent(),
+                Value<LifeStage> lifeStage = const Value.absent(),
+                Value<Set<ConditionMode>> conditionModes = const Value.absent(),
+                Value<ThemeChoice> theme = const Value.absent(),
+                Value<AppThemeMode> themeMode = const Value.absent(),
+                Value<bool> discreetMode = const Value.absent(),
+                Value<LockType> lockType = const Value.absent(),
+                Value<int> autoLockSeconds = const Value.absent(),
+                Value<TemperatureUnit> temperatureUnit = const Value.absent(),
+                Value<String?> localeCode = const Value.absent(),
+                Value<bool> aiAssistantEnabled = const Value.absent(),
+              }) => SettingsEntriesCompanion.insert(
+                id: id,
+                onboardingDone: onboardingDone,
+                averageCycleLength: averageCycleLength,
+                averagePeriodLength: averagePeriodLength,
+                lifeStage: lifeStage,
+                conditionModes: conditionModes,
+                theme: theme,
+                themeMode: themeMode,
+                discreetMode: discreetMode,
+                lockType: lockType,
+                autoLockSeconds: autoLockSeconds,
+                temperatureUnit: temperatureUnit,
+                localeCode: localeCode,
+                aiAssistantEnabled: aiAssistantEnabled,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SettingsEntriesTable, SettingsRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SettingsEntriesTable,
+                    SettingsRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SettingsEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SettingsEntriesTable,
+      SettingsRow,
+      $$SettingsEntriesTableFilterComposer,
+      $$SettingsEntriesTableOrderingComposer,
+      $$SettingsEntriesTableAnnotationComposer,
+      $$SettingsEntriesTableCreateCompanionBuilder,
+      $$SettingsEntriesTableUpdateCompanionBuilder,
+      (
+        SettingsRow,
+        BaseReferences<_$AppDatabase, $SettingsEntriesTable, SettingsRow>,
+      ),
+      SettingsRow,
+      PrefetchHooks Function()
+    >;
+
+class $AppDatabaseManager {
+  final _$AppDatabase _db;
+  $AppDatabaseManager(this._db);
+  $$CyclesTableTableManager get cycles =>
+      $$CyclesTableTableManager(_db, _db.cycles);
+  $$DayLogsTableTableManager get dayLogs =>
+      $$DayLogsTableTableManager(_db, _db.dayLogs);
+  $$SymptomTypesTableTableManager get symptomTypes =>
+      $$SymptomTypesTableTableManager(_db, _db.symptomTypes);
+  $$SymptomLogsTableTableManager get symptomLogs =>
+      $$SymptomLogsTableTableManager(_db, _db.symptomLogs);
+  $$MedicationsTableTableManager get medications =>
+      $$MedicationsTableTableManager(_db, _db.medications);
+  $$MedicationLogsTableTableManager get medicationLogs =>
+      $$MedicationLogsTableTableManager(_db, _db.medicationLogs);
+  $$SettingsEntriesTableTableManager get settingsEntries =>
+      $$SettingsEntriesTableTableManager(_db, _db.settingsEntries);
+}

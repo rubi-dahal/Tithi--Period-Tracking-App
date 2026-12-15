@@ -1,0 +1,6 @@
+# Keep LF everywhere so generated-code and formatting checks match on CI (Linux).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jar binary
+*.bat text eol=crlf
