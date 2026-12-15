@@ -9,6 +9,7 @@ import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/daily_log/domain/pain.dart';
 import 'package:tithi/features/medications/domain/medication.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
+import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
 
 // Schema v1. Enums are stored by name (textEnum) so adding values later
@@ -165,6 +166,10 @@ class SettingsEntries extends Table {
   BoolColumn get aiAssistantEnabled =>
       boolean().withDefault(const Constant(false))();
 
+  /// Added in schema v3 (Phase 4).
+  IntColumn get stageStartedOn =>
+      integer().map(const LocalDateConverter()).nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -181,5 +186,20 @@ class PainLogs extends Table {
   @override
   List<Set<Column<Object>>> get uniqueKeys => [
     {date, region},
+  ];
+}
+
+/// Added in schema v3 (Phase 4): period products used per day.
+@DataClassName('ProductLogRow')
+class ProductLogs extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get date => integer().map(const LocalDateConverter())();
+  TextColumn get product => textEnum<PeriodProduct>()();
+  IntColumn get count =>
+      integer().check(count.isBetweenValues(1, ProductLog.maxCount))();
+
+  @override
+  List<Set<Column<Object>>> get uniqueKeys => [
+    {date, product},
   ];
 }

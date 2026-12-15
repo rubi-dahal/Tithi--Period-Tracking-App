@@ -49,6 +49,7 @@ class DriftSettingsRepository implements SettingsRepository {
             autoLockSeconds: Value(settings.autoLockSeconds),
             temperatureUnit: Value(settings.temperatureUnit),
             localeCode: Value(settings.localeCode),
+            stageStartedOn: Value(settings.stageStartedOn),
             aiAssistantEnabled: Value(settings.aiAssistantEnabled),
           ),
         );
@@ -67,6 +68,7 @@ class DriftSettingsRepository implements SettingsRepository {
     autoLockSeconds: row.autoLockSeconds,
     temperatureUnit: row.temperatureUnit,
     localeCode: row.localeCode,
+    stageStartedOn: row.stageStartedOn,
     aiAssistantEnabled: row.aiAssistantEnabled,
   );
 }

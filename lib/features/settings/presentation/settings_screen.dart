@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tithi/app/router.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/widgets/stepper_field.dart';
@@ -70,7 +72,16 @@ class SettingsScreen extends ConsumerWidget {
           RadioGroup<LifeStage>(
             groupValue: settings.lifeStage,
             onChanged: (v) {
-              if (v != null) save(settings.copyWith(lifeStage: v));
+              if (v != null && v != settings.lifeStage) {
+                // Remember when the stage began: pregnancy and postpartum
+                // weeks are counted from it.
+                save(
+                  settings.copyWith(
+                    lifeStage: v,
+                    stageStartedOn: ref.read(todayProvider),
+                  ),
+                );
+              }
             },
             child: Column(
               children: [
@@ -81,6 +92,60 @@ class SettingsScreen extends ConsumerWidget {
                     title: Text(l10n.lifeStage(s)),
                   ),
               ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(l10n.settingsConditions, style: text.titleSmall),
+          const SizedBox(height: 4),
+          Text(l10n.settingsConditionsHint, style: text.bodySmall),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final c in ConditionMode.values)
+                FilterChip(
+                  key: Key('condition_${c.name}'),
+                  label: Text(l10n.condition(c)),
+                  selected: settings.conditionModes.contains(c),
+                  onSelected: (on) => save(
+                    settings.copyWith(
+                      conditionModes: on
+                          ? {...settings.conditionModes, c}
+                          : ({...settings.conditionModes}..remove(c)),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Text(l10n.settingsTemperature, style: text.titleSmall),
+          const SizedBox(height: 8),
+          SegmentedButton<TemperatureUnit>(
+            key: const Key('temperatureUnit'),
+            segments: [
+              ButtonSegment(
+                value: TemperatureUnit.celsius,
+                label: Text(l10n.unitCelsius),
+              ),
+              ButtonSegment(
+                value: TemperatureUnit.fahrenheit,
+                label: Text(l10n.unitFahrenheit),
+              ),
+            ],
+            selected: {settings.temperatureUnit},
+            onSelectionChanged: (s) =>
+                save(settings.copyWith(temperatureUnit: s.first)),
+          ),
+          const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              key: const Key('openMedications'),
+              leading: const Icon(Icons.medication_outlined),
+              title: Text(l10n.medsTitle),
+              subtitle: Text(l10n.medsSettingsHint),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.medications),
             ),
           ),
           _Header(l10n.settingsAbout),

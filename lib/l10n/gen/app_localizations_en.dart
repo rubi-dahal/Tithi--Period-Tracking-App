@@ -627,4 +627,496 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsDisclaimerBody =>
       'Tithi is for information and self-tracking only. It does not diagnose, treat or prevent any condition. It is not a method of contraception. Talk to a qualified health professional about your health.';
+
+  @override
+  String get symptom_irritability => 'Irritability';
+
+  @override
+  String get symptom_anxiety => 'Anxiety or tension';
+
+  @override
+  String get symptom_low_mood => 'Low mood';
+
+  @override
+  String get symptom_mood_swings => 'Mood swings';
+
+  @override
+  String get symptom_overwhelmed => 'Feeling overwhelmed';
+
+  @override
+  String get symptom_poor_concentration => 'Hard to concentrate';
+
+  @override
+  String get symptom_pelvic_pain => 'Pelvic pain';
+
+  @override
+  String get symptom_painful_sex => 'Pain during sex';
+
+  @override
+  String get symptom_painful_bowel_movements => 'Painful bowel movements';
+
+  @override
+  String get symptom_clots => 'Clots';
+
+  @override
+  String get symptom_vaginal_dryness => 'Vaginal dryness';
+
+  @override
+  String get symptom_excess_hair_growth => 'Extra hair growth';
+
+  @override
+  String get symptom_hair_thinning => 'Hair thinning';
+
+  @override
+  String get categoryPain => 'Pain';
+
+  @override
+  String get categoryDigestion => 'Digestion and appetite';
+
+  @override
+  String get categorySkin => 'Skin and hair';
+
+  @override
+  String get categoryBody => 'Body';
+
+  @override
+  String get categoryMood => 'Mood and mind';
+
+  @override
+  String get categoryOther => 'Your own';
+
+  @override
+  String get symptomHint =>
+      'Tap once for mild, again for moderate, again for severe, and once more to clear.';
+
+  @override
+  String get symptomAdd => 'Add your own';
+
+  @override
+  String get symptomAddTitle => 'Add a symptom';
+
+  @override
+  String get symptomAddName => 'Name';
+
+  @override
+  String get symptomAddGroup => 'Group';
+
+  @override
+  String get symptomAddNameRequired => 'Enter a name';
+
+  @override
+  String get symptomSeverityMild => 'mild';
+
+  @override
+  String get symptomSeverityModerate => 'moderate';
+
+  @override
+  String get symptomSeveritySevere => 'severe';
+
+  @override
+  String symptomChipSemantics(String symptom, String state) {
+    return '$symptom, $state';
+  }
+
+  @override
+  String get symptomNotLogged => 'not logged';
+
+  @override
+  String get logMoreTitle => 'More details';
+
+  @override
+  String get logSleepTitle => 'Sleep';
+
+  @override
+  String get logSleepHours => 'Hours slept';
+
+  @override
+  String logSleepHoursValue(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get logSleepQuality => 'Sleep quality';
+
+  @override
+  String get sleepQuality1 => 'Very poor';
+
+  @override
+  String get sleepQuality2 => 'Poor';
+
+  @override
+  String get sleepQuality3 => 'Okay';
+
+  @override
+  String get sleepQuality4 => 'Good';
+
+  @override
+  String get sleepQuality5 => 'Great';
+
+  @override
+  String get logStressTitle => 'Stress';
+
+  @override
+  String get logLibidoTitle => 'Sex drive';
+
+  @override
+  String get level1 => 'Very low';
+
+  @override
+  String get level2 => 'Low';
+
+  @override
+  String get level3 => 'Medium';
+
+  @override
+  String get level4 => 'High';
+
+  @override
+  String get level5 => 'Very high';
+
+  @override
+  String get logDischargeTitle => 'Discharge';
+
+  @override
+  String get dischargeNone => 'None';
+
+  @override
+  String get dischargeDry => 'Dry';
+
+  @override
+  String get dischargeSticky => 'Sticky';
+
+  @override
+  String get dischargeCreamy => 'Creamy';
+
+  @override
+  String get dischargeWatery => 'Watery';
+
+  @override
+  String get dischargeEggWhite => 'Egg white';
+
+  @override
+  String get dischargeUnusual => 'Unusual colour or smell';
+
+  @override
+  String get logBbtTitle => 'Basal body temperature';
+
+  @override
+  String get logBbtHint =>
+      'Taken first thing in the morning, before getting up';
+
+  @override
+  String logBbtInvalid(String min, String max) {
+    return 'Enter a temperature from $min to $max';
+  }
+
+  @override
+  String get logBbtClear => 'Clear temperature';
+
+  @override
+  String get logOvulationTestTitle => 'Ovulation test';
+
+  @override
+  String get ovulationNegative => 'Negative';
+
+  @override
+  String get ovulationPositive => 'Positive';
+
+  @override
+  String get ovulationPeak => 'Peak';
+
+  @override
+  String get logProductsTitle => 'Period products';
+
+  @override
+  String get productPad => 'Pads';
+
+  @override
+  String get productTampon => 'Tampons';
+
+  @override
+  String get productCup => 'Cup';
+
+  @override
+  String get productDisc => 'Disc';
+
+  @override
+  String get productPeriodUnderwear => 'Period underwear';
+
+  @override
+  String get productLiner => 'Liners';
+
+  @override
+  String get settingsTemperature => 'Temperature unit';
+
+  @override
+  String get unitCelsius => '°C';
+
+  @override
+  String get unitFahrenheit => '°F';
+
+  @override
+  String get settingsConditions => 'Health conditions';
+
+  @override
+  String get settingsConditionsHint =>
+      'Optional. Changes which notes and limits Tithi uses, for example how long a cycle can be before it is called late. Your logs are never changed.';
+
+  @override
+  String get conditionPcos => 'PCOS';
+
+  @override
+  String get conditionEndometriosis => 'Endometriosis';
+
+  @override
+  String get conditionFibroids => 'Fibroids';
+
+  @override
+  String get conditionPerimenopause => 'Perimenopause';
+
+  @override
+  String get conditionMenopause => 'Menopause';
+
+  @override
+  String get noticeTitle => 'Worth knowing';
+
+  @override
+  String get noticeUrgentTitle => 'Please check this';
+
+  @override
+  String get noticeNotDiagnosis => 'This is not a diagnosis.';
+
+  @override
+  String noticeLongPeriod(int days) {
+    return 'Your last period lasted $days days. Bleeding for more than a week is worth mentioning to a doctor.';
+  }
+
+  @override
+  String noticeVeryHeavyDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You logged $count very heavy days this period.',
+      one: 'You logged 1 very heavy day this period.',
+    );
+    return '$_temp0 Very heavy bleeding is worth mentioning to a doctor.';
+  }
+
+  @override
+  String noticeManyProducts(int count) {
+    return 'You logged $count period products in one day. If you are soaking through a product every hour or two, please talk to a doctor.';
+  }
+
+  @override
+  String noticeSeverePain(int count) {
+    return 'You logged severe pain on $count days this cycle. Pain that gets in the way of daily life is worth talking to a doctor about.';
+  }
+
+  @override
+  String noticeCyclesShort(int days) {
+    return 'Two of your last three cycles were shorter than $days days. Consider mentioning this to a doctor.';
+  }
+
+  @override
+  String noticeCyclesLong(int days) {
+    return 'Two of your last three cycles were longer than $days days. Consider mentioning this to a doctor.';
+  }
+
+  @override
+  String noticeNoPeriod(int days) {
+    return 'It has been $days days since your last period started. If you could be pregnant, a test can tell you; otherwise consider talking to a doctor.';
+  }
+
+  @override
+  String noticeMenopauseMilestone(int days) {
+    return 'It has been $days days since your last period. Twelve months without a period is how menopause is usually recognised. A doctor can talk it through with you.';
+  }
+
+  @override
+  String get noticeBleedingInPregnancy =>
+      'You logged bleeding. Bleeding during pregnancy should always be checked: please contact your midwife or doctor.';
+
+  @override
+  String get noticeBleedingAfterMenopause =>
+      'You logged bleeding. Bleeding after menopause should always be checked by a doctor.';
+
+  @override
+  String noticeTtcCheckIn(int months) {
+    return 'You have been trying for about $months months. Many people talk to a doctor after 12 months of trying, or after 6 months if they are 35 or older.';
+  }
+
+  @override
+  String get pmsTitle => 'Before your period';
+
+  @override
+  String pmsPattern(int count, int total) {
+    return 'In $count of your last $total cycles, your logs show symptoms in the week before your period that ease after it.';
+  }
+
+  @override
+  String pmsPmddPattern(int count, int total) {
+    return 'In $count of your last $total cycles, your logs show strong mood symptoms in the week before your period that ease after it. This pattern can be similar to PMDD. If it affects your daily life, a doctor can help; only a doctor can diagnose PMDD.';
+  }
+
+  @override
+  String pmsTopSymptoms(String symptoms) {
+    return 'Most common: $symptoms';
+  }
+
+  @override
+  String get pmsHowMeasured =>
+      'Compares the 7 days before each period with days 4 to 10 of the cycle.';
+
+  @override
+  String pregnancyWeek(int week) {
+    return 'Week $week of pregnancy';
+  }
+
+  @override
+  String pregnancyDue(String date) {
+    return 'Estimated due date: $date';
+  }
+
+  @override
+  String get pregnancyHint =>
+      'Counted from the start of your last period. The dates from your midwife or doctor come first.';
+
+  @override
+  String postpartumWeeks(int weeks) {
+    String _temp0 = intl.Intl.pluralLogic(
+      weeks,
+      locale: localeName,
+      other: '$weeks weeks since birth',
+      one: '1 week since birth',
+      zero: 'Less than a week since birth',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get postpartumHint =>
+      'Bleeding for several weeks after birth is common. If you soak through a pad in an hour or less, contact a doctor straight away.';
+
+  @override
+  String get medsTitle => 'Medications and birth control';
+
+  @override
+  String get medsSettingsHint =>
+      'Pills, patches, rings, injections and supplements';
+
+  @override
+  String get medsEmpty =>
+      'Nothing added yet. Add a pill, patch, ring, injection or supplement to keep track of doses.';
+
+  @override
+  String get medsAdd => 'Add';
+
+  @override
+  String get medsAddTitle => 'Add medication';
+
+  @override
+  String get medsEditTitle => 'Edit medication';
+
+  @override
+  String get medsName => 'Name';
+
+  @override
+  String get medsNameRequired => 'Enter a name';
+
+  @override
+  String get medsKind => 'Type';
+
+  @override
+  String get medKindPill => 'Pill';
+
+  @override
+  String get medKindPatch => 'Patch';
+
+  @override
+  String get medKindRing => 'Ring';
+
+  @override
+  String get medKindInjection => 'Injection';
+
+  @override
+  String get medKindSupplement => 'Supplement';
+
+  @override
+  String get medKindOther => 'Other';
+
+  @override
+  String get medsSchedule => 'Schedule';
+
+  @override
+  String get scheduleDaily => 'Every day';
+
+  @override
+  String scheduleCyclic(int active, int pause) {
+    return '$active days on, $pause days off';
+  }
+
+  @override
+  String scheduleEveryNDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Every $days days',
+      one: 'Every day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get scheduleAsNeeded => 'When needed';
+
+  @override
+  String medsTime(String time) {
+    return 'Time: $time';
+  }
+
+  @override
+  String get medsInterval => 'Every how many days';
+
+  @override
+  String get medsActiveDays => 'Days on';
+
+  @override
+  String get medsBreakDays => 'Days off';
+
+  @override
+  String medsStarts(String date) {
+    return 'Starts: $date';
+  }
+
+  @override
+  String get medsToday => 'Today';
+
+  @override
+  String get medsNothingDue => 'Nothing due today.';
+
+  @override
+  String get medsTaken => 'Taken';
+
+  @override
+  String get medsSkipped => 'Skipped';
+
+  @override
+  String get medsUndo => 'Undo';
+
+  @override
+  String get medsStop => 'Stop tracking';
+
+  @override
+  String get medsStopped => 'Stopped';
+
+  @override
+  String get medsAllTitle => 'All medications';
+
+  @override
+  String medsDoseSemantics(String name, String state) {
+    return '$name: $state';
+  }
+
+  @override
+  String get medsNotMarked => 'not marked yet';
 }

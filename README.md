@@ -9,7 +9,7 @@
 | **Store title** | Tithi: Period & Cycle Tracker |
 | **Package ID** | `com.tithi.periodtracker` |
 | **Platform** | Android first (code kept iOS-ready) |
-| **Status** | Phases 0–3 done: data layer, cycle engine and core UI (onboarding, Today, calendar, daily log, pain map, settings). On-device checks (encryption, 60 fps) are waiting for the phone test. |
+| **Status** | Phases 0–4 done: data layer, cycle engine, core UI (onboarding, Today, calendar, daily log, pain map, settings) and extended tracking (31 symptoms plus your own, wellbeing, fertility signs, products, medications, PMS/PMDD, condition and life-stage modes). On-device checks (encryption, 60 fps) are waiting for the phone test. |
 | **Version target** | v1.0, offline app with on-device AI |
 
 > ⚠️ **Medical disclaimer.** Tithi is for information and self-tracking only. It does not diagnose, treat or prevent any condition. It is **not a method of contraception** and must not be used to prevent pregnancy. Always talk to a qualified health professional about your health.
@@ -395,8 +395,8 @@ Tithi **never** asks for location, contacts, camera, microphone or storage. Heal
 | 1 | Setup & data layer | Flutter project, encrypted database, models, repositories, CI | 🟡 Built; on-device checks pending ([report](docs/PHASE_1_REPORT.md)) |
 | 2 | Cycle engine | Baseline predictor, fertile window, irregular cycles, edge cases | ✅ Done ([report](docs/PHASE_2_REPORT.md)) |
 | 3 | Core UI | Onboarding, home, calendar, daily log, pain map, dark mode | 🟡 Built; on-device checks pending ([report](docs/PHASE_3_REPORT.md)) |
-| 4 | Extended tracking | All symptoms, wellbeing, fertility signs, meds, products, PMS/PMDD, condition & life-stage modes | ⏭️ Next |
-| 5 | Insights & reminders | Pattern detection, alerts, notifications, home widget, planner | ⬜ |
+| 4 | Extended tracking | All symptoms, wellbeing, fertility signs, meds, products, PMS/PMDD, condition & life-stage modes | ✅ Done ([report](docs/PHASE_4_REPORT.md), [copy review](docs/COPY_REVIEW.md)) |
+| 5 | Insights & reminders | Pattern detection, alerts, notifications, home widget, planner | ⏭️ Next |
 | 6 | On-device AI | Synthetic data, Layers B–F, evaluation report | ⬜ |
 | 7 | Reports & backup | Doctor PDF, encrypted backup/restore, CSV, partner share | ⬜ |
 | 8 | Wearables | Health Connect (**moved to v1.1**) | ⏸️ Deferred |
@@ -455,6 +455,8 @@ Decided in Phase 0 (details in [docs/PHASE_0_PLAN.md](docs/PHASE_0_PLAN.md#6-dec
 | [docs/PHASE_1_REPORT.md](docs/PHASE_1_REPORT.md) | Phase 1 deliverables and Quality Gate results |
 | [docs/PHASE_2_REPORT.md](docs/PHASE_2_REPORT.md) | Phase 2 deliverables and Quality Gate results |
 | [docs/PHASE_3_REPORT.md](docs/PHASE_3_REPORT.md) | Phase 3 deliverables and Quality Gate results |
+| [docs/PHASE_4_REPORT.md](docs/PHASE_4_REPORT.md) | Phase 4 deliverables and Quality Gate results |
+| [docs/COPY_REVIEW.md](docs/COPY_REVIEW.md) | Inclusive, non-diagnostic copy review of every alert string |
 | `docs/PRIVACY_POLICY.md` | *(Phase 12)* Privacy policy, ready to host |
 | `docs/DATA_SAFETY.md` | *(Phase 12)* Google Play Data Safety answers |
 | `docs/TEST_MATRIX.md` | *(Phase 10)* Manual device test matrix |

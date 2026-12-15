@@ -46,6 +46,7 @@ class OnboardingService {
           AppSettings.maxPeriodLength,
         ),
         lifeStage: answers.lifeStage,
+        stageStartedOn: today,
       ),
     );
     final start = answers.lastPeriodStart;

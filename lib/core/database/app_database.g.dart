@@ -3030,6 +3030,17 @@ class $SettingsEntriesTable extends SettingsEntries
     defaultValue: const Constant(false),
   );
   @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, int> stageStartedOn =
+      GeneratedColumn<int>(
+        'stage_started_on',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      ).withConverter<LocalDate?>(
+        $SettingsEntriesTable.$converterstageStartedOnn,
+      );
+  @override
   List<GeneratedColumn> get $columns => [
     id,
     onboardingDone,
@@ -3045,6 +3056,7 @@ class $SettingsEntriesTable extends SettingsEntries
     temperatureUnit,
     localeCode,
     aiAssistantEnabled,
+    stageStartedOn,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3198,6 +3210,12 @@ class $SettingsEntriesTable extends SettingsEntries
         DriftSqlType.bool,
         data['${effectivePrefix}ai_assistant_enabled'],
       )!,
+      stageStartedOn: $SettingsEntriesTable.$converterstageStartedOnn.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}stage_started_on'],
+        ),
+      ),
     );
   }
 
@@ -3220,6 +3238,10 @@ class $SettingsEntriesTable extends SettingsEntries
   $convertertemperatureUnit = const EnumNameConverter<TemperatureUnit>(
     TemperatureUnit.values,
   );
+  static TypeConverter<LocalDate, int> $converterstageStartedOn =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, int?> $converterstageStartedOnn =
+      NullAwareTypeConverter.wrap($converterstageStartedOn);
 }
 
 class SettingsRow extends DataClass implements Insertable<SettingsRow> {
@@ -3237,6 +3259,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
   final TemperatureUnit temperatureUnit;
   final String? localeCode;
   final bool aiAssistantEnabled;
+
+  /// Added in schema v3 (Phase 4).
+  final LocalDate? stageStartedOn;
   const SettingsRow({
     required this.id,
     required this.onboardingDone,
@@ -3252,6 +3277,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     required this.temperatureUnit,
     this.localeCode,
     required this.aiAssistantEnabled,
+    this.stageStartedOn,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3296,6 +3322,11 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       map['locale_code'] = Variable<String>(localeCode);
     }
     map['ai_assistant_enabled'] = Variable<bool>(aiAssistantEnabled);
+    if (!nullToAbsent || stageStartedOn != null) {
+      map['stage_started_on'] = Variable<int>(
+        $SettingsEntriesTable.$converterstageStartedOnn.toSql(stageStartedOn),
+      );
+    }
     return map;
   }
 
@@ -3317,6 +3348,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ? const Value.absent()
           : Value(localeCode),
       aiAssistantEnabled: Value(aiAssistantEnabled),
+      stageStartedOn: stageStartedOn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stageStartedOn),
     );
   }
 
@@ -3354,6 +3388,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       ),
       localeCode: serializer.fromJson<String?>(json['localeCode']),
       aiAssistantEnabled: serializer.fromJson<bool>(json['aiAssistantEnabled']),
+      stageStartedOn: serializer.fromJson<LocalDate?>(json['stageStartedOn']),
     );
   }
   @override
@@ -3384,6 +3419,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       ),
       'localeCode': serializer.toJson<String?>(localeCode),
       'aiAssistantEnabled': serializer.toJson<bool>(aiAssistantEnabled),
+      'stageStartedOn': serializer.toJson<LocalDate?>(stageStartedOn),
     };
   }
 
@@ -3402,6 +3438,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     TemperatureUnit? temperatureUnit,
     Value<String?> localeCode = const Value.absent(),
     bool? aiAssistantEnabled,
+    Value<LocalDate?> stageStartedOn = const Value.absent(),
   }) => SettingsRow(
     id: id ?? this.id,
     onboardingDone: onboardingDone ?? this.onboardingDone,
@@ -3417,6 +3454,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     temperatureUnit: temperatureUnit ?? this.temperatureUnit,
     localeCode: localeCode.present ? localeCode.value : this.localeCode,
     aiAssistantEnabled: aiAssistantEnabled ?? this.aiAssistantEnabled,
+    stageStartedOn: stageStartedOn.present
+        ? stageStartedOn.value
+        : this.stageStartedOn,
   );
   SettingsRow copyWithCompanion(SettingsEntriesCompanion data) {
     return SettingsRow(
@@ -3452,6 +3492,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       aiAssistantEnabled: data.aiAssistantEnabled.present
           ? data.aiAssistantEnabled.value
           : this.aiAssistantEnabled,
+      stageStartedOn: data.stageStartedOn.present
+          ? data.stageStartedOn.value
+          : this.stageStartedOn,
     );
   }
 
@@ -3471,7 +3514,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ..write('autoLockSeconds: $autoLockSeconds, ')
           ..write('temperatureUnit: $temperatureUnit, ')
           ..write('localeCode: $localeCode, ')
-          ..write('aiAssistantEnabled: $aiAssistantEnabled')
+          ..write('aiAssistantEnabled: $aiAssistantEnabled, ')
+          ..write('stageStartedOn: $stageStartedOn')
           ..write(')'))
         .toString();
   }
@@ -3492,6 +3536,7 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     temperatureUnit,
     localeCode,
     aiAssistantEnabled,
+    stageStartedOn,
   );
   @override
   bool operator ==(Object other) =>
@@ -3510,7 +3555,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           other.autoLockSeconds == this.autoLockSeconds &&
           other.temperatureUnit == this.temperatureUnit &&
           other.localeCode == this.localeCode &&
-          other.aiAssistantEnabled == this.aiAssistantEnabled);
+          other.aiAssistantEnabled == this.aiAssistantEnabled &&
+          other.stageStartedOn == this.stageStartedOn);
 }
 
 class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
@@ -3528,6 +3574,7 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
   final Value<TemperatureUnit> temperatureUnit;
   final Value<String?> localeCode;
   final Value<bool> aiAssistantEnabled;
+  final Value<LocalDate?> stageStartedOn;
   const SettingsEntriesCompanion({
     this.id = const Value.absent(),
     this.onboardingDone = const Value.absent(),
@@ -3543,6 +3590,7 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     this.temperatureUnit = const Value.absent(),
     this.localeCode = const Value.absent(),
     this.aiAssistantEnabled = const Value.absent(),
+    this.stageStartedOn = const Value.absent(),
   });
   SettingsEntriesCompanion.insert({
     this.id = const Value.absent(),
@@ -3559,6 +3607,7 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     this.temperatureUnit = const Value.absent(),
     this.localeCode = const Value.absent(),
     this.aiAssistantEnabled = const Value.absent(),
+    this.stageStartedOn = const Value.absent(),
   });
   static Insertable<SettingsRow> custom({
     Expression<int>? id,
@@ -3575,6 +3624,7 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     Expression<String>? temperatureUnit,
     Expression<String>? localeCode,
     Expression<bool>? aiAssistantEnabled,
+    Expression<int>? stageStartedOn,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3594,6 +3644,7 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
       if (localeCode != null) 'locale_code': localeCode,
       if (aiAssistantEnabled != null)
         'ai_assistant_enabled': aiAssistantEnabled,
+      if (stageStartedOn != null) 'stage_started_on': stageStartedOn,
     });
   }
 
@@ -3612,6 +3663,7 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     Value<TemperatureUnit>? temperatureUnit,
     Value<String?>? localeCode,
     Value<bool>? aiAssistantEnabled,
+    Value<LocalDate?>? stageStartedOn,
   }) {
     return SettingsEntriesCompanion(
       id: id ?? this.id,
@@ -3628,6 +3680,7 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
       temperatureUnit: temperatureUnit ?? this.temperatureUnit,
       localeCode: localeCode ?? this.localeCode,
       aiAssistantEnabled: aiAssistantEnabled ?? this.aiAssistantEnabled,
+      stageStartedOn: stageStartedOn ?? this.stageStartedOn,
     );
   }
 
@@ -3692,6 +3745,13 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     if (aiAssistantEnabled.present) {
       map['ai_assistant_enabled'] = Variable<bool>(aiAssistantEnabled.value);
     }
+    if (stageStartedOn.present) {
+      map['stage_started_on'] = Variable<int>(
+        $SettingsEntriesTable.$converterstageStartedOnn.toSql(
+          stageStartedOn.value,
+        ),
+      );
+    }
     return map;
   }
 
@@ -3711,7 +3771,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
           ..write('autoLockSeconds: $autoLockSeconds, ')
           ..write('temperatureUnit: $temperatureUnit, ')
           ..write('localeCode: $localeCode, ')
-          ..write('aiAssistantEnabled: $aiAssistantEnabled')
+          ..write('aiAssistantEnabled: $aiAssistantEnabled, ')
+          ..write('stageStartedOn: $stageStartedOn')
           ..write(')'))
         .toString();
   }
@@ -4025,6 +4086,312 @@ class PainLogsCompanion extends UpdateCompanion<PainLogRow> {
   }
 }
 
+class $ProductLogsTable extends ProductLogs
+    with TableInfo<$ProductLogsTable, ProductLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProductLogsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, int> date =
+      GeneratedColumn<int>(
+        'date',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<LocalDate>($ProductLogsTable.$converterdate);
+  @override
+  late final GeneratedColumnWithTypeConverter<PeriodProduct, String> product =
+      GeneratedColumn<String>(
+        'product',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<PeriodProduct>($ProductLogsTable.$converterproduct);
+  static const VerificationMeta _countMeta = const VerificationMeta('count');
+  @override
+  late final GeneratedColumn<int> count = GeneratedColumn<int>(
+    'count',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(count).isBetweenValues(1, ProductLog.maxCount),
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, date, product, count];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'product_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProductLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('count')) {
+      context.handle(
+        _countMeta,
+        count.isAcceptableOrUnknown(data['count']!, _countMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_countMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {date, product},
+  ];
+  @override
+  ProductLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProductLogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      date: $ProductLogsTable.$converterdate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}date'],
+        )!,
+      ),
+      product: $ProductLogsTable.$converterproduct.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}product'],
+        )!,
+      ),
+      count: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}count'],
+      )!,
+    );
+  }
+
+  @override
+  $ProductLogsTable createAlias(String alias) {
+    return $ProductLogsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, int> $converterdate =
+      const LocalDateConverter();
+  static JsonTypeConverter2<PeriodProduct, String, String> $converterproduct =
+      const EnumNameConverter<PeriodProduct>(PeriodProduct.values);
+}
+
+class ProductLogRow extends DataClass implements Insertable<ProductLogRow> {
+  final int id;
+  final LocalDate date;
+  final PeriodProduct product;
+  final int count;
+  const ProductLogRow({
+    required this.id,
+    required this.date,
+    required this.product,
+    required this.count,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['date'] = Variable<int>($ProductLogsTable.$converterdate.toSql(date));
+    }
+    {
+      map['product'] = Variable<String>(
+        $ProductLogsTable.$converterproduct.toSql(product),
+      );
+    }
+    map['count'] = Variable<int>(count);
+    return map;
+  }
+
+  ProductLogsCompanion toCompanion(bool nullToAbsent) {
+    return ProductLogsCompanion(
+      id: Value(id),
+      date: Value(date),
+      product: Value(product),
+      count: Value(count),
+    );
+  }
+
+  factory ProductLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProductLogRow(
+      id: serializer.fromJson<int>(json['id']),
+      date: serializer.fromJson<LocalDate>(json['date']),
+      product: $ProductLogsTable.$converterproduct.fromJson(
+        serializer.fromJson<String>(json['product']),
+      ),
+      count: serializer.fromJson<int>(json['count']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'date': serializer.toJson<LocalDate>(date),
+      'product': serializer.toJson<String>(
+        $ProductLogsTable.$converterproduct.toJson(product),
+      ),
+      'count': serializer.toJson<int>(count),
+    };
+  }
+
+  ProductLogRow copyWith({
+    int? id,
+    LocalDate? date,
+    PeriodProduct? product,
+    int? count,
+  }) => ProductLogRow(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    product: product ?? this.product,
+    count: count ?? this.count,
+  );
+  ProductLogRow copyWithCompanion(ProductLogsCompanion data) {
+    return ProductLogRow(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      product: data.product.present ? data.product.value : this.product,
+      count: data.count.present ? data.count.value : this.count,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProductLogRow(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('product: $product, ')
+          ..write('count: $count')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, date, product, count);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProductLogRow &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.product == this.product &&
+          other.count == this.count);
+}
+
+class ProductLogsCompanion extends UpdateCompanion<ProductLogRow> {
+  final Value<int> id;
+  final Value<LocalDate> date;
+  final Value<PeriodProduct> product;
+  final Value<int> count;
+  const ProductLogsCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.product = const Value.absent(),
+    this.count = const Value.absent(),
+  });
+  ProductLogsCompanion.insert({
+    this.id = const Value.absent(),
+    required LocalDate date,
+    required PeriodProduct product,
+    required int count,
+  }) : date = Value(date),
+       product = Value(product),
+       count = Value(count);
+  static Insertable<ProductLogRow> custom({
+    Expression<int>? id,
+    Expression<int>? date,
+    Expression<String>? product,
+    Expression<int>? count,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (product != null) 'product': product,
+      if (count != null) 'count': count,
+    });
+  }
+
+  ProductLogsCompanion copyWith({
+    Value<int>? id,
+    Value<LocalDate>? date,
+    Value<PeriodProduct>? product,
+    Value<int>? count,
+  }) {
+    return ProductLogsCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      product: product ?? this.product,
+      count: count ?? this.count,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<int>(
+        $ProductLogsTable.$converterdate.toSql(date.value),
+      );
+    }
+    if (product.present) {
+      map['product'] = Variable<String>(
+        $ProductLogsTable.$converterproduct.toSql(product.value),
+      );
+    }
+    if (count.present) {
+      map['count'] = Variable<int>(count.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProductLogsCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('product: $product, ')
+          ..write('count: $count')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4038,6 +4405,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $PainLogsTable painLogs = $PainLogsTable(this);
+  late final $ProductLogsTable productLogs = $ProductLogsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4051,6 +4419,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     medicationLogs,
     settingsEntries,
     painLogs,
+    productLogs,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -5975,6 +6344,7 @@ typedef $$SettingsEntriesTableCreateCompanionBuilder =
       Value<TemperatureUnit> temperatureUnit,
       Value<String?> localeCode,
       Value<bool> aiAssistantEnabled,
+      Value<LocalDate?> stageStartedOn,
     });
 typedef $$SettingsEntriesTableUpdateCompanionBuilder =
     SettingsEntriesCompanion Function({
@@ -5992,6 +6362,7 @@ typedef $$SettingsEntriesTableUpdateCompanionBuilder =
       Value<TemperatureUnit> temperatureUnit,
       Value<String?> localeCode,
       Value<bool> aiAssistantEnabled,
+      Value<LocalDate?> stageStartedOn,
     });
 
 class $$SettingsEntriesTableFilterComposer
@@ -6078,6 +6449,12 @@ class $$SettingsEntriesTableFilterComposer
     column: $table.aiAssistantEnabled,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnWithTypeConverterFilters<LocalDate?, LocalDate, int>
+  get stageStartedOn => $composableBuilder(
+    column: $table.stageStartedOn,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
 }
 
 class $$SettingsEntriesTableOrderingComposer
@@ -6158,6 +6535,11 @@ class $$SettingsEntriesTableOrderingComposer
     column: $table.aiAssistantEnabled,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get stageStartedOn => $composableBuilder(
+    column: $table.stageStartedOn,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettingsEntriesTableAnnotationComposer
@@ -6230,6 +6612,12 @@ class $$SettingsEntriesTableAnnotationComposer
     column: $table.aiAssistantEnabled,
     builder: (column) => column,
   );
+
+  GeneratedColumnWithTypeConverter<LocalDate?, int> get stageStartedOn =>
+      $composableBuilder(
+        column: $table.stageStartedOn,
+        builder: (column) => column,
+      );
 }
 
 class $$SettingsEntriesTableTableManager
@@ -6279,6 +6667,7 @@ class $$SettingsEntriesTableTableManager
                 Value<TemperatureUnit> temperatureUnit = const Value.absent(),
                 Value<String?> localeCode = const Value.absent(),
                 Value<bool> aiAssistantEnabled = const Value.absent(),
+                Value<LocalDate?> stageStartedOn = const Value.absent(),
               }) => SettingsEntriesCompanion(
                 id: id,
                 onboardingDone: onboardingDone,
@@ -6294,6 +6683,7 @@ class $$SettingsEntriesTableTableManager
                 temperatureUnit: temperatureUnit,
                 localeCode: localeCode,
                 aiAssistantEnabled: aiAssistantEnabled,
+                stageStartedOn: stageStartedOn,
               ),
           createCompanionCallback:
               ({
@@ -6311,6 +6701,7 @@ class $$SettingsEntriesTableTableManager
                 Value<TemperatureUnit> temperatureUnit = const Value.absent(),
                 Value<String?> localeCode = const Value.absent(),
                 Value<bool> aiAssistantEnabled = const Value.absent(),
+                Value<LocalDate?> stageStartedOn = const Value.absent(),
               }) => SettingsEntriesCompanion.insert(
                 id: id,
                 onboardingDone: onboardingDone,
@@ -6326,6 +6717,7 @@ class $$SettingsEntriesTableTableManager
                 temperatureUnit: temperatureUnit,
                 localeCode: localeCode,
                 aiAssistantEnabled: aiAssistantEnabled,
+                stageStartedOn: stageStartedOn,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -6542,6 +6934,192 @@ typedef $$PainLogsTableProcessedTableManager =
       PainLogRow,
       PrefetchHooks Function()
     >;
+typedef $$ProductLogsTableCreateCompanionBuilder =
+    ProductLogsCompanion Function({
+      Value<int> id,
+      required LocalDate date,
+      required PeriodProduct product,
+      required int count,
+    });
+typedef $$ProductLogsTableUpdateCompanionBuilder =
+    ProductLogsCompanion Function({
+      Value<int> id,
+      Value<LocalDate> date,
+      Value<PeriodProduct> product,
+      Value<int> count,
+    });
+
+class $$ProductLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $ProductLogsTable> {
+  $$ProductLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LocalDate, LocalDate, int> get date =>
+      $composableBuilder(
+        column: $table.date,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnWithTypeConverterFilters<PeriodProduct, PeriodProduct, String>
+  get product => $composableBuilder(
+    column: $table.product,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<int> get count => $composableBuilder(
+    column: $table.count,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ProductLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ProductLogsTable> {
+  $$ProductLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get product => $composableBuilder(
+    column: $table.product,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get count => $composableBuilder(
+    column: $table.count,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ProductLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ProductLogsTable> {
+  $$ProductLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<LocalDate, int> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<PeriodProduct, String> get product =>
+      $composableBuilder(column: $table.product, builder: (column) => column);
+
+  GeneratedColumn<int> get count =>
+      $composableBuilder(column: $table.count, builder: (column) => column);
+}
+
+class $$ProductLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ProductLogsTable,
+          ProductLogRow,
+          $$ProductLogsTableFilterComposer,
+          $$ProductLogsTableOrderingComposer,
+          $$ProductLogsTableAnnotationComposer,
+          $$ProductLogsTableCreateCompanionBuilder,
+          $$ProductLogsTableUpdateCompanionBuilder,
+          (
+            ProductLogRow,
+            BaseReferences<_$AppDatabase, $ProductLogsTable, ProductLogRow>,
+          ),
+          ProductLogRow,
+          PrefetchHooks Function()
+        > {
+  $$ProductLogsTableTableManager(_$AppDatabase db, $ProductLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProductLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ProductLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ProductLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<LocalDate> date = const Value.absent(),
+                Value<PeriodProduct> product = const Value.absent(),
+                Value<int> count = const Value.absent(),
+              }) => ProductLogsCompanion(
+                id: id,
+                date: date,
+                product: product,
+                count: count,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required LocalDate date,
+                required PeriodProduct product,
+                required int count,
+              }) => ProductLogsCompanion.insert(
+                id: id,
+                date: date,
+                product: product,
+                count: count,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ProductLogsTable, ProductLogRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ProductLogsTable,
+                    ProductLogRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ProductLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ProductLogsTable,
+      ProductLogRow,
+      $$ProductLogsTableFilterComposer,
+      $$ProductLogsTableOrderingComposer,
+      $$ProductLogsTableAnnotationComposer,
+      $$ProductLogsTableCreateCompanionBuilder,
+      $$ProductLogsTableUpdateCompanionBuilder,
+      (
+        ProductLogRow,
+        BaseReferences<_$AppDatabase, $ProductLogsTable, ProductLogRow>,
+      ),
+      ProductLogRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -6562,4 +7140,6 @@ class $AppDatabaseManager {
       $$SettingsEntriesTableTableManager(_db, _db.settingsEntries);
   $$PainLogsTableTableManager get painLogs =>
       $$PainLogsTableTableManager(_db, _db.painLogs);
+  $$ProductLogsTableTableManager get productLogs =>
+      $$ProductLogsTableTableManager(_db, _db.productLogs);
 }

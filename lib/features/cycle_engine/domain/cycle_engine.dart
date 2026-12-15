@@ -17,6 +17,7 @@ class EngineInput {
     this.typicalPeriodLength = AppSettings.defaultPeriodLength,
     this.lifeStage = LifeStage.track,
     this.pauses = const [],
+    this.lateGraceDays = 0,
   });
 
   /// In any order; the engine sorts them.
@@ -29,6 +30,10 @@ class EngineInput {
   /// Pregnancy / postpartum date ranges. Cycles overlapping them are left
   /// out of the averages.
   final List<DateRange> pauses;
+
+  /// Extra days after the predicted range before the period counts as late.
+  /// Wider for conditions where long cycles are expected (see ModeRules).
+  final int lateGraceDays;
 }
 
 /// Turns period history into today's cycle day, phase, next-period range,
@@ -114,7 +119,9 @@ class CycleEngine {
         typicalCycleLength: input.typicalCycleLength,
       ),
     );
-    final isLate = today.isAfter(prediction.range.end);
+    final isLate = today.isAfter(
+      prediction.range.end.addDays(input.lateGraceDays),
+    );
     final fertile = fertileWindowFor(
       prediction,
       cycleStart: current.startDate,

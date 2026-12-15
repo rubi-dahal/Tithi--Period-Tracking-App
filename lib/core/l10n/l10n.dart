@@ -1,10 +1,14 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:tithi/core/time/local_date.dart';
+import 'package:tithi/features/conditions/domain/mode_advisor.dart';
 import 'package:tithi/features/cycle_engine/domain/prediction.dart';
 import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/daily_log/domain/pain.dart';
+import 'package:tithi/features/medications/domain/medication.dart';
+import 'package:tithi/features/medications/domain/medication_schedule.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
+import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
 import 'package:tithi/l10n/gen/app_localizations.dart';
 
@@ -99,7 +103,117 @@ extension Labels on AppLocalizations {
       'hot_flashes' => symptom_hot_flashes,
       'night_sweats' => symptom_night_sweats,
       'insomnia' => symptom_insomnia,
+      'irritability' => symptom_irritability,
+      'anxiety' => symptom_anxiety,
+      'low_mood' => symptom_low_mood,
+      'mood_swings' => symptom_mood_swings,
+      'overwhelmed' => symptom_overwhelmed,
+      'poor_concentration' => symptom_poor_concentration,
+      'pelvic_pain' => symptom_pelvic_pain,
+      'painful_sex' => symptom_painful_sex,
+      'painful_bowel_movements' => symptom_painful_bowel_movements,
+      'clots' => symptom_clots,
+      'vaginal_dryness' => symptom_vaginal_dryness,
+      'excess_hair_growth' => symptom_excess_hair_growth,
+      'hair_thinning' => symptom_hair_thinning,
       _ => t.label ?? t.code,
+    };
+  }
+
+  String symptomCategory(SymptomCategory c) => switch (c) {
+    SymptomCategory.pain => categoryPain,
+    SymptomCategory.digestion => categoryDigestion,
+    SymptomCategory.skin => categorySkin,
+    SymptomCategory.body => categoryBody,
+    SymptomCategory.mood => categoryMood,
+    SymptomCategory.other => categoryOther,
+  };
+
+  String severity(SymptomSeverity s) => switch (s) {
+    SymptomSeverity.mild => symptomSeverityMild,
+    SymptomSeverity.moderate => symptomSeverityModerate,
+    SymptomSeverity.severe => symptomSeveritySevere,
+  };
+
+  /// 1 (very low) to 5 (very high), for stress and sex drive.
+  String level(int value) =>
+      [level1, level2, level3, level4, level5][value.clamp(1, 5) - 1];
+
+  String sleepQuality(int value) => [
+    sleepQuality1,
+    sleepQuality2,
+    sleepQuality3,
+    sleepQuality4,
+    sleepQuality5,
+  ][value.clamp(1, 5) - 1];
+
+  String discharge(DischargeType d) => switch (d) {
+    DischargeType.none => dischargeNone,
+    DischargeType.dry => dischargeDry,
+    DischargeType.sticky => dischargeSticky,
+    DischargeType.creamy => dischargeCreamy,
+    DischargeType.watery => dischargeWatery,
+    DischargeType.eggWhite => dischargeEggWhite,
+    DischargeType.unusual => dischargeUnusual,
+  };
+
+  String ovulationTest(OvulationTestResult r) => switch (r) {
+    OvulationTestResult.negative => ovulationNegative,
+    OvulationTestResult.positive => ovulationPositive,
+    OvulationTestResult.peak => ovulationPeak,
+  };
+
+  String product(PeriodProduct p) => switch (p) {
+    PeriodProduct.pad => productPad,
+    PeriodProduct.tampon => productTampon,
+    PeriodProduct.cup => productCup,
+    PeriodProduct.disc => productDisc,
+    PeriodProduct.periodUnderwear => productPeriodUnderwear,
+    PeriodProduct.liner => productLiner,
+  };
+
+  String condition(ConditionMode c) => switch (c) {
+    ConditionMode.pcos => conditionPcos,
+    ConditionMode.endometriosis => conditionEndometriosis,
+    ConditionMode.fibroids => conditionFibroids,
+    ConditionMode.perimenopause => conditionPerimenopause,
+    ConditionMode.menopause => conditionMenopause,
+  };
+
+  String medicationKind(MedicationKind k) => switch (k) {
+    MedicationKind.pill => medKindPill,
+    MedicationKind.patch => medKindPatch,
+    MedicationKind.ring => medKindRing,
+    MedicationKind.injection => medKindInjection,
+    MedicationKind.supplement => medKindSupplement,
+    MedicationKind.other => medKindOther,
+  };
+
+  String schedule(MedicationSchedule s) => switch (s) {
+    DailySchedule() => scheduleDaily,
+    CyclicSchedule(:final activeDays, :final breakDays) => scheduleCyclic(
+      activeDays,
+      breakDays,
+    ),
+    EveryNDaysSchedule(:final intervalDays) => scheduleEveryNDays(intervalDays),
+    AsNeededSchedule() => scheduleAsNeeded,
+  };
+
+  /// The text of a Today note.
+  String notice(ModeNotice n) {
+    final v = n.value ?? 0;
+    return switch (n.kind) {
+      NoticeKind.longPeriod => noticeLongPeriod(v),
+      NoticeKind.veryHeavyDays => noticeVeryHeavyDays(v),
+      NoticeKind.manyProducts => noticeManyProducts(v),
+      NoticeKind.severePain => noticeSeverePain(v),
+      NoticeKind.cyclesShort => noticeCyclesShort(v),
+      NoticeKind.cyclesLong => noticeCyclesLong(v),
+      NoticeKind.noPeriod => noticeNoPeriod(v),
+      NoticeKind.menopauseMilestone => noticeMenopauseMilestone(v),
+      NoticeKind.bleedingInPregnancy => noticeBleedingInPregnancy,
+      NoticeKind.bleedingAfterMenopause => noticeBleedingAfterMenopause,
+      NoticeKind.ttcCheckIn => noticeTtcCheckIn(v),
     };
   }
 

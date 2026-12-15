@@ -47,7 +47,7 @@ void main() {
     tester,
   ) async {
     await openSettings(tester);
-    await scrollTo(tester, find.byKey(const Key('stage_postpartum')));
+    await scrollTo(tester, find.byKey(const Key('stage_pregnancy')));
     await tester.tap(find.byKey(const Key('stage_pregnancy')));
     await tester.pumpAndSettle();
     expect((await saved(tester)).lifeStage, LifeStage.pregnancy);
@@ -67,5 +67,59 @@ void main() {
       find.textContaining('not a method of contraception'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('condition modes toggle on and off and save', (tester) async {
+    await openSettings(tester);
+    await scrollTo(tester, find.byKey(const Key('condition_pcos')));
+    await tester.tap(find.byKey(const Key('condition_pcos')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('condition_fibroids')));
+    await tester.pumpAndSettle();
+    expect((await saved(tester)).conditionModes, {
+      ConditionMode.pcos,
+      ConditionMode.fibroids,
+    });
+    await tester.tap(find.byKey(const Key('condition_pcos')));
+    await tester.pumpAndSettle();
+    expect((await saved(tester)).conditionModes, {ConditionMode.fibroids});
+  });
+
+  testWidgets('temperature unit saves', (tester) async {
+    await openSettings(tester);
+    await scrollTo(tester, find.byKey(const Key('temperatureUnit')));
+    await tester.tap(find.text('°F'));
+    await tester.pumpAndSettle();
+    expect((await saved(tester)).temperatureUnit, TemperatureUnit.fahrenheit);
+  });
+
+  testWidgets('changing the mode records when it began; choosing the same '
+      'mode again does not reset it', (tester) async {
+    await openSettings(tester);
+    await scrollTo(tester, find.byKey(const Key('stage_postpartum')));
+    await tester.tap(find.byKey(const Key('stage_postpartum')));
+    await tester.pumpAndSettle();
+    var s = await saved(tester);
+    expect(s.lifeStage, LifeStage.postpartum);
+    expect(s.stageStartedOn, testToday);
+
+    await tester.runAsync(
+      () =>
+          DriftSettingsRepository(db)
+              .save(s.copyWith(stageStartedOn: testToday.addDays(-10))),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('stage_postpartum')));
+    await tester.pumpAndSettle();
+    s = await saved(tester);
+    expect(s.stageStartedOn, testToday.addDays(-10));
+  });
+
+  testWidgets('opens medications', (tester) async {
+    await openSettings(tester);
+    await scrollTo(tester, find.byKey(const Key('openMedications')));
+    await tester.tap(find.byKey(const Key('openMedications')));
+    await tester.pumpAndSettle();
+    expect(currentLocation(tester), '/settings/medications');
   });
 }

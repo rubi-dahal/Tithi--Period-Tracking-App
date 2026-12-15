@@ -5,8 +5,13 @@ import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/theme/tithi_colors.dart';
 import 'package:tithi/core/widgets/moon_phase.dart';
+import 'package:tithi/features/conditions/domain/mode_advisor.dart';
+import 'package:tithi/features/conditions/domain/stage_progress.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
 import 'package:tithi/features/cycle_engine/domain/prediction.dart';
+import 'package:tithi/features/insights/domain/pms_analyzer.dart';
+import 'package:tithi/features/insights/insights_providers.dart';
+import 'package:tithi/features/settings/domain/app_settings.dart';
 
 /// Today: moon, cycle day and phase, next-period range with confidence and
 /// "why", fertile-window estimate, phase tips, and a one-tap "Log today".
@@ -37,6 +42,10 @@ class HomeScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             ..._statusCards(context, value),
+            ?_stageCard(ref),
+            for (final n in ref.watch(modeNoticesProvider))
+              _NoticeCard(notice: n),
+            ?_pmsCard(ref),
             if (value.phase != null) _TipsCard(phase: value.phase!),
           ],
         ),
@@ -270,6 +279,219 @@ class _InfoCard extends StatelessWidget {
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Widget? _stageCard(WidgetRef ref) {
+  final settings = ref.watch(settingsProvider).value;
+  final today = ref.watch(todayProvider);
+  if (settings == null) return null;
+  switch (settings.lifeStage) {
+    case LifeStage.pregnancy:
+      final progress = StageProgress.pregnancy(
+        cycles: ref.watch(cyclesProvider).value ?? const [],
+        today: today,
+        stageStartedOn: settings.stageStartedOn,
+      );
+      return progress == null ? null : _PregnancyCard(progress: progress);
+    case LifeStage.postpartum:
+      final weeks = StageProgress.postpartumWeeks(
+        today: today,
+        stageStartedOn: settings.stageStartedOn,
+      );
+      return weeks == null ? null : _PostpartumCard(weeks: weeks);
+    case LifeStage.track ||
+        LifeStage.tryingToConceive ||
+        LifeStage.perimenopause ||
+        LifeStage.menopause:
+      return null;
+  }
+}
+
+Widget? _pmsCard(WidgetRef ref) {
+  final report = ref.watch(pmsReportProvider);
+  if (report == null ||
+      (report.pattern != PmsPattern.pms &&
+          report.pattern != PmsPattern.pmddLike)) {
+    return null;
+  }
+  return _PmsCard(report: report);
+}
+
+class _PregnancyCard extends StatelessWidget {
+  const _PregnancyCard({required this.progress});
+
+  final PregnancyProgress progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    return Card(
+      key: const Key('pregnancyCard'),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.pregnancyWeek(progress.week), style: text.titleLarge),
+            const SizedBox(height: 4),
+            Text(l10n.pregnancyDue(context.longDate(progress.dueDate))),
+            const SizedBox(height: 8),
+            Text(l10n.pregnancyHint, style: text.bodySmall),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PostpartumCard extends StatelessWidget {
+  const _PostpartumCard({required this.weeks});
+
+  final int weeks;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    return Card(
+      key: const Key('postpartumCard'),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.postpartumWeeks(weeks), style: text.titleLarge),
+            const SizedBox(height: 8),
+            Text(l10n.postpartumHint, style: text.bodySmall),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A gentle note from the mode rules. Bleeding in pregnancy or after
+/// menopause uses the stronger "Please check this" title.
+class _NoticeCard extends StatelessWidget {
+  const _NoticeCard({required this.notice});
+
+  final ModeNotice notice;
+
+  bool get _urgent =>
+      notice.kind == NoticeKind.bleedingInPregnancy ||
+      notice.kind == NoticeKind.bleedingAfterMenopause ||
+      notice.kind == NoticeKind.manyProducts;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      key: Key('notice_${notice.kind.name}'),
+      color: _urgent ? scheme.errorContainer : null,
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(
+              _urgent ? Icons.priority_high : Icons.lightbulb_outline,
+              color: _urgent ? scheme.onErrorContainer : scheme.primary,
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _urgent ? l10n.noticeUrgentTitle : l10n.noticeTitle,
+                    style: text.titleMedium?.copyWith(
+                      color: _urgent ? scheme.onErrorContainer : null,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.notice(notice),
+                    style: TextStyle(
+                      color: _urgent ? scheme.onErrorContainer : null,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.noticeNotDiagnosis,
+                    style: text.bodySmall?.copyWith(
+                      color: _urgent ? scheme.onErrorContainer : null,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PmsCard extends ConsumerWidget {
+  const _PmsCard({required this.report});
+
+  final PmsReport report;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final types = ref.watch(symptomTypesProvider).value ?? const [];
+    String name(String code) {
+      for (final t in types) {
+        if (t.code == code) return l10n.symptom(t);
+      }
+      return code == 'low_mood' ? l10n.symptom_low_mood : code;
+    }
+
+    final pmdd = report.pattern == PmsPattern.pmddLike;
+    return Card(
+      key: const Key('pmsCard'),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.pmsTitle, style: text.titleMedium),
+            const SizedBox(height: 4),
+            Text(
+              pmdd
+                  ? l10n.pmsPmddPattern(
+                      report.cyclesSymptomatic,
+                      report.cyclesAnalyzed,
+                    )
+                  : l10n.pmsPattern(
+                      report.cyclesSymptomatic,
+                      report.cyclesAnalyzed,
+                    ),
+            ),
+            if (report.topSymptoms.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                l10n.pmsTopSymptoms(report.topSymptoms.map(name).join(', ')),
+              ),
+            ],
+            const SizedBox(height: 12),
+            Chip(
+              avatar: const Icon(Icons.insights_outlined, size: 18),
+              label: Text(l10n.confidence(report.confidence)),
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.pmsHowMeasured, style: text.bodySmall),
+            Text(l10n.noticeNotDiagnosis, style: text.bodySmall),
           ],
         ),
       ),

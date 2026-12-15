@@ -1,7 +1,8 @@
 import 'package:meta/meta.dart';
 import 'package:tithi/core/time/local_date.dart';
 
-enum SymptomCategory { pain, digestion, skin, body, other }
+/// Stored by name; never rename a value.
+enum SymptomCategory { pain, digestion, skin, body, mood, other }
 
 /// How strong a logged symptom was.
 enum SymptomSeverity {
@@ -116,4 +117,19 @@ const List<(String code, SymptomCategory category)> builtInSymptoms = [
   ('hot_flashes', SymptomCategory.body),
   ('night_sweats', SymptomCategory.body),
   ('insomnia', SymptomCategory.body),
+  // Added in schema v3 (Phase 4). Mood symptoms feed the PMS/PMDD pattern
+  // check; the rest support condition modes.
+  ('irritability', SymptomCategory.mood),
+  ('anxiety', SymptomCategory.mood),
+  ('low_mood', SymptomCategory.mood),
+  ('mood_swings', SymptomCategory.mood),
+  ('overwhelmed', SymptomCategory.mood),
+  ('poor_concentration', SymptomCategory.mood),
+  ('pelvic_pain', SymptomCategory.pain),
+  ('painful_sex', SymptomCategory.pain),
+  ('painful_bowel_movements', SymptomCategory.pain),
+  ('clots', SymptomCategory.body),
+  ('vaginal_dryness', SymptomCategory.body),
+  ('excess_hair_growth', SymptomCategory.skin),
+  ('hair_thinning', SymptomCategory.skin),
 ];

@@ -1,5 +1,6 @@
 import 'package:meta/meta.dart';
 import 'package:tithi/core/model_utils.dart';
+import 'package:tithi/core/time/local_date.dart';
 
 /// What the user is using Tithi for right now.
 enum LifeStage {
@@ -39,6 +40,7 @@ class AppSettings {
     this.temperatureUnit = TemperatureUnit.celsius,
     this.localeCode,
     this.aiAssistantEnabled = false,
+    this.stageStartedOn,
   });
 
   static const int defaultCycleLength = 28;
@@ -73,6 +75,10 @@ class AppSettings {
   /// Opt-in only. Off by default.
   final bool aiAssistantEnabled;
 
+  /// When the current [lifeStage] was chosen. Pregnancy and postpartum
+  /// weeks are counted from it; null for stages that do not need it.
+  final LocalDate? stageStartedOn;
+
   void validate() {
     checkRange(
       averageCycleLength,
@@ -103,6 +109,7 @@ class AppSettings {
     TemperatureUnit? temperatureUnit,
     Object? localeCode = unset,
     bool? aiAssistantEnabled,
+    Object? stageStartedOn = unset,
   }) {
     return AppSettings(
       onboardingDone: onboardingDone ?? this.onboardingDone,
@@ -118,6 +125,7 @@ class AppSettings {
       temperatureUnit: temperatureUnit ?? this.temperatureUnit,
       localeCode: pick<String?>(localeCode, this.localeCode),
       aiAssistantEnabled: aiAssistantEnabled ?? this.aiAssistantEnabled,
+      stageStartedOn: pick<LocalDate?>(stageStartedOn, this.stageStartedOn),
     );
   }
 
@@ -137,7 +145,8 @@ class AppSettings {
       other.autoLockSeconds == autoLockSeconds &&
       other.temperatureUnit == temperatureUnit &&
       other.localeCode == localeCode &&
-      other.aiAssistantEnabled == aiAssistantEnabled;
+      other.aiAssistantEnabled == aiAssistantEnabled &&
+      other.stageStartedOn == stageStartedOn;
 
   @override
   int get hashCode => Object.hash(
@@ -154,5 +163,6 @@ class AppSettings {
     temperatureUnit,
     localeCode,
     aiAssistantEnabled,
+    stageStartedOn,
   );
 }

@@ -8,6 +8,8 @@ import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/daily_log/domain/daily_log_service.dart';
 import 'package:tithi/features/daily_log/domain/day_log.dart';
+import 'package:tithi/features/daily_log/presentation/log_sections.dart';
+import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
 
 /// Log a day in seconds. Every tap saves immediately (no Save button to
@@ -129,9 +131,9 @@ class _DailyLogScreenState extends ConsumerState<DailyLogScreen> {
           : ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
               children: [
-                _Section(
+                LogSection(
                   title: l10n.logFlowTitle,
-                  child: _ChoiceWrap<FlowLevel>(
+                  child: ChoiceWrap<FlowLevel>(
                     keyPrefix: 'flow',
                     values: FlowLevel.values,
                     selected: _draft!.flow,
@@ -139,9 +141,9 @@ class _DailyLogScreenState extends ConsumerState<DailyLogScreen> {
                     onSelected: (v) => _update((d) => d.copyWith(flow: v)),
                   ),
                 ),
-                _Section(
+                LogSection(
                   title: l10n.logMoodTitle,
-                  child: _ChoiceWrap<int>(
+                  child: ChoiceWrap<int>(
                     keyPrefix: 'mood',
                     values: const [1, 2, 3, 4, 5],
                     selected: _draft!.mood,
@@ -149,9 +151,9 @@ class _DailyLogScreenState extends ConsumerState<DailyLogScreen> {
                     onSelected: (v) => _update((d) => d.copyWith(mood: v)),
                   ),
                 ),
-                _Section(
+                LogSection(
                   title: l10n.logEnergyTitle,
-                  child: _ChoiceWrap<int>(
+                  child: ChoiceWrap<int>(
                     keyPrefix: 'energy',
                     values: const [1, 2, 3, 4, 5],
                     selected: _draft!.energy,
@@ -159,12 +161,17 @@ class _DailyLogScreenState extends ConsumerState<DailyLogScreen> {
                     onSelected: (v) => _update((d) => d.copyWith(energy: v)),
                   ),
                 ),
-                _Section(
-                  title: l10n.logSymptomsTitle,
-                  child: _SymptomChips(date: widget.date, onTap: _cycleSymptom),
-                ),
+                SymptomSection(date: widget.date, onTap: _cycleSymptom),
                 _PainMapTile(date: widget.date),
-                _Section(
+                ProductsSection(date: widget.date),
+                MoreDetailsSection(
+                  log: _draft!,
+                  onUpdate: _update,
+                  unit:
+                      ref.watch(settingsProvider).value?.temperatureUnit ??
+                      TemperatureUnit.celsius,
+                ),
+                LogSection(
                   title: l10n.logNotesTitle,
                   child: TextField(
                     key: const Key('notes'),
@@ -187,101 +194,6 @@ class _DailyLogScreenState extends ConsumerState<DailyLogScreen> {
                 ),
               ],
             ),
-    );
-  }
-}
-
-class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.child});
-
-  final String title;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 20),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Semantics(
-          header: true,
-          child: Text(title, style: Theme.of(context).textTheme.titleMedium),
-        ),
-        const SizedBox(height: 8),
-        child,
-      ],
-    ),
-  );
-}
-
-/// Big single-choice chips; tapping the selected chip clears it.
-class _ChoiceWrap<T> extends StatelessWidget {
-  const _ChoiceWrap({
-    required this.keyPrefix,
-    required this.values,
-    required this.selected,
-    required this.label,
-    required this.onSelected,
-  });
-
-  final String keyPrefix;
-  final List<T> values;
-  final T? selected;
-  final String Function(T) label;
-  final ValueChanged<T?> onSelected;
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: 8,
-    runSpacing: 8,
-    children: [
-      for (final v in values)
-        ChoiceChip(
-          key: Key('${keyPrefix}_${v is Enum ? v.name : v}'),
-          label: Text(label(v)),
-          selected: v == selected,
-          onSelected: (on) => onSelected(on ? v : null),
-          materialTapTargetSize: MaterialTapTargetSize.padded,
-        ),
-    ],
-  );
-}
-
-class _SymptomChips extends ConsumerWidget {
-  const _SymptomChips({required this.date, required this.onTap});
-
-  final LocalDate date;
-  final Future<void> Function(SymptomType, SymptomLog?) onTap;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final types = ref.watch(symptomTypesProvider).value ?? const [];
-    final logs = ref.watch(symptomLogsForDayProvider(date)).value ?? const [];
-    final byType = {for (final l in logs) l.symptomTypeId: l};
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        for (final t in types)
-          () {
-            final log = byType[t.id];
-            final name = l10n.symptom(t);
-            final dots = switch (log?.severity) {
-              SymptomSeverity.mild => ' ·',
-              SymptomSeverity.moderate => ' ··',
-              SymptomSeverity.severe => ' ···',
-              null => '',
-            };
-            return FilterChip(
-              key: Key('symptom_${t.code}'),
-              label: Text('$name$dots'),
-              tooltip: log == null ? name : '$name, ${log.severity.name}',
-              selected: log != null,
-              onSelected: (_) => onTap(t, log),
-            );
-          }(),
-      ],
     );
   }
 }

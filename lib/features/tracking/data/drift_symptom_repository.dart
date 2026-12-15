@@ -128,17 +128,20 @@ class DriftSymptomRepository implements SymptomRepository {
           .map((rows) => rows.map(_logToDomain).toList());
 
   @override
-  Future<List<SymptomLog>> getRange(LocalDate from, LocalDate to) async {
-    final rows =
-        await (_db.select(_db.symptomLogs)
-              ..where((l) => l.date.isBetweenValues(from.epochDay, to.epochDay))
-              ..orderBy([
-                (l) => OrderingTerm.asc(l.date),
-                (l) => OrderingTerm.asc(l.symptomTypeId),
-              ]))
-            .get();
-    return rows.map(_logToDomain).toList();
-  }
+  Future<List<SymptomLog>> getRange(LocalDate from, LocalDate to) async =>
+      (await _range(from, to).get()).map(_logToDomain).toList();
+
+  @override
+  Stream<List<SymptomLog>> watchRange(LocalDate from, LocalDate to) =>
+      _range(from, to).watch().map((rows) => rows.map(_logToDomain).toList());
+
+  Selectable<SymptomLogRow> _range(LocalDate from, LocalDate to) =>
+      (_db.select(_db.symptomLogs)
+        ..where((l) => l.date.isBetweenValues(from.epochDay, to.epochDay))
+        ..orderBy([
+          (l) => OrderingTerm.asc(l.date),
+          (l) => OrderingTerm.asc(l.symptomTypeId),
+        ]));
 
   SymptomType _typeToDomain(SymptomTypeRow row) => SymptomType(
     id: row.id,

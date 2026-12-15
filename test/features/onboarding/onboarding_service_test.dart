@@ -43,6 +43,7 @@ void main() {
     expect(s.averageCycleLength, 31);
     expect(s.averagePeriodLength, 6);
     expect(s.lifeStage, LifeStage.tryingToConceive);
+    expect(s.stageStartedOn, today);
     final all = await cycles.getAll();
     expect(all, hasLength(1));
     expect(all.single.startDate, LocalDate(2026, 12, 1));

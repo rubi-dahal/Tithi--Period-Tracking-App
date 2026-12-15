@@ -36,4 +36,6 @@ abstract interface class SymptomRepository {
 
   /// Logs from [from] to [to], both included, oldest first.
   Future<List<SymptomLog>> getRange(LocalDate from, LocalDate to);
+
+  Stream<List<SymptomLog>> watchRange(LocalDate from, LocalDate to);
 }

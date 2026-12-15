@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:drift_dev/api/migrations_native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +13,7 @@ import 'package:tithi/features/tracking/domain/symptom.dart';
 
 import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
+import 'generated/schema_v2.dart' as v2;
 
 /// Schema snapshots live in drift_schemas/. When the schema changes:
 ///   1. bump `schemaVersion`, run `dart run drift_dev make-migrations`
@@ -33,7 +34,7 @@ void main() {
     await db.validateDatabaseSchema();
   });
 
-  for (final (from, to) in [(1, 2)]) {
+  for (final (from, to) in [(1, 2), (1, 3), (2, 3)]) {
     test('schema upgrades cleanly from v$from to v$to', () async {
       final schema = await verifier.schemaAt(from);
       final db = AppDatabase(schema.newConnection());
@@ -86,6 +87,92 @@ void main() {
     expect(settings.averageCycleLength, 33);
     // The new table exists and is empty.
     expect(await db.select(db.painLogs).get(), isEmpty);
+  });
+
+  test('upgrading v2 → v3 keeps every row and adds the new symptoms', () async {
+    final schema = await verifier.schemaAt(2);
+
+    final old = v2.DatabaseAtV2(schema.newConnection());
+    // A v2 install: settings, the 18 v2 built-ins, a custom symptom with a
+    // log, a pain entry and a period.
+    await old
+        .into(old.settings)
+        .insert(
+          v2.SettingsCompanion.insert(
+            lifeStage: const Value('pregnancy'),
+            conditionModes: const Value('pcos'),
+          ),
+        );
+    for (final (i, (code, category)) in builtInSymptoms.take(18).indexed) {
+      await old
+          .into(old.symptomTypes)
+          .insert(
+            v2.SymptomTypesCompanion.insert(
+              code: code,
+              category: category.name,
+              sortOrder: Value(i),
+            ),
+          );
+    }
+    final customId = await old
+        .into(old.symptomTypes)
+        .insert(
+          v2.SymptomTypesCompanion.insert(
+            code: 'custom_1',
+            label: const Value('Jaw pain'),
+            category: 'pain',
+            isCustom: const Value(1), // stored as 0/1 in the v2 snapshot
+            sortOrder: const Value(100),
+          ),
+        );
+    await old
+        .into(old.symptomLogs)
+        .insert(
+          v2.SymptomLogsCompanion.insert(
+            date: 20500,
+            symptomTypeId: customId,
+            severity: 2,
+          ),
+        );
+    await old
+        .into(old.painLogs)
+        .insert(
+          v2.PainLogsCompanion.insert(
+            date: 20500,
+            region: 'pelvis',
+            intensity: 6,
+          ),
+        );
+    await old
+        .into(old.cycles)
+        .insert(v2.CyclesCompanion.insert(startDate: 20480));
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 3);
+
+    final settings = await db.select(db.settingsEntries).getSingle();
+    expect(settings.lifeStage.name, 'pregnancy');
+    expect(settings.conditionModes.map((m) => m.name), ['pcos']);
+    expect(settings.stageStartedOn, isNull);
+
+    final types = await db.select(db.symptomTypes).get();
+    expect(
+      types.where((t) => !t.isCustom).map((t) => t.code).toSet(),
+      builtInSymptoms.map((s) => s.$1).toSet(),
+      reason: 'new built-ins are added once',
+    );
+    final custom = types.singleWhere((t) => t.isCustom);
+    expect(custom.id, customId);
+    expect(custom.label, 'Jaw pain');
+    final log = await db.select(db.symptomLogs).getSingle();
+    expect(log.symptomTypeId, customId);
+
+    final pain = await db.select(db.painLogs).getSingle();
+    expect(pain.intensity, 6);
+    expect(await db.select(db.cycles).get(), hasLength(1));
+    expect(await db.select(db.productLogs).get(), isEmpty);
   });
 
   test(

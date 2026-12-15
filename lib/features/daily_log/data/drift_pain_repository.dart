@@ -17,17 +17,20 @@ class DriftPainRepository implements PainRepository {
           .map((rows) => rows.map(_toDomain).toList());
 
   @override
-  Future<List<PainLog>> getRange(LocalDate from, LocalDate to) async {
-    final rows =
-        await (_db.select(_db.painLogs)
-              ..where((p) => p.date.isBetweenValues(from.epochDay, to.epochDay))
-              ..orderBy([
-                (p) => OrderingTerm.asc(p.date),
-                (p) => OrderingTerm.asc(p.region),
-              ]))
-            .get();
-    return rows.map(_toDomain).toList();
-  }
+  Future<List<PainLog>> getRange(LocalDate from, LocalDate to) async =>
+      (await _range(from, to).get()).map(_toDomain).toList();
+
+  @override
+  Stream<List<PainLog>> watchRange(LocalDate from, LocalDate to) =>
+      _range(from, to).watch().map((rows) => rows.map(_toDomain).toList());
+
+  Selectable<PainLogRow> _range(LocalDate from, LocalDate to) =>
+      (_db.select(_db.painLogs)
+        ..where((p) => p.date.isBetweenValues(from.epochDay, to.epochDay))
+        ..orderBy([
+          (p) => OrderingTerm.asc(p.date),
+          (p) => OrderingTerm.asc(p.region),
+        ]));
 
   @override
   Future<void> setPain(LocalDate date, BodyRegion region, int intensity) async {

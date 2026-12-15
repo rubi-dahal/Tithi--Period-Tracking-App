@@ -17,7 +17,9 @@ import 'package:tithi/features/medications/domain/medication_repository.dart';
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/settings/domain/settings_repository.dart';
+import 'package:tithi/features/tracking/data/drift_product_repository.dart';
 import 'package:tithi/features/tracking/data/drift_symptom_repository.dart';
+import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
 import 'package:tithi/features/tracking/domain/symptom_repository.dart';
 
@@ -106,3 +108,32 @@ final symptomLogsForDayProvider =
 final painForDayProvider = StreamProvider.family<List<PainLog>, LocalDate>(
   (ref, date) => ref.watch(painRepositoryProvider).watchDay(date),
 );
+
+final productRepositoryProvider = Provider<ProductRepository>(
+  (ref) => DriftProductRepository(ref.watch(appDatabaseProvider)),
+);
+
+final productsForDayProvider =
+    StreamProvider.family<List<ProductLog>, LocalDate>(
+      (ref, date) => ref.watch(productRepositoryProvider).watchDay(date),
+    );
+
+/// Symptom, pain and product logs from the first to the second date,
+/// inclusive (for insights).
+final symptomLogsInRangeProvider =
+    StreamProvider.family<List<SymptomLog>, (LocalDate, LocalDate)>(
+      (ref, range) =>
+          ref.watch(symptomRepositoryProvider).watchRange(range.$1, range.$2),
+    );
+
+final painInRangeProvider =
+    StreamProvider.family<List<PainLog>, (LocalDate, LocalDate)>(
+      (ref, range) =>
+          ref.watch(painRepositoryProvider).watchRange(range.$1, range.$2),
+    );
+
+final productsInRangeProvider =
+    StreamProvider.family<List<ProductLog>, (LocalDate, LocalDate)>(
+      (ref, range) =>
+          ref.watch(productRepositoryProvider).watchRange(range.$1, range.$2),
+    );

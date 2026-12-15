@@ -51,6 +51,8 @@ Future<void> seed(
   AppDatabase db, {
   bool onboarded = true,
   LifeStage stage = LifeStage.track,
+  Set<ConditionMode> conditions = const {},
+  LocalDate? stageStartedOn,
   List<LocalDate> periodStarts = const [],
   int periodLength = 5,
 }) async {
@@ -60,6 +62,8 @@ Future<void> seed(
       (await settings.get()).copyWith(
         onboardingDone: onboarded,
         lifeStage: stage,
+        conditionModes: conditions,
+        stageStartedOn: stageStartedOn,
       ),
     );
     final cycles = DriftCycleRepository(db);

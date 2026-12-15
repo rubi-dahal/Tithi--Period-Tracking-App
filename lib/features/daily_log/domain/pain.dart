@@ -55,6 +55,8 @@ abstract interface class PainRepository {
 
   Future<List<PainLog>> getRange(LocalDate from, LocalDate to);
 
+  Stream<List<PainLog>> watchRange(LocalDate from, LocalDate to);
+
   /// Sets pain for a region on a day; intensity 0 removes it.
   Future<void> setPain(LocalDate date, BodyRegion region, int intensity);
 

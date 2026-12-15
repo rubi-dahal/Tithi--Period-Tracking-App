@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/database/app_database.dart';
+import 'package:tithi/features/settings/domain/app_settings.dart';
 
 import '../helpers/app_harness.dart';
 import '../helpers/test_database.dart';
@@ -14,9 +15,10 @@ void main() {
   setUp(() => db = newTestDatabase());
   tearDown(() => closeTestDatabase(db));
 
-  /// Scrolls every visible list to its end, so all children are laid out.
+  /// Scrolls the visible list to its end, so all children are laid out.
   Future<void> scrollThrough(WidgetTester tester) async {
-    for (var i = 0; i < 6; i++) {
+    double? last;
+    for (var i = 0; i < 40; i++) {
       final lists = find
           .byType(Scrollable)
           .hitTestable()
@@ -26,11 +28,17 @@ void main() {
           )
           .toList();
       if (lists.isEmpty) return;
+      final list = lists.first;
       await tester.drag(
-        find.byElementPredicate((e) => e == lists.first),
+        find.byElementPredicate((e) => e == list),
         const Offset(0, -600),
       );
       await tester.pumpAndSettle();
+      final pixels = (list as StatefulElement).state is ScrollableState
+          ? (list.state as ScrollableState).position.pixels
+          : null;
+      if (pixels == null || pixels == last) return;
+      last = pixels;
     }
   }
 
@@ -106,6 +114,65 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('painSlider')), findsOneWidget);
         await scrollThrough(tester);
+      });
+
+      testWidgets('daily log with every section open', (tester) async {
+        await setUpScreen(tester);
+        await seed(tester, db);
+        await pumpTithi(tester, db);
+        goTo(tester, '/log/${testToday.toIso()}');
+        await tester.pumpAndSettle();
+        await scrollTo(tester, find.byKey(const Key('product_pad')));
+        await tester.tap(find.byKey(const Key('product_pad')));
+        await tester.pumpAndSettle();
+        await scrollTo(tester, find.byKey(const Key('moreDetails')));
+        await tester.tap(find.byKey(const Key('moreDetails')));
+        await tester.pumpAndSettle();
+        await scrollTo(tester, find.byKey(const Key('sleepMore')));
+        await tester.tap(find.byKey(const Key('sleepMore')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        await scrollTo(tester, find.byKey(const Key('addSymptom')));
+        await tester.tap(find.byKey(const Key('addSymptom')));
+        await tester.pumpAndSettle();
+        expect(find.text('Add a symptom'), findsOneWidget);
+      });
+
+      testWidgets('medications list and editor', (tester) async {
+        await setUpScreen(tester);
+        await seed(tester, db);
+        await pumpTithi(tester, db);
+        goTo(tester, '/settings/medications');
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('addMedication')));
+        await tester.pumpAndSettle();
+        await tester.enterText(
+          find.byKey(const Key('medicationName')),
+          'A medication with a rather long name',
+        );
+        await scrollTo(tester, find.byKey(const Key('schedule_cyclic')));
+        await tester.tap(find.byKey(const Key('schedule_cyclic')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        await scrollTo(tester, find.byKey(const Key('saveMedication')));
+        await tester.tap(find.byKey(const Key('saveMedication')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        expect(find.textContaining('rather long name'), findsWidgets);
+      });
+
+      testWidgets('Today with notes and the pregnancy card', (tester) async {
+        await setUpScreen(tester);
+        await seed(
+          tester,
+          db,
+          stage: LifeStage.pregnancy,
+          stageStartedOn: testToday.addDays(-40),
+          periodStarts: [testToday.addDays(-70)],
+        );
+        await pumpTithi(tester, db);
+        await scrollThrough(tester);
+        expect(find.byKey(const Key('pregnancyCard')), findsOneWidget);
       });
 
       testWidgets('settings', (tester) async {

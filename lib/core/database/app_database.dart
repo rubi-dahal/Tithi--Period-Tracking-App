@@ -7,6 +7,7 @@ import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/daily_log/domain/pain.dart';
 import 'package:tithi/features/medications/domain/medication.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
+import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
 
 part 'app_database.g.dart';
@@ -21,6 +22,7 @@ part 'app_database.g.dart';
     MedicationLogs,
     SettingsEntries,
     PainLogs,
+    ProductLogs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -29,7 +31,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -44,6 +46,13 @@ class AppDatabase extends _$AppDatabase {
       from1To2: (m, schema) async {
         // Phase 3: pain map.
         await m.createTable(schema.painLogs);
+      },
+      from2To3: (m, schema) async {
+        // Phase 4: period products, when the life stage began, and the new
+        // built-in symptoms (mood and condition-related).
+        await m.createTable(schema.productLogs);
+        await m.addColumn(schema.settings, schema.settings.stageStartedOn);
+        await seedDefaults();
       },
     ),
     beforeOpen: (details) async {

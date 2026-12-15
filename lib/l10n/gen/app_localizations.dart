@@ -1146,6 +1146,840 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tithi is for information and self-tracking only. It does not diagnose, treat or prevent any condition. It is not a method of contraception. Talk to a qualified health professional about your health.'**
   String get settingsDisclaimerBody;
+
+  /// No description provided for @symptom_irritability.
+  ///
+  /// In en, this message translates to:
+  /// **'Irritability'**
+  String get symptom_irritability;
+
+  /// No description provided for @symptom_anxiety.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxiety or tension'**
+  String get symptom_anxiety;
+
+  /// No description provided for @symptom_low_mood.
+  ///
+  /// In en, this message translates to:
+  /// **'Low mood'**
+  String get symptom_low_mood;
+
+  /// No description provided for @symptom_mood_swings.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood swings'**
+  String get symptom_mood_swings;
+
+  /// No description provided for @symptom_overwhelmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Feeling overwhelmed'**
+  String get symptom_overwhelmed;
+
+  /// No description provided for @symptom_poor_concentration.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard to concentrate'**
+  String get symptom_poor_concentration;
+
+  /// No description provided for @symptom_pelvic_pain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pelvic pain'**
+  String get symptom_pelvic_pain;
+
+  /// No description provided for @symptom_painful_sex.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain during sex'**
+  String get symptom_painful_sex;
+
+  /// No description provided for @symptom_painful_bowel_movements.
+  ///
+  /// In en, this message translates to:
+  /// **'Painful bowel movements'**
+  String get symptom_painful_bowel_movements;
+
+  /// No description provided for @symptom_clots.
+  ///
+  /// In en, this message translates to:
+  /// **'Clots'**
+  String get symptom_clots;
+
+  /// No description provided for @symptom_vaginal_dryness.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaginal dryness'**
+  String get symptom_vaginal_dryness;
+
+  /// No description provided for @symptom_excess_hair_growth.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra hair growth'**
+  String get symptom_excess_hair_growth;
+
+  /// No description provided for @symptom_hair_thinning.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair thinning'**
+  String get symptom_hair_thinning;
+
+  /// No description provided for @categoryPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain'**
+  String get categoryPain;
+
+  /// No description provided for @categoryDigestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Digestion and appetite'**
+  String get categoryDigestion;
+
+  /// No description provided for @categorySkin.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin and hair'**
+  String get categorySkin;
+
+  /// No description provided for @categoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Body'**
+  String get categoryBody;
+
+  /// No description provided for @categoryMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and mind'**
+  String get categoryMood;
+
+  /// No description provided for @categoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own'**
+  String get categoryOther;
+
+  /// No description provided for @symptomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap once for mild, again for moderate, again for severe, and once more to clear.'**
+  String get symptomHint;
+
+  /// No description provided for @symptomAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own'**
+  String get symptomAdd;
+
+  /// No description provided for @symptomAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a symptom'**
+  String get symptomAddTitle;
+
+  /// No description provided for @symptomAddName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get symptomAddName;
+
+  /// No description provided for @symptomAddGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get symptomAddGroup;
+
+  /// No description provided for @symptomAddNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get symptomAddNameRequired;
+
+  /// No description provided for @symptomSeverityMild.
+  ///
+  /// In en, this message translates to:
+  /// **'mild'**
+  String get symptomSeverityMild;
+
+  /// No description provided for @symptomSeverityModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'moderate'**
+  String get symptomSeverityModerate;
+
+  /// No description provided for @symptomSeveritySevere.
+  ///
+  /// In en, this message translates to:
+  /// **'severe'**
+  String get symptomSeveritySevere;
+
+  /// No description provided for @symptomChipSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{symptom}, {state}'**
+  String symptomChipSemantics(String symptom, String state);
+
+  /// No description provided for @symptomNotLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'not logged'**
+  String get symptomNotLogged;
+
+  /// No description provided for @logMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More details'**
+  String get logMoreTitle;
+
+  /// No description provided for @logSleepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get logSleepTitle;
+
+  /// No description provided for @logSleepHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours slept'**
+  String get logSleepHours;
+
+  /// No description provided for @logSleepHoursValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String logSleepHoursValue(String hours);
+
+  /// No description provided for @logSleepQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep quality'**
+  String get logSleepQuality;
+
+  /// No description provided for @sleepQuality1.
+  ///
+  /// In en, this message translates to:
+  /// **'Very poor'**
+  String get sleepQuality1;
+
+  /// No description provided for @sleepQuality2.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get sleepQuality2;
+
+  /// No description provided for @sleepQuality3.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get sleepQuality3;
+
+  /// No description provided for @sleepQuality4.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get sleepQuality4;
+
+  /// No description provided for @sleepQuality5.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get sleepQuality5;
+
+  /// No description provided for @logStressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress'**
+  String get logStressTitle;
+
+  /// No description provided for @logLibidoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex drive'**
+  String get logLibidoTitle;
+
+  /// No description provided for @level1.
+  ///
+  /// In en, this message translates to:
+  /// **'Very low'**
+  String get level1;
+
+  /// No description provided for @level2.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get level2;
+
+  /// No description provided for @level3.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get level3;
+
+  /// No description provided for @level4.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get level4;
+
+  /// No description provided for @level5.
+  ///
+  /// In en, this message translates to:
+  /// **'Very high'**
+  String get level5;
+
+  /// No description provided for @logDischargeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discharge'**
+  String get logDischargeTitle;
+
+  /// No description provided for @dischargeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get dischargeNone;
+
+  /// No description provided for @dischargeDry.
+  ///
+  /// In en, this message translates to:
+  /// **'Dry'**
+  String get dischargeDry;
+
+  /// No description provided for @dischargeSticky.
+  ///
+  /// In en, this message translates to:
+  /// **'Sticky'**
+  String get dischargeSticky;
+
+  /// No description provided for @dischargeCreamy.
+  ///
+  /// In en, this message translates to:
+  /// **'Creamy'**
+  String get dischargeCreamy;
+
+  /// No description provided for @dischargeWatery.
+  ///
+  /// In en, this message translates to:
+  /// **'Watery'**
+  String get dischargeWatery;
+
+  /// No description provided for @dischargeEggWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'Egg white'**
+  String get dischargeEggWhite;
+
+  /// No description provided for @dischargeUnusual.
+  ///
+  /// In en, this message translates to:
+  /// **'Unusual colour or smell'**
+  String get dischargeUnusual;
+
+  /// No description provided for @logBbtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Basal body temperature'**
+  String get logBbtTitle;
+
+  /// No description provided for @logBbtHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken first thing in the morning, before getting up'**
+  String get logBbtHint;
+
+  /// No description provided for @logBbtInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a temperature from {min} to {max}'**
+  String logBbtInvalid(String min, String max);
+
+  /// No description provided for @logBbtClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear temperature'**
+  String get logBbtClear;
+
+  /// No description provided for @logOvulationTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation test'**
+  String get logOvulationTestTitle;
+
+  /// No description provided for @ovulationNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative'**
+  String get ovulationNegative;
+
+  /// No description provided for @ovulationPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Positive'**
+  String get ovulationPositive;
+
+  /// No description provided for @ovulationPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak'**
+  String get ovulationPeak;
+
+  /// No description provided for @logProductsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Period products'**
+  String get logProductsTitle;
+
+  /// No description provided for @productPad.
+  ///
+  /// In en, this message translates to:
+  /// **'Pads'**
+  String get productPad;
+
+  /// No description provided for @productTampon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tampons'**
+  String get productTampon;
+
+  /// No description provided for @productCup.
+  ///
+  /// In en, this message translates to:
+  /// **'Cup'**
+  String get productCup;
+
+  /// No description provided for @productDisc.
+  ///
+  /// In en, this message translates to:
+  /// **'Disc'**
+  String get productDisc;
+
+  /// No description provided for @productPeriodUnderwear.
+  ///
+  /// In en, this message translates to:
+  /// **'Period underwear'**
+  String get productPeriodUnderwear;
+
+  /// No description provided for @productLiner.
+  ///
+  /// In en, this message translates to:
+  /// **'Liners'**
+  String get productLiner;
+
+  /// No description provided for @settingsTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature unit'**
+  String get settingsTemperature;
+
+  /// No description provided for @unitCelsius.
+  ///
+  /// In en, this message translates to:
+  /// **'°C'**
+  String get unitCelsius;
+
+  /// No description provided for @unitFahrenheit.
+  ///
+  /// In en, this message translates to:
+  /// **'°F'**
+  String get unitFahrenheit;
+
+  /// No description provided for @settingsConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Health conditions'**
+  String get settingsConditions;
+
+  /// No description provided for @settingsConditionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Changes which notes and limits Tithi uses, for example how long a cycle can be before it is called late. Your logs are never changed.'**
+  String get settingsConditionsHint;
+
+  /// No description provided for @conditionPcos.
+  ///
+  /// In en, this message translates to:
+  /// **'PCOS'**
+  String get conditionPcos;
+
+  /// No description provided for @conditionEndometriosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Endometriosis'**
+  String get conditionEndometriosis;
+
+  /// No description provided for @conditionFibroids.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibroids'**
+  String get conditionFibroids;
+
+  /// No description provided for @conditionPerimenopause.
+  ///
+  /// In en, this message translates to:
+  /// **'Perimenopause'**
+  String get conditionPerimenopause;
+
+  /// No description provided for @conditionMenopause.
+  ///
+  /// In en, this message translates to:
+  /// **'Menopause'**
+  String get conditionMenopause;
+
+  /// No description provided for @noticeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Worth knowing'**
+  String get noticeTitle;
+
+  /// No description provided for @noticeUrgentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check this'**
+  String get noticeUrgentTitle;
+
+  /// No description provided for @noticeNotDiagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a diagnosis.'**
+  String get noticeNotDiagnosis;
+
+  /// No description provided for @noticeLongPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last period lasted {days} days. Bleeding for more than a week is worth mentioning to a doctor.'**
+  String noticeLongPeriod(int days);
+
+  /// No description provided for @noticeVeryHeavyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You logged 1 very heavy day this period.} other{You logged {count} very heavy days this period.}} Very heavy bleeding is worth mentioning to a doctor.'**
+  String noticeVeryHeavyDays(int count);
+
+  /// No description provided for @noticeManyProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged {count} period products in one day. If you are soaking through a product every hour or two, please talk to a doctor.'**
+  String noticeManyProducts(int count);
+
+  /// No description provided for @noticeSeverePain.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged severe pain on {count} days this cycle. Pain that gets in the way of daily life is worth talking to a doctor about.'**
+  String noticeSeverePain(int count);
+
+  /// No description provided for @noticeCyclesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Two of your last three cycles were shorter than {days} days. Consider mentioning this to a doctor.'**
+  String noticeCyclesShort(int days);
+
+  /// No description provided for @noticeCyclesLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Two of your last three cycles were longer than {days} days. Consider mentioning this to a doctor.'**
+  String noticeCyclesLong(int days);
+
+  /// No description provided for @noticeNoPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'It has been {days} days since your last period started. If you could be pregnant, a test can tell you; otherwise consider talking to a doctor.'**
+  String noticeNoPeriod(int days);
+
+  /// No description provided for @noticeMenopauseMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'It has been {days} days since your last period. Twelve months without a period is how menopause is usually recognised. A doctor can talk it through with you.'**
+  String noticeMenopauseMilestone(int days);
+
+  /// No description provided for @noticeBleedingInPregnancy.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged bleeding. Bleeding during pregnancy should always be checked: please contact your midwife or doctor.'**
+  String get noticeBleedingInPregnancy;
+
+  /// No description provided for @noticeBleedingAfterMenopause.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged bleeding. Bleeding after menopause should always be checked by a doctor.'**
+  String get noticeBleedingAfterMenopause;
+
+  /// No description provided for @noticeTtcCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You have been trying for about {months} months. Many people talk to a doctor after 12 months of trying, or after 6 months if they are 35 or older.'**
+  String noticeTtcCheckIn(int months);
+
+  /// No description provided for @pmsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before your period'**
+  String get pmsTitle;
+
+  /// No description provided for @pmsPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'In {count} of your last {total} cycles, your logs show symptoms in the week before your period that ease after it.'**
+  String pmsPattern(int count, int total);
+
+  /// No description provided for @pmsPmddPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'In {count} of your last {total} cycles, your logs show strong mood symptoms in the week before your period that ease after it. This pattern can be similar to PMDD. If it affects your daily life, a doctor can help; only a doctor can diagnose PMDD.'**
+  String pmsPmddPattern(int count, int total);
+
+  /// No description provided for @pmsTopSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Most common: {symptoms}'**
+  String pmsTopSymptoms(String symptoms);
+
+  /// No description provided for @pmsHowMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'Compares the 7 days before each period with days 4 to 10 of the cycle.'**
+  String get pmsHowMeasured;
+
+  /// No description provided for @pregnancyWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {week} of pregnancy'**
+  String pregnancyWeek(int week);
+
+  /// No description provided for @pregnancyDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated due date: {date}'**
+  String pregnancyDue(String date);
+
+  /// No description provided for @pregnancyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted from the start of your last period. The dates from your midwife or doctor come first.'**
+  String get pregnancyHint;
+
+  /// No description provided for @postpartumWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{weeks, plural, =0{Less than a week since birth} =1{1 week since birth} other{{weeks} weeks since birth}}'**
+  String postpartumWeeks(int weeks);
+
+  /// No description provided for @postpartumHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bleeding for several weeks after birth is common. If you soak through a pad in an hour or less, contact a doctor straight away.'**
+  String get postpartumHint;
+
+  /// No description provided for @medsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Medications and birth control'**
+  String get medsTitle;
+
+  /// No description provided for @medsSettingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pills, patches, rings, injections and supplements'**
+  String get medsSettingsHint;
+
+  /// No description provided for @medsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing added yet. Add a pill, patch, ring, injection or supplement to keep track of doses.'**
+  String get medsEmpty;
+
+  /// No description provided for @medsAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get medsAdd;
+
+  /// No description provided for @medsAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medication'**
+  String get medsAddTitle;
+
+  /// No description provided for @medsEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit medication'**
+  String get medsEditTitle;
+
+  /// No description provided for @medsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get medsName;
+
+  /// No description provided for @medsNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get medsNameRequired;
+
+  /// No description provided for @medsKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get medsKind;
+
+  /// No description provided for @medKindPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Pill'**
+  String get medKindPill;
+
+  /// No description provided for @medKindPatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Patch'**
+  String get medKindPatch;
+
+  /// No description provided for @medKindRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring'**
+  String get medKindRing;
+
+  /// No description provided for @medKindInjection.
+  ///
+  /// In en, this message translates to:
+  /// **'Injection'**
+  String get medKindInjection;
+
+  /// No description provided for @medKindSupplement.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplement'**
+  String get medKindSupplement;
+
+  /// No description provided for @medKindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get medKindOther;
+
+  /// No description provided for @medsSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get medsSchedule;
+
+  /// No description provided for @scheduleDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get scheduleDaily;
+
+  /// No description provided for @scheduleCyclic.
+  ///
+  /// In en, this message translates to:
+  /// **'{active} days on, {pause} days off'**
+  String scheduleCyclic(int active, int pause);
+
+  /// No description provided for @scheduleEveryNDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Every day} other{Every {days} days}}'**
+  String scheduleEveryNDays(int days);
+
+  /// No description provided for @scheduleAsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'When needed'**
+  String get scheduleAsNeeded;
+
+  /// No description provided for @medsTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time: {time}'**
+  String medsTime(String time);
+
+  /// No description provided for @medsInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Every how many days'**
+  String get medsInterval;
+
+  /// No description provided for @medsActiveDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days on'**
+  String get medsActiveDays;
+
+  /// No description provided for @medsBreakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days off'**
+  String get medsBreakDays;
+
+  /// No description provided for @medsStarts.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts: {date}'**
+  String medsStarts(String date);
+
+  /// No description provided for @medsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get medsToday;
+
+  /// No description provided for @medsNothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due today.'**
+  String get medsNothingDue;
+
+  /// No description provided for @medsTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get medsTaken;
+
+  /// No description provided for @medsSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get medsSkipped;
+
+  /// No description provided for @medsUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get medsUndo;
+
+  /// No description provided for @medsStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop tracking'**
+  String get medsStop;
+
+  /// No description provided for @medsStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped'**
+  String get medsStopped;
+
+  /// No description provided for @medsAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All medications'**
+  String get medsAllTitle;
+
+  /// No description provided for @medsDoseSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {state}'**
+  String medsDoseSemantics(String name, String state);
+
+  /// No description provided for @medsNotMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'not marked yet'**
+  String get medsNotMarked;
 }
 
 class _AppLocalizationsDelegate

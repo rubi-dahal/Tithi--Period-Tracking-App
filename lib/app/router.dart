@@ -8,6 +8,7 @@ import 'package:tithi/features/calendar/presentation/calendar_screen.dart';
 import 'package:tithi/features/daily_log/presentation/daily_log_screen.dart';
 import 'package:tithi/features/daily_log/presentation/pain_map_screen.dart';
 import 'package:tithi/features/home/presentation/home_screen.dart';
+import 'package:tithi/features/medications/presentation/medications_screen.dart';
 import 'package:tithi/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:tithi/features/settings/presentation/settings_screen.dart';
 
@@ -17,6 +18,7 @@ abstract final class Routes {
   static const today = '/today';
   static const calendar = '/calendar';
   static const settings = '/settings';
+  static const medications = '/settings/medications';
   static String log(LocalDate d) => '/log/${d.toIso()}';
 }
 
@@ -92,6 +94,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: Routes.settings,
                 builder: (context, state) => const SettingsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'medications',
+                    builder: (context, state) => const MedicationsScreen(),
+                  ),
+                ],
               ),
             ],
           ),
