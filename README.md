@@ -393,8 +393,8 @@ Tithi **never** asks for location, contacts, camera, microphone or storage. Heal
 |---|---|---|---|
 | 0 | Planning | Architecture, structure, data model, design, risks | ✅ Done |
 | 1 | Setup & data layer | Flutter project, encrypted database, models, repositories, CI | 🟡 Built; on-device checks pending ([report](docs/PHASE_1_REPORT.md)) |
-| 2 | Cycle engine | Baseline predictor, fertile window, irregular cycles, edge cases | ⏭️ Next |
-| 3 | Core UI | Onboarding, home, calendar, daily log, pain map, dark mode | ⬜ |
+| 2 | Cycle engine | Baseline predictor, fertile window, irregular cycles, edge cases | ✅ Done ([report](docs/PHASE_2_REPORT.md)) |
+| 3 | Core UI | Onboarding, home, calendar, daily log, pain map, dark mode | ⏭️ Next |
 | 4 | Extended tracking | All symptoms, wellbeing, fertility signs, meds, products, PMS/PMDD, condition & life-stage modes | ⬜ |
 | 5 | Insights & reminders | Pattern detection, alerts, notifications, home widget, planner | ⬜ |
 | 6 | On-device AI | Synthetic data, Layers B–F, evaluation report | ⬜ |
