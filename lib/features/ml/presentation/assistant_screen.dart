@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/local_date.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/cycle_engine/domain/prediction.dart';
 import 'package:tithi/features/insights/domain/pattern_detector.dart';
 import 'package:tithi/features/insights/domain/pms_analyzer.dart';
@@ -71,7 +72,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     }
     if (!settings.aiAssistantEnabled) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.askTitle)),
+        appBar: AppBar(title: ScreenTitle(l10n.askTitle)),
         body: ListView(
           padding: const EdgeInsets.all(24),
           children: [
@@ -96,7 +97,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.askTitle),
+        title: ScreenTitle(l10n.askTitle),
         actions: [
           PopupMenuButton<void>(
             key: const Key('askMenu'),

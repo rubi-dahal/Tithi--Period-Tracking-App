@@ -4,6 +4,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/local_date.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
 import 'package:tithi/features/data_export/domain/partner_share.dart';
 import 'package:tithi/features/data_export/export_providers.dart';
@@ -130,7 +131,7 @@ class _PartnerShareScreenState extends ConsumerState<PartnerShareScreen> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.partnerTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.partnerTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

@@ -92,3 +92,36 @@ class SystemFileGateway implements FileGateway {
 class FileTooLargeException implements Exception {
   const FileTooLargeException();
 }
+
+/// Runs every call of [inner] through [whileAway], so the trip to the
+/// system picker or share sheet does not set off the app lock's auto-lock.
+class LockAwareFileGateway implements FileGateway {
+  const LockAwareFileGateway(this.inner, this.whileAway);
+
+  final FileGateway inner;
+  final Future<T> Function<T>(Future<T> Function() action) whileAway;
+
+  @override
+  Future<bool> save({
+    required String fileName,
+    required Uint8List bytes,
+    required String mimeType,
+  }) => whileAway(
+    () => inner.save(fileName: fileName, bytes: bytes, mimeType: mimeType),
+  );
+
+  @override
+  Future<void> shareFile({
+    required String fileName,
+    required Uint8List bytes,
+    required String mimeType,
+  }) => whileAway(
+    () => inner.shareFile(fileName: fileName, bytes: bytes, mimeType: mimeType),
+  );
+
+  @override
+  Future<void> shareText(String text) => whileAway(() => inner.shareText(text));
+
+  @override
+  Future<PickedFile?> pick() => whileAway(inner.pick);
+}

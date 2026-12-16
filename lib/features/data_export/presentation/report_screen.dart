@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
 import 'package:tithi/features/data_export/data/pdf_report_renderer.dart';
 import 'package:tithi/features/data_export/domain/doctor_report.dart';
@@ -79,7 +80,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
     final text = Theme.of(context).textTheme;
     final ready = ref.watch(cycleSnapshotProvider).value != null;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.reportTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.reportTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

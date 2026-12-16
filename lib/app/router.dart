@@ -18,6 +18,7 @@ import 'package:tithi/features/ml/presentation/assistant_screen.dart';
 import 'package:tithi/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:tithi/features/planner/presentation/planner_screen.dart';
 import 'package:tithi/features/reminders/presentation/reminders_screen.dart';
+import 'package:tithi/features/security/presentation/security_screen.dart';
 import 'package:tithi/features/settings/presentation/settings_screen.dart';
 
 abstract final class Routes {
@@ -35,6 +36,8 @@ abstract final class Routes {
   static const csvExport = '/settings/export';
   static const backup = '/settings/backup';
   static const partner = '/settings/partner';
+  static const security = '/settings/security';
+  static const privacy = '/settings/security/privacy';
   static String log(LocalDate d) => '/log/${d.toIso()}';
 }
 
@@ -156,6 +159,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'partner',
                     builder: (context, state) => const PartnerShareScreen(),
+                  ),
+                  GoRoute(
+                    path: 'security',
+                    builder: (context, state) => const SecurityScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'privacy',
+                        builder: (context, state) => const PrivacyScreen(),
+                      ),
+                    ],
                   ),
                 ],
               ),

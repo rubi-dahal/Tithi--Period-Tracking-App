@@ -5,6 +5,7 @@ import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/theme/tithi_colors.dart';
 import 'package:tithi/core/time/local_date.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/calendar/domain/calendar_month.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
 
@@ -45,7 +46,7 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     final text = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navCalendar)),
+      appBar: AppBar(title: ScreenTitle(l10n.navCalendar)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),
         children: [

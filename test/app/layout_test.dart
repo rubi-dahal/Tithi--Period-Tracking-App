@@ -1,10 +1,16 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tithi/app/router.dart';
 import 'package:tithi/core/database/app_database.dart';
+import 'package:tithi/core/l10n/l10n.dart';
+import 'package:tithi/core/time/clock.dart';
+import 'package:tithi/features/data_export/domain/backup_codec.dart';
 import 'package:tithi/features/planner/data/drift_planner_repository.dart';
 import 'package:tithi/features/planner/domain/plan_event.dart';
 import 'package:tithi/features/reminders/data/drift_reminder_repository.dart';
 import 'package:tithi/features/reminders/domain/reminder.dart';
+import 'package:tithi/features/security/data/lock_store.dart';
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
@@ -12,18 +18,31 @@ import '../helpers/app_harness.dart';
 import '../helpers/test_database.dart';
 
 /// Every screen must lay out without overflow on a small phone (360 dp
-/// wide) at normal and at 200% text size. Overflows are reported by Flutter
-/// as errors, which fail the test.
+/// wide) at normal and at 200% text size, in English and in Nepali.
+/// Overflows are reported by Flutter as errors, which fail the test; text
+/// cut short ("…") is checked on every scroll position.
 void main() {
   late AppDatabase db;
 
+  setUpAll(loadAppFonts);
   setUp(() => db = newTestDatabase());
   tearDown(() => closeTestDatabase(db));
+
+  /// Fails if any text on screen was cut short by its line limit.
+  void expectNoClippedText(WidgetTester tester) {
+    final clipped = [
+      for (final p in tester.allRenderObjects.whereType<RenderParagraph>())
+        if (p.attached && !p.debugNeedsLayout && p.didExceedMaxLines)
+          p.text.toPlainText(),
+    ];
+    expect(clipped, isEmpty, reason: 'text cut short');
+  }
 
   /// Scrolls the visible list to its end, so all children are laid out.
   Future<void> scrollThrough(WidgetTester tester) async {
     double? last;
     for (var i = 0; i < 40; i++) {
+      expectNoClippedText(tester);
       final lists = find
           .byType(Scrollable)
           .hitTestable()
@@ -47,8 +66,14 @@ void main() {
     }
   }
 
-  for (final scale in [1.0, 2.0]) {
-    group('360 dp wide, text ×$scale', () {
+  for (final (localeCode, scale) in [
+    ('en', 1.0),
+    ('en', 2.0),
+    ('ne', 1.0),
+    ('ne', 2.0),
+  ]) {
+    final l10n = lookupAppLocalizations(Locale(localeCode));
+    group('$localeCode, 360 dp wide, text ×$scale', () {
       Future<void> setUpScreen(WidgetTester tester) async {
         usePhoneScreen(tester, logicalSize: const Size(360, 640));
         tester.platformDispatcher.textScaleFactorTestValue = scale;
@@ -57,7 +82,7 @@ void main() {
 
       testWidgets('onboarding, all four pages', (tester) async {
         await setUpScreen(tester);
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         await scrollThrough(tester);
         await tester.ensureVisible(find.byKey(const Key('onboardingStart')));
         await tester.tap(find.byKey(const Key('onboardingStart')));
@@ -75,7 +100,7 @@ void main() {
       testWidgets('Today with predictions', (tester) async {
         await setUpScreen(tester);
         await seed(tester, db, periodStarts: regularStarts());
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         await scrollThrough(tester);
         expect(find.byKey(const Key('tipsCard')), findsOneWidget);
       });
@@ -89,14 +114,14 @@ void main() {
             for (var i = 3; i >= 0; i--) testToday.addDays(-40 - 28 * i),
           ],
         );
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         await scrollThrough(tester);
       });
 
       testWidgets('calendar', (tester) async {
         await setUpScreen(tester);
         await seed(tester, db, periodStarts: regularStarts());
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         await tester.tap(find.byKey(const Key('navCalendar')));
         await tester.pumpAndSettle();
         await scrollThrough(tester);
@@ -105,7 +130,7 @@ void main() {
       testWidgets('daily log and pain map', (tester) async {
         await setUpScreen(tester);
         await seed(tester, db);
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         goTo(tester, '/log/${testToday.toIso()}');
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('flow_heavy')));
@@ -124,7 +149,7 @@ void main() {
       testWidgets('daily log with every section open', (tester) async {
         await setUpScreen(tester);
         await seed(tester, db);
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         goTo(tester, '/log/${testToday.toIso()}');
         await tester.pumpAndSettle();
         await scrollTo(tester, find.byKey(const Key('product_pad')));
@@ -140,13 +165,13 @@ void main() {
         await scrollTo(tester, find.byKey(const Key('addSymptom')));
         await tester.tap(find.byKey(const Key('addSymptom')));
         await tester.pumpAndSettle();
-        expect(find.text('Add a symptom'), findsOneWidget);
+        expect(find.text(l10n.symptomAddTitle), findsOneWidget);
       });
 
       testWidgets('medications list and editor', (tester) async {
         await setUpScreen(tester);
         await seed(tester, db);
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         goTo(tester, '/settings/medications');
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('addMedication')));
@@ -175,7 +200,7 @@ void main() {
           stageStartedOn: testToday.addDays(-40),
           periodStarts: [testToday.addDays(-70)],
         );
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         await scrollThrough(tester);
         expect(find.byKey(const Key('pregnancyCard')), findsOneWidget);
       });
@@ -196,7 +221,7 @@ void main() {
             );
           }
         });
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         await tester.tap(find.byKey(const Key('navPlanner')));
         await tester.pumpAndSettle();
         await scrollThrough(tester);
@@ -215,7 +240,7 @@ void main() {
             for (var i = 5; i >= 0; i--) testToday.addDays(-10 - 28 * i),
           ],
         );
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         await tester.tap(find.byKey(const Key('navInsights')));
         await tester.pumpAndSettle();
         await scrollThrough(tester);
@@ -237,6 +262,7 @@ void main() {
         await pumpTithi(
           tester,
           db,
+          localeCode: localeCode,
           notifications: FakeNotificationGateway(granted: false, exact: false),
         );
         goTo(tester, '/settings/reminders');
@@ -254,7 +280,7 @@ void main() {
           final s = await repo.get();
           await repo.save(s.copyWith(aiAssistantEnabled: true));
         });
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         goTo(tester, '/insights/ask');
         await tester.pumpAndSettle();
         for (final q in ['ask_nextPeriod', 'ask_late', 'ask_doctor']) {
@@ -275,7 +301,7 @@ void main() {
       testWidgets('Ask Tithi opt-in', (tester) async {
         await setUpScreen(tester);
         await seed(tester, db, periodStarts: regularStarts());
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         goTo(tester, '/insights/ask');
         await tester.pumpAndSettle();
         await scrollThrough(tester);
@@ -285,11 +311,92 @@ void main() {
       testWidgets('settings', (tester) async {
         await setUpScreen(tester);
         await seed(tester, db);
-        await pumpTithi(tester, db);
+        await pumpTithi(tester, db, localeCode: localeCode);
         await tester.tap(find.byKey(const Key('navSettings')));
         await tester.pumpAndSettle();
         await scrollThrough(tester);
-        expect(find.text('Medical disclaimer'), findsOneWidget);
+        expect(find.text(l10n.settingsDisclaimerTitle), findsOneWidget);
+      });
+
+      testWidgets('privacy and security, privacy page, delete dialog', (
+        tester,
+      ) async {
+        await setUpScreen(tester);
+        await seed(tester, db);
+        await tester.runAsync(() async {
+          final repo = DriftSettingsRepository(db);
+          await repo.save((await repo.get()).copyWith(lockType: LockType.pin));
+        });
+        await pumpTithi(tester, db, localeCode: localeCode);
+        // No PIN is stored, so the app opens; the screen shows "lock on".
+        goTo(tester, Routes.security);
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        await tester.tap(find.byKey(const Key('deleteAll')));
+        await tester.pumpAndSettle();
+        expectNoClippedText(tester);
+        expect(find.byKey(const Key('deleteEverything')), findsOneWidget);
+        await tester.tap(find.byKey(const Key('deleteUnderstand')));
+        await tester.pumpAndSettle();
+        expectNoClippedText(tester);
+        Navigator.of(tester.element(find.byKey(const Key('deleteDialog'))))
+            .pop();
+        await tester.pumpAndSettle();
+        goTo(tester, Routes.privacy);
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        expect(find.text(l10n.settingsDisclaimerTitle), findsOneWidget);
+      });
+
+      testWidgets('lock screen with a message, and choosing a PIN', (
+        tester,
+      ) async {
+        await setUpScreen(tester);
+        await seed(tester, db);
+        final env = testEnvironment();
+        await tester.runAsync(() async {
+          final repo = DriftSettingsRepository(db);
+          await repo.save((await repo.get()).copyWith(lockType: LockType.pin));
+          await LockStore(
+            env.memory,
+            clock: FixedClock(testNow),
+            kdf: const KdfParams(memoryKiB: 64, iterations: 1, parallelism: 1),
+            isolate: false,
+          ).setPin('2468');
+        });
+        await pumpTithi(tester, db, localeCode: localeCode, environment: env);
+        await settleReal(tester);
+        expect(find.byKey(const Key('lockScreen')), findsOneWidget);
+        for (final d in ['1', '1', '1', '1']) {
+          await tester.tap(find.byKey(Key('pin_$d')));
+          await tester.pump();
+        }
+        await tester.tap(find.byKey(const Key('pinSubmit')));
+        await settleReal(tester);
+        expect(find.byKey(const Key('pinMessage')), findsOneWidget);
+        await scrollThrough(tester);
+        await tester.tap(find.byKey(const Key('lockForgot')));
+        await tester.pumpAndSettle();
+        expectNoClippedText(tester);
+      });
+
+      testWidgets('report, spreadsheet, backup and partner screens', (
+        tester,
+      ) async {
+        await setUpScreen(tester);
+        await seed(tester, db, periodStarts: regularStarts());
+        await pumpTithi(tester, db, localeCode: localeCode);
+        for (final route in [
+          Routes.report,
+          Routes.csvExport,
+          Routes.backup,
+          Routes.partner,
+        ]) {
+          goTo(tester, route);
+          await tester.pumpAndSettle();
+          await scrollThrough(tester);
+        }
+        expect(find.byKey(const Key('partnerSend')), findsOneWidget);
       });
     });
   }

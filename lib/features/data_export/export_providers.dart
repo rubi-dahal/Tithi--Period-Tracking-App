@@ -10,10 +10,14 @@ import 'package:tithi/features/data_export/data/export_data_loader.dart';
 import 'package:tithi/features/data_export/data/file_gateway.dart';
 import 'package:tithi/features/data_export/data/pdf_report_renderer.dart';
 import 'package:tithi/features/data_export/domain/backup_codec.dart';
+import 'package:tithi/features/security/app_lock.dart';
 
 /// The system file pickers and share sheet; tests override it.
 final fileGatewayProvider = Provider<FileGateway>(
-  (ref) => const SystemFileGateway(),
+  (ref) => LockAwareFileGateway(
+    const SystemFileGateway(),
+    ref.read(appLockProvider.notifier).whileAway,
+  ),
 );
 
 /// The encryption used for new backups; tests use lighter Argon2 settings.

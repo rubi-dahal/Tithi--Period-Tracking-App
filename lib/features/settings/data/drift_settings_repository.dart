@@ -51,6 +51,8 @@ class DriftSettingsRepository implements SettingsRepository {
             localeCode: Value(settings.localeCode),
             stageStartedOn: Value(settings.stageStartedOn),
             aiAssistantEnabled: Value(settings.aiAssistantEnabled),
+            hideInRecents: Value(settings.hideInRecents),
+            discreetIcon: Value(settings.discreetIcon),
           ),
         );
   }
@@ -70,5 +72,7 @@ class DriftSettingsRepository implements SettingsRepository {
     localeCode: row.localeCode,
     stageStartedOn: row.stageStartedOn,
     aiAssistantEnabled: row.aiAssistantEnabled,
+    hideInRecents: row.hideInRecents,
+    discreetIcon: row.discreetIcon,
   );
 }

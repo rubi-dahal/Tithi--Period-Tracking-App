@@ -525,7 +525,7 @@ class _BbtFieldState extends State<BbtField> {
       decoration: InputDecoration(
         suffixText: unit,
         helperText: l10n.logBbtHint,
-        helperMaxLines: 2,
+        helperMaxLines: 4,
         errorText: _invalid
             ? l10n.logBbtInvalid(bound(BbtField.minC), bound(BbtField.maxC))
             : null,

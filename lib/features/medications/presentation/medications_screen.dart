@@ -4,6 +4,7 @@ import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/clock.dart';
 import 'package:tithi/core/time/local_date.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/core/widgets/stepper_field.dart';
 import 'package:tithi/features/medications/domain/medication.dart';
 import 'package:tithi/features/medications/domain/medication_schedule.dart';
@@ -35,7 +36,7 @@ class MedicationsScreen extends ConsumerWidget {
     };
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.medsTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.medsTitle)),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('addMedication'),
         onPressed: () => _edit(context, ref, null),
@@ -121,15 +122,16 @@ class MedicationsScreen extends ConsumerWidget {
     Medication? existing,
   ) async {
     final repo = ref.read(medicationRepositoryProvider);
-    final result = await Navigator.of(context).push<Medication>(
-      MaterialPageRoute(
-        fullscreenDialog: true,
-        builder: (_) => MedicationEditor(
-          existing: existing,
-          today: ref.read(todayProvider),
-        ),
-      ),
-    );
+    final result = await Navigator.of(context, rootNavigator: true)
+        .push<Medication>(
+          MaterialPageRoute(
+            fullscreenDialog: true,
+            builder: (_) => MedicationEditor(
+              existing: existing,
+              today: ref.read(todayProvider),
+            ),
+          ),
+        );
     if (result == null) return;
     if (result.id == null) {
       await repo.add(result);
@@ -322,7 +324,9 @@ class _MedicationEditorState extends State<MedicationEditor> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(existing == null ? l10n.medsAddTitle : l10n.medsEditTitle),
+        title: ScreenTitle(
+          existing == null ? l10n.medsAddTitle : l10n.medsEditTitle,
+        ),
         actions: [
           TextButton(
             key: const Key('saveMedication'),

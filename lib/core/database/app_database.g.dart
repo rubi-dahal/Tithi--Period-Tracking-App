@@ -3040,6 +3040,36 @@ class $SettingsEntriesTable extends SettingsEntries
       ).withConverter<LocalDate?>(
         $SettingsEntriesTable.$converterstageStartedOnn,
       );
+  static const VerificationMeta _hideInRecentsMeta = const VerificationMeta(
+    'hideInRecents',
+  );
+  @override
+  late final GeneratedColumn<bool> hideInRecents = GeneratedColumn<bool>(
+    'hide_in_recents',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("hide_in_recents" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _discreetIconMeta = const VerificationMeta(
+    'discreetIcon',
+  );
+  @override
+  late final GeneratedColumn<bool> discreetIcon = GeneratedColumn<bool>(
+    'discreet_icon',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("discreet_icon" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3057,6 +3087,8 @@ class $SettingsEntriesTable extends SettingsEntries
     localeCode,
     aiAssistantEnabled,
     stageStartedOn,
+    hideInRecents,
+    discreetIcon,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3130,6 +3162,24 @@ class $SettingsEntriesTable extends SettingsEntries
         aiAssistantEnabled.isAcceptableOrUnknown(
           data['ai_assistant_enabled']!,
           _aiAssistantEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('hide_in_recents')) {
+      context.handle(
+        _hideInRecentsMeta,
+        hideInRecents.isAcceptableOrUnknown(
+          data['hide_in_recents']!,
+          _hideInRecentsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('discreet_icon')) {
+      context.handle(
+        _discreetIconMeta,
+        discreetIcon.isAcceptableOrUnknown(
+          data['discreet_icon']!,
+          _discreetIconMeta,
         ),
       );
     }
@@ -3216,6 +3266,14 @@ class $SettingsEntriesTable extends SettingsEntries
           data['${effectivePrefix}stage_started_on'],
         ),
       ),
+      hideInRecents: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}hide_in_recents'],
+      )!,
+      discreetIcon: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}discreet_icon'],
+      )!,
     );
   }
 
@@ -3262,6 +3320,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
 
   /// Added in schema v3 (Phase 4).
   final LocalDate? stageStartedOn;
+
+  /// Added in schema v5 (Phase 9).
+  final bool hideInRecents;
+  final bool discreetIcon;
   const SettingsRow({
     required this.id,
     required this.onboardingDone,
@@ -3278,6 +3340,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     this.localeCode,
     required this.aiAssistantEnabled,
     this.stageStartedOn,
+    required this.hideInRecents,
+    required this.discreetIcon,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3327,6 +3391,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
         $SettingsEntriesTable.$converterstageStartedOnn.toSql(stageStartedOn),
       );
     }
+    map['hide_in_recents'] = Variable<bool>(hideInRecents);
+    map['discreet_icon'] = Variable<bool>(discreetIcon);
     return map;
   }
 
@@ -3351,6 +3417,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       stageStartedOn: stageStartedOn == null && nullToAbsent
           ? const Value.absent()
           : Value(stageStartedOn),
+      hideInRecents: Value(hideInRecents),
+      discreetIcon: Value(discreetIcon),
     );
   }
 
@@ -3389,6 +3457,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       localeCode: serializer.fromJson<String?>(json['localeCode']),
       aiAssistantEnabled: serializer.fromJson<bool>(json['aiAssistantEnabled']),
       stageStartedOn: serializer.fromJson<LocalDate?>(json['stageStartedOn']),
+      hideInRecents: serializer.fromJson<bool>(json['hideInRecents']),
+      discreetIcon: serializer.fromJson<bool>(json['discreetIcon']),
     );
   }
   @override
@@ -3420,6 +3490,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       'localeCode': serializer.toJson<String?>(localeCode),
       'aiAssistantEnabled': serializer.toJson<bool>(aiAssistantEnabled),
       'stageStartedOn': serializer.toJson<LocalDate?>(stageStartedOn),
+      'hideInRecents': serializer.toJson<bool>(hideInRecents),
+      'discreetIcon': serializer.toJson<bool>(discreetIcon),
     };
   }
 
@@ -3439,6 +3511,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     Value<String?> localeCode = const Value.absent(),
     bool? aiAssistantEnabled,
     Value<LocalDate?> stageStartedOn = const Value.absent(),
+    bool? hideInRecents,
+    bool? discreetIcon,
   }) => SettingsRow(
     id: id ?? this.id,
     onboardingDone: onboardingDone ?? this.onboardingDone,
@@ -3457,6 +3531,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     stageStartedOn: stageStartedOn.present
         ? stageStartedOn.value
         : this.stageStartedOn,
+    hideInRecents: hideInRecents ?? this.hideInRecents,
+    discreetIcon: discreetIcon ?? this.discreetIcon,
   );
   SettingsRow copyWithCompanion(SettingsEntriesCompanion data) {
     return SettingsRow(
@@ -3495,6 +3571,12 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       stageStartedOn: data.stageStartedOn.present
           ? data.stageStartedOn.value
           : this.stageStartedOn,
+      hideInRecents: data.hideInRecents.present
+          ? data.hideInRecents.value
+          : this.hideInRecents,
+      discreetIcon: data.discreetIcon.present
+          ? data.discreetIcon.value
+          : this.discreetIcon,
     );
   }
 
@@ -3515,7 +3597,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ..write('temperatureUnit: $temperatureUnit, ')
           ..write('localeCode: $localeCode, ')
           ..write('aiAssistantEnabled: $aiAssistantEnabled, ')
-          ..write('stageStartedOn: $stageStartedOn')
+          ..write('stageStartedOn: $stageStartedOn, ')
+          ..write('hideInRecents: $hideInRecents, ')
+          ..write('discreetIcon: $discreetIcon')
           ..write(')'))
         .toString();
   }
@@ -3537,6 +3621,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     localeCode,
     aiAssistantEnabled,
     stageStartedOn,
+    hideInRecents,
+    discreetIcon,
   );
   @override
   bool operator ==(Object other) =>
@@ -3556,7 +3642,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           other.temperatureUnit == this.temperatureUnit &&
           other.localeCode == this.localeCode &&
           other.aiAssistantEnabled == this.aiAssistantEnabled &&
-          other.stageStartedOn == this.stageStartedOn);
+          other.stageStartedOn == this.stageStartedOn &&
+          other.hideInRecents == this.hideInRecents &&
+          other.discreetIcon == this.discreetIcon);
 }
 
 class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
@@ -3575,6 +3663,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
   final Value<String?> localeCode;
   final Value<bool> aiAssistantEnabled;
   final Value<LocalDate?> stageStartedOn;
+  final Value<bool> hideInRecents;
+  final Value<bool> discreetIcon;
   const SettingsEntriesCompanion({
     this.id = const Value.absent(),
     this.onboardingDone = const Value.absent(),
@@ -3591,6 +3681,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     this.localeCode = const Value.absent(),
     this.aiAssistantEnabled = const Value.absent(),
     this.stageStartedOn = const Value.absent(),
+    this.hideInRecents = const Value.absent(),
+    this.discreetIcon = const Value.absent(),
   });
   SettingsEntriesCompanion.insert({
     this.id = const Value.absent(),
@@ -3608,6 +3700,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     this.localeCode = const Value.absent(),
     this.aiAssistantEnabled = const Value.absent(),
     this.stageStartedOn = const Value.absent(),
+    this.hideInRecents = const Value.absent(),
+    this.discreetIcon = const Value.absent(),
   });
   static Insertable<SettingsRow> custom({
     Expression<int>? id,
@@ -3625,6 +3719,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     Expression<String>? localeCode,
     Expression<bool>? aiAssistantEnabled,
     Expression<int>? stageStartedOn,
+    Expression<bool>? hideInRecents,
+    Expression<bool>? discreetIcon,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3645,6 +3741,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
       if (aiAssistantEnabled != null)
         'ai_assistant_enabled': aiAssistantEnabled,
       if (stageStartedOn != null) 'stage_started_on': stageStartedOn,
+      if (hideInRecents != null) 'hide_in_recents': hideInRecents,
+      if (discreetIcon != null) 'discreet_icon': discreetIcon,
     });
   }
 
@@ -3664,6 +3762,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     Value<String?>? localeCode,
     Value<bool>? aiAssistantEnabled,
     Value<LocalDate?>? stageStartedOn,
+    Value<bool>? hideInRecents,
+    Value<bool>? discreetIcon,
   }) {
     return SettingsEntriesCompanion(
       id: id ?? this.id,
@@ -3681,6 +3781,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
       localeCode: localeCode ?? this.localeCode,
       aiAssistantEnabled: aiAssistantEnabled ?? this.aiAssistantEnabled,
       stageStartedOn: stageStartedOn ?? this.stageStartedOn,
+      hideInRecents: hideInRecents ?? this.hideInRecents,
+      discreetIcon: discreetIcon ?? this.discreetIcon,
     );
   }
 
@@ -3752,6 +3854,12 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
         ),
       );
     }
+    if (hideInRecents.present) {
+      map['hide_in_recents'] = Variable<bool>(hideInRecents.value);
+    }
+    if (discreetIcon.present) {
+      map['discreet_icon'] = Variable<bool>(discreetIcon.value);
+    }
     return map;
   }
 
@@ -3772,7 +3880,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
           ..write('temperatureUnit: $temperatureUnit, ')
           ..write('localeCode: $localeCode, ')
           ..write('aiAssistantEnabled: $aiAssistantEnabled, ')
-          ..write('stageStartedOn: $stageStartedOn')
+          ..write('stageStartedOn: $stageStartedOn, ')
+          ..write('hideInRecents: $hideInRecents, ')
+          ..write('discreetIcon: $discreetIcon')
           ..write(')'))
         .toString();
   }
@@ -7184,6 +7294,8 @@ typedef $$SettingsEntriesTableCreateCompanionBuilder =
       Value<String?> localeCode,
       Value<bool> aiAssistantEnabled,
       Value<LocalDate?> stageStartedOn,
+      Value<bool> hideInRecents,
+      Value<bool> discreetIcon,
     });
 typedef $$SettingsEntriesTableUpdateCompanionBuilder =
     SettingsEntriesCompanion Function({
@@ -7202,6 +7314,8 @@ typedef $$SettingsEntriesTableUpdateCompanionBuilder =
       Value<String?> localeCode,
       Value<bool> aiAssistantEnabled,
       Value<LocalDate?> stageStartedOn,
+      Value<bool> hideInRecents,
+      Value<bool> discreetIcon,
     });
 
 class $$SettingsEntriesTableFilterComposer
@@ -7294,6 +7408,16 @@ class $$SettingsEntriesTableFilterComposer
     column: $table.stageStartedOn,
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
+
+  ColumnFilters<bool> get hideInRecents => $composableBuilder(
+    column: $table.hideInRecents,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get discreetIcon => $composableBuilder(
+    column: $table.discreetIcon,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$SettingsEntriesTableOrderingComposer
@@ -7379,6 +7503,16 @@ class $$SettingsEntriesTableOrderingComposer
     column: $table.stageStartedOn,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get hideInRecents => $composableBuilder(
+    column: $table.hideInRecents,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get discreetIcon => $composableBuilder(
+    column: $table.discreetIcon,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettingsEntriesTableAnnotationComposer
@@ -7457,6 +7591,16 @@ class $$SettingsEntriesTableAnnotationComposer
         column: $table.stageStartedOn,
         builder: (column) => column,
       );
+
+  GeneratedColumn<bool> get hideInRecents => $composableBuilder(
+    column: $table.hideInRecents,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get discreetIcon => $composableBuilder(
+    column: $table.discreetIcon,
+    builder: (column) => column,
+  );
 }
 
 class $$SettingsEntriesTableTableManager
@@ -7507,6 +7651,8 @@ class $$SettingsEntriesTableTableManager
                 Value<String?> localeCode = const Value.absent(),
                 Value<bool> aiAssistantEnabled = const Value.absent(),
                 Value<LocalDate?> stageStartedOn = const Value.absent(),
+                Value<bool> hideInRecents = const Value.absent(),
+                Value<bool> discreetIcon = const Value.absent(),
               }) => SettingsEntriesCompanion(
                 id: id,
                 onboardingDone: onboardingDone,
@@ -7523,6 +7669,8 @@ class $$SettingsEntriesTableTableManager
                 localeCode: localeCode,
                 aiAssistantEnabled: aiAssistantEnabled,
                 stageStartedOn: stageStartedOn,
+                hideInRecents: hideInRecents,
+                discreetIcon: discreetIcon,
               ),
           createCompanionCallback:
               ({
@@ -7541,6 +7689,8 @@ class $$SettingsEntriesTableTableManager
                 Value<String?> localeCode = const Value.absent(),
                 Value<bool> aiAssistantEnabled = const Value.absent(),
                 Value<LocalDate?> stageStartedOn = const Value.absent(),
+                Value<bool> hideInRecents = const Value.absent(),
+                Value<bool> discreetIcon = const Value.absent(),
               }) => SettingsEntriesCompanion.insert(
                 id: id,
                 onboardingDone: onboardingDone,
@@ -7557,6 +7707,8 @@ class $$SettingsEntriesTableTableManager
                 localeCode: localeCode,
                 aiAssistantEnabled: aiAssistantEnabled,
                 stageStartedOn: stageStartedOn,
+                hideInRecents: hideInRecents,
+                discreetIcon: discreetIcon,
               ),
           withReferenceMapper: (p0) => p0
               .map(

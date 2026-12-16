@@ -5,6 +5,7 @@ import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/theme/tithi_colors.dart';
 import 'package:tithi/core/widgets/moon_phase.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/conditions/domain/mode_advisor.dart';
 import 'package:tithi/features/conditions/domain/stage_progress.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
@@ -25,7 +26,7 @@ class HomeScreen extends ConsumerWidget {
     final today = ref.watch(todayProvider);
     final todayLog = ref.watch(dayLogProvider(today)).value;
     return Scaffold(
-      appBar: AppBar(title: Text(context.longDate(today))),
+      appBar: AppBar(title: ScreenTitle(context.longDate(today))),
       body: switch (snapshot) {
         AsyncData(:final value) => ListView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),

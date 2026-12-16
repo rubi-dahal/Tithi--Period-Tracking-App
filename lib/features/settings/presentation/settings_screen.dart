@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/app/router.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/core/widgets/stepper_field.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
@@ -25,7 +26,7 @@ class SettingsScreen extends ConsumerWidget {
         ref.read(settingsRepositoryProvider).save(s);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navSettings)),
+      appBar: AppBar(title: ScreenTitle(l10n.navSettings)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
@@ -179,6 +180,36 @@ class SettingsScreen extends ConsumerWidget {
               onChanged: (on) =>
                   save(settings.copyWith(aiAssistantEnabled: on)),
             ),
+          ),
+          Card(
+            child: ListTile(
+              key: const Key('openSecurity'),
+              leading: const Icon(Icons.lock_outline),
+              title: Text(l10n.settingsSecurity),
+              subtitle: Text(l10n.settingsSecurityHint),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.security),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(l10n.settingsLanguage, style: text.titleSmall),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final (code, label) in [
+                (null, l10n.languageSystem),
+                ('en', l10n.languageEnglish),
+                ('ne', l10n.languageNepali),
+              ])
+                ChoiceChip(
+                  key: Key('language_${code ?? 'system'}'),
+                  label: Text(label),
+                  selected: settings.localeCode == code,
+                  onSelected: (_) => save(settings.copyWith(localeCode: code)),
+                ),
+            ],
           ),
           _Header(l10n.settingsYourData),
           for (final (key, icon, title, hint, route) in [

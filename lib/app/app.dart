@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show PredictiveBackEvent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/app/router.dart';
@@ -6,6 +7,8 @@ import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/theme/tithi_theme.dart';
 import 'package:tithi/features/home_widget/widget_providers.dart';
 import 'package:tithi/features/reminders/reminder_providers.dart';
+import 'package:tithi/features/security/app_lock.dart';
+import 'package:tithi/features/security/presentation/lock_screen.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
 class TithiApp extends ConsumerStatefulWidget {
@@ -35,7 +38,40 @@ class _TithiAppState extends ConsumerState<TithiApp>
               .read(widgetSyncProvider)
               .apply(payload, today: ref.read(todayProvider));
         }
-      }, fireImmediately: true);
+      }, fireImmediately: true)
+      // The recent-apps preview and the launcher icon follow the settings.
+      // The lock forces the preview off.
+      ..listenManual(
+        settingsProvider.select(
+          (s) => s.value == null
+              ? null
+              : (
+                  hide:
+                      s.value!.hideInRecents ||
+                      s.value!.lockType != LockType.none,
+                  icon: s.value!.discreetIcon,
+                ),
+        ),
+        (previous, next) {
+          if (next == null) return;
+          final platform = ref.read(privacyPlatformProvider);
+          if (previous?.hide != next.hide) {
+            _quietly(() => platform.setHideInRecents(next.hide));
+          }
+          // The icon is only touched when it changes, never on start, so a
+          // launcher is not asked to redraw for nothing.
+          if (previous != null && previous.icon != next.icon) {
+            _quietly(() => platform.setDiscreetIcon(next.icon));
+          }
+        },
+        fireImmediately: true,
+      );
+  }
+
+  static void _quietly(Future<void> Function() action) {
+    action().catchError((Object e) {
+      debugPrint('Tithi: privacy setting not applied: ${e.runtimeType}');
+    });
   }
 
   @override
@@ -44,9 +80,25 @@ class _TithiAppState extends ConsumerState<TithiApp>
     super.dispose();
   }
 
+  // While locked, the back button and the back gesture do nothing: this
+  // observer is registered before the router's, so it is asked first.
+  @override
+  Future<bool> didPopRoute() async =>
+      ref.read(appLockProvider) != LockStatus.unlocked;
+
+  @override
+  bool handleStartBackGesture(PredictiveBackEvent backEvent) =>
+      ref.read(appLockProvider) != LockStatus.unlocked;
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    final lock = ref.read(appLockProvider.notifier);
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      lock.appLeft();
+    }
     if (state != AppLifecycleState.resumed) return;
+    lock.appReturned();
     // The date may have changed while the app was in the background.
     ref
       ..invalidate(todayProvider)
@@ -85,6 +137,7 @@ class _TithiAppState extends ConsumerState<TithiApp>
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) => LockGate(child: child!),
     );
   }
 }

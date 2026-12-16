@@ -53,4 +53,6 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // The fingerprint prompt (local_auth) needs an AppCompat launch theme.
+    implementation("androidx.appcompat:appcompat:1.7.1")
 }

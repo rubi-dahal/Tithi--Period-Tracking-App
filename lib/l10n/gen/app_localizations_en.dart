@@ -1944,7 +1944,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'A clear PDF summary of your cycles, bleeding, symptoms, pain and medications. It is made on your phone; nothing is uploaded.';
 
   @override
-  String get reportName => 'Name on the report (optional)';
+  String get reportName => 'Name (optional)';
 
   @override
   String get reportNameHint => 'Not saved anywhere';
@@ -1985,7 +1985,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupPassword => 'Password';
 
   @override
-  String get backupConfirm => 'Type the password again';
+  String get backupConfirm => 'Repeat password';
 
   @override
   String backupPasswordShort(int min) {
@@ -2414,4 +2414,227 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pdfDisclaimer =>
       'This summary comes from self-logged data and simple calculations made on the patient\'s phone. It is not a diagnosis.';
+
+  @override
+  String get settingsSecurity => 'Privacy and security';
+
+  @override
+  String get settingsSecurityHint =>
+      'App lock, recent apps, discreet icon, delete all data';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get languageSystem => 'Phone\'s language';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageNepali => 'नेपाली';
+
+  @override
+  String get lockTitle => 'App lock';
+
+  @override
+  String get lockHint =>
+      'The lock keeps other people who use your phone out of Tithi. Your data is encrypted either way.';
+
+  @override
+  String get lockOff => 'Off';
+
+  @override
+  String get lockPin => 'PIN';
+
+  @override
+  String get lockBiometric => 'PIN and fingerprint';
+
+  @override
+  String get lockBiometricUnavailable =>
+      'Fingerprint or face unlock isn\'t set up on this phone.';
+
+  @override
+  String get lockChangePin => 'Change PIN';
+
+  @override
+  String get lockAutoLock => 'Lock again after';
+
+  @override
+  String get lockAutoNow => 'Immediately';
+
+  @override
+  String lockAutoMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lockOnDone => 'App lock is on.';
+
+  @override
+  String get lockOffDone => 'App lock is off.';
+
+  @override
+  String get lockPinChanged => 'PIN changed.';
+
+  @override
+  String get recentsTitle => 'Hide in recent apps';
+
+  @override
+  String get recentsHint => 'Shows a blank preview in the app switcher.';
+
+  @override
+  String get recentsForced => 'Always on while the app lock is on.';
+
+  @override
+  String get discreetIconTitle => 'Discreet icon';
+
+  @override
+  String get discreetIconHint =>
+      'Shows a plain calendar icon named \"Planner\" on your home screen. Your launcher may take a moment to update.';
+
+  @override
+  String get pinEnterTitle => 'Enter your PIN';
+
+  @override
+  String get pinNewTitle => 'Choose a PIN';
+
+  @override
+  String pinNewHint(int min, int max) {
+    return '$min to $max digits';
+  }
+
+  @override
+  String get pinConfirmTitle => 'Enter the same PIN again';
+
+  @override
+  String get pinMismatch => 'The PINs didn\'t match. Try again.';
+
+  @override
+  String pinTooShort(int min) {
+    return 'Use at least $min digits';
+  }
+
+  @override
+  String get pinWrong => 'Wrong PIN';
+
+  @override
+  String pinWrongLeft(int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: 'Wrong PIN. $left more tries before a short wait.',
+      one: 'Wrong PIN. 1 more try before a short wait.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pinBlocked(String time) {
+    return 'Too many tries. Try again at $time.';
+  }
+
+  @override
+  String get pinUnlock => 'Unlock';
+
+  @override
+  String get pinNext => 'Next';
+
+  @override
+  String get pinBackspace => 'Delete last digit';
+
+  @override
+  String pinEntered(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count digits entered',
+      one: '1 digit entered',
+      zero: 'No digits entered',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lockScreenTitle => 'Locked';
+
+  @override
+  String get lockUseBiometric => 'Use fingerprint';
+
+  @override
+  String get lockBiometricReason => 'Unlock to continue';
+
+  @override
+  String get lockForgot => 'Forgot PIN?';
+
+  @override
+  String get lockForgotTitle => 'Forgot your PIN?';
+
+  @override
+  String get lockForgotBody =>
+      'Your PIN can\'t be recovered, and there is no way around it: that is what keeps your data private. You can delete all data on this phone and start again. If you have a backup file, you can restore it afterwards.';
+
+  @override
+  String get privacyTitle => 'Privacy';
+
+  @override
+  String get privacyStoredTitle => 'What Tithi keeps, and where';
+
+  @override
+  String get privacyStored =>
+      'Everything you log stays on this phone, in a database encrypted with AES-256. Its key is protected by the Android Keystore. Your PIN itself is never stored, only a scrambled check of it.';
+
+  @override
+  String get privacyNeverTitle => 'What Tithi never does';
+
+  @override
+  String get privacyNever =>
+      'No account, no ads, no analytics, no trackers. Tithi doesn\'t have permission to use the internet, so nothing you log can leave the phone unless you save or share a file yourself.';
+
+  @override
+  String get privacyPermissionsTitle => 'Permissions';
+
+  @override
+  String get privacyPermissions =>
+      'Notifications, for reminders you turn on. Alarms, for medication reminders at exact times, if you allow it. Fingerprint, only if you turn on fingerprint unlock. Nothing else: no location, contacts, camera or storage.';
+
+  @override
+  String get privacyFilesTitle => 'Files you make';
+
+  @override
+  String get privacyFiles =>
+      'Reports, spreadsheets and backups are saved only where you choose, and Tithi keeps no copy. Backups are locked with your password; reports and spreadsheets are not encrypted.';
+
+  @override
+  String get deleteTitle => 'Delete all data';
+
+  @override
+  String get deleteHint => 'Removes everything Tithi has stored on this phone';
+
+  @override
+  String get deleteBody =>
+      'This deletes all your logs, settings, reminders, your PIN and the encryption keys from this phone, and clears Tithi\'s temporary files. It can\'t be undone. Backup files you saved elsewhere are not touched, and you can restore one later.';
+
+  @override
+  String get deleteConfirm => 'I understand this can\'t be undone';
+
+  @override
+  String get deleteButton => 'Delete everything';
+
+  @override
+  String get deleteBackupFirst => 'Make a backup first';
+
+  @override
+  String get deleteWorking => 'Deleting…';
+
+  @override
+  String deleteFailed(String steps) {
+    return 'Some data couldn\'t be deleted ($steps). Try again, or uninstall Tithi to remove everything.';
+  }
 }

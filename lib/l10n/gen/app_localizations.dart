@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_ne.dart';
 
 // ignore_for_file: type=lint
 
@@ -89,7 +90,10 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ne'),
+  ];
 
   /// No description provided for @appTitle.
   ///
@@ -3213,7 +3217,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportName.
   ///
   /// In en, this message translates to:
-  /// **'Name on the report (optional)'**
+  /// **'Name (optional)'**
   String get reportName;
 
   /// No description provided for @reportNameHint.
@@ -3285,7 +3289,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Type the password again'**
+  /// **'Repeat password'**
   String get backupConfirm;
 
   /// No description provided for @backupPasswordShort.
@@ -4013,6 +4017,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This summary comes from self-logged data and simple calculations made on the patient\'s phone. It is not a diagnosis.'**
   String get pdfDisclaimer;
+
+  /// No description provided for @settingsSecurity.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and security'**
+  String get settingsSecurity;
+
+  /// No description provided for @settingsSecurityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock, recent apps, discreet icon, delete all data'**
+  String get settingsSecurityHint;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone\'s language'**
+  String get languageSystem;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @languageNepali.
+  ///
+  /// In en, this message translates to:
+  /// **'नेपाली'**
+  String get languageNepali;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get lockTitle;
+
+  /// No description provided for @lockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The lock keeps other people who use your phone out of Tithi. Your data is encrypted either way.'**
+  String get lockHint;
+
+  /// No description provided for @lockOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get lockOff;
+
+  /// No description provided for @lockPin.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN'**
+  String get lockPin;
+
+  /// No description provided for @lockBiometric.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN and fingerprint'**
+  String get lockBiometric;
+
+  /// No description provided for @lockBiometricUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint or face unlock isn\'t set up on this phone.'**
+  String get lockBiometricUnavailable;
+
+  /// No description provided for @lockChangePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get lockChangePin;
+
+  /// No description provided for @lockAutoLock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock again after'**
+  String get lockAutoLock;
+
+  /// No description provided for @lockAutoNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately'**
+  String get lockAutoNow;
+
+  /// No description provided for @lockAutoMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes, plural, =1{1 minute} other{{minutes} minutes}}'**
+  String lockAutoMinutes(int minutes);
+
+  /// No description provided for @lockOnDone.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock is on.'**
+  String get lockOnDone;
+
+  /// No description provided for @lockOffDone.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock is off.'**
+  String get lockOffDone;
+
+  /// No description provided for @lockPinChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN changed.'**
+  String get lockPinChanged;
+
+  /// No description provided for @recentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide in recent apps'**
+  String get recentsTitle;
+
+  /// No description provided for @recentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows a blank preview in the app switcher.'**
+  String get recentsHint;
+
+  /// No description provided for @recentsForced.
+  ///
+  /// In en, this message translates to:
+  /// **'Always on while the app lock is on.'**
+  String get recentsForced;
+
+  /// No description provided for @discreetIconTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discreet icon'**
+  String get discreetIconTitle;
+
+  /// No description provided for @discreetIconHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows a plain calendar icon named \"Planner\" on your home screen. Your launcher may take a moment to update.'**
+  String get discreetIconHint;
+
+  /// No description provided for @pinEnterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN'**
+  String get pinEnterTitle;
+
+  /// No description provided for @pinNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PIN'**
+  String get pinNewTitle;
+
+  /// No description provided for @pinNewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} to {max} digits'**
+  String pinNewHint(int min, int max);
+
+  /// No description provided for @pinConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the same PIN again'**
+  String get pinConfirmTitle;
+
+  /// No description provided for @pinMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The PINs didn\'t match. Try again.'**
+  String get pinMismatch;
+
+  /// No description provided for @pinTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {min} digits'**
+  String pinTooShort(int min);
+
+  /// No description provided for @pinWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN'**
+  String get pinWrong;
+
+  /// No description provided for @pinWrongLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{left, plural, =1{Wrong PIN. 1 more try before a short wait.} other{Wrong PIN. {left} more tries before a short wait.}}'**
+  String pinWrongLeft(int left);
+
+  /// No description provided for @pinBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Try again at {time}.'**
+  String pinBlocked(String time);
+
+  /// No description provided for @pinUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get pinUnlock;
+
+  /// No description provided for @pinNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get pinNext;
+
+  /// No description provided for @pinBackspace.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete last digit'**
+  String get pinBackspace;
+
+  /// No description provided for @pinEntered.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No digits entered} =1{1 digit entered} other{{count} digits entered}}'**
+  String pinEntered(int count);
+
+  /// No description provided for @lockScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get lockScreenTitle;
+
+  /// No description provided for @lockUseBiometric.
+  ///
+  /// In en, this message translates to:
+  /// **'Use fingerprint'**
+  String get lockUseBiometric;
+
+  /// No description provided for @lockBiometricReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock to continue'**
+  String get lockBiometricReason;
+
+  /// No description provided for @lockForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot PIN?'**
+  String get lockForgot;
+
+  /// No description provided for @lockForgotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your PIN?'**
+  String get lockForgotTitle;
+
+  /// No description provided for @lockForgotBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your PIN can\'t be recovered, and there is no way around it: that is what keeps your data private. You can delete all data on this phone and start again. If you have a backup file, you can restore it afterwards.'**
+  String get lockForgotBody;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyStoredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What Tithi keeps, and where'**
+  String get privacyStoredTitle;
+
+  /// No description provided for @privacyStored.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you log stays on this phone, in a database encrypted with AES-256. Its key is protected by the Android Keystore. Your PIN itself is never stored, only a scrambled check of it.'**
+  String get privacyStored;
+
+  /// No description provided for @privacyNeverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What Tithi never does'**
+  String get privacyNeverTitle;
+
+  /// No description provided for @privacyNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No account, no ads, no analytics, no trackers. Tithi doesn\'t have permission to use the internet, so nothing you log can leave the phone unless you save or share a file yourself.'**
+  String get privacyNever;
+
+  /// No description provided for @privacyPermissionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get privacyPermissionsTitle;
+
+  /// No description provided for @privacyPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications, for reminders you turn on. Alarms, for medication reminders at exact times, if you allow it. Fingerprint, only if you turn on fingerprint unlock. Nothing else: no location, contacts, camera or storage.'**
+  String get privacyPermissions;
+
+  /// No description provided for @privacyFilesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Files you make'**
+  String get privacyFilesTitle;
+
+  /// No description provided for @privacyFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports, spreadsheets and backups are saved only where you choose, and Tithi keeps no copy. Backups are locked with your password; reports and spreadsheets are not encrypted.'**
+  String get privacyFiles;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes everything Tithi has stored on this phone'**
+  String get deleteHint;
+
+  /// No description provided for @deleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes all your logs, settings, reminders, your PIN and the encryption keys from this phone, and clears Tithi\'s temporary files. It can\'t be undone. Backup files you saved elsewhere are not touched, and you can restore one later.'**
+  String get deleteBody;
+
+  /// No description provided for @deleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand this can\'t be undone'**
+  String get deleteConfirm;
+
+  /// No description provided for @deleteButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get deleteButton;
+
+  /// No description provided for @deleteBackupFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup first'**
+  String get deleteBackupFirst;
+
+  /// No description provided for @deleteWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting…'**
+  String get deleteWorking;
+
+  /// No description provided for @deleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some data couldn\'t be deleted ({steps}). Try again, or uninstall Tithi to remove everything.'**
+  String deleteFailed(String steps);
 }
 
 class _AppLocalizationsDelegate
@@ -4026,7 +4390,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en'].contains(locale.languageCode);
+      <String>['en', 'ne'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -4037,6 +4401,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'ne':
+      return AppLocalizationsNe();
   }
 
   throw FlutterError(

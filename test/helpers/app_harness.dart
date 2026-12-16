@@ -1,8 +1,13 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/app/app.dart';
+import 'package:tithi/core/app_environment.dart';
 import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/core/database/database_providers.dart';
 import 'package:tithi/core/time/clock.dart';
@@ -15,6 +20,9 @@ import 'package:tithi/features/home_widget/widget_providers.dart';
 import 'package:tithi/features/ml/data/litert_cycle_model.dart';
 import 'package:tithi/features/ml/ml_providers.dart';
 import 'package:tithi/features/reminders/reminder_providers.dart';
+import 'package:tithi/features/security/app_lock.dart';
+import 'package:tithi/features/security/data/lock_store.dart';
+import 'package:tithi/features/security/data/secret_store.dart';
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
@@ -47,13 +55,42 @@ Future<void> pumpTithi(
   FakeHomeWidgetGateway? widgets,
   LoadedModel? model,
   FakeFileGateway? files,
+  FakePrivacyPlatform? privacy,
+  FakeBiometricGateway? biometric,
+  AppEnvironment? environment,
+  Clock? clock,
+  String? localeCode,
 }) async {
   if (tester.view.devicePixelRatio != 2.625) usePhoneScreen(tester);
+  if (localeCode != null) {
+    await tester.runAsync(() async {
+      final repo = DriftSettingsRepository(db);
+      await repo.save((await repo.get()).copyWith(localeCode: localeCode));
+    });
+  }
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
-        clockProvider.overrideWithValue(FixedClock(testNow)),
+        clockProvider.overrideWithValue(clock ?? FixedClock(testNow)),
+        appEnvironmentProvider.overrideWithValue(
+          environment ?? testEnvironment(),
+        ),
+        privacyPlatformProvider.overrideWithValue(
+          privacy ?? FakePrivacyPlatform(),
+        ),
+        biometricGatewayProvider.overrideWithValue(
+          biometric ?? FakeBiometricGateway(available: false),
+        ),
+        // Light Argon2 settings on the test's own isolate.
+        lockStoreProvider.overrideWith(
+          (ref) => LockStore(
+            ref.watch(secretStoreProvider),
+            clock: ref.watch(clockProvider),
+            kdf: const KdfParams(memoryKiB: 64, iterations: 1, parallelism: 1),
+            isolate: false,
+          ),
+        ),
         notificationGatewayProvider.overrideWithValue(
           notifications ?? FakeNotificationGateway(),
         ),
@@ -77,6 +114,65 @@ Future<void> pumpTithi(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// Temporary folders and in-memory secrets standing in for the phone's;
+/// [restarts] counts calls to restart the app.
+class TestEnvironment extends AppEnvironment {
+  TestEnvironment._(Directory data, Directory cache, this.memory, this._count)
+    : super(
+        dataDirectory: data,
+        cacheDirectory: () async => cache,
+        secrets: memory,
+        restart: () async => _count.value++,
+      );
+
+  final MemorySecretStore memory;
+  final _Counter _count;
+
+  int get restarts => _count.value;
+}
+
+class _Counter {
+  int value = 0;
+}
+
+TestEnvironment testEnvironment() {
+  final data = Directory.systemTemp.createTempSync('tithi_data');
+  final cache = Directory.systemTemp.createTempSync('tithi_cache');
+  addTearDown(() {
+    for (final d in [data, cache]) {
+      if (d.existsSync()) d.deleteSync(recursive: true);
+    }
+  });
+  return TestEnvironment._(data, cache, MemorySecretStore(), _Counter());
+}
+
+/// Loads the app's own fonts (Inter, Fraunces, Noto Sans Devanagari), so
+/// text is measured as on a phone rather than in the test font, which draws
+/// every character as a full square.
+Future<void> loadAppFonts() async {
+  for (final (family, file) in [
+    ('Inter', 'Inter-Variable.ttf'),
+    ('Fraunces', 'Fraunces-Variable.ttf'),
+    ('NotoSansDevanagari', 'NotoSansDevanagari-Variable.ttf'),
+  ]) {
+    final bytes = File('assets/fonts/$file').readAsBytesSync();
+    await (FontLoader(
+      family,
+    )..addFont(Future.value(ByteData.sublistView(bytes)))).load();
+  }
+}
+
+/// Lets work outside the fake-async zone (file reads, isolates) finish,
+/// then settles the UI.
+Future<void> settleReal(WidgetTester tester) async {
+  for (var i = 0; i < 5; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
+    await tester.pumpAndSettle();
+  }
 }
 
 /// Marks onboarding done and stores [periodStarts] as periods of

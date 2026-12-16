@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/local_date.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/daily_log/domain/pain.dart';
 import 'package:tithi/features/daily_log/presentation/body_diagram.dart';
 
@@ -33,7 +34,7 @@ class _PainMapScreenState extends ConsumerState<PainMapScreen> {
     final current = selected == null ? 0 : (intensities[selected] ?? 0);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.painMapTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.painMapTitle)),
       // The side switch and intensity control stay pinned above the
       // scrolling diagram, so the slider is on screen the moment an area is
       // chosen, even on small phones.

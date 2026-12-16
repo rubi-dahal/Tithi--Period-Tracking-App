@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/local_date.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
 import 'package:tithi/features/cycle_engine/domain/prediction.dart';
 import 'package:tithi/features/insights/domain/pattern_detector.dart';
@@ -50,7 +51,7 @@ class PlannerScreen extends ConsumerWidget {
         .value;
     if (snapshot == null || events == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(l10n.plannerTitle)),
+        appBar: AppBar(title: ScreenTitle(l10n.plannerTitle)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -70,7 +71,7 @@ class PlannerScreen extends ConsumerWidget {
         _openEditor(context, ref, existing: existing, on: on ?? today);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.plannerTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.plannerTitle)),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('addPlan'),
         onPressed: edit,
@@ -128,16 +129,17 @@ class PlannerScreen extends ConsumerWidget {
     required LocalDate on,
     PlanEvent? existing,
   }) async {
-    final result = await Navigator.of(context).push<_EditorResult>(
-      MaterialPageRoute(
-        fullscreenDialog: true,
-        builder: (_) => PlanEditor(
-          today: ref.read(todayProvider),
-          initialDate: existing?.date ?? on,
-          existing: existing,
-        ),
-      ),
-    );
+    final result = await Navigator.of(context, rootNavigator: true)
+        .push<_EditorResult>(
+          MaterialPageRoute(
+            fullscreenDialog: true,
+            builder: (_) => PlanEditor(
+              today: ref.read(todayProvider),
+              initialDate: existing?.date ?? on,
+              existing: existing,
+            ),
+          ),
+        );
     final repo = ref.read(plannerRepositoryProvider);
     switch (result) {
       case _Save(:final event):
@@ -380,7 +382,9 @@ class _PlanEditorState extends ConsumerState<PlanEditor> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(existing == null ? l10n.plannerAdd : l10n.plannerEdit),
+        title: ScreenTitle(
+          existing == null ? l10n.plannerAdd : l10n.plannerEdit,
+        ),
         actions: [
           TextButton(
             key: const Key('savePlan'),

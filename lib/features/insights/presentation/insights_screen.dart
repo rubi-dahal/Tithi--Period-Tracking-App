@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/cycle_engine/domain/prediction.dart';
 import 'package:tithi/features/insights/domain/pattern_detector.dart';
 import 'package:tithi/features/insights/domain/pms_analyzer.dart';
@@ -24,7 +25,7 @@ class InsightsScreen extends ConsumerWidget {
     final pms = ref.watch(pmsReportProvider);
     final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.insightsTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.insightsTitle)),
       body: report == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(

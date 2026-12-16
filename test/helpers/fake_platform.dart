@@ -1,9 +1,11 @@
 import 'dart:typed_data';
 
+import 'package:tithi/core/time/clock.dart';
 import 'package:tithi/features/data_export/data/file_gateway.dart';
 import 'package:tithi/features/home_widget/data/home_widget_gateway.dart';
 import 'package:tithi/features/reminders/data/notification_gateway.dart';
 import 'package:tithi/features/reminders/domain/reminder_planner.dart';
+import 'package:tithi/features/security/data/device_security.dart';
 
 /// Records what the app asks of the notification system.
 class FakeNotificationGateway implements NotificationGateway {
@@ -148,4 +150,58 @@ class FakeFileGateway implements FileGateway {
     if (fail) throw StateError('pick failed');
     return toOpen;
   }
+}
+
+/// Records what the app asks of the Android privacy channel.
+class FakePrivacyPlatform implements PrivacyPlatform {
+  bool? hideInRecents;
+  bool? discreetIcon;
+  final calls = <String>[];
+
+  @override
+  Future<void> setHideInRecents(bool hide) async {
+    hideInRecents = hide;
+    calls.add('hide:$hide');
+  }
+
+  @override
+  Future<void> setDiscreetIcon(bool discreet) async {
+    discreetIcon = discreet;
+    calls.add('icon:$discreet');
+  }
+}
+
+/// A fingerprint sensor the test controls.
+class FakeBiometricGateway implements BiometricGateway {
+  FakeBiometricGateway({this.available = true, this.succeed = true});
+
+  bool available;
+  bool succeed;
+  int prompts = 0;
+
+  /// Runs while the prompt is up, e.g. to send the app to the background
+  /// the way the system prompt does on some phones.
+  void Function()? onPrompt;
+
+  @override
+  Future<bool> isAvailable() async => available;
+
+  @override
+  Future<bool> authenticate(String reason) async {
+    prompts++;
+    onPrompt?.call();
+    return succeed;
+  }
+}
+
+/// A clock the test can move forward.
+class MutableClock implements Clock {
+  MutableClock(this.moment);
+
+  DateTime moment;
+
+  void advance(Duration d) => moment = moment.add(d);
+
+  @override
+  DateTime now() => moment;
 }

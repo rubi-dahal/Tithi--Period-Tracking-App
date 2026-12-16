@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/local_date.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/data_export/data/backup_service.dart';
 import 'package:tithi/features/data_export/data/file_gateway.dart';
 import 'package:tithi/features/data_export/domain/backup_codec.dart';
@@ -166,7 +167,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final text = theme.textTheme;
     final file = _file;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.backupTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.backupTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

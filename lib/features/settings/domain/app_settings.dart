@@ -41,6 +41,8 @@ class AppSettings {
     this.localeCode,
     this.aiAssistantEnabled = false,
     this.stageStartedOn,
+    this.hideInRecents = true,
+    this.discreetIcon = false,
   });
 
   static const int defaultCycleLength = 28;
@@ -79,6 +81,16 @@ class AppSettings {
   /// weeks are counted from it; null for stages that do not need it.
   final LocalDate? stageStartedOn;
 
+  /// Hides the app's content in the recent-apps screen (schema v5). On by
+  /// default; the lock also forces it on.
+  final bool hideInRecents;
+
+  /// Shows a neutral "Planner" icon and name in the launcher (schema v5).
+  final bool discreetIcon;
+
+  /// Auto-lock choices offered in Settings, in seconds.
+  static const List<int> autoLockChoices = [0, 60, 300, 900];
+
   void validate() {
     checkRange(
       averageCycleLength,
@@ -110,6 +122,8 @@ class AppSettings {
     Object? localeCode = unset,
     bool? aiAssistantEnabled,
     Object? stageStartedOn = unset,
+    bool? hideInRecents,
+    bool? discreetIcon,
   }) {
     return AppSettings(
       onboardingDone: onboardingDone ?? this.onboardingDone,
@@ -126,6 +140,8 @@ class AppSettings {
       localeCode: pick<String?>(localeCode, this.localeCode),
       aiAssistantEnabled: aiAssistantEnabled ?? this.aiAssistantEnabled,
       stageStartedOn: pick<LocalDate?>(stageStartedOn, this.stageStartedOn),
+      hideInRecents: hideInRecents ?? this.hideInRecents,
+      discreetIcon: discreetIcon ?? this.discreetIcon,
     );
   }
 
@@ -146,7 +162,9 @@ class AppSettings {
       other.temperatureUnit == temperatureUnit &&
       other.localeCode == localeCode &&
       other.aiAssistantEnabled == aiAssistantEnabled &&
-      other.stageStartedOn == stageStartedOn;
+      other.stageStartedOn == stageStartedOn &&
+      other.hideInRecents == hideInRecents &&
+      other.discreetIcon == discreetIcon;
 
   @override
   int get hashCode => Object.hash(
@@ -164,5 +182,7 @@ class AppSettings {
     localeCode,
     aiAssistantEnabled,
     stageStartedOn,
+    hideInRecents,
+    discreetIcon,
   );
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/app/router.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
 import 'package:tithi/features/medications/domain/medication_schedule.dart';
 import 'package:tithi/features/reminders/domain/reminder.dart';
@@ -98,7 +99,7 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen>
         false;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.remindersTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.remindersTitle)),
       body: reminders == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(

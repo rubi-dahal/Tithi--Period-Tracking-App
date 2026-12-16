@@ -21,17 +21,6 @@ import '../../helpers/test_database.dart';
 
 final l10n = lookupAppLocalizations(const Locale('en'));
 
-/// Lets work outside the fake-async zone (file reads, isolates) finish,
-/// then settles the UI.
-Future<void> settleReal(WidgetTester tester) async {
-  for (var i = 0; i < 5; i++) {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 200)),
-    );
-    await tester.pumpAndSettle();
-  }
-}
-
 Future<void> tapKey(WidgetTester tester, String key) async {
   await scrollTo(tester, find.byKey(Key(key)));
   await tester.tap(find.byKey(Key(key)));

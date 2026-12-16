@@ -16,6 +16,7 @@ import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
+import 'generated/schema_v4.dart' as v4;
 
 /// Schema snapshots live in drift_schemas/. When the schema changes:
 ///   1. bump `schemaVersion`, run `dart run drift_dev make-migrations`
@@ -36,7 +37,18 @@ void main() {
     await db.validateDatabaseSchema();
   });
 
-  for (final (from, to) in [(1, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]) {
+  for (final (from, to) in [
+    (1, 2),
+    (1, 3),
+    (2, 3),
+    (1, 4),
+    (2, 4),
+    (3, 4),
+    (1, 5),
+    (2, 5),
+    (3, 5),
+    (4, 5),
+  ]) {
     test('schema upgrades cleanly from v$from to v$to', () async {
       final schema = await verifier.schemaAt(from);
       final db = AppDatabase(schema.newConnection());
@@ -77,7 +89,9 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 2);
+    // Straight to the latest version: these tables are read with the
+    // current table classes.
+    await verifier.migrateAndValidate(db, db.schemaVersion);
 
     final cycle = await db.select(db.cycles).getSingle();
     expect(cycle.startDate, const LocalDate.fromEpochDay(20500));
@@ -152,7 +166,9 @@ void main() {
 
     final db = AppDatabase(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 3);
+    // Straight to the latest version: these tables are read with the
+    // current table classes.
+    await verifier.migrateAndValidate(db, db.schemaVersion);
 
     final settings = await db.select(db.settingsEntries).getSingle();
     expect(settings.lifeStage.name, 'pregnancy');
@@ -207,7 +223,9 @@ void main() {
 
       final db = AppDatabase(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 4);
+      // Straight to the latest version: these tables are read with the
+      // current table classes.
+      await verifier.migrateAndValidate(db, db.schemaVersion);
 
       final settings = await db.select(db.settingsEntries).getSingle();
       expect(settings.discreetMode, isTrue);
@@ -221,6 +239,39 @@ void main() {
       expect(reminders.map((r) => r.type).toSet(), ReminderType.values.toSet());
       expect(reminders.every((r) => !r.enabled), isTrue);
       expect(await db.select(db.plannerEvents).get(), isEmpty);
+    },
+  );
+
+  test(
+    'upgrading v4 → v5 keeps settings and turns on hiding in recent apps',
+    () async {
+      final schema = await verifier.schemaAt(4);
+
+      final old = v4.DatabaseAtV4(schema.newConnection());
+      await old
+          .into(old.settings)
+          .insert(
+            v4.SettingsCompanion.insert(
+              discreetMode: const Value(1),
+              lockType: const Value('pin'),
+              localeCode: const Value('ne'),
+            ),
+          );
+      await old
+          .into(old.cycles)
+          .insert(v4.CyclesCompanion.insert(startDate: 20480));
+      await old.close();
+
+      final db = AppDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 5);
+
+      final settings = await db.select(db.settingsEntries).getSingle();
+      expect(settings.discreetMode, isTrue);
+      expect(settings.localeCode, 'ne');
+      expect(settings.hideInRecents, isTrue);
+      expect(settings.discreetIcon, isFalse);
+      expect(await db.select(db.cycles).get(), hasLength(1));
     },
   );
 

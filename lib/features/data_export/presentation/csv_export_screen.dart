@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/data_export/domain/csv_exporter.dart';
 import 'package:tithi/features/data_export/domain/doctor_report.dart';
 import 'package:tithi/features/data_export/export_providers.dart';
@@ -52,7 +53,7 @@ class _CsvExportScreenState extends ConsumerState<CsvExportScreen> {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.csvTitle)),
+      appBar: AppBar(title: ScreenTitle(l10n.csvTitle)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

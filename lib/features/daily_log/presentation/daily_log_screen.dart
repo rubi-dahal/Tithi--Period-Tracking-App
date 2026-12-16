@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/local_date.dart';
+import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/daily_log/domain/daily_log_service.dart';
 import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/daily_log/presentation/log_sections.dart';
@@ -117,7 +118,7 @@ class _DailyLogScreenState extends ConsumerState<DailyLogScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(title),
+        title: ScreenTitle(title),
         actions: [
           TextButton(
             key: const Key('logDone'),

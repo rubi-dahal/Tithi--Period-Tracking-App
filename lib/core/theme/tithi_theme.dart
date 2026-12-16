@@ -111,6 +111,13 @@ abstract final class TithiTheme {
       extensions: [phases],
       visualDensity: VisualDensity.standard,
       materialTapTargetSize: MaterialTapTargetSize.padded,
+      // Hints, helpers and errors wrap instead of being cut short, so long
+      // translations and large text stay readable.
+      inputDecorationTheme: const InputDecorationTheme(
+        helperMaxLines: 3,
+        hintMaxLines: 3,
+        errorMaxLines: 3,
+      ),
       cardTheme: CardThemeData(
         color: scheme.surfaceContainerLowest,
         elevation: 0,

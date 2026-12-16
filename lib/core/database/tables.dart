@@ -172,6 +172,10 @@ class SettingsEntries extends Table {
   IntColumn get stageStartedOn =>
       integer().map(const LocalDateConverter()).nullable()();
 
+  /// Added in schema v5 (Phase 9).
+  BoolColumn get hideInRecents => boolean().withDefault(const Constant(true))();
+  BoolColumn get discreetIcon => boolean().withDefault(const Constant(false))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
