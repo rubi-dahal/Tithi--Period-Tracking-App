@@ -9,6 +9,7 @@ import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/data/drift_cycle_repository.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
+import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/reminders/domain/reminder.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
@@ -19,6 +20,7 @@ import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
+import 'generated/schema_v6.dart' as v6;
 
 /// Schema snapshots live in drift_schemas/. When the schema changes:
 ///   1. bump `schemaVersion`, run `dart run drift_dev make-migrations`
@@ -54,6 +56,10 @@ void main() {
     (3, 6),
     (4, 6),
     (5, 6),
+    (1, 7),
+    (3, 7),
+    (5, 7),
+    (6, 7),
   ]) {
     test('schema upgrades cleanly from v$from to v$to', () async {
       final schema = await verifier.schemaAt(from);
@@ -329,20 +335,103 @@ void main() {
       addTearDown(db.close);
       await verifier.migrateAndValidate(db, 6);
 
-      final settings = await db.select(db.settingsEntries).getSingle();
-      expect(settings.onboardingDone, isTrue);
-      expect(settings.discreetMode, isTrue);
-      expect(settings.lockType, LockType.pin);
-      expect(settings.localeCode, 'ne');
-      expect(settings.aiAssistantEnabled, isTrue);
-      expect(settings.hideInRecents, isFalse);
-      expect(settings.discreetIcon, isTrue);
-      expect(settings.userName, isNull);
-      expect(settings.askTithiSuggestionsSeen, isFalse);
-      expect(await db.select(db.cycles).get(), hasLength(1));
-      expect((await db.select(db.plannerEvents).getSingle()).title, 'Trip');
+      // Read with plain SQL: the app's classes expect later columns.
+      final settings =
+          (await db
+                  .customSelect('SELECT * FROM settings WHERE id = 1')
+                  .getSingle())
+              .data;
+      expect(settings['onboarding_done'], 1);
+      expect(settings['discreet_mode'], 1);
+      expect(settings['lock_type'], 'pin');
+      expect(settings['locale_code'], 'ne');
+      expect(settings['ai_assistant_enabled'], 1);
+      expect(settings['hide_in_recents'], 0);
+      expect(settings['discreet_icon'], 1);
+      expect(settings['user_name'], isNull);
+      expect(settings['ask_tithi_suggestions_seen'], 0);
+      final cycles = await db.customSelect('SELECT * FROM cycles').get();
+      expect(cycles, hasLength(1));
+      final plans = await db
+          .customSelect('SELECT title FROM planner_events')
+          .getSingle();
+      expect(plans.data['title'], 'Trip');
     },
   );
+
+  test('upgrading v6 → v7 keeps every setting; weight off, kg, no goal, no weights', () async {
+    final schema = await verifier.schemaAt(6);
+
+    final old = v6.DatabaseAtV6(schema.newConnection());
+    await old
+        .into(old.settings)
+        .insert(
+          v6.SettingsCompanion.insert(
+            onboardingDone: const Value(1),
+            discreetMode: const Value(1),
+            lockType: const Value('pin'),
+            localeCode: const Value('ne'),
+            userName: const Value('Asha'),
+            askTithiSuggestionsSeen: const Value(1),
+          ),
+        );
+    await old
+        .into(old.cycles)
+        .insert(
+          v6.CyclesCompanion.insert(
+            startDate: 20480,
+            periodEndDate: const Value(20484),
+          ),
+        );
+    await old
+        .into(old.dayLogs)
+        .insert(
+          v6.DayLogsCompanion.insert(
+            date: const Value(20481),
+            flow: const Value('medium'),
+            updatedAt: 1700000000,
+          ),
+        );
+    await old.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 7);
+
+    final settings = await db.select(db.settingsEntries).getSingle();
+    expect(settings.onboardingDone, isTrue);
+    expect(settings.discreetMode, isTrue);
+    expect(settings.lockType, LockType.pin);
+    expect(settings.localeCode, 'ne');
+    expect(settings.userName, 'Asha');
+    expect(settings.askTithiSuggestionsSeen, isTrue);
+    expect(settings.weightEnabled, isFalse);
+    expect(settings.weightUnit, WeightUnit.kg);
+    expect(settings.goalWeightKg, isNull);
+    expect(await db.select(db.weightLogs).get(), isEmpty);
+    final cycle = await db.select(db.cycles).getSingle();
+    expect(cycle.startDate, const LocalDate.fromEpochDay(20480));
+    expect(cycle.periodEndDate, const LocalDate.fromEpochDay(20484));
+    final log = await db.select(db.dayLogs).getSingle();
+    expect(log.date, const LocalDate.fromEpochDay(20481));
+    expect(log.flow, FlowLevel.medium);
+
+    // The new table works and enforces its range.
+    await db
+        .into(db.weightLogs)
+        .insert(
+          WeightLogsCompanion.insert(
+            date: const Value(LocalDate.fromEpochDay(20490)),
+            kg: 61.5,
+          ),
+        );
+    await expectLater(
+      db.customStatement(
+        'INSERT INTO weight_logs (date, kg) VALUES (20491, 5)',
+      ),
+      throwsA(anything),
+    );
+  });
 
   test(
     'reopening an existing database keeps data and does not re-seed',

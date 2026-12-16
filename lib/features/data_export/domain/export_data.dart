@@ -7,6 +7,7 @@ import 'package:tithi/features/medications/domain/medication.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
+import 'package:tithi/features/weight/domain/weight.dart';
 
 /// Everything logged from [from] to [to] (both included), read once for
 /// the CSV export and the doctor report.
@@ -23,6 +24,7 @@ class ExportData {
     required this.productLogs,
     required this.medications,
     required this.doses,
+    this.weights = const [],
   });
 
   final LocalDate from;
@@ -41,6 +43,9 @@ class ExportData {
   final List<ProductLog> productLogs;
   final List<Medication> medications;
   final List<MedicationLog> doses;
+
+  /// Weights in the range, oldest first.
+  final List<WeightEntry> weights;
 
   /// Cycles that start within the range, oldest first.
   List<Cycle> get cyclesInRange => [

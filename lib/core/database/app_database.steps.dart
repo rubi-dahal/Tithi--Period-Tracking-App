@@ -1851,12 +1851,326 @@ i1.GeneratedColumn<int> _column_65(String aliasedName) =>
           'NOT NULL DEFAULT 0 CHECK (ask_tithi_suggestions_seen IN (0, 1))',
       defaultValue: const i1.CustomExpression('0'),
     );
+
+final class Schema7 extends i0.VersionedSchema {
+  Schema7({required super.database}) : super(version: 7);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    cycles,
+    dayLogs,
+    symptomTypes,
+    symptomLogs,
+    medications,
+    medicationLogs,
+    settings,
+    painLogs,
+    productLogs,
+    reminders,
+    plannerEvents,
+    weightLogs,
+  ];
+  late final Shape0 cycles = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'cycles',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [
+        'CHECK (period_end_date IS NULL OR period_end_date >= start_date)',
+      ],
+      columns: [_column_0, _column_1, _column_2, _column_3, _column_4],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 dayLogs = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'day_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (date)'],
+      columns: [
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_10,
+        _column_11,
+        _column_12,
+        _column_13,
+        _column_14,
+        _column_15,
+        _column_16,
+        _column_17,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape2 symptomTypes = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'symptom_types',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_18,
+        _column_19,
+        _column_20,
+        _column_21,
+        _column_22,
+        _column_23,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 symptomLogs = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'symptom_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['UNIQUE (date, symptom_type_id)'],
+      columns: [_column_0, _column_5, _column_24, _column_25],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 medications = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'medications',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_26,
+        _column_27,
+        _column_28,
+        _column_29,
+        _column_30,
+        _column_31,
+        _column_16,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 medicationLogs = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'medication_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['UNIQUE (medication_id, date, dose_index)'],
+      columns: [
+        _column_0,
+        _column_32,
+        _column_5,
+        _column_33,
+        _column_34,
+        _column_35,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 settings = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'settings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (id)'],
+      columns: [
+        _column_36,
+        _column_37,
+        _column_38,
+        _column_39,
+        _column_40,
+        _column_41,
+        _column_42,
+        _column_43,
+        _column_44,
+        _column_45,
+        _column_46,
+        _column_47,
+        _column_48,
+        _column_49,
+        _column_52,
+        _column_62,
+        _column_63,
+        _column_64,
+        _column_65,
+        _column_66,
+        _column_67,
+        _column_68,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 painLogs = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'pain_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['UNIQUE (date, region)'],
+      columns: [_column_0, _column_5, _column_50, _column_51],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape10 productLogs = Shape10(
+    source: i0.VersionedTable(
+      entityName: 'product_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['UNIQUE (date, product)'],
+      columns: [_column_0, _column_5, _column_53, _column_54, _column_55],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape11 reminders = Shape11(
+    source: i0.VersionedTable(
+      entityName: 'reminders',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_0,
+        _column_56,
+        _column_57,
+        _column_58,
+        _column_59,
+        _column_60,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape12 plannerEvents = Shape12(
+    source: i0.VersionedTable(
+      entityName: 'planner_events',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [_column_0, _column_5, _column_61, _column_20, _column_16],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape16 weightLogs = Shape16(
+    source: i0.VersionedTable(
+      entityName: 'weight_logs',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY (date)'],
+      columns: [_column_5, _column_69],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+}
+
+class Shape15 extends i0.VersionedTable {
+  Shape15({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get onboardingDone =>
+      columnsByName['onboarding_done']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get averageCycleLength =>
+      columnsByName['average_cycle_length']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get averagePeriodLength =>
+      columnsByName['average_period_length']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get lifeStage =>
+      columnsByName['life_stage']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get conditionModes =>
+      columnsByName['condition_modes']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get theme =>
+      columnsByName['theme']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get themeMode =>
+      columnsByName['theme_mode']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get discreetMode =>
+      columnsByName['discreet_mode']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get lockType =>
+      columnsByName['lock_type']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get autoLockSeconds =>
+      columnsByName['auto_lock_seconds']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get temperatureUnit =>
+      columnsByName['temperature_unit']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get localeCode =>
+      columnsByName['locale_code']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get aiAssistantEnabled =>
+      columnsByName['ai_assistant_enabled']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get stageStartedOn =>
+      columnsByName['stage_started_on']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get hideInRecents =>
+      columnsByName['hide_in_recents']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get discreetIcon =>
+      columnsByName['discreet_icon']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get userName =>
+      columnsByName['user_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get askTithiSuggestionsSeen =>
+      columnsByName['ask_tithi_suggestions_seen']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get weightEnabled =>
+      columnsByName['weight_enabled']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get weightUnit =>
+      columnsByName['weight_unit']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<double> get goalWeightKg =>
+      columnsByName['goal_weight_kg']! as i1.GeneratedColumn<double>;
+}
+
+i1.GeneratedColumn<int> _column_66(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'weight_enabled',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL DEFAULT 0 CHECK (weight_enabled IN (0, 1))',
+      defaultValue: const i1.CustomExpression('0'),
+    );
+i1.GeneratedColumn<String> _column_67(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'weight_unit',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL DEFAULT \'kg\'',
+      defaultValue: const i1.CustomExpression('\'kg\''),
+    );
+i1.GeneratedColumn<double> _column_68(String aliasedName) =>
+    i1.GeneratedColumn<double>(
+      'goal_weight_kg',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.double,
+      $customConstraints: 'NULL CHECK (goal_weight_kg BETWEEN 20.0 AND 400.0)',
+    );
+
+class Shape16 extends i0.VersionedTable {
+  Shape16({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get date =>
+      columnsByName['date']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<double> get kg =>
+      columnsByName['kg']! as i1.GeneratedColumn<double>;
+}
+
+i1.GeneratedColumn<double> _column_69(String aliasedName) =>
+    i1.GeneratedColumn<double>(
+      'kg',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.double,
+      $customConstraints: 'NOT NULL CHECK (kg BETWEEN 20.0 AND 400.0)',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
   required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
   required Future<void> Function(i1.Migrator m, Schema5 schema) from4To5,
   required Future<void> Function(i1.Migrator m, Schema6 schema) from5To6,
+  required Future<void> Function(i1.Migrator m, Schema7 schema) from6To7,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -1885,6 +2199,11 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from5To6(migrator, schema);
         return 6;
+      case 6:
+        final schema = Schema7(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from6To7(migrator, schema);
+        return 7;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -1897,6 +2216,7 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
   required Future<void> Function(i1.Migrator m, Schema5 schema) from4To5,
   required Future<void> Function(i1.Migrator m, Schema6 schema) from5To6,
+  required Future<void> Function(i1.Migrator m, Schema7 schema) from6To7,
 }) => i0.VersionedSchema.stepByStepHelper(
   step: migrationSteps(
     from1To2: from1To2,
@@ -1904,5 +2224,6 @@ i1.OnUpgrade stepByStep({
     from3To4: from3To4,
     from4To5: from4To5,
     from5To6: from5To6,
+    from6To7: from6To7,
   ),
 );

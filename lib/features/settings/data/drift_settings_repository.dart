@@ -59,6 +59,9 @@ class DriftSettingsRepository implements SettingsRepository {
                   : AppSettings.cleanName(settings.userName!),
             ),
             askTithiSuggestionsSeen: Value(settings.askTithiSuggestionsSeen),
+            weightEnabled: Value(settings.weightEnabled),
+            weightUnit: Value(settings.weightUnit),
+            goalWeightKg: Value(settings.goalWeightKg),
           ),
         );
   }
@@ -82,5 +85,8 @@ class DriftSettingsRepository implements SettingsRepository {
     discreetIcon: row.discreetIcon,
     userName: row.userName,
     askTithiSuggestionsSeen: row.askTithiSuggestionsSeen,
+    weightEnabled: row.weightEnabled,
+    weightUnit: row.weightUnit,
+    goalWeightKg: row.goalWeightKg,
   );
 }

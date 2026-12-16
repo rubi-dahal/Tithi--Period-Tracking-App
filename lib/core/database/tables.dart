@@ -184,6 +184,18 @@ class SettingsEntries extends Table {
   BoolColumn get askTithiSuggestionsSeen =>
       boolean().withDefault(const Constant(false))();
 
+  /// Added in schema v7 (revision Phase 4): weight tracking, off by default.
+  BoolColumn get weightEnabled =>
+      boolean().withDefault(const Constant(false))();
+  TextColumn get weightUnit =>
+      textEnum<WeightUnit>().withDefault(Constant(WeightUnit.kg.name))();
+  RealColumn get goalWeightKg => real().nullable().check(
+    goalWeightKg.isBetweenValues(
+      AppSettings.minWeightKg,
+      AppSettings.maxWeightKg,
+    ),
+  )();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -256,4 +268,16 @@ class PlannerEvents extends Table {
   TextColumn get category => textEnum<PlanCategory>()();
   TextColumn get notes =>
       text().withLength(max: PlanEvent.maxNotesLength).nullable()();
+}
+
+/// Added in schema v7 (revision Phase 4): one weight per day, in kg.
+@DataClassName('WeightLogRow')
+class WeightLogs extends Table {
+  IntColumn get date => integer().map(const LocalDateConverter())();
+  RealColumn get kg => real().check(
+    kg.isBetweenValues(AppSettings.minWeightKg, AppSettings.maxWeightKg),
+  )();
+
+  @override
+  Set<Column<Object>> get primaryKey => {date};
 }

@@ -24,6 +24,8 @@ enum LockType { none, pin, biometric }
 
 enum TemperatureUnit { celsius, fahrenheit }
 
+enum WeightUnit { kg, lb }
+
 /// App-wide settings. There is exactly one settings record.
 @immutable
 class AppSettings {
@@ -46,6 +48,9 @@ class AppSettings {
     this.discreetIcon = false,
     this.userName,
     this.askTithiSuggestionsSeen = false,
+    this.weightEnabled = false,
+    this.weightUnit = WeightUnit.kg,
+    this.goalWeightKg,
   });
 
   static const int defaultCycleLength = 28;
@@ -58,6 +63,10 @@ class AppSettings {
   /// Longest name kept, in characters (user-perceived, so an emoji or a
   /// Devanagari syllable counts once).
   static const int maxNameLength = 40;
+
+  /// Accepted weights, in kg (about 44 to 880 lb).
+  static const double minWeightKg = 20;
+  static const double maxWeightKg = 400;
 
   /// The name as stored: trimmed, inner runs of spaces folded, cut to
   /// [maxNameLength] characters; null when nothing is left.
@@ -116,6 +125,14 @@ class AppSettings {
   /// restore, so they never come back by surprise.
   final bool askTithiSuggestionsSeen;
 
+  /// Weight tracking (schema v7). Off until the user turns it on; when off,
+  /// every weight screen, field and card is hidden.
+  final bool weightEnabled;
+  final WeightUnit weightUnit;
+
+  /// Optional goal, in kg; null for none.
+  final double? goalWeightKg;
+
   /// Auto-lock choices offered in Settings, in seconds.
   static const List<int> autoLockChoices = [0, 60, 300, 900];
 
@@ -133,6 +150,10 @@ class AppSettings {
       'averagePeriodLength',
     );
     checkRange(autoLockSeconds, 0, 3600, 'autoLockSeconds');
+    final goal = goalWeightKg;
+    if (goal != null && (goal < minWeightKg || goal > maxWeightKg)) {
+      throw ArgumentError.value(goal, 'goalWeightKg', 'out of range');
+    }
   }
 
   AppSettings copyWith({
@@ -154,6 +175,9 @@ class AppSettings {
     bool? discreetIcon,
     Object? userName = unset,
     bool? askTithiSuggestionsSeen,
+    bool? weightEnabled,
+    WeightUnit? weightUnit,
+    Object? goalWeightKg = unset,
   }) {
     return AppSettings(
       onboardingDone: onboardingDone ?? this.onboardingDone,
@@ -175,6 +199,13 @@ class AppSettings {
       userName: pick<String?>(userName, this.userName),
       askTithiSuggestionsSeen:
           askTithiSuggestionsSeen ?? this.askTithiSuggestionsSeen,
+      weightEnabled: weightEnabled ?? this.weightEnabled,
+      weightUnit: weightUnit ?? this.weightUnit,
+      // Accept a whole number too (`goalWeightKg: 58`).
+      goalWeightKg: pick<double?>(
+        goalWeightKg is int ? goalWeightKg.toDouble() : goalWeightKg,
+        this.goalWeightKg,
+      ),
     );
   }
 
@@ -199,7 +230,10 @@ class AppSettings {
       other.hideInRecents == hideInRecents &&
       other.discreetIcon == discreetIcon &&
       other.userName == userName &&
-      other.askTithiSuggestionsSeen == askTithiSuggestionsSeen;
+      other.askTithiSuggestionsSeen == askTithiSuggestionsSeen &&
+      other.weightEnabled == weightEnabled &&
+      other.weightUnit == weightUnit &&
+      other.goalWeightKg == goalWeightKg;
 
   @override
   int get hashCode => Object.hashAll([
@@ -221,5 +255,8 @@ class AppSettings {
     discreetIcon,
     userName,
     askTithiSuggestionsSeen,
+    weightEnabled,
+    weightUnit,
+    goalWeightKg,
   ]);
 }

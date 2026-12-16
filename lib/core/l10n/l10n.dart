@@ -12,6 +12,7 @@ import 'package:tithi/features/planner/domain/plan_event.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
+import 'package:tithi/features/weight/domain/weight.dart';
 import 'package:tithi/l10n/gen/app_localizations.dart';
 
 export 'package:tithi/l10n/gen/app_localizations.dart';
@@ -45,6 +46,19 @@ extension L10nContext on BuildContext {
   String monthYear(LocalDate d) =>
       DateFormat.yMMMM(_locale).format(d.toDateTimeUtc());
 
+  /// "62.4 kg", in [unit], to one decimal.
+  String weight(double kg, WeightUnit unit) =>
+      '${NumberFormat('0.0', _locale).format(WeightUnits.fromKg(kg, unit))} '
+      '${l10n.weightUnit(unit)}';
+
+  /// "+0.4 kg", "−1.2 lb" or "0.0 kg": a change, signed.
+  String weightChange(double kg, WeightUnit unit) {
+    final value = WeightUnits.rounded(kg, unit);
+    final number = NumberFormat('0.0', _locale).format(value.abs());
+    final sign = value > 0 ? '+' : (value < 0 ? '\u2212' : '');
+    return '$sign$number ${l10n.weightUnit(unit)}';
+  }
+
   /// Narrow weekday names starting Monday: M T W T F S S.
   List<String> get weekdayInitials {
     final monday = LocalDate(2024, 1, 1); // a Monday
@@ -68,6 +82,11 @@ extension Labels on AppLocalizations {
     };
     return name == null ? hello : greetingWithName(hello, name);
   }
+
+  String weightUnit(WeightUnit u) => switch (u) {
+    WeightUnit.kg => unitKg,
+    WeightUnit.lb => unitLb,
+  };
 
   String phase(CyclePhase p) => switch (p) {
     CyclePhase.menstrual => phaseMenstrual,

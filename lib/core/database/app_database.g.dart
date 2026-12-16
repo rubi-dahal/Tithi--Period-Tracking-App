@@ -3097,6 +3097,45 @@ class $SettingsEntriesTable extends SettingsEntries
         ),
         defaultValue: const Constant(false),
       );
+  static const VerificationMeta _weightEnabledMeta = const VerificationMeta(
+    'weightEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> weightEnabled = GeneratedColumn<bool>(
+    'weight_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("weight_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<WeightUnit, String> weightUnit =
+      GeneratedColumn<String>(
+        'weight_unit',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: Constant(WeightUnit.kg.name),
+      ).withConverter<WeightUnit>($SettingsEntriesTable.$converterweightUnit);
+  static const VerificationMeta _goalWeightKgMeta = const VerificationMeta(
+    'goalWeightKg',
+  );
+  @override
+  late final GeneratedColumn<double> goalWeightKg = GeneratedColumn<double>(
+    'goal_weight_kg',
+    aliasedName,
+    true,
+    check: () =>
+        ComparableExpr(goalWeightKg)
+            .isBetweenValues(AppSettings.minWeightKg, AppSettings.maxWeightKg),
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3118,6 +3157,9 @@ class $SettingsEntriesTable extends SettingsEntries
     discreetIcon,
     userName,
     askTithiSuggestionsSeen,
+    weightEnabled,
+    weightUnit,
+    goalWeightKg,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3227,6 +3269,24 @@ class $SettingsEntriesTable extends SettingsEntries
         ),
       );
     }
+    if (data.containsKey('weight_enabled')) {
+      context.handle(
+        _weightEnabledMeta,
+        weightEnabled.isAcceptableOrUnknown(
+          data['weight_enabled']!,
+          _weightEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('goal_weight_kg')) {
+      context.handle(
+        _goalWeightKgMeta,
+        goalWeightKg.isAcceptableOrUnknown(
+          data['goal_weight_kg']!,
+          _goalWeightKgMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -3326,6 +3386,20 @@ class $SettingsEntriesTable extends SettingsEntries
         DriftSqlType.bool,
         data['${effectivePrefix}ask_tithi_suggestions_seen'],
       )!,
+      weightEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}weight_enabled'],
+      )!,
+      weightUnit: $SettingsEntriesTable.$converterweightUnit.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}weight_unit'],
+        )!,
+      ),
+      goalWeightKg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}goal_weight_kg'],
+      ),
     );
   }
 
@@ -3352,6 +3426,8 @@ class $SettingsEntriesTable extends SettingsEntries
       const LocalDateConverter();
   static TypeConverter<LocalDate?, int?> $converterstageStartedOnn =
       NullAwareTypeConverter.wrap($converterstageStartedOn);
+  static JsonTypeConverter2<WeightUnit, String, String> $converterweightUnit =
+      const EnumNameConverter<WeightUnit>(WeightUnit.values);
 }
 
 class SettingsRow extends DataClass implements Insertable<SettingsRow> {
@@ -3382,6 +3458,11 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
   /// were already shown once.
   final String? userName;
   final bool askTithiSuggestionsSeen;
+
+  /// Added in schema v7 (revision Phase 4): weight tracking, off by default.
+  final bool weightEnabled;
+  final WeightUnit weightUnit;
+  final double? goalWeightKg;
   const SettingsRow({
     required this.id,
     required this.onboardingDone,
@@ -3402,6 +3483,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     required this.discreetIcon,
     this.userName,
     required this.askTithiSuggestionsSeen,
+    required this.weightEnabled,
+    required this.weightUnit,
+    this.goalWeightKg,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3457,6 +3541,15 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       map['user_name'] = Variable<String>(userName);
     }
     map['ask_tithi_suggestions_seen'] = Variable<bool>(askTithiSuggestionsSeen);
+    map['weight_enabled'] = Variable<bool>(weightEnabled);
+    {
+      map['weight_unit'] = Variable<String>(
+        $SettingsEntriesTable.$converterweightUnit.toSql(weightUnit),
+      );
+    }
+    if (!nullToAbsent || goalWeightKg != null) {
+      map['goal_weight_kg'] = Variable<double>(goalWeightKg);
+    }
     return map;
   }
 
@@ -3487,6 +3580,11 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ? const Value.absent()
           : Value(userName),
       askTithiSuggestionsSeen: Value(askTithiSuggestionsSeen),
+      weightEnabled: Value(weightEnabled),
+      weightUnit: Value(weightUnit),
+      goalWeightKg: goalWeightKg == null && nullToAbsent
+          ? const Value.absent()
+          : Value(goalWeightKg),
     );
   }
 
@@ -3531,6 +3629,11 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       askTithiSuggestionsSeen: serializer.fromJson<bool>(
         json['askTithiSuggestionsSeen'],
       ),
+      weightEnabled: serializer.fromJson<bool>(json['weightEnabled']),
+      weightUnit: $SettingsEntriesTable.$converterweightUnit.fromJson(
+        serializer.fromJson<String>(json['weightUnit']),
+      ),
+      goalWeightKg: serializer.fromJson<double?>(json['goalWeightKg']),
     );
   }
   @override
@@ -3568,6 +3671,11 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       'askTithiSuggestionsSeen': serializer.toJson<bool>(
         askTithiSuggestionsSeen,
       ),
+      'weightEnabled': serializer.toJson<bool>(weightEnabled),
+      'weightUnit': serializer.toJson<String>(
+        $SettingsEntriesTable.$converterweightUnit.toJson(weightUnit),
+      ),
+      'goalWeightKg': serializer.toJson<double?>(goalWeightKg),
     };
   }
 
@@ -3591,6 +3699,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     bool? discreetIcon,
     Value<String?> userName = const Value.absent(),
     bool? askTithiSuggestionsSeen,
+    bool? weightEnabled,
+    WeightUnit? weightUnit,
+    Value<double?> goalWeightKg = const Value.absent(),
   }) => SettingsRow(
     id: id ?? this.id,
     onboardingDone: onboardingDone ?? this.onboardingDone,
@@ -3614,6 +3725,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     userName: userName.present ? userName.value : this.userName,
     askTithiSuggestionsSeen:
         askTithiSuggestionsSeen ?? this.askTithiSuggestionsSeen,
+    weightEnabled: weightEnabled ?? this.weightEnabled,
+    weightUnit: weightUnit ?? this.weightUnit,
+    goalWeightKg: goalWeightKg.present ? goalWeightKg.value : this.goalWeightKg,
   );
   SettingsRow copyWithCompanion(SettingsEntriesCompanion data) {
     return SettingsRow(
@@ -3662,6 +3776,15 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       askTithiSuggestionsSeen: data.askTithiSuggestionsSeen.present
           ? data.askTithiSuggestionsSeen.value
           : this.askTithiSuggestionsSeen,
+      weightEnabled: data.weightEnabled.present
+          ? data.weightEnabled.value
+          : this.weightEnabled,
+      weightUnit: data.weightUnit.present
+          ? data.weightUnit.value
+          : this.weightUnit,
+      goalWeightKg: data.goalWeightKg.present
+          ? data.goalWeightKg.value
+          : this.goalWeightKg,
     );
   }
 
@@ -3686,13 +3809,16 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ..write('hideInRecents: $hideInRecents, ')
           ..write('discreetIcon: $discreetIcon, ')
           ..write('userName: $userName, ')
-          ..write('askTithiSuggestionsSeen: $askTithiSuggestionsSeen')
+          ..write('askTithiSuggestionsSeen: $askTithiSuggestionsSeen, ')
+          ..write('weightEnabled: $weightEnabled, ')
+          ..write('weightUnit: $weightUnit, ')
+          ..write('goalWeightKg: $goalWeightKg')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     onboardingDone,
     averageCycleLength,
@@ -3712,7 +3838,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     discreetIcon,
     userName,
     askTithiSuggestionsSeen,
-  );
+    weightEnabled,
+    weightUnit,
+    goalWeightKg,
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -3735,7 +3864,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           other.hideInRecents == this.hideInRecents &&
           other.discreetIcon == this.discreetIcon &&
           other.userName == this.userName &&
-          other.askTithiSuggestionsSeen == this.askTithiSuggestionsSeen);
+          other.askTithiSuggestionsSeen == this.askTithiSuggestionsSeen &&
+          other.weightEnabled == this.weightEnabled &&
+          other.weightUnit == this.weightUnit &&
+          other.goalWeightKg == this.goalWeightKg);
 }
 
 class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
@@ -3758,6 +3890,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
   final Value<bool> discreetIcon;
   final Value<String?> userName;
   final Value<bool> askTithiSuggestionsSeen;
+  final Value<bool> weightEnabled;
+  final Value<WeightUnit> weightUnit;
+  final Value<double?> goalWeightKg;
   const SettingsEntriesCompanion({
     this.id = const Value.absent(),
     this.onboardingDone = const Value.absent(),
@@ -3778,6 +3913,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     this.discreetIcon = const Value.absent(),
     this.userName = const Value.absent(),
     this.askTithiSuggestionsSeen = const Value.absent(),
+    this.weightEnabled = const Value.absent(),
+    this.weightUnit = const Value.absent(),
+    this.goalWeightKg = const Value.absent(),
   });
   SettingsEntriesCompanion.insert({
     this.id = const Value.absent(),
@@ -3799,6 +3937,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     this.discreetIcon = const Value.absent(),
     this.userName = const Value.absent(),
     this.askTithiSuggestionsSeen = const Value.absent(),
+    this.weightEnabled = const Value.absent(),
+    this.weightUnit = const Value.absent(),
+    this.goalWeightKg = const Value.absent(),
   });
   static Insertable<SettingsRow> custom({
     Expression<int>? id,
@@ -3820,6 +3961,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     Expression<bool>? discreetIcon,
     Expression<String>? userName,
     Expression<bool>? askTithiSuggestionsSeen,
+    Expression<bool>? weightEnabled,
+    Expression<String>? weightUnit,
+    Expression<double>? goalWeightKg,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3845,6 +3989,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
       if (userName != null) 'user_name': userName,
       if (askTithiSuggestionsSeen != null)
         'ask_tithi_suggestions_seen': askTithiSuggestionsSeen,
+      if (weightEnabled != null) 'weight_enabled': weightEnabled,
+      if (weightUnit != null) 'weight_unit': weightUnit,
+      if (goalWeightKg != null) 'goal_weight_kg': goalWeightKg,
     });
   }
 
@@ -3868,6 +4015,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     Value<bool>? discreetIcon,
     Value<String?>? userName,
     Value<bool>? askTithiSuggestionsSeen,
+    Value<bool>? weightEnabled,
+    Value<WeightUnit>? weightUnit,
+    Value<double?>? goalWeightKg,
   }) {
     return SettingsEntriesCompanion(
       id: id ?? this.id,
@@ -3890,6 +4040,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
       userName: userName ?? this.userName,
       askTithiSuggestionsSeen:
           askTithiSuggestionsSeen ?? this.askTithiSuggestionsSeen,
+      weightEnabled: weightEnabled ?? this.weightEnabled,
+      weightUnit: weightUnit ?? this.weightUnit,
+      goalWeightKg: goalWeightKg ?? this.goalWeightKg,
     );
   }
 
@@ -3975,6 +4128,17 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
         askTithiSuggestionsSeen.value,
       );
     }
+    if (weightEnabled.present) {
+      map['weight_enabled'] = Variable<bool>(weightEnabled.value);
+    }
+    if (weightUnit.present) {
+      map['weight_unit'] = Variable<String>(
+        $SettingsEntriesTable.$converterweightUnit.toSql(weightUnit.value),
+      );
+    }
+    if (goalWeightKg.present) {
+      map['goal_weight_kg'] = Variable<double>(goalWeightKg.value);
+    }
     return map;
   }
 
@@ -3999,7 +4163,10 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
           ..write('hideInRecents: $hideInRecents, ')
           ..write('discreetIcon: $discreetIcon, ')
           ..write('userName: $userName, ')
-          ..write('askTithiSuggestionsSeen: $askTithiSuggestionsSeen')
+          ..write('askTithiSuggestionsSeen: $askTithiSuggestionsSeen, ')
+          ..write('weightEnabled: $weightEnabled, ')
+          ..write('weightUnit: $weightUnit, ')
+          ..write('goalWeightKg: $goalWeightKg')
           ..write(')'))
         .toString();
   }
@@ -5454,6 +5621,195 @@ class PlannerEventsCompanion extends UpdateCompanion<PlanEventRow> {
   }
 }
 
+class $WeightLogsTable extends WeightLogs
+    with TableInfo<$WeightLogsTable, WeightLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $WeightLogsTable(this.attachedDatabase, [this._alias]);
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, int> date =
+      GeneratedColumn<int>(
+        'date',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      ).withConverter<LocalDate>($WeightLogsTable.$converterdate);
+  static const VerificationMeta _kgMeta = const VerificationMeta('kg');
+  @override
+  late final GeneratedColumn<double> kg = GeneratedColumn<double>(
+    'kg',
+    aliasedName,
+    false,
+    check: () =>
+        ComparableExpr(kg)
+            .isBetweenValues(AppSettings.minWeightKg, AppSettings.maxWeightKg),
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [date, kg];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'weight_logs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<WeightLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('kg')) {
+      context.handle(_kgMeta, kg.isAcceptableOrUnknown(data['kg']!, _kgMeta));
+    } else if (isInserting) {
+      context.missing(_kgMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {date};
+  @override
+  WeightLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return WeightLogRow(
+      date: $WeightLogsTable.$converterdate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}date'],
+        )!,
+      ),
+      kg: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}kg'],
+      )!,
+    );
+  }
+
+  @override
+  $WeightLogsTable createAlias(String alias) {
+    return $WeightLogsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, int> $converterdate =
+      const LocalDateConverter();
+}
+
+class WeightLogRow extends DataClass implements Insertable<WeightLogRow> {
+  final LocalDate date;
+  final double kg;
+  const WeightLogRow({required this.date, required this.kg});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    {
+      map['date'] = Variable<int>($WeightLogsTable.$converterdate.toSql(date));
+    }
+    map['kg'] = Variable<double>(kg);
+    return map;
+  }
+
+  WeightLogsCompanion toCompanion(bool nullToAbsent) {
+    return WeightLogsCompanion(date: Value(date), kg: Value(kg));
+  }
+
+  factory WeightLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return WeightLogRow(
+      date: serializer.fromJson<LocalDate>(json['date']),
+      kg: serializer.fromJson<double>(json['kg']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'date': serializer.toJson<LocalDate>(date),
+      'kg': serializer.toJson<double>(kg),
+    };
+  }
+
+  WeightLogRow copyWith({LocalDate? date, double? kg}) =>
+      WeightLogRow(date: date ?? this.date, kg: kg ?? this.kg);
+  WeightLogRow copyWithCompanion(WeightLogsCompanion data) {
+    return WeightLogRow(
+      date: data.date.present ? data.date.value : this.date,
+      kg: data.kg.present ? data.kg.value : this.kg,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WeightLogRow(')
+          ..write('date: $date, ')
+          ..write('kg: $kg')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(date, kg);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is WeightLogRow && other.date == this.date && other.kg == this.kg);
+}
+
+class WeightLogsCompanion extends UpdateCompanion<WeightLogRow> {
+  final Value<LocalDate> date;
+  final Value<double> kg;
+  const WeightLogsCompanion({
+    this.date = const Value.absent(),
+    this.kg = const Value.absent(),
+  });
+  WeightLogsCompanion.insert({
+    this.date = const Value.absent(),
+    required double kg,
+  }) : kg = Value(kg);
+  static Insertable<WeightLogRow> custom({
+    Expression<int>? date,
+    Expression<double>? kg,
+  }) {
+    return RawValuesInsertable({
+      if (date != null) 'date': date,
+      if (kg != null) 'kg': kg,
+    });
+  }
+
+  WeightLogsCompanion copyWith({Value<LocalDate>? date, Value<double>? kg}) {
+    return WeightLogsCompanion(date: date ?? this.date, kg: kg ?? this.kg);
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (date.present) {
+      map['date'] = Variable<int>(
+        $WeightLogsTable.$converterdate.toSql(date.value),
+      );
+    }
+    if (kg.present) {
+      map['kg'] = Variable<double>(kg.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('WeightLogsCompanion(')
+          ..write('date: $date, ')
+          ..write('kg: $kg')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5470,6 +5826,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ProductLogsTable productLogs = $ProductLogsTable(this);
   late final $RemindersTable reminders = $RemindersTable(this);
   late final $PlannerEventsTable plannerEvents = $PlannerEventsTable(this);
+  late final $WeightLogsTable weightLogs = $WeightLogsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5486,6 +5843,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     productLogs,
     reminders,
     plannerEvents,
+    weightLogs,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -7415,6 +7773,9 @@ typedef $$SettingsEntriesTableCreateCompanionBuilder =
       Value<bool> discreetIcon,
       Value<String?> userName,
       Value<bool> askTithiSuggestionsSeen,
+      Value<bool> weightEnabled,
+      Value<WeightUnit> weightUnit,
+      Value<double?> goalWeightKg,
     });
 typedef $$SettingsEntriesTableUpdateCompanionBuilder =
     SettingsEntriesCompanion Function({
@@ -7437,6 +7798,9 @@ typedef $$SettingsEntriesTableUpdateCompanionBuilder =
       Value<bool> discreetIcon,
       Value<String?> userName,
       Value<bool> askTithiSuggestionsSeen,
+      Value<bool> weightEnabled,
+      Value<WeightUnit> weightUnit,
+      Value<double?> goalWeightKg,
     });
 
 class $$SettingsEntriesTableFilterComposer
@@ -7549,6 +7913,22 @@ class $$SettingsEntriesTableFilterComposer
     column: $table.askTithiSuggestionsSeen,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<bool> get weightEnabled => $composableBuilder(
+    column: $table.weightEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<WeightUnit, WeightUnit, String>
+  get weightUnit => $composableBuilder(
+    column: $table.weightUnit,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<double> get goalWeightKg => $composableBuilder(
+    column: $table.goalWeightKg,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$SettingsEntriesTableOrderingComposer
@@ -7654,6 +8034,21 @@ class $$SettingsEntriesTableOrderingComposer
     column: $table.askTithiSuggestionsSeen,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get weightEnabled => $composableBuilder(
+    column: $table.weightEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get weightUnit => $composableBuilder(
+    column: $table.weightUnit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get goalWeightKg => $composableBuilder(
+    column: $table.goalWeightKg,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettingsEntriesTableAnnotationComposer
@@ -7750,6 +8145,22 @@ class $$SettingsEntriesTableAnnotationComposer
     column: $table.askTithiSuggestionsSeen,
     builder: (column) => column,
   );
+
+  GeneratedColumn<bool> get weightEnabled => $composableBuilder(
+    column: $table.weightEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<WeightUnit, String> get weightUnit =>
+      $composableBuilder(
+        column: $table.weightUnit,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<double> get goalWeightKg => $composableBuilder(
+    column: $table.goalWeightKg,
+    builder: (column) => column,
+  );
 }
 
 class $$SettingsEntriesTableTableManager
@@ -7804,6 +8215,9 @@ class $$SettingsEntriesTableTableManager
                 Value<bool> discreetIcon = const Value.absent(),
                 Value<String?> userName = const Value.absent(),
                 Value<bool> askTithiSuggestionsSeen = const Value.absent(),
+                Value<bool> weightEnabled = const Value.absent(),
+                Value<WeightUnit> weightUnit = const Value.absent(),
+                Value<double?> goalWeightKg = const Value.absent(),
               }) => SettingsEntriesCompanion(
                 id: id,
                 onboardingDone: onboardingDone,
@@ -7824,6 +8238,9 @@ class $$SettingsEntriesTableTableManager
                 discreetIcon: discreetIcon,
                 userName: userName,
                 askTithiSuggestionsSeen: askTithiSuggestionsSeen,
+                weightEnabled: weightEnabled,
+                weightUnit: weightUnit,
+                goalWeightKg: goalWeightKg,
               ),
           createCompanionCallback:
               ({
@@ -7846,6 +8263,9 @@ class $$SettingsEntriesTableTableManager
                 Value<bool> discreetIcon = const Value.absent(),
                 Value<String?> userName = const Value.absent(),
                 Value<bool> askTithiSuggestionsSeen = const Value.absent(),
+                Value<bool> weightEnabled = const Value.absent(),
+                Value<WeightUnit> weightUnit = const Value.absent(),
+                Value<double?> goalWeightKg = const Value.absent(),
               }) => SettingsEntriesCompanion.insert(
                 id: id,
                 onboardingDone: onboardingDone,
@@ -7866,6 +8286,9 @@ class $$SettingsEntriesTableTableManager
                 discreetIcon: discreetIcon,
                 userName: userName,
                 askTithiSuggestionsSeen: askTithiSuggestionsSeen,
+                weightEnabled: weightEnabled,
+                weightUnit: weightUnit,
+                goalWeightKg: goalWeightKg,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -8719,6 +9142,143 @@ typedef $$PlannerEventsTableProcessedTableManager =
       PlanEventRow,
       PrefetchHooks Function()
     >;
+typedef $$WeightLogsTableCreateCompanionBuilder = WeightLogsCompanion Function({
+  Value<LocalDate> date,
+  required double kg,
+});
+typedef $$WeightLogsTableUpdateCompanionBuilder = WeightLogsCompanion Function({
+  Value<LocalDate> date,
+  Value<double> kg,
+});
+
+class $$WeightLogsTableFilterComposer
+    extends Composer<_$AppDatabase, $WeightLogsTable> {
+  $$WeightLogsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnWithTypeConverterFilters<LocalDate, LocalDate, int> get date =>
+      $composableBuilder(
+        column: $table.date,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<double> get kg => $composableBuilder(
+    column: $table.kg,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$WeightLogsTableOrderingComposer
+    extends Composer<_$AppDatabase, $WeightLogsTable> {
+  $$WeightLogsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get kg => $composableBuilder(
+    column: $table.kg,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$WeightLogsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $WeightLogsTable> {
+  $$WeightLogsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumnWithTypeConverter<LocalDate, int> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<double> get kg =>
+      $composableBuilder(column: $table.kg, builder: (column) => column);
+}
+
+class $$WeightLogsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $WeightLogsTable,
+          WeightLogRow,
+          $$WeightLogsTableFilterComposer,
+          $$WeightLogsTableOrderingComposer,
+          $$WeightLogsTableAnnotationComposer,
+          $$WeightLogsTableCreateCompanionBuilder,
+          $$WeightLogsTableUpdateCompanionBuilder,
+          (
+            WeightLogRow,
+            BaseReferences<_$AppDatabase, $WeightLogsTable, WeightLogRow>,
+          ),
+          WeightLogRow,
+          PrefetchHooks Function()
+        > {
+  $$WeightLogsTableTableManager(_$AppDatabase db, $WeightLogsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$WeightLogsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$WeightLogsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$WeightLogsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback: ({
+            Value<LocalDate> date = const Value.absent(),
+            Value<double> kg = const Value.absent(),
+          }) => WeightLogsCompanion(date: date, kg: kg),
+          createCompanionCallback: ({
+            Value<LocalDate> date = const Value.absent(),
+            required double kg,
+          }) => WeightLogsCompanion.insert(date: date, kg: kg),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$WeightLogsTable, WeightLogRow>(table),
+                  BaseReferences<_$AppDatabase, $WeightLogsTable, WeightLogRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$WeightLogsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $WeightLogsTable,
+      WeightLogRow,
+      $$WeightLogsTableFilterComposer,
+      $$WeightLogsTableOrderingComposer,
+      $$WeightLogsTableAnnotationComposer,
+      $$WeightLogsTableCreateCompanionBuilder,
+      $$WeightLogsTableUpdateCompanionBuilder,
+      (
+        WeightLogRow,
+        BaseReferences<_$AppDatabase, $WeightLogsTable, WeightLogRow>,
+      ),
+      WeightLogRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8745,4 +9305,6 @@ class $AppDatabaseManager {
       $$RemindersTableTableManager(_db, _db.reminders);
   $$PlannerEventsTableTableManager get plannerEvents =>
       $$PlannerEventsTableTableManager(_db, _db.plannerEvents);
+  $$WeightLogsTableTableManager get weightLogs =>
+      $$WeightLogsTableTableManager(_db, _db.weightLogs);
 }

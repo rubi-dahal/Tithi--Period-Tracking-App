@@ -1061,6 +1061,212 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unitFahrenheit => '°F';
 
   @override
+  String get settingsWeight => 'Track weight';
+
+  @override
+  String get settingsWeightHint =>
+      'Optional and off unless you turn it on. Your weights stay on this phone.';
+
+  @override
+  String get settingsWeightUnit => 'Weight unit';
+
+  @override
+  String get settingsWeightOpen => 'Weight log and trend';
+
+  @override
+  String get unitKg => 'kg';
+
+  @override
+  String get unitLb => 'lb';
+
+  @override
+  String get weightTitle => 'Weight';
+
+  @override
+  String get weightIntro =>
+      'Just your own numbers over time. No BMI, no targets unless you set one.';
+
+  @override
+  String get weightOff =>
+      'Weight tracking is off. Turn it on to log your weight and see how it changes across your cycle.';
+
+  @override
+  String get weightTurnOn => 'Turn on weight tracking';
+
+  @override
+  String get weightEmpty =>
+      'No weights logged yet. Add one whenever you like; there is no need to weigh every day.';
+
+  @override
+  String get weightAdd => 'Add weight';
+
+  @override
+  String get weightEdit => 'Edit weight';
+
+  @override
+  String get weightField => 'Weight';
+
+  @override
+  String weightInvalid(String min, String max) {
+    return 'Enter a weight from $min to $max';
+  }
+
+  @override
+  String weightDateLabel(String date) {
+    return 'Date: $date';
+  }
+
+  @override
+  String get weightReplaceNote =>
+      'There is already a weight for this day. Saving replaces it.';
+
+  @override
+  String get weightDelete => 'Delete weight';
+
+  @override
+  String get weightDeleted => 'Weight deleted';
+
+  @override
+  String get weightLatest => 'Latest';
+
+  @override
+  String weightLatestOn(String date) {
+    return 'on $date';
+  }
+
+  @override
+  String get weightChanges => 'Changes';
+
+  @override
+  String weightChangeOver(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Last $days days',
+      one: 'Last day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weightSinceStart(String date) {
+    return 'Since your first weight ($date)';
+  }
+
+  @override
+  String get weightNoChange => 'Not enough weights yet';
+
+  @override
+  String get weightTrend => 'Trend';
+
+  @override
+  String weightChartLabel(
+    int count,
+    String from,
+    String to,
+    String low,
+    String high,
+  ) {
+    return 'Weight chart: $count weights from $from to $to. Lowest $low, highest $high.';
+  }
+
+  @override
+  String get weightWaterNote =>
+      'Weight often goes up a little in the days before a period, mostly from water the body holds. That is common and usually passes once the period starts.';
+
+  @override
+  String get weightSharpNote =>
+      'Your weight has changed by more than 5% in about a month. If that was not expected, it may be worth mentioning to a doctor.';
+
+  @override
+  String get weightPatternTitle => 'Weight and your cycle';
+
+  @override
+  String weightPatternRises(String amount, int count, int total) {
+    return 'Your weight is usually a little higher in the week before your period: about $amount more than in the days after it, in $count of $total cycles.';
+  }
+
+  @override
+  String get weightPatternNone =>
+      'No clear link between your weight and your cycle so far.';
+
+  @override
+  String get weightPatternWhy =>
+      'How this works: for each finished cycle, the average of the 7 days before the period is compared with the days between the period and ovulation.';
+
+  @override
+  String weightNeedsCycles(int have, int need) {
+    return 'Needs weights before and after the period in $need finished cycles; you have $have so far.';
+  }
+
+  @override
+  String get weightSamePhase => 'Same phase, recent cycles';
+
+  @override
+  String get weightSamePhaseHint =>
+      'Average weight in each phase, so you can compare like with like.';
+
+  @override
+  String weightSamePhaseCycle(String date) {
+    return 'Cycle from $date';
+  }
+
+  @override
+  String get weightGoal => 'Goal';
+
+  @override
+  String get weightGoalNone => 'No goal set. A goal is optional.';
+
+  @override
+  String weightGoalValue(String goal) {
+    return 'Goal: $goal';
+  }
+
+  @override
+  String weightGoalToGo(String amount) {
+    return '$amount to go';
+  }
+
+  @override
+  String get weightGoalReached => 'Reached';
+
+  @override
+  String get weightGoalSet => 'Set goal';
+
+  @override
+  String get weightGoalChange => 'Change goal';
+
+  @override
+  String get weightGoalRemove => 'Remove goal';
+
+  @override
+  String get weightEntries => 'Entries';
+
+  @override
+  String get weightInsightCard => 'Weight';
+
+  @override
+  String weightInsightLatest(String value) {
+    return 'Latest: $value';
+  }
+
+  @override
+  String get weightInsightNone => 'No weights logged yet';
+
+  @override
+  String get logWeightTitle => 'Weight';
+
+  @override
+  String get logWeightHint => 'Optional. Clear the field to remove it.';
+
+  @override
+  String get reportIncludeWeight => 'Include weight';
+
+  @override
+  String get reportIncludeWeightHint =>
+      'Adds your weights in this time to the summary. Off unless you choose it.';
+
+  @override
   String get settingsConditions => 'Health conditions';
 
   @override
@@ -2591,6 +2797,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdfNoMedications => 'None recorded.';
+
+  @override
+  String get pdfWeight => 'Weight';
+
+  @override
+  String get pdfWeightNone => 'No weights logged in this time.';
+
+  @override
+  String pdfWeightSummary(int count, String low, String high) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weights logged, from $low to $high',
+      one: '1 weight logged: $low',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdfWeightChange(String amount) {
+    return 'Change from the first to the last weight in this time: $amount';
+  }
+
+  @override
+  String get pdfColWeight => 'Weight';
 
   @override
   String get pdfNotes => 'Patient\'s notes';

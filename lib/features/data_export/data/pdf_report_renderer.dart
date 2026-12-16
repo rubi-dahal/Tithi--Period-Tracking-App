@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:intl/intl.dart';
@@ -10,6 +11,7 @@ import 'package:tithi/features/data_export/domain/doctor_report.dart';
 import 'package:tithi/features/insights/domain/pattern_detector.dart';
 import 'package:tithi/features/insights/domain/pms_analyzer.dart';
 import 'package:tithi/features/ml/presentation/ml_cards.dart' show anomalyText;
+import 'package:tithi/features/weight/domain/weight.dart';
 
 /// The fonts embedded in the PDF. Without them the built-in Helvetica is
 /// used, which only covers Western European text (tests use it because its
@@ -89,6 +91,7 @@ class PdfReportRenderer {
           ..._pms(report),
           ..._unusual(report),
           ..._medications(report),
+          if (report.includeWeight) ..._weight(report),
           if (report.includeNotes) ..._notes(report),
           pw.SizedBox(height: 16),
           pw.Text(
@@ -441,6 +444,46 @@ class PdfReportRenderer {
               '${m.skipped}',
               '${m.late}',
             ],
+        ],
+      ),
+    ];
+  }
+
+  List<pw.Widget> _weight(DoctorReport r) {
+    final unit = r.settings.weightUnit;
+    String w(double kg) =>
+        '${WeightUnits.rounded(kg, unit).toStringAsFixed(1)} '
+        '${l10n.weightUnit(unit)}';
+    if (r.weights.isEmpty) {
+      return [_heading(l10n.pdfWeight), _para(l10n.pdfWeightNone)];
+    }
+    final kgs = [for (final e in r.weights) e.kg];
+    final change =
+        WeightUnits.rounded(r.weights.last.kg, unit) -
+        WeightUnits.rounded(r.weights.first.kg, unit);
+    final sign = change > 0 ? '+' : (change < 0 ? '-' : '');
+    return [
+      _heading(l10n.pdfWeight),
+      _para(
+        l10n.pdfWeightSummary(
+          r.weights.length,
+          w(kgs.reduce(math.min)),
+          w(kgs.reduce(math.max)),
+        ),
+      ),
+      if (r.weights.length >= 2)
+        _para(
+          l10n.pdfWeightChange(
+            '$sign${change.abs().toStringAsFixed(1)} ${l10n.weightUnit(unit)}',
+          ),
+        ),
+      pw.SizedBox(height: 6),
+      _table(
+        headers: [l10n.pdfColDate, l10n.pdfColWeight],
+        widths: const {0: pw.FlexColumnWidth(2), 1: pw.FlexColumnWidth(1)},
+        numeric: const {1},
+        rows: [
+          for (final e in r.weights) [_d(e.date), w(e.kg)],
         ],
       ),
     ];

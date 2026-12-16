@@ -20,6 +20,7 @@ import 'package:tithi/features/planner/presentation/planner_screen.dart';
 import 'package:tithi/features/reminders/presentation/reminders_screen.dart';
 import 'package:tithi/features/security/presentation/security_screen.dart';
 import 'package:tithi/features/settings/presentation/settings_screen.dart';
+import 'package:tithi/features/weight/presentation/weight_screen.dart';
 
 abstract final class Routes {
   static const loading = '/loading';
@@ -38,6 +39,7 @@ abstract final class Routes {
   static const partner = '/settings/partner';
   static const security = '/settings/security';
   static const privacy = '/settings/security/privacy';
+  static const weight = '/weight';
   static String log(LocalDate d) => '/log/${d.toIso()}';
 }
 
@@ -175,6 +177,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: Routes.weight,
+        builder: (context, state) => const WeightScreen(),
       ),
       GoRoute(
         path: '/log/:date',

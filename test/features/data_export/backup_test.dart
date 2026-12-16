@@ -58,6 +58,8 @@ void main() {
       expect(before['day_logs']!.length, greaterThan(150));
       expect(before['medication_logs'], isNotEmpty);
       expect(before['planner_events'], hasLength(1));
+      expect(before['weight_logs'], hasLength(41));
+      expect(before['settings']!.single['weight_unit'], 'lb');
 
       final file = await serviceFor(db).create(password);
 
@@ -138,6 +140,47 @@ void main() {
       expect(after['cycles'], hasLength(11));
       expect(after['reminders'], hasLength(4));
       expect(after['planner_events'], isEmpty);
+    });
+
+    test('a backup from before weight tracking restores with it off', () async {
+      final payload = await DatabaseDump(db).export(createdAt: now);
+      final json = jsonDecode(utf8.decode(payload)) as Map<String, Object?>;
+      final tables = json['tables']! as Map<String, Object?>
+        ..remove('weight_logs');
+      // Drop the three weight columns, as a v6 backup would not have them.
+      final settings = tables['settings']! as Map<String, Object?>;
+      final columns = settings['columns']! as List;
+      final drop = {
+        for (final c in ['weight_enabled', 'weight_unit', 'goal_weight_kg'])
+          columns.indexOf(c),
+      };
+      expect(drop, isNot(contains(-1)));
+      settings['columns'] = [
+        for (final (i, c) in columns.indexed)
+          if (!drop.contains(i)) c,
+      ];
+      settings['rows'] = [
+        for (final row in settings['rows']! as List)
+          [
+            for (final (i, v) in (row as List).indexed)
+              if (!drop.contains(i)) v,
+          ],
+      ];
+      json['schemaVersion'] = 6;
+      json['tables'] = tables;
+      final fresh = newTestDatabase();
+      addTearDown(() => closeTestDatabase(fresh));
+      await fresh.seedDefaults();
+      await DatabaseDump(fresh)
+          .restore(Uint8List.fromList(utf8.encode(jsonEncode(json))));
+      final after = await snapshot(fresh);
+      expect(after['cycles'], hasLength(11));
+      expect(after['weight_logs'], isEmpty);
+      final restored = after['settings']!.single;
+      expect(restored['weight_enabled'], 0);
+      expect(restored['weight_unit'], 'kg');
+      expect(restored['goal_weight_kg'], isNull);
+      expect(restored['average_cycle_length'], 29);
     });
   });
 

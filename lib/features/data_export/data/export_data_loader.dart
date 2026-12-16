@@ -8,6 +8,7 @@ import 'package:tithi/features/medications/domain/medication_repository.dart';
 import 'package:tithi/features/settings/domain/settings_repository.dart';
 import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom_repository.dart';
+import 'package:tithi/features/weight/domain/weight.dart';
 
 /// Reads one date range from every repository.
 class ExportDataLoader {
@@ -19,6 +20,7 @@ class ExportDataLoader {
     required this.pain,
     required this.products,
     required this.medications,
+    required this.weights,
   });
 
   final SettingsRepository settings;
@@ -28,6 +30,7 @@ class ExportDataLoader {
   final PainRepository pain;
   final ProductRepository products;
   final MedicationRepository medications;
+  final WeightRepository weights;
 
   Future<ExportData> load(LocalDate from, LocalDate to) async {
     final meds = await medications.getAll();
@@ -46,6 +49,10 @@ class ExportDataLoader {
       productLogs: await products.getRange(from, to),
       medications: meds,
       doses: doses,
+      weights: [
+        for (final w in await weights.getAll())
+          if (w.date.isWithin(from, to)) w,
+      ],
     );
   }
 

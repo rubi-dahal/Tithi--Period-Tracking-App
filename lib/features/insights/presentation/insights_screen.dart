@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:tithi/app/router.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
@@ -50,6 +52,7 @@ class InsightsScreen extends ConsumerWidget {
                   result: report.energy,
                 ),
                 const FactorLinksCard(),
+                const _WeightCard(),
                 const ForecastCard(),
                 if (pms != null) _PmsInsightCard(report: pms),
                 const SizedBox(height: 12),
@@ -268,5 +271,36 @@ class _PmsInsightCard extends ConsumerWidget {
         ],
       ),
     };
+  }
+}
+
+/// Shown only when weight tracking is on; opens the Weight screen.
+class _WeightCard extends ConsumerWidget {
+  const _WeightCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(settingsProvider).value;
+    if (settings == null || !settings.weightEnabled) {
+      return const SizedBox.shrink();
+    }
+    final l10n = context.l10n;
+    final weights = ref.watch(weightsProvider).value ?? const [];
+    return Card(
+      key: const Key('insightWeight'),
+      child: ListTile(
+        leading: const Icon(Icons.monitor_weight_outlined),
+        title: Text(l10n.weightInsightCard),
+        subtitle: Text(
+          weights.isEmpty
+              ? l10n.weightInsightNone
+              : l10n.weightInsightLatest(
+                  context.weight(weights.last.kg, settings.weightUnit),
+                ),
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.push(Routes.weight),
+      ),
+    );
   }
 }

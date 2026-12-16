@@ -116,6 +116,23 @@ Follow [NOTIFICATIONS_TEST_STEPS.md](NOTIFICATIONS_TEST_STEPS.md) (10 sections: 
 | ☐ | Add a period that started today | Today shows Day 1; the widget updates. |
 | ☐ | `flutter test integration_test/calendar_period_test.dart` (phone connected) | Passes and leaves no data behind. |
 
+## 5c. Revision Phase 4: weight
+
+| ✓ | Step | Expected |
+|---|---|---|
+| ☐ | Before turning anything on, look at the daily log, Insights and the report screen | No weight anywhere. |
+| ☐ | Settings → **Track weight** on | A unit choice (kg / lb) and **Weight log and trend** appear. |
+| ☐ | Open it → **Add weight** → type `62,4` → Save | Latest shows 62.4 kg; the entry is listed. A comma works as a decimal point. |
+| ☐ | Add a few more on different days (tap the date to change it) | Changes and the trend chart appear. Picking a day that already has a weight says it will be replaced. |
+| ☐ | Tap an entry → change it, then delete one | The list and numbers update; "Weight deleted". |
+| ☐ | Settings → unit **lb** | Every weight is shown in lb. Typing in lb saves correctly. |
+| ☐ | **Set goal** → Save | A progress bar and "… to go". **Remove goal** clears it. |
+| ☐ | Daily log for today | A weight field: typing saves; clearing removes the day's weight. |
+| ☐ | Insights | A Weight card with the latest value. |
+| ☐ | Settings → Your data → Doctor report | An **Include weight** switch, off. On: the PDF has a Weight section. |
+| ☐ | Turn **Track weight** off | Weight disappears everywhere again; your weights are kept for when you turn it back on. |
+| ☐ | TalkBack on the Weight screen | The chart is read as one sentence (count, dates, lowest, highest). |
+
 ## 6. If something goes wrong
 
 - Note the step, what you expected and what happened; a screenshot helps.

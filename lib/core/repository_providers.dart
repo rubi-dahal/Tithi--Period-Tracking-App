@@ -27,6 +27,8 @@ import 'package:tithi/features/tracking/data/drift_symptom_repository.dart';
 import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
 import 'package:tithi/features/tracking/domain/symptom_repository.dart';
+import 'package:tithi/features/weight/data/drift_weight_repository.dart';
+import 'package:tithi/features/weight/domain/weight.dart';
 
 // Repositories. Screens depend on the interfaces, so tests can swap in fakes.
 
@@ -186,4 +188,13 @@ final dosesTodayProvider = StreamProvider<List<MedicationLog>>(
   (ref) => ref
       .watch(medicationRepositoryProvider)
       .watchDosesOn(ref.watch(todayProvider)),
+);
+
+final weightRepositoryProvider = Provider<WeightRepository>(
+  (ref) => DriftWeightRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// Every weight logged, oldest first.
+final weightsProvider = StreamProvider<List<WeightEntry>>(
+  (ref) => ref.watch(weightRepositoryProvider).watchAll(),
 );

@@ -1889,6 +1889,330 @@ abstract class AppLocalizations {
   /// **'°F'**
   String get unitFahrenheit;
 
+  /// No description provided for @settingsWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Track weight'**
+  String get settingsWeight;
+
+  /// No description provided for @settingsWeightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional and off unless you turn it on. Your weights stay on this phone.'**
+  String get settingsWeightHint;
+
+  /// No description provided for @settingsWeightUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight unit'**
+  String get settingsWeightUnit;
+
+  /// No description provided for @settingsWeightOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight log and trend'**
+  String get settingsWeightOpen;
+
+  /// No description provided for @unitKg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get unitKg;
+
+  /// No description provided for @unitLb.
+  ///
+  /// In en, this message translates to:
+  /// **'lb'**
+  String get unitLb;
+
+  /// No description provided for @weightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get weightTitle;
+
+  /// No description provided for @weightIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Just your own numbers over time. No BMI, no targets unless you set one.'**
+  String get weightIntro;
+
+  /// No description provided for @weightOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight tracking is off. Turn it on to log your weight and see how it changes across your cycle.'**
+  String get weightOff;
+
+  /// No description provided for @weightTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on weight tracking'**
+  String get weightTurnOn;
+
+  /// No description provided for @weightEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No weights logged yet. Add one whenever you like; there is no need to weigh every day.'**
+  String get weightEmpty;
+
+  /// No description provided for @weightAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add weight'**
+  String get weightAdd;
+
+  /// No description provided for @weightEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit weight'**
+  String get weightEdit;
+
+  /// No description provided for @weightField.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get weightField;
+
+  /// No description provided for @weightInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a weight from {min} to {max}'**
+  String weightInvalid(String min, String max);
+
+  /// No description provided for @weightDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date: {date}'**
+  String weightDateLabel(String date);
+
+  /// No description provided for @weightReplaceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already a weight for this day. Saving replaces it.'**
+  String get weightReplaceNote;
+
+  /// No description provided for @weightDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete weight'**
+  String get weightDelete;
+
+  /// No description provided for @weightDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight deleted'**
+  String get weightDeleted;
+
+  /// No description provided for @weightLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get weightLatest;
+
+  /// No description provided for @weightLatestOn.
+  ///
+  /// In en, this message translates to:
+  /// **'on {date}'**
+  String weightLatestOn(String date);
+
+  /// No description provided for @weightChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get weightChanges;
+
+  /// No description provided for @weightChangeOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Last day} other{Last {days} days}}'**
+  String weightChangeOver(int days);
+
+  /// No description provided for @weightSinceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Since your first weight ({date})'**
+  String weightSinceStart(String date);
+
+  /// No description provided for @weightNoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough weights yet'**
+  String get weightNoChange;
+
+  /// No description provided for @weightTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Trend'**
+  String get weightTrend;
+
+  /// No description provided for @weightChartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight chart: {count} weights from {from} to {to}. Lowest {low}, highest {high}.'**
+  String weightChartLabel(
+    int count,
+    String from,
+    String to,
+    String low,
+    String high,
+  );
+
+  /// No description provided for @weightWaterNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight often goes up a little in the days before a period, mostly from water the body holds. That is common and usually passes once the period starts.'**
+  String get weightWaterNote;
+
+  /// No description provided for @weightSharpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weight has changed by more than 5% in about a month. If that was not expected, it may be worth mentioning to a doctor.'**
+  String get weightSharpNote;
+
+  /// No description provided for @weightPatternTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight and your cycle'**
+  String get weightPatternTitle;
+
+  /// No description provided for @weightPatternRises.
+  ///
+  /// In en, this message translates to:
+  /// **'Your weight is usually a little higher in the week before your period: about {amount} more than in the days after it, in {count} of {total} cycles.'**
+  String weightPatternRises(String amount, int count, int total);
+
+  /// No description provided for @weightPatternNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear link between your weight and your cycle so far.'**
+  String get weightPatternNone;
+
+  /// No description provided for @weightPatternWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'How this works: for each finished cycle, the average of the 7 days before the period is compared with the days between the period and ovulation.'**
+  String get weightPatternWhy;
+
+  /// No description provided for @weightNeedsCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs weights before and after the period in {need} finished cycles; you have {have} so far.'**
+  String weightNeedsCycles(int have, int need);
+
+  /// No description provided for @weightSamePhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Same phase, recent cycles'**
+  String get weightSamePhase;
+
+  /// No description provided for @weightSamePhaseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Average weight in each phase, so you can compare like with like.'**
+  String get weightSamePhaseHint;
+
+  /// No description provided for @weightSamePhaseCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle from {date}'**
+  String weightSamePhaseCycle(String date);
+
+  /// No description provided for @weightGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get weightGoal;
+
+  /// No description provided for @weightGoalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No goal set. A goal is optional.'**
+  String get weightGoalNone;
+
+  /// No description provided for @weightGoalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal: {goal}'**
+  String weightGoalValue(String goal);
+
+  /// No description provided for @weightGoalToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String weightGoalToGo(String amount);
+
+  /// No description provided for @weightGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached'**
+  String get weightGoalReached;
+
+  /// No description provided for @weightGoalSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set goal'**
+  String get weightGoalSet;
+
+  /// No description provided for @weightGoalChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change goal'**
+  String get weightGoalChange;
+
+  /// No description provided for @weightGoalRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove goal'**
+  String get weightGoalRemove;
+
+  /// No description provided for @weightEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get weightEntries;
+
+  /// No description provided for @weightInsightCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get weightInsightCard;
+
+  /// No description provided for @weightInsightLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest: {value}'**
+  String weightInsightLatest(String value);
+
+  /// No description provided for @weightInsightNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No weights logged yet'**
+  String get weightInsightNone;
+
+  /// No description provided for @logWeightTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get logWeightTitle;
+
+  /// No description provided for @logWeightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Clear the field to remove it.'**
+  String get logWeightHint;
+
+  /// No description provided for @reportIncludeWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Include weight'**
+  String get reportIncludeWeight;
+
+  /// No description provided for @reportIncludeWeightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds your weights in this time to the summary. Off unless you choose it.'**
+  String get reportIncludeWeightHint;
+
   /// No description provided for @settingsConditions.
   ///
   /// In en, this message translates to:
@@ -4269,6 +4593,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'None recorded.'**
   String get pdfNoMedications;
+
+  /// No description provided for @pdfWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get pdfWeight;
+
+  /// No description provided for @pdfWeightNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No weights logged in this time.'**
+  String get pdfWeightNone;
+
+  /// No description provided for @pdfWeightSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 weight logged: {low}} other{{count} weights logged, from {low} to {high}}}'**
+  String pdfWeightSummary(int count, String low, String high);
+
+  /// No description provided for @pdfWeightChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change from the first to the last weight in this time: {amount}'**
+  String pdfWeightChange(String amount);
+
+  /// No description provided for @pdfColWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get pdfColWeight;
 
   /// No description provided for @pdfNotes.
   ///

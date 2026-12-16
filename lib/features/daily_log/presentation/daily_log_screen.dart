@@ -12,6 +12,7 @@ import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/daily_log/presentation/log_sections.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
+import 'package:tithi/features/weight/presentation/weight_field.dart';
 
 /// Log a day in seconds. Every tap saves immediately (no Save button to
 /// forget): Today → flow chip → Done is 3 taps.
@@ -172,6 +173,7 @@ class _DailyLogScreenState extends ConsumerState<DailyLogScreen> {
                       ref.watch(settingsProvider).value?.temperatureUnit ??
                       TemperatureUnit.celsius,
                 ),
+                WeightLogSection(date: widget.date),
                 LogSection(
                   title: l10n.logNotesTitle,
                   child: TextField(

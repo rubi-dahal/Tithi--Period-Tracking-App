@@ -22,11 +22,13 @@ import 'package:tithi/features/tracking/data/drift_product_repository.dart';
 import 'package:tithi/features/tracking/data/drift_symptom_repository.dart';
 import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
+import 'package:tithi/features/weight/data/drift_weight_repository.dart';
+import 'package:tithi/features/weight/domain/weight.dart';
 
 /// Fills [db] with [cycles] cycles of varied, realistic data ending near
 /// [today]: every table and every kind of value (nulls, decimals, custom
 /// symptoms, notes with commas and quotes, an excluded cycle, doses,
-/// plans, changed settings and reminders). Deterministic for a [seed].
+/// plans, weights, changed settings and reminders). Deterministic for a [seed].
 Future<void> seedRichHistory(
   AppDatabase db, {
   required LocalDate today,
@@ -51,6 +53,9 @@ Future<void> seedRichHistory(
       conditionModes: {ConditionMode.pcos},
       temperatureUnit: TemperatureUnit.fahrenheit,
       aiAssistantEnabled: true,
+      weightEnabled: true,
+      weightUnit: WeightUnit.lb,
+      goalWeightKg: 58.5,
     ),
   );
   final custom = await symptomRepo.addCustomType(
@@ -175,4 +180,14 @@ Future<void> seedRichHistory(
       notes: 'Bring gels',
     ),
   );
+  // A weight every few days for the last 120 days, with decimals.
+  final weights = DriftWeightRepository(db);
+  for (var d = 120; d >= 0; d -= 3) {
+    await weights.save(
+      WeightEntry(
+        date: today.addDays(-d),
+        kg: 61 + rnd.nextInt(30) / 10 - (d % 28 < 7 ? 0.4 : 0),
+      ),
+    );
+  }
 }

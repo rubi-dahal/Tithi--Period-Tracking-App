@@ -101,6 +101,32 @@ class PhaseAverages {
           PatternDetector.meaningfulDifference;
 }
 
+/// How weight in the week before a period compares with the days after it,
+/// cycle by cycle.
+@immutable
+class WeightPattern {
+  const WeightPattern({
+    required this.compared,
+    required this.higherBefore,
+    required this.averageDifferenceKg,
+  });
+
+  /// Cycles with weights both before and after the period.
+  final int compared;
+
+  /// Of those, cycles where the week before was at least
+  /// [PatternDetector.weightRiseKg] higher.
+  final int higherBefore;
+
+  /// Before minus after, averaged over [compared] cycles.
+  final double averageDifferenceKg;
+
+  /// "Your weight usually rises a little before your period."
+  bool get risesBeforePeriod =>
+      higherBefore / compared >= PatternDetector.weightRiseShare &&
+      averageDifferenceKg >= PatternDetector.weightRiseKg;
+}
+
 /// Everything the Insights screen shows (apart from the PMS check, which
 /// has its own analyzer).
 @immutable
@@ -160,12 +186,63 @@ abstract final class PatternDetector {
   }) {
     final sorted = [...cycles]
       ..sort((a, b) => a.startDate.compareTo(b.startDate));
-    final phases = _HistoricalPhases(sorted, typicalPeriodLength);
+    final phases = HistoricalPhases(sorted, typicalPeriodLength);
     return PatternReport(
       cycleStats: _cycleStats(sorted, samples),
       symptomTimings: _symptomTimings(phases, symptomLogs, symptomTypes),
       mood: _phaseAverages(phases, dayLogs, (l) => l.mood),
       energy: _phaseAverages(phases, dayLogs, (l) => l.energy),
+    );
+  }
+
+  /// Finished cycles with weights both before the period and after it
+  /// needed before saying anything about weight.
+  static const int minWeightCycles = 3;
+
+  /// Difference (kg) between the week before a period and the days after
+  /// it that counts as "a little higher".
+  static const double weightRiseKg = 0.3;
+
+  /// Share of compared cycles that must show the rise.
+  static const double weightRiseShare = 0.6;
+
+  /// Compares, cycle by cycle, the average weight in the 7 days before each
+  /// period with the average from the end of the period to ovulation.
+  static InsightResult<WeightPattern> weightPattern({
+    required List<Cycle> cycles,
+    required Map<LocalDate, double> weightsKg,
+    required int typicalPeriodLength,
+  }) {
+    final sorted = [...cycles]
+      ..sort((a, b) => a.startDate.compareTo(b.startDate));
+    final phases = HistoricalPhases(sorted, typicalPeriodLength);
+    final differences = <double>[];
+    for (final w in phases.windows) {
+      double? mean(LocalDate from, LocalDate to) {
+        final values = [
+          for (var d = from; !d.isAfter(to); d = d.addDays(1)) ?weightsKg[d],
+        ];
+        return values.isEmpty
+            ? null
+            : values.reduce((a, b) => a + b) / values.length;
+      }
+
+      final before = mean(w.end.addDays(-6), w.end);
+      final after = mean(w.start.addDays(w.periodLength), w.ovulation);
+      if (before != null && after != null) differences.add(before - after);
+    }
+    if (differences.length < minWeightCycles) {
+      return NeedsMoreData(have: differences.length, need: minWeightCycles);
+    }
+    return Ready(
+      WeightPattern(
+        compared: differences.length,
+        higherBefore: differences.where((d) => d >= weightRiseKg).length,
+        averageDifferenceKg:
+            differences.reduce((a, b) => a + b) / differences.length,
+      ),
+      confidence: _byCount(differences.length, medium: 4, high: 6),
+      basedOn: differences.length,
     );
   }
 
@@ -210,7 +287,7 @@ abstract final class PatternDetector {
   }
 
   static InsightResult<List<SymptomTiming>> _symptomTimings(
-    _HistoricalPhases phases,
+    HistoricalPhases phases,
     List<SymptomLog> logs,
     List<SymptomType> types,
   ) {
@@ -269,7 +346,7 @@ abstract final class PatternDetector {
   }
 
   static InsightResult<PhaseAverages> _phaseAverages(
-    _HistoricalPhases phases,
+    HistoricalPhases phases,
     List<DayLog> logs,
     int? Function(DayLog) value,
   ) {
@@ -310,9 +387,11 @@ abstract final class PatternDetector {
 }
 
 /// Phases of past days, for finished cycles only (their length is known,
-/// so ovulation can be placed about 14 days before the next start).
-class _HistoricalPhases {
-  _HistoricalPhases(List<Cycle> sorted, int typicalPeriodLength) {
+/// so ovulation can be placed about 14 days before the next start). Shared
+/// with the weight analysis.
+class HistoricalPhases {
+  /// [sorted] must be oldest first.
+  HistoricalPhases(List<Cycle> sorted, int typicalPeriodLength) {
     for (var i = 0; i < sorted.length - 1; i++) {
       final cycle = sorted[i];
       final next = sorted[i + 1].startDate;
@@ -342,6 +421,21 @@ class _HistoricalPhases {
       <({Cycle cycle, LocalDate end, int periodLength, LocalDate ovulation})>[];
 
   int get cycleCount => _cycles.length;
+
+  /// Each finished cycle: its first and last day, its (estimated) ovulation
+  /// day and its period length, oldest first.
+  List<
+    ({LocalDate start, LocalDate end, LocalDate ovulation, int periodLength})
+  >
+  get windows => [
+    for (final c in _cycles)
+      (
+        start: c.cycle.startDate,
+        end: c.end,
+        ovulation: c.ovulation,
+        periodLength: c.periodLength,
+      ),
+  ];
 
   /// The finished cycle (by index) and phase of [date], or null.
   ({int cycle, CyclePhase phase})? at(LocalDate date) {

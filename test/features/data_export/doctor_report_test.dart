@@ -29,6 +29,7 @@ Future<(ExportData, DoctorReport)> reportFor(
   AppDatabase db, {
   int days = 400,
   bool notes = false,
+  bool weight = false,
 }) async {
   final data = await loaderFor(db, today).load(today.addDays(-days), today);
   final report = DoctorReport.build(
@@ -36,6 +37,7 @@ Future<(ExportData, DoctorReport)> reportFor(
     snapshot: snapshotFor(data),
     preparedOn: today,
     includeNotes: notes,
+    includeWeight: weight,
   );
   return (data, report);
 }
@@ -141,6 +143,26 @@ void main() {
       expect(without.cycles.every((c) => c.note == null), isTrue);
     });
 
+    test(
+      'weights are only included when asked for, and only the range',
+      () async {
+        expect(data.weights, isNotEmpty);
+        expect(report.includeWeight, isFalse);
+        expect(report.weights, isEmpty);
+        final (_, withWeight) = await reportFor(db, weight: true);
+        expect(withWeight.includeWeight, isTrue);
+        expect(withWeight.weights, hasLength(41));
+        final (_, shortRange) = await reportFor(db, days: 30, weight: true);
+        expect(shortRange.weights, hasLength(11));
+        expect(
+          shortRange.weights.every(
+            (w) => w.date.isWithin(today.addDays(-30), today),
+          ),
+          isTrue,
+        );
+      },
+    );
+
     test('the PMS check and unusual changes run on the range', () {
       expect(report.pms.cyclesAnalyzed, greaterThanOrEqualTo(0));
       expect(report.anomalies, isA<InsightResult<Object?>>());
@@ -168,6 +190,26 @@ void main() {
   });
 
   group('PDF', () {
+    test('the weight section appears only when included', () async {
+      final db = newTestDatabase();
+      addTearDown(() => closeTestDatabase(db));
+      await seedRichHistory(db, today: today, cycles: 6);
+      final (_, without) = await reportFor(db, days: 30);
+      final plain = pdfText(
+        await PdfReportRenderer(l10n: en, compress: false).render(without),
+      );
+      expect(plain, isNot(contains(en.pdfColWeight)));
+      final (_, withWeight) = await reportFor(db, days: 30, weight: true);
+      final text = pdfText(
+        await PdfReportRenderer(l10n: en, compress: false).render(withWeight),
+      );
+      expect(text, contains(en.pdfColWeight));
+      // In the user's unit (pounds in the seeded history).
+      expect(text, contains(' lb'));
+      expect(text, contains(dates(withWeight.weights.last.date)));
+      expect(text, isNot(contains('BMI')));
+    });
+
     test('a 12-year history renders on many pages with every cycle', () async {
       final db = newTestDatabase();
       addTearDown(() => closeTestDatabase(db));

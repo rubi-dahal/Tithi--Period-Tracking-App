@@ -24,6 +24,7 @@ class ReportScreen extends ConsumerStatefulWidget {
 class _ReportScreenState extends ConsumerState<ReportScreen> {
   ReportRange _range = ReportRange.months6;
   bool _includeNotes = false;
+  bool _includeWeight = false;
   bool _busy = false;
   final _name = TextEditingController();
 
@@ -46,6 +47,9 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
         snapshot: snapshot,
         preparedOn: ref.read(todayProvider),
         includeNotes: _includeNotes,
+        includeWeight:
+            _includeWeight &&
+            (ref.read(settingsProvider).value?.weightEnabled ?? false),
       );
       if (!mounted) return;
       if (!report.hasAnyData) {
@@ -79,6 +83,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final ready = ref.watch(cycleSnapshotProvider).value != null;
+    final weightOn = ref.watch(settingsProvider).value?.weightEnabled ?? false;
     return Scaffold(
       appBar: AppBar(title: ScreenTitle(l10n.reportTitle)),
       body: ListView(
@@ -109,6 +114,15 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
             value: _includeNotes,
             onChanged: (on) => setState(() => _includeNotes = on),
           ),
+          if (weightOn)
+            SwitchListTile(
+              key: const Key('reportWeight'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.reportIncludeWeight),
+              subtitle: Text(l10n.reportIncludeWeightHint),
+              value: _includeWeight,
+              onChanged: (on) => setState(() => _includeWeight = on),
+            ),
           const SizedBox(height: 8),
           Text(l10n.reportLanguage, style: text.bodySmall),
           const SizedBox(height: 16),

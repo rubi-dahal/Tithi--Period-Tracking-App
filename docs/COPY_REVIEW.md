@@ -124,6 +124,21 @@ Every insight card shows a confidence chip (low, medium, high) and a "Based on�
 - **Honest warnings:** the backup warns "If you forget this password, nobody can open the backup, not even us."; the CSV screen says "The file is not encrypted: anyone who gets it can read it."; the notes switch says "Notes can be personal. Leave this off unless you want your doctor to read them."
 - **Partner share:** the user picks every line; the fertile window line always adds "This is not a method of contraception." The intro says "Nothing is uploaded, and they only see what you pick, as it is today."
 
+## Revision Phase 4 strings (weight)
+
+53 new strings (English and Nepali) and 5 English-only PDF strings. Rules:
+
+- **Neutral numbers only.** Changes are shown as "+0.4 kg" or "−1.2 kg". No "gain" or "loss" labels, no colours for good or bad, no "on track" or "off track".
+- **No BMI, no "ideal", "healthy", "overweight" or "underweight"**, and no diet, calorie or exercise advice anywhere. The screen opens with "Just your own numbers over time. No BMI, no targets unless you set one."
+- **A goal is optional** and described plainly: "No goal set. A goal is optional.", "2.4 kg to go", "Reached". There's no praise and no pressure, and moving away from it is not called out.
+- **Normal changes are explained:** "Weight often goes up a little in the days before a period, mostly from water the body holds. That is common and usually passes once the period starts."
+- **A sharp change is mentioned gently, once:** "Your weight has changed by more than 5% in about a month. If that was not expected, it may be worth mentioning to a doctor.", followed by "This is not a diagnosis."
+- **The cycle pattern says how sure it is and why:** confidence, "Based on N cycles" and "How this works: …". With too little data it says what is missing instead of guessing.
+- **Not told to weigh daily:** "Add one whenever you like; there is no need to weigh every day."
+- **Never in notifications or the widget**, whatever the setting.
+
+Checked: none of the new strings contain BMI, ideal, healthy, overweight, obese, diet, calorie, fat or slim, in either language.
+
 ## Result
 
 **Pass.** No gendered or judging words were found. Every alert describes what was logged, suggests a sensible next step and shows "This is not a diagnosis." Every fertility-related string, including the fertile-window notification, says it is not a method of contraception.

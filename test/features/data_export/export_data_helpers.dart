@@ -12,6 +12,7 @@ import 'package:tithi/features/medications/data/drift_medication_repository.dart
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/tracking/data/drift_product_repository.dart';
 import 'package:tithi/features/tracking/data/drift_symptom_repository.dart';
+import 'package:tithi/features/weight/data/drift_weight_repository.dart';
 
 ExportDataLoader loaderFor(AppDatabase db, LocalDate today) {
   final clock = FixedClock(today.toDateTimeUtc());
@@ -23,6 +24,7 @@ ExportDataLoader loaderFor(AppDatabase db, LocalDate today) {
     pain: DriftPainRepository(db),
     products: DriftProductRepository(db, clock: clock),
     medications: DriftMedicationRepository(db),
+    weights: DriftWeightRepository(db),
   );
 }
 

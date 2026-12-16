@@ -13,6 +13,8 @@ import 'package:tithi/features/reminders/domain/reminder.dart';
 import 'package:tithi/features/security/data/lock_store.dart';
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
+import 'package:tithi/features/weight/data/drift_weight_repository.dart';
+import 'package:tithi/features/weight/domain/weight.dart';
 
 import '../helpers/app_harness.dart';
 import '../helpers/test_database.dart';
@@ -290,6 +292,69 @@ void main() {
         await scrollThrough(tester);
         await scrollTo(tester, find.byKey(const Key('insightCycles')));
         expect(find.byKey(const Key('insightCycles')), findsOneWidget);
+      });
+
+      testWidgets('weight screen with data, goal, and its dialogs', (
+        tester,
+      ) async {
+        await setUpScreen(tester);
+        final starts = [
+          for (var i = 4; i >= 0; i--) testToday.addDays(-10 - 28 * i),
+        ];
+        await seed(tester, db, periodStarts: starts);
+        await tester.runAsync(() async {
+          final settings = DriftSettingsRepository(db);
+          await settings.save(
+            (await settings.get()).copyWith(
+              weightEnabled: true,
+              weightUnit: WeightUnit.lb,
+              goalWeightKg: 58,
+            ),
+          );
+          final weights = DriftWeightRepository(db);
+          for (var d = 120; d >= 0; d -= 4) {
+            await weights.save(
+              WeightEntry(
+                date: testToday.addDays(-d),
+                kg: 62 + (d % 28 > 20 ? 0.9 : 0) - d / 100,
+              ),
+            );
+          }
+        });
+        await pumpTithi(tester, db, localeCode: localeCode);
+        goTo(tester, '/weight');
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        await scrollTo(tester, find.byKey(const Key('weightPattern')));
+        expect(find.byKey(const Key('weightPattern')), findsOneWidget);
+
+        await scrollTo(tester, find.byKey(const Key('weightGoalEdit')));
+        await tester.tap(find.byKey(const Key('weightGoalEdit')));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byKey(const Key('goalField')), '5');
+        await tester.pump();
+        expectNoClippedText(tester);
+        await tester.tap(find.text(l10n.actionCancel));
+        await tester.pumpAndSettle();
+
+        await scrollTo(tester, find.byKey(const Key('addWeight')));
+        await tester.tap(find.byKey(const Key('addWeight')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('weightReplaceNote')), findsOneWidget);
+        await tester.enterText(find.byKey(const Key('weightField')), '5');
+        await tester.pump();
+        expectNoClippedText(tester);
+        await tester.tap(find.text(l10n.actionCancel));
+        await tester.pumpAndSettle();
+
+        goTo(tester, '/settings');
+        await tester.pumpAndSettle();
+        await scrollTo(tester, find.byKey(const Key('weightUnit')));
+        expectNoClippedText(tester);
+        goTo(tester, '/log/${testToday.toIso()}');
+        await tester.pumpAndSettle();
+        await scrollTo(tester, find.byKey(const Key('logOpenWeight')));
+        expectNoClippedText(tester);
       });
 
       testWidgets('reminders, all on', (tester) async {

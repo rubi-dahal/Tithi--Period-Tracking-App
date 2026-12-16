@@ -152,6 +152,55 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
           Card(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  key: const Key('weightSwitch'),
+                  secondary: const Icon(Icons.monitor_weight_outlined),
+                  title: Text(l10n.settingsWeight),
+                  subtitle: Text(l10n.settingsWeightHint),
+                  value: settings.weightEnabled,
+                  onChanged: (on) => save(settings.copyWith(weightEnabled: on)),
+                ),
+                if (settings.weightEnabled) ...[
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l10n.settingsWeightUnit, style: text.titleSmall),
+                        const SizedBox(height: 8),
+                        SegmentedButton<WeightUnit>(
+                          key: const Key('weightUnit'),
+                          segments: [
+                            ButtonSegment(
+                              value: WeightUnit.kg,
+                              label: Text(l10n.unitKg),
+                            ),
+                            ButtonSegment(
+                              value: WeightUnit.lb,
+                              label: Text(l10n.unitLb),
+                            ),
+                          ],
+                          selected: {settings.weightUnit},
+                          onSelectionChanged: (s) =>
+                              save(settings.copyWith(weightUnit: s.first)),
+                        ),
+                      ],
+                    ),
+                  ),
+                  ListTile(
+                    key: const Key('openWeight'),
+                    leading: const Icon(Icons.show_chart),
+                    title: Text(l10n.settingsWeightOpen),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push(Routes.weight),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Card(
             child: ListTile(
               key: const Key('openMedications'),
               leading: const Icon(Icons.medication_outlined),

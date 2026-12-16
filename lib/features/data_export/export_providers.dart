@@ -40,6 +40,7 @@ final exportDataLoaderProvider = Provider<ExportDataLoader>(
     pain: ref.watch(painRepositoryProvider),
     products: ref.watch(productRepositoryProvider),
     medications: ref.watch(medicationRepositoryProvider),
+    weights: ref.watch(weightRepositoryProvider),
   ),
 );
 

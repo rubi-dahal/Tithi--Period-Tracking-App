@@ -27,6 +27,7 @@ part 'app_database.g.dart';
     ProductLogs,
     Reminders,
     PlannerEvents,
+    WeightLogs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -35,7 +36,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -80,6 +81,13 @@ class AppDatabase extends _$AppDatabase {
           schema.settings,
           schema.settings.askTithiSuggestionsSeen,
         );
+      },
+      from6To7: (m, schema) async {
+        // Revision Phase 4: weight tracking (off by default).
+        await m.createTable(schema.weightLogs);
+        await m.addColumn(schema.settings, schema.settings.weightEnabled);
+        await m.addColumn(schema.settings, schema.settings.weightUnit);
+        await m.addColumn(schema.settings, schema.settings.goalWeightKg);
       },
     ),
     beforeOpen: (details) async {

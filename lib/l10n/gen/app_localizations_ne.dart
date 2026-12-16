@@ -1060,6 +1060,212 @@ class AppLocalizationsNe extends AppLocalizations {
   String get unitFahrenheit => '°F';
 
   @override
+  String get settingsWeight => 'तौल ट्र्याक गर्नुहोस्';
+
+  @override
+  String get settingsWeightHint =>
+      'ऐच्छिक, र तपाईंले नखोलेसम्म बन्द रहन्छ। तपाईंको तौल यही फोनमा रहन्छ।';
+
+  @override
+  String get settingsWeightUnit => 'तौलको एकाइ';
+
+  @override
+  String get settingsWeightOpen => 'तौलको लग र प्रवृत्ति';
+
+  @override
+  String get unitKg => 'केजी';
+
+  @override
+  String get unitLb => 'पाउन्ड';
+
+  @override
+  String get weightTitle => 'तौल';
+
+  @override
+  String get weightIntro =>
+      'समयसँगै तपाईंका आफ्नै अङ्क मात्र। BMI छैन, तपाईंले नराखेसम्म कुनै लक्ष्य छैन।';
+
+  @override
+  String get weightOff =>
+      'तौल ट्र्याकिङ बन्द छ। तौल लग गर्न र चक्रभरि यो कसरी बदलिन्छ हेर्न खोल्नुहोस्।';
+
+  @override
+  String get weightTurnOn => 'तौल ट्र्याकिङ खोल्नुहोस्';
+
+  @override
+  String get weightEmpty =>
+      'अहिलेसम्म कुनै तौल लग गरिएको छैन। जहिले मन लाग्छ थप्नुहोस्; हरेक दिन तौलिनु पर्दैन।';
+
+  @override
+  String get weightAdd => 'तौल थप्नुहोस्';
+
+  @override
+  String get weightEdit => 'तौल सम्पादन गर्नुहोस्';
+
+  @override
+  String get weightField => 'तौल';
+
+  @override
+  String weightInvalid(String min, String max) {
+    return '$min देखि $max सम्मको तौल लेख्नुहोस्';
+  }
+
+  @override
+  String weightDateLabel(String date) {
+    return 'मिति: $date';
+  }
+
+  @override
+  String get weightReplaceNote =>
+      'यो दिनको तौल पहिले नै छ। सेभ गर्दा त्यो बदलिन्छ।';
+
+  @override
+  String get weightDelete => 'तौल मेटाउनुहोस्';
+
+  @override
+  String get weightDeleted => 'तौल मेटाइयो';
+
+  @override
+  String get weightLatest => 'पछिल्लो';
+
+  @override
+  String weightLatestOn(String date) {
+    return '$date मा';
+  }
+
+  @override
+  String get weightChanges => 'परिवर्तन';
+
+  @override
+  String weightChangeOver(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'पछिल्ला $days दिन',
+      one: 'पछिल्लो दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weightSinceStart(String date) {
+    return 'पहिलो तौलदेखि ($date)';
+  }
+
+  @override
+  String get weightNoChange => 'अझै पर्याप्त तौल छैन';
+
+  @override
+  String get weightTrend => 'प्रवृत्ति';
+
+  @override
+  String weightChartLabel(
+    int count,
+    String from,
+    String to,
+    String low,
+    String high,
+  ) {
+    return 'तौलको चार्ट: $from देखि $to सम्म $count वटा तौल। सबैभन्दा कम $low, सबैभन्दा बढी $high।';
+  }
+
+  @override
+  String get weightWaterNote =>
+      'महिनावारीअघिका दिनमा तौल अलिकति बढ्नु सामान्य हो, प्रायः शरीरले पानी रोक्ने भएकाले। महिनावारी सुरु भएपछि यो प्रायः घट्छ।';
+
+  @override
+  String get weightSharpNote =>
+      'करिब एक महिनामा तपाईंको तौल ५% भन्दा बढी बदलिएको छ। यो अपेक्षित थिएन भने डाक्टरलाई भन्नु राम्रो हुन सक्छ।';
+
+  @override
+  String get weightPatternTitle => 'तौल र तपाईंको चक्र';
+
+  @override
+  String weightPatternRises(String amount, int count, int total) {
+    return 'महिनावारीअघिको हप्तामा तपाईंको तौल प्रायः अलिकति बढी हुन्छ: त्यसपछिका दिनभन्दा करिब $amount बढी, $total मध्ये $count चक्रमा।';
+  }
+
+  @override
+  String get weightPatternNone =>
+      'अहिलेसम्म तपाईंको तौल र चक्रबीच स्पष्ट सम्बन्ध देखिएको छैन।';
+
+  @override
+  String get weightPatternWhy =>
+      'यसरी हेरिन्छ: हरेक पूरा चक्रमा, महिनावारीअघिका ७ दिनको औसतलाई महिनावारी र ओभुलेसनबीचका दिनसँग तुलना गरिन्छ।';
+
+  @override
+  String weightNeedsCycles(int have, int need) {
+    return '$need वटा पूरा चक्रमा महिनावारीअघि र पछि तौल चाहिन्छ; अहिलेसम्म $have वटा छन्।';
+  }
+
+  @override
+  String get weightSamePhase => 'उही चरण, हालका चक्र';
+
+  @override
+  String get weightSamePhaseHint =>
+      'हरेक चरणको औसत तौल, ताकि उस्तै समयसँग तुलना गर्न सकियोस्।';
+
+  @override
+  String weightSamePhaseCycle(String date) {
+    return '$date देखिको चक्र';
+  }
+
+  @override
+  String get weightGoal => 'लक्ष्य';
+
+  @override
+  String get weightGoalNone => 'कुनै लक्ष्य राखिएको छैन। लक्ष्य ऐच्छिक हो।';
+
+  @override
+  String weightGoalValue(String goal) {
+    return 'लक्ष्य: $goal';
+  }
+
+  @override
+  String weightGoalToGo(String amount) {
+    return '$amount बाँकी';
+  }
+
+  @override
+  String get weightGoalReached => 'पुगियो';
+
+  @override
+  String get weightGoalSet => 'लक्ष्य राख्नुहोस्';
+
+  @override
+  String get weightGoalChange => 'लक्ष्य बदल्नुहोस्';
+
+  @override
+  String get weightGoalRemove => 'लक्ष्य हटाउनुहोस्';
+
+  @override
+  String get weightEntries => 'प्रविष्टिहरू';
+
+  @override
+  String get weightInsightCard => 'तौल';
+
+  @override
+  String weightInsightLatest(String value) {
+    return 'पछिल्लो: $value';
+  }
+
+  @override
+  String get weightInsightNone => 'अहिलेसम्म कुनै तौल लग गरिएको छैन';
+
+  @override
+  String get logWeightTitle => 'तौल';
+
+  @override
+  String get logWeightHint => 'ऐच्छिक। हटाउन फिल्ड खाली गर्नुहोस्।';
+
+  @override
+  String get reportIncludeWeight => 'तौल समावेश गर्नुहोस्';
+
+  @override
+  String get reportIncludeWeightHint =>
+      'यस अवधिका तपाईंका तौल सारांशमा थप्छ। तपाईंले नरोजेसम्म बन्द रहन्छ।';
+
+  @override
   String get settingsConditions => 'स्वास्थ्य अवस्था';
 
   @override
@@ -2591,6 +2797,31 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get pdfNoMedications => 'None recorded.';
+
+  @override
+  String get pdfWeight => 'Weight';
+
+  @override
+  String get pdfWeightNone => 'No weights logged in this time.';
+
+  @override
+  String pdfWeightSummary(int count, String low, String high) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weights logged, from $low to $high',
+      one: '1 weight logged: $low',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pdfWeightChange(String amount) {
+    return 'Change from the first to the last weight in this time: $amount';
+  }
+
+  @override
+  String get pdfColWeight => 'Weight';
 
   @override
   String get pdfNotes => 'Patient\'s notes';

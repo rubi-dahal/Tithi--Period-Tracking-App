@@ -11,6 +11,7 @@ import 'package:tithi/features/medications/domain/medication.dart';
 import 'package:tithi/features/ml/domain/anomaly_detector.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
+import 'package:tithi/features/weight/domain/weight.dart';
 
 /// How much history the report covers.
 enum ReportRange {
@@ -132,6 +133,8 @@ class DoctorReport {
     required this.medications,
     required this.notes,
     required this.includeNotes,
+    this.weights = const [],
+    this.includeWeight = false,
   });
 
   /// The 7 days before a period start count as "before a period".
@@ -177,6 +180,10 @@ class DoctorReport {
   final List<ReportNote> notes;
   final bool includeNotes;
 
+  /// Weights in the range, oldest first; empty unless included.
+  final List<WeightEntry> weights;
+  final bool includeWeight;
+
   bool get hasAnyData => cycles.isNotEmpty || loggedDays > 0;
 
   /// Works out the report for [data]. [snapshot] is today's cycle picture,
@@ -186,6 +193,7 @@ class DoctorReport {
     required CycleSnapshot snapshot,
     required LocalDate preparedOn,
     required bool includeNotes,
+    bool includeWeight = false,
   }) {
     final excluded = {
       for (final s in snapshot.samples) s.start: s.excludedBecause,
@@ -249,6 +257,8 @@ class DoctorReport {
       medications: _medications(data),
       notes: includeNotes ? _notes(data) : const [],
       includeNotes: includeNotes,
+      weights: includeWeight ? data.weights : const [],
+      includeWeight: includeWeight,
     );
   }
 
