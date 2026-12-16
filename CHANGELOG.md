@@ -18,7 +18,7 @@ All notable changes to Tithi. Versions follow `version:` in `pubspec.yaml` (name
 ### Changed
 - **New look:** one-hue palettes (Dusty Rose, Plum, Lavender) in light and dark, and the Nunito font. Calendar days are marked by shape as well as tone.
 - **New logo,** "Crescent Bloom", as an adaptive and themed icon, on the splash screen and on notifications.
-- **Ask Tithi** shows each tip once.
+- **Ask Tithi** shows its suggested questions on the first visit only, and each one disappears once it has been asked.
 - Release builds are signed with the upload key.
 
 ### Data

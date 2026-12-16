@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/features/data_export/data/database_dump.dart';
+import 'package:tithi/features/ml/domain/assistant.dart';
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
@@ -94,6 +95,8 @@ void main() {
       await tester.tap(find.byKey(const Key('ask_nextPeriod')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('answer_0')), findsOneWidget);
+      // The asked one goes; the others stay for this visit.
+      expect(find.byKey(const Key('ask_nextPeriod')), findsNothing);
       expect(chips, findsOneWidget);
 
       // Switching tabs keeps the screen (and this visit) alive.
@@ -150,6 +153,35 @@ void main() {
 
       await open(tester);
       expect(chips, findsOneWidget);
+    });
+
+    testWidgets('each suggestion goes once asked (tapped or typed); when '
+        'all are asked, the section goes', (tester) async {
+      await setup(tester);
+      await pumpTithi(tester, db);
+      await open(tester);
+      expect(find.byKey(const Key('ask_fertile')), findsOneWidget);
+
+      // Typing the same question removes its chip too.
+      await tester.enterText(
+        find.byKey(const Key('askField')),
+        'When do I ovulate?',
+      );
+      await tester.tap(find.byKey(const Key('askSend')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('ask_fertile')), findsNothing);
+      expect(find.byKey(const Key('ask_nextPeriod')), findsOneWidget);
+
+      for (final intent in Assistant.suggestions) {
+        final chip = find.byKey(Key('ask_${intent.name}'));
+        if (chip.evaluate().isEmpty) continue;
+        await tester.ensureVisible(chip);
+        await tester.tap(chip);
+        await tester.pumpAndSettle();
+        expect(chip, findsNothing, reason: intent.name);
+      }
+      expect(chips, findsNothing);
+      expect(find.text('Try asking'), findsNothing);
     });
   });
 

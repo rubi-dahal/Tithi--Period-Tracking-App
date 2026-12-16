@@ -17,7 +17,7 @@ import 'package:tithi/features/ml/presentation/ml_cards.dart';
 /// Ask Tithi (Layer F): opt-in questions and answers about the user's own
 /// data, worked out on the phone with rules and templates. Questions are
 /// kept only while the screen is open. The suggested questions appear on
-/// the first visit only.
+/// the first visit only, and each one goes away once it has been asked.
 class AssistantScreen extends ConsumerStatefulWidget {
   const AssistantScreen({this.initialIntent, super.key});
 
@@ -142,8 +142,15 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     // First build: show them if never seen. Later, a reset from Settings
     // (seen turned back off) brings them back even on this same screen.
     if (_showTips == null || (!seen && !_showTips!)) _showTips = !seen;
-    final showTips = _showTips!;
-    if (showTips && !seen) {
+    // A suggestion leaves once its question was asked on this visit, by
+    // tapping it or by typing the same question.
+    final asked = {for (final t in _turns) t.answer.intent};
+    final remaining = [
+      for (final intent in Assistant.suggestions)
+        if (!asked.contains(intent)) intent,
+    ];
+    final showTips = _showTips! && remaining.isNotEmpty;
+    if (_showTips! && !seen) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) unawaited(_markTipsSeen());
       });
@@ -190,7 +197,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                     spacing: 8,
                     runSpacing: 4,
                     children: [
-                      for (final intent in Assistant.suggestions)
+                      for (final intent in remaining)
                         ActionChip(
                           key: Key('ask_${intent.name}'),
                           label: Text(suggestion(l10n, intent)),
