@@ -1,0 +1,496 @@
+{
+  "profiles": {
+    "regular": {
+      "all": {
+        "cases": 7572,
+        "baselineMae": 1.4819070258848388,
+        "personalizedMae": 1.300052826201796,
+        "signalRuleMae": 1.3345219228737453,
+        "differenceCi95": [
+          -0.20087163232963534,
+          -0.16283346539883767
+        ],
+        "modelUsedShare": 0.9852086634970946,
+        "fallbacks": {
+          "lowConfidence": 112,
+          "implausible": 0,
+          "error": 0
+        },
+        "baselineWithin3": 0.931986265187533,
+        "personalizedWithin3": 0.9517960908610671,
+        "baselineRangeCoverage": 0.8065240359218172,
+        "personalizedRangeCoverage": 0.9677760169043845,
+        "byHistory": {
+          "3-5": {
+            "cases": 2532,
+            "baseline": 1.5244865718799367,
+            "personalized": 1.3341232227488151
+          },
+          "6-11": {
+            "cases": 3695,
+            "baseline": 1.4625169147496617,
+            "personalized": 1.290933694181326
+          },
+          "12+": {
+            "cases": 1345,
+            "baseline": 1.4550185873605948,
+            "personalized": 1.2609665427509293
+          }
+        }
+      },
+      "start": {
+        "cases": 5386,
+        "baselineMae": 1.4840326773115484,
+        "personalizedMae": 1.454511696992202,
+        "signalRuleMae": 1.4840326773115484,
+        "differenceCi95": [
+          -0.04289361307092481,
+          -0.015967322688451573
+        ],
+        "modelUsedShare": 0.9792053471964351,
+        "fallbacks": {
+          "lowConfidence": 112,
+          "implausible": 0,
+          "error": 0
+        },
+        "baselineWithin3": 0.9307463795024137,
+        "personalizedWithin3": 0.9340883772744152,
+        "baselineRangeCoverage": 0.8044931303379131,
+        "personalizedRangeCoverage": 0.9686223542517638,
+        "byHistory": {
+          "3-5": {
+            "cases": 1800,
+            "baseline": 1.5127777777777778,
+            "personalized": 1.4761111111111112
+          },
+          "6-11": {
+            "cases": 2636,
+            "baseline": 1.4707890743550835,
+            "personalized": 1.4423368740515934
+          },
+          "12+": {
+            "cases": 950,
+            "baseline": 1.4663157894736842,
+            "personalized": 1.4473684210526316
+          }
+        }
+      },
+      "signal": {
+        "cases": 2186,
+        "baselineMae": 1.4766697163769442,
+        "personalizedMae": 0.9194876486733761,
+        "signalRuleMae": 0.9661482159194876,
+        "differenceCi95": [
+          -0.6129917657822507,
+          -0.5045745654162855
+        ],
+        "modelUsedShare": 1.0,
+        "fallbacks": {
+          "lowConfidence": 0,
+          "implausible": 0,
+          "error": 0
+        },
+        "baselineWithin3": 0.9350411710887465,
+        "personalizedWithin3": 0.9954254345837146,
+        "baselineRangeCoverage": 0.8115279048490394,
+        "personalizedRangeCoverage": 0.9656907593778591,
+        "byHistory": {
+          "3-5": {
+            "cases": 732,
+            "baseline": 1.5532786885245902,
+            "personalized": 0.9849726775956285
+          },
+          "6-11": {
+            "cases": 1059,
+            "baseline": 1.4419263456090652,
+            "personalized": 0.9140698772426817
+          },
+          "12+": {
+            "cases": 395,
+            "baseline": 1.4278481012658228,
+            "personalized": 0.8126582278481013
+          }
+        }
+      }
+    },
+    "irregular": {
+      "all": {
+        "cases": 7625,
+        "baselineMae": 5.3420327868852455,
+        "personalizedMae": 4.099934426229508,
+        "signalRuleMae": 4.095475409836066,
+        "differenceCi95": [
+          -1.3129475409836062,
+          -1.1703540983606555
+        ],
+        "modelUsedShare": 0.4958688524590164,
+        "fallbacks": {
+          "lowConfidence": 3842,
+          "implausible": 2,
+          "error": 0
+        },
+        "baselineWithin3": 0.4335737704918033,
+        "personalizedWithin3": 0.5989508196721312,
+        "baselineRangeCoverage": 0.675672131147541,
+        "personalizedRangeCoverage": 0.788327868852459,
+        "byHistory": {
+          "3-5": {
+            "cases": 2570,
+            "baseline": 5.533073929961089,
+            "personalized": 4.220622568093385
+          },
+          "6-11": {
+            "cases": 3696,
+            "baseline": 5.299242424242424,
+            "personalized": 4.083603896103896
+          },
+          "12+": {
+            "cases": 1359,
+            "baseline": 5.097130242825607,
+            "personalized": 3.9161147902869757
+          }
+        }
+      },
+      "start": {
+        "cases": 5353,
+        "baselineMae": 5.348963198206613,
+        "personalizedMae": 5.335139174294788,
+        "signalRuleMae": 5.348963198206613,
+        "differenceCi95": [
+          -0.02409863627872255,
+          -0.0035494115449283825
+        ],
+        "modelUsedShare": 0.28227162338875394,
+        "fallbacks": {
+          "lowConfidence": 3842,
+          "implausible": 0,
+          "error": 0
+        },
+        "baselineWithin3": 0.4343358864188306,
+        "personalizedWithin3": 0.4371380534279843,
+        "baselineRangeCoverage": 0.6773771716794321,
+        "personalizedRangeCoverage": 0.733420511862507,
+        "byHistory": {
+          "3-5": {
+            "cases": 1800,
+            "baseline": 5.527222222222222,
+            "personalized": 5.515555555555555
+          },
+          "6-11": {
+            "cases": 2608,
+            "baseline": 5.304447852760736,
+            "personalized": 5.287576687116564
+          },
+          "12+": {
+            "cases": 945,
+            "baseline": 5.132275132275132,
+            "personalized": 5.122751322751323
+          }
+        }
+      },
+      "signal": {
+        "cases": 2272,
+        "baselineMae": 5.325704225352113,
+        "personalizedMae": 1.189700704225352,
+        "signalRuleMae": 1.1421654929577465,
+        "differenceCi95": [
+          -4.323107394366197,
+          -3.9546654929577465
+        ],
+        "modelUsedShare": 0.9991197183098591,
+        "fallbacks": {
+          "lowConfidence": 0,
+          "implausible": 2,
+          "error": 0
+        },
+        "baselineWithin3": 0.4317781690140845,
+        "personalizedWithin3": 0.980193661971831,
+        "baselineRangeCoverage": 0.6716549295774648,
+        "personalizedRangeCoverage": 0.917693661971831,
+        "byHistory": {
+          "3-5": {
+            "cases": 770,
+            "baseline": 5.546753246753247,
+            "personalized": 1.1935064935064934
+          },
+          "6-11": {
+            "cases": 1088,
+            "baseline": 5.286764705882353,
+            "personalized": 1.197610294117647
+          },
+          "12+": {
+            "cases": 414,
+            "baseline": 5.016908212560386,
+            "personalized": 1.1618357487922706
+          }
+        }
+      }
+    },
+    "pcos": {
+      "all": {
+        "cases": 7207,
+        "baselineMae": 9.053559039822394,
+        "personalizedMae": 7.643679755792979,
+        "signalRuleMae": 7.592063271819065,
+        "differenceCi95": [
+          -1.496628278062994,
+          -1.3249444984043288
+        ],
+        "modelUsedShare": 0.265991397252671,
+        "fallbacks": {
+          "lowConfidence": 5273,
+          "implausible": 17,
+          "error": 0
+        },
+        "baselineWithin3": 0.2911058692937422,
+        "personalizedWithin3": 0.45830442625225476,
+        "baselineRangeCoverage": 0.6878035243513251,
+        "personalizedRangeCoverage": 0.7401137782711253,
+        "byHistory": {
+          "3-5": {
+            "cases": 2423,
+            "baseline": 9.630210482872473,
+            "personalized": 8.151052414362361
+          },
+          "6-11": {
+            "cases": 3463,
+            "baseline": 8.689286745596304,
+            "personalized": 7.354317066127635
+          },
+          "12+": {
+            "cases": 1321,
+            "baseline": 8.950794852384558,
+            "personalized": 7.471612414837245
+          }
+        }
+      },
+      "start": {
+        "cases": 5356,
+        "baselineMae": 9.76773711725168,
+        "personalizedMae": 9.769417475728156,
+        "signalRuleMae": 9.76773711725168,
+        "differenceCi95": [
+          -0.00018670649738616873,
+          0.003547423450337206
+        ],
+        "modelUsedShare": 0.014749813293502613,
+        "fallbacks": {
+          "lowConfidence": 5273,
+          "implausible": 4,
+          "error": 0
+        },
+        "baselineWithin3": 0.28211351755041075,
+        "personalizedWithin3": 0.2815533980582524,
+        "baselineRangeCoverage": 0.6678491411501121,
+        "personalizedRangeCoverage": 0.6719566840926064,
+        "byHistory": {
+          "3-5": {
+            "cases": 1800,
+            "baseline": 10.415,
+            "personalized": 10.418333333333333
+          },
+          "6-11": {
+            "cases": 2578,
+            "baseline": 9.376648564778899,
+            "personalized": 9.378200155159037
+          },
+          "12+": {
+            "cases": 978,
+            "baseline": 9.607361963190185,
+            "personalized": 9.606339468302659
+          }
+        }
+      },
+      "signal": {
+        "cases": 1851,
+        "baselineMae": 6.987034035656402,
+        "personalizedMae": 1.4927066450567261,
+        "signalRuleMae": 1.2965964343598055,
+        "differenceCi95": [
+          -5.731496488384657,
+          -5.238776337115073
+        ],
+        "modelUsedShare": 0.9929767693138843,
+        "fallbacks": {
+          "lowConfidence": 0,
+          "implausible": 13,
+          "error": 0
+        },
+        "baselineWithin3": 0.3171258779038358,
+        "personalizedWithin3": 0.9697460831982712,
+        "baselineRangeCoverage": 0.7455429497568882,
+        "personalizedRangeCoverage": 0.9373311723392761,
+        "byHistory": {
+          "3-5": {
+            "cases": 623,
+            "baseline": 7.362760834670947,
+            "personalized": 1.6003210272873194
+          },
+          "6-11": {
+            "cases": 885,
+            "baseline": 6.6870056497175145,
+            "personalized": 1.4587570621468926
+          },
+          "12+": {
+            "cases": 343,
+            "baseline": 7.078717201166181,
+            "personalized": 1.3848396501457727
+          }
+        }
+      }
+    },
+    "perimenopause": {
+      "all": {
+        "cases": 7305,
+        "baselineMae": 8.234770704996578,
+        "personalizedMae": 7.310335386721424,
+        "signalRuleMae": 7.3129363449691995,
+        "differenceCi95": [
+          -0.9882340862423001,
+          -0.8629705681040383
+        ],
+        "modelUsedShare": 0.4996577686516085,
+        "fallbacks": {
+          "lowConfidence": 3640,
+          "implausible": 15,
+          "error": 0
+        },
+        "baselineWithin3": 0.47652292950034225,
+        "personalizedWithin3": 0.5980835044490075,
+        "baselineRangeCoverage": 0.6806297056810404,
+        "personalizedRangeCoverage": 0.7871321013004792,
+        "byHistory": {
+          "3-5": {
+            "cases": 2503,
+            "baseline": 6.987614862165402,
+            "personalized": 6.1330403515781065
+          },
+          "6-11": {
+            "cases": 3467,
+            "baseline": 8.518603980386501,
+            "personalized": 7.612056533025671
+          },
+          "12+": {
+            "cases": 1335,
+            "baseline": 9.835955056179776,
+            "personalized": 8.734082397003744
+          }
+        }
+      },
+      "start": {
+        "cases": 5351,
+        "baselineMae": 9.484021678190992,
+        "personalizedMae": 9.47505139226313,
+        "signalRuleMae": 9.484021678190992,
+        "differenceCi95": [
+          -0.019061857596710752,
+          0.0009390768080744316
+        ],
+        "modelUsedShare": 0.3188189123528313,
+        "fallbacks": {
+          "lowConfidence": 3640,
+          "implausible": 5,
+          "error": 0
+        },
+        "baselineWithin3": 0.45935339188936647,
+        "personalizedWithin3": 0.4597271538030275,
+        "baselineRangeCoverage": 0.6563259203887124,
+        "personalizedRangeCoverage": 0.7400485890487759,
+        "byHistory": {
+          "3-5": {
+            "cases": 1800,
+            "baseline": 8.038333333333334,
+            "personalized": 8.020555555555555
+          },
+          "6-11": {
+            "cases": 2563,
+            "baseline": 9.835739367928209,
+            "personalized": 9.82832618025751
+          },
+          "12+": {
+            "cases": 988,
+            "baseline": 11.205465587044534,
+            "personalized": 11.208502024291498
+          }
+        }
+      },
+      "signal": {
+        "cases": 1954,
+        "baselineMae": 4.813715455475947,
+        "personalizedMae": 1.3822927328556807,
+        "signalRuleMae": 1.3674513817809621,
+        "differenceCi95": [
+          -3.6259083930399187,
+          -3.233354657113613
+        ],
+        "modelUsedShare": 0.9948822927328557,
+        "fallbacks": {
+          "lowConfidence": 0,
+          "implausible": 10,
+          "error": 0
+        },
+        "baselineWithin3": 0.5235414534288638,
+        "personalizedWithin3": 0.9769703172978506,
+        "baselineRangeCoverage": 0.7471852610030706,
+        "personalizedRangeCoverage": 0.9160696008188332,
+        "byHistory": {
+          "3-5": {
+            "cases": 703,
+            "baseline": 4.297297297297297,
+            "personalized": 1.3001422475106685
+          },
+          "6-11": {
+            "cases": 904,
+            "baseline": 4.78429203539823,
+            "personalized": 1.3285398230088497
+          },
+          "12+": {
+            "cases": 347,
+            "baseline": 5.936599423631124,
+            "personalized": 1.6887608069164266
+          }
+        }
+      }
+    }
+  },
+  "coldStartCases": 6634,
+  "overall": {
+    "all": {
+      "cases": 29709,
+      "baselineMae": 5.969840788986502,
+      "personalizedMae": 5.035376485240163,
+      "differenceCi95": [
+        -0.9673171429533138,
+        -0.9028190110740852
+      ]
+    },
+    "start": {
+      "cases": 21446,
+      "baselineMae": 6.51361559265131,
+      "personalizedMae": 6.500932574839131,
+      "differenceCi95": [
+        -0.017765550685441965,
+        -0.008066772358481522
+      ]
+    },
+    "signal": {
+      "cases": 8263,
+      "baselineMae": 4.558513856952681,
+      "personalizedMae": 1.231634999394893,
+      "differenceCi95": [
+        -3.4278228246399616,
+        -3.230294687159627
+      ]
+    }
+  },
+  "modelBytes": 7040,
+  "timing": {
+    "medianMicros": 7.499999810534064,
+    "p99Micros": 17.101999696933486
+  },
+  "qualityGate": {
+    "overallNoWorse": true,
+    "betterOnIrregular": true,
+    "noProfileWorse": true
+  }
+}

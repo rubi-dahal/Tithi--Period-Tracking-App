@@ -10,6 +10,8 @@ import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/data/drift_cycle_repository.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
 import 'package:tithi/features/home_widget/widget_providers.dart';
+import 'package:tithi/features/ml/data/litert_cycle_model.dart';
+import 'package:tithi/features/ml/ml_providers.dart';
 import 'package:tithi/features/reminders/reminder_providers.dart';
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
@@ -41,6 +43,7 @@ Future<void> pumpTithi(
   AppDatabase db, {
   FakeNotificationGateway? notifications,
   FakeHomeWidgetGateway? widgets,
+  LoadedModel? model,
 }) async {
   if (tester.view.devicePixelRatio != 2.625) usePhoneScreen(tester);
   await tester.pumpWidget(
@@ -54,6 +57,9 @@ Future<void> pumpTithi(
         homeWidgetGatewayProvider.overrideWithValue(
           widgets ?? FakeHomeWidgetGateway(),
         ),
+        // The baseline only, unless a test passes a model: the real TFLite
+        // model is covered by test/features/ml.
+        cycleModelProvider.overrideWith((ref) async => model),
       ],
       child: const TithiApp(),
     ),
@@ -125,7 +131,7 @@ Future<void> scrollTo(WidgetTester tester, Finder finder) async {
         .hitTestable()
         .first;
     for (final dy in const [-200.0, 200.0]) {
-      for (var i = 0; i < 40 && finder.evaluate().isEmpty; i++) {
+      for (var i = 0; i < 80 && finder.evaluate().isEmpty; i++) {
         await tester.drag(list, Offset(0, dy));
         await tester.pump();
       }

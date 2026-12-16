@@ -9,7 +9,7 @@
 | **Store title** | Tithi: Period & Cycle Tracker |
 | **Package ID** | `com.tithi.periodtracker` |
 | **Platform** | Android first (code kept iOS-ready) |
-| **Status** | Phases 0–5 done: data layer, cycle engine, core UI (onboarding, Today, calendar, daily log, pain map, settings) and extended tracking (31 symptoms plus your own, wellbeing, fertility signs, products, medications, PMS/PMDD, condition and life-stage modes). Phase 5 adds insights with confidence levels, an irregular-cycle alert, reminders (period, fertile window, medication, product change) with discreet mode, a home-screen widget and a cycle-synced planner. On-device checks (encryption, 60 fps, notifications after reboot and time zone change, the widget) are waiting for the phone test. |
+| **Status** | Phases 0–6 done: data layer, cycle engine, core UI (onboarding, Today, calendar, daily log, pain map, settings) and extended tracking (31 symptoms plus your own, wellbeing, fertility signs, products, medications, PMS/PMDD, condition and life-stage modes). Phase 5 adds insights with confidence levels, an irregular-cycle alert, reminders (period, fertile window, medication, product change) with discreet mode, a home-screen widget and a cycle-synced planner. Phase 6 adds on-device AI: a 7 KB personal prediction model (TFLite, with safe fallback), unusual-cycle detection, symptom and sleep/mood patterns, a mood and energy forecast and the opt-in "Ask Tithi" assistant. On-device checks (encryption, 60 fps, notifications after reboot and time zone change, the widget) are waiting for the phone test. |
 | **Version target** | v1.0, offline app with on-device AI |
 
 > ⚠️ **Medical disclaimer.** Tithi is for information and self-tracking only. It does not diagnose, treat or prevent any condition. It is **not a method of contraception** and must not be used to prevent pregnancy. Always talk to a qualified health professional about your health.
@@ -120,7 +120,7 @@ Tithi's intelligence is built in **layers**. Each layer must match or beat the s
 | Layer | What it does | How |
 |---|---|---|
 | **A. Baseline predictor** | Next period and fertile window as a date range | Weighted moving average of recent cycles, with a window that widens when your cycles vary more |
-| **B. Personalized predictor** | Better accuracy for irregular cycles | Small on-device model (TensorFlow Lite) using cycle history, symptoms, sleep and temperature |
+| **B. Personalized predictor** | Better accuracy for irregular cycles | A 7 KB on-device model (TensorFlow Lite) using your cycle history and the ovulation tests and temperature rises you log; symptoms, sleep and wearable data are planned for v1.1 |
 | **C. Anomaly detection** | Flags unusual cycles or flow worth a doctor visit | Statistical thresholds (z-score / IQR) |
 | **D. Pattern engine** | *"Symptom X tends to appear N days before your period"* | Lagged correlation and conditional frequency, with minimum-data rules |
 | **E. Mood and energy forecast** | Predicts good and low days | Phase-aware regression on your past mood and energy logs |
@@ -397,8 +397,8 @@ Tithi **never** asks for location, contacts, camera, microphone or storage. Heal
 | 3 | Core UI | Onboarding, home, calendar, daily log, pain map, dark mode | 🟡 Built; on-device checks pending ([report](docs/PHASE_3_REPORT.md)) |
 | 4 | Extended tracking | All symptoms, wellbeing, fertility signs, meds, products, PMS/PMDD, condition & life-stage modes | ✅ Done ([report](docs/PHASE_4_REPORT.md), [copy review](docs/COPY_REVIEW.md)) |
 | 5 | Insights & reminders | Pattern detection, alerts, notifications, home widget, planner | 🟡 Built; device checks pending ([report](docs/PHASE_5_REPORT.md), [device steps](docs/NOTIFICATIONS_TEST_STEPS.md)) |
-| 6 | On-device AI | Synthetic data, Layers B–F, evaluation report | ⏭️ Next |
-| 7 | Reports & backup | Doctor PDF, encrypted backup/restore, CSV, partner share | ⬜ |
+| 6 | On-device AI | Synthetic data, Layers B–F, evaluation report | 🟡 Built; phone inference check pending ([report](docs/PHASE_6_REPORT.md), [evaluation](ml/EVALUATION.md)) |
+| 7 | Reports & backup | Doctor PDF, encrypted backup/restore, CSV, partner share | ⏭️ Next |
 | 8 | Wearables | Health Connect (**moved to v1.1**) | ⏸️ Deferred |
 | 9 | Security & accessibility | Lock, discreet mode, delete-all, privacy screen, TalkBack, Nepali | ⬜ |
 | 10 | QA & performance | Full test sweep, profiling, app size, monkey test | ⬜ |
@@ -462,7 +462,9 @@ Decided in Phase 0 (details in [docs/PHASE_0_PLAN.md](docs/PHASE_0_PLAN.md#6-dec
 | `docs/PRIVACY_POLICY.md` | *(Phase 12)* Privacy policy, ready to host |
 | `docs/DATA_SAFETY.md` | *(Phase 12)* Google Play Data Safety answers |
 | `docs/TEST_MATRIX.md` | *(Phase 10)* Manual device test matrix |
-| `ml/EVALUATION.md` | *(Phase 6)* AI accuracy report per cycle profile |
+| [docs/PHASE_6_REPORT.md](docs/PHASE_6_REPORT.md) | Phase 6 deliverables and Quality Gate results |
+| [ml/EVALUATION.md](ml/EVALUATION.md) | AI accuracy report per cycle profile (generated) |
+| [ml/README.md](ml/README.md) | How the personal model is trained, exported and kept identical in Python and Dart |
 
 ---
 

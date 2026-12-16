@@ -2591,6 +2591,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Period expected'**
   String get widgetPeriodExpected;
+
+  /// No description provided for @whyPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Personal estimate from your last cycle.} other{Personal estimate from your last {count} cycles.}}'**
+  String whyPersonal(int count);
+
+  /// No description provided for @whyPersonalSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'It also uses the ovulation sign you logged this cycle.'**
+  String get whyPersonalSignal;
+
+  /// No description provided for @mlModelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How your next period is predicted'**
+  String get mlModelTitle;
+
+  /// No description provided for @mlModelPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Personal estimate, worked out on your phone from your last cycle.} other{Personal estimate, worked out on your phone from your last {count} cycles.}}'**
+  String mlModelPersonal(int count);
+
+  /// No description provided for @mlModelSignal.
+  ///
+  /// In en, this message translates to:
+  /// **'It also uses the ovulation test or temperature rise you logged this cycle.'**
+  String get mlModelSignal;
+
+  /// No description provided for @mlModelLuteal.
+  ///
+  /// In en, this message translates to:
+  /// **'From your past logs, your period usually starts about {days} days after ovulation.'**
+  String mlModelLuteal(int days);
+
+  /// No description provided for @mlModelColdStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard estimate: the personal model starts once you have 3 cycles logged.'**
+  String get mlModelColdStart;
+
+  /// No description provided for @mlModelUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard estimate: your recent cycles vary too much for the personal model to be sure, so Tithi uses the average of your recent cycles.'**
+  String get mlModelUnsure;
+
+  /// No description provided for @mlModelStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard estimate: a weighted average of your recent cycles.'**
+  String get mlModelStandard;
+
+  /// No description provided for @mlModelPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Predictions are paused in your current mode.'**
+  String get mlModelPaused;
+
+  /// No description provided for @mlModelNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a period start to get a prediction.'**
+  String get mlModelNoData;
+
+  /// No description provided for @mlModelHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Both estimates run only on your phone. The personal model is used only when it is sure enough; otherwise the standard estimate is shown.'**
+  String get mlModelHow;
+
+  /// No description provided for @mlUnusualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unusual for you'**
+  String get mlUnusualTitle;
+
+  /// No description provided for @mlUnusualNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest cycle and period were within your usual range.'**
+  String get mlUnusualNone;
+
+  /// No description provided for @mlUnusualCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last cycle was {days} days. Yours are usually {usual} days.'**
+  String mlUnusualCycle(int days, String usual);
+
+  /// No description provided for @mlUnusualPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Your last period lasted {days} days. Yours usually last {usual} days.'**
+  String mlUnusualPeriod(int days, String usual);
+
+  /// No description provided for @mlUnusualHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged {days} heavy days in your last period. You usually log {usual}.'**
+  String mlUnusualHeavy(int days, String usual);
+
+  /// No description provided for @mlRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} to {high}'**
+  String mlRange(int low, int high);
+
+  /// No description provided for @mlUnusualAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'One unusual cycle is often nothing to worry about. If it keeps happening, or you feel unwell, consider talking to a doctor.'**
+  String get mlUnusualAdvice;
+
+  /// No description provided for @mlLeadsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'When symptoms start'**
+  String get mlLeadsTitle;
+
+  /// No description provided for @mlLeadDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{symptom} tends to start about {days, plural, =1{1 day} other{{days} days}} before your period ({count} of {total} cycles).'**
+  String mlLeadDays(String symptom, int days, int count, int total);
+
+  /// No description provided for @mlLeadsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No symptom clearly starts at the same time before your period yet.'**
+  String get mlLeadsNone;
+
+  /// No description provided for @mlLinksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Links in your logs'**
+  String get mlLinksTitle;
+
+  /// No description provided for @mlLinkSleepMoodUp.
+  ///
+  /// In en, this message translates to:
+  /// **'On days after more sleep, your mood tends to be better.'**
+  String get mlLinkSleepMoodUp;
+
+  /// No description provided for @mlLinkSleepMoodDown.
+  ///
+  /// In en, this message translates to:
+  /// **'On days after more sleep, your mood tends to be lower.'**
+  String get mlLinkSleepMoodDown;
+
+  /// No description provided for @mlLinkSleepEnergyUp.
+  ///
+  /// In en, this message translates to:
+  /// **'On days after more sleep, your energy tends to be higher.'**
+  String get mlLinkSleepEnergyUp;
+
+  /// No description provided for @mlLinkSleepEnergyDown.
+  ///
+  /// In en, this message translates to:
+  /// **'On days after more sleep, your energy tends to be lower.'**
+  String get mlLinkSleepEnergyDown;
+
+  /// No description provided for @mlLinkStressMoodDown.
+  ///
+  /// In en, this message translates to:
+  /// **'On more stressful days, your mood tends to be lower.'**
+  String get mlLinkStressMoodDown;
+
+  /// No description provided for @mlLinkStressMoodUp.
+  ///
+  /// In en, this message translates to:
+  /// **'On more stressful days, your mood tends to be higher.'**
+  String get mlLinkStressMoodUp;
+
+  /// No description provided for @mlLinkStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong link'**
+  String get mlLinkStrong;
+
+  /// No description provided for @mlLinkModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate link'**
+  String get mlLinkModerate;
+
+  /// No description provided for @mlLinkDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · {days} days'**
+  String mlLinkDays(String label, int days);
+
+  /// No description provided for @mlLinksNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear links between sleep, stress, mood and energy yet.'**
+  String get mlLinksNone;
+
+  /// No description provided for @mlLinksNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs {need} days with sleep or stress logged together with mood or energy; you have {have} so far.'**
+  String mlLinksNeeds(int have, int need);
+
+  /// No description provided for @mlLinksCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'A link is not proof that one causes the other.'**
+  String get mlLinksCaution;
+
+  /// No description provided for @mlForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood and energy forecast'**
+  String get mlForecastTitle;
+
+  /// No description provided for @mlMetricMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get mlMetricMood;
+
+  /// No description provided for @mlMetricEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get mlMetricEnergy;
+
+  /// No description provided for @mlForecastGood.
+  ///
+  /// In en, this message translates to:
+  /// **'{metric}: likely better than usual on {dates}'**
+  String mlForecastGood(String metric, String dates);
+
+  /// No description provided for @mlForecastLow.
+  ///
+  /// In en, this message translates to:
+  /// **'{metric}: may be lower than usual on {dates}'**
+  String mlForecastLow(String metric, String dates);
+
+  /// No description provided for @mlForecastSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'{metric}: no clear ups or downs expected in the next 2 weeks.'**
+  String mlForecastSteady(String metric);
+
+  /// No description provided for @mlForecastAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked on your past cycles: {percent}% closer than just using your average.'**
+  String mlForecastAccuracy(int percent);
+
+  /// No description provided for @mlForecastNeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'{metric}: not enough to forecast yet. It needs at least 20 logs over 3 finished cycles, and must predict your past days better than your average does. You have {have} logs so far.'**
+  String mlForecastNeeds(String metric, int have);
+
+  /// No description provided for @mlForecastHow.
+  ///
+  /// In en, this message translates to:
+  /// **'A forecast, not a promise: worked out from how your logs change across your cycle.'**
+  String get mlForecastHow;
+
+  /// No description provided for @askTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Tithi'**
+  String get askTitle;
+
+  /// No description provided for @askIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your cycle. Answers are worked out on your phone from your own logs, using simple rules. Nothing is sent anywhere.'**
+  String get askIntro;
+
+  /// No description provided for @askOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question'**
+  String get askOpen;
+
+  /// No description provided for @askOptInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Ask Tithi?'**
+  String get askOptInTitle;
+
+  /// No description provided for @askOptInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Tithi answers questions using your own data, on your phone. It does not use the internet and does not keep your questions. It cannot diagnose anything.'**
+  String get askOptInBody;
+
+  /// No description provided for @askTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get askTurnOn;
+
+  /// No description provided for @askTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off Ask Tithi'**
+  String get askTurnOff;
+
+  /// No description provided for @askHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a question'**
+  String get askHint;
+
+  /// No description provided for @askSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get askSend;
+
+  /// No description provided for @askSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Try asking'**
+  String get askSuggestions;
+
+  /// No description provided for @askQ_nextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'When is my next period?'**
+  String get askQ_nextPeriod;
+
+  /// No description provided for @askQ_late.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is my period late?'**
+  String get askQ_late;
+
+  /// No description provided for @askQ_fertile.
+  ///
+  /// In en, this message translates to:
+  /// **'When is my fertile window?'**
+  String get askQ_fertile;
+
+  /// No description provided for @askQ_regularity.
+  ///
+  /// In en, this message translates to:
+  /// **'How regular are my cycles?'**
+  String get askQ_regularity;
+
+  /// No description provided for @askQ_patterns.
+  ///
+  /// In en, this message translates to:
+  /// **'What patterns do you see?'**
+  String get askQ_patterns;
+
+  /// No description provided for @askQ_mood.
+  ///
+  /// In en, this message translates to:
+  /// **'How might I feel in the next 2 weeks?'**
+  String get askQ_mood;
+
+  /// No description provided for @askQ_doctor.
+  ///
+  /// In en, this message translates to:
+  /// **'What should I tell my doctor?'**
+  String get askQ_doctor;
+
+  /// No description provided for @askQ_howItWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you make predictions?'**
+  String get askQ_howItWorks;
+
+  /// No description provided for @askCrisis.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m really sorry you\'re feeling this way. Please reach out now: call your local emergency number, or contact a crisis line or someone you trust. You don\'t have to go through this alone.'**
+  String get askCrisis;
+
+  /// No description provided for @askUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'That may need urgent care. Please contact a doctor now, or your local emergency number if you feel very unwell. Signs that need help quickly include soaking through a pad or tampon every hour, fainting, severe pain, a high fever, or bleeding during pregnancy.'**
+  String get askUrgent;
+
+  /// No description provided for @askNextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next period is likely between {start} and {end}. Confidence: {confidence}.'**
+  String askNextPeriod(String start, String end, String confidence);
+
+  /// No description provided for @askNoPrediction.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t predict your next period yet. Log a period start and I\'ll estimate the next one.'**
+  String get askNoPrediction;
+
+  /// No description provided for @askPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Predictions are paused in your current mode, so I can\'t estimate your next period.'**
+  String get askPaused;
+
+  /// No description provided for @askLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Your period is about 1 day later than the predicted range.} other{Your period is about {days} days later than the predicted range.}}'**
+  String askLate(int days);
+
+  /// No description provided for @askNotLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your period isn\'t late: it\'s expected between {start} and {end}.'**
+  String askNotLate(String start, String end);
+
+  /// No description provided for @askLateReasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods can come late because of stress, illness, travel, changes in weight or exercise, breastfeeding or changes in contraception. If you could be pregnant, a test can tell you. If your periods are often late or stop, consider talking to a doctor.'**
+  String get askLateReasons;
+
+  /// No description provided for @askFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your estimated fertile window is {start} to {end}, with ovulation likely around {ovulation}.'**
+  String askFertile(String start, String end, String ovulation);
+
+  /// No description provided for @askNoFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t estimate your fertile window right now.'**
+  String get askNoFertile;
+
+  /// No description provided for @askPatternsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t see clear patterns yet. The more you log, the more I can tell you.'**
+  String get askPatternsNone;
+
+  /// No description provided for @askDoctorIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Things you could mention to your doctor:'**
+  String get askDoctorIntro;
+
+  /// No description provided for @askDoctorNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in your logs stands out. Mention anything that worries you, even if it isn\'t here.'**
+  String get askDoctorNothing;
+
+  /// No description provided for @askHowItWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tithi predicts from your own period history: a weighted average of your recent cycles, and a small personal model once you have 3 or more cycles. If you log ovulation tests or temperature, it uses those too. Everything runs on your phone; nothing is sent anywhere.'**
+  String get askHowItWorks;
+
+  /// No description provided for @askUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not sure I understood. Try one of these questions:'**
+  String get askUnknown;
+
+  /// No description provided for @askDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Tithi is not a doctor, and this is not a diagnosis.'**
+  String get askDisclaimer;
+
+  /// No description provided for @askYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get askYou;
+
+  /// No description provided for @settingsAskTithi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Tithi'**
+  String get settingsAskTithi;
+
+  /// No description provided for @settingsAskTithiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers questions from your own data, on your phone'**
+  String get settingsAskTithiHint;
 }
 
 class _AppLocalizationsDelegate

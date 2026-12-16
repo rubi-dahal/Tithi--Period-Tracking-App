@@ -147,7 +147,12 @@ class _NextPeriodCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final p = snapshot.nextPeriod!;
     final days = snapshot.daysUntilExpected!;
-    final why = p.basis.cyclesUsed == 0
+    final why = p.source == PredictionSource.personalized
+        ? [
+            l10n.whyPersonal(p.basis.cyclesUsed),
+            if (p.basis.usedOvulationSignal) l10n.whyPersonalSignal,
+          ].join(' ')
+        : p.basis.cyclesUsed == 0
         ? l10n.whyColdStart
         : l10n.whyBasedOnCycles(p.basis.cyclesUsed);
     return Card(

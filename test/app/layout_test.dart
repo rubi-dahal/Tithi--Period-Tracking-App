@@ -5,6 +5,7 @@ import 'package:tithi/features/planner/data/drift_planner_repository.dart';
 import 'package:tithi/features/planner/domain/plan_event.dart';
 import 'package:tithi/features/reminders/data/drift_reminder_repository.dart';
 import 'package:tithi/features/reminders/domain/reminder.dart';
+import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
 import '../helpers/app_harness.dart';
@@ -243,6 +244,42 @@ void main() {
         await scrollThrough(tester);
         await scrollTo(tester, find.byKey(const Key('sendTest')));
         expect(find.byKey(const Key('sendTest')), findsOneWidget);
+      });
+
+      testWidgets('Ask Tithi with answers', (tester) async {
+        await setUpScreen(tester);
+        await seed(tester, db, periodStarts: regularStarts());
+        await tester.runAsync(() async {
+          final repo = DriftSettingsRepository(db);
+          final s = await repo.get();
+          await repo.save(s.copyWith(aiAssistantEnabled: true));
+        });
+        await pumpTithi(tester, db);
+        goTo(tester, '/insights/ask');
+        await tester.pumpAndSettle();
+        for (final q in ['ask_nextPeriod', 'ask_late', 'ask_doctor']) {
+          await scrollTo(tester, find.byKey(Key(q)));
+          await tester.tap(find.byKey(Key(q)));
+          await tester.pumpAndSettle();
+        }
+        await tester.enterText(
+          find.byKey(const Key('askField')),
+          'I feel faint',
+        );
+        await tester.tap(find.byKey(const Key('askSend')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        expect(find.byKey(const Key('askField')), findsOneWidget);
+      });
+
+      testWidgets('Ask Tithi opt-in', (tester) async {
+        await setUpScreen(tester);
+        await seed(tester, db, periodStarts: regularStarts());
+        await pumpTithi(tester, db);
+        goTo(tester, '/insights/ask');
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        expect(find.byKey(const Key('askTurnOn')), findsOneWidget);
       });
 
       testWidgets('settings', (tester) async {

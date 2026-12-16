@@ -169,6 +169,17 @@ class SettingsScreen extends ConsumerWidget {
               onChanged: (on) => save(settings.copyWith(discreetMode: on)),
             ),
           ),
+          Card(
+            child: SwitchListTile(
+              key: const Key('askTithiSwitch'),
+              secondary: const Icon(Icons.chat_bubble_outline),
+              title: Text(l10n.settingsAskTithi),
+              subtitle: Text(l10n.settingsAskTithiHint),
+              value: settings.aiAssistantEnabled,
+              onChanged: (on) =>
+                  save(settings.copyWith(aiAssistantEnabled: on)),
+            ),
+          ),
           _Header(l10n.settingsAbout),
           Card(
             child: ListTile(

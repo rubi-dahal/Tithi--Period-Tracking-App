@@ -1535,4 +1535,340 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetPeriodExpected => 'Period expected';
+
+  @override
+  String whyPersonal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Personal estimate from your last $count cycles.',
+      one: 'Personal estimate from your last cycle.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whyPersonalSignal =>
+      'It also uses the ovulation sign you logged this cycle.';
+
+  @override
+  String get mlModelTitle => 'How your next period is predicted';
+
+  @override
+  String mlModelPersonal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Personal estimate, worked out on your phone from your last $count cycles.',
+      one: 'Personal estimate, worked out on your phone from your last cycle.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mlModelSignal =>
+      'It also uses the ovulation test or temperature rise you logged this cycle.';
+
+  @override
+  String mlModelLuteal(int days) {
+    return 'From your past logs, your period usually starts about $days days after ovulation.';
+  }
+
+  @override
+  String get mlModelColdStart =>
+      'Standard estimate: the personal model starts once you have 3 cycles logged.';
+
+  @override
+  String get mlModelUnsure =>
+      'Standard estimate: your recent cycles vary too much for the personal model to be sure, so Tithi uses the average of your recent cycles.';
+
+  @override
+  String get mlModelStandard =>
+      'Standard estimate: a weighted average of your recent cycles.';
+
+  @override
+  String get mlModelPaused => 'Predictions are paused in your current mode.';
+
+  @override
+  String get mlModelNoData => 'Log a period start to get a prediction.';
+
+  @override
+  String get mlModelHow =>
+      'Both estimates run only on your phone. The personal model is used only when it is sure enough; otherwise the standard estimate is shown.';
+
+  @override
+  String get mlUnusualTitle => 'Unusual for you';
+
+  @override
+  String get mlUnusualNone =>
+      'Your latest cycle and period were within your usual range.';
+
+  @override
+  String mlUnusualCycle(int days, String usual) {
+    return 'Your last cycle was $days days. Yours are usually $usual days.';
+  }
+
+  @override
+  String mlUnusualPeriod(int days, String usual) {
+    return 'Your last period lasted $days days. Yours usually last $usual days.';
+  }
+
+  @override
+  String mlUnusualHeavy(int days, String usual) {
+    return 'You logged $days heavy days in your last period. You usually log $usual.';
+  }
+
+  @override
+  String mlRange(int low, int high) {
+    return '$low to $high';
+  }
+
+  @override
+  String get mlUnusualAdvice =>
+      'One unusual cycle is often nothing to worry about. If it keeps happening, or you feel unwell, consider talking to a doctor.';
+
+  @override
+  String get mlLeadsTitle => 'When symptoms start';
+
+  @override
+  String mlLeadDays(String symptom, int days, int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$symptom tends to start about $_temp0 before your period ($count of $total cycles).';
+  }
+
+  @override
+  String get mlLeadsNone =>
+      'No symptom clearly starts at the same time before your period yet.';
+
+  @override
+  String get mlLinksTitle => 'Links in your logs';
+
+  @override
+  String get mlLinkSleepMoodUp =>
+      'On days after more sleep, your mood tends to be better.';
+
+  @override
+  String get mlLinkSleepMoodDown =>
+      'On days after more sleep, your mood tends to be lower.';
+
+  @override
+  String get mlLinkSleepEnergyUp =>
+      'On days after more sleep, your energy tends to be higher.';
+
+  @override
+  String get mlLinkSleepEnergyDown =>
+      'On days after more sleep, your energy tends to be lower.';
+
+  @override
+  String get mlLinkStressMoodDown =>
+      'On more stressful days, your mood tends to be lower.';
+
+  @override
+  String get mlLinkStressMoodUp =>
+      'On more stressful days, your mood tends to be higher.';
+
+  @override
+  String get mlLinkStrong => 'Strong link';
+
+  @override
+  String get mlLinkModerate => 'Moderate link';
+
+  @override
+  String mlLinkDays(String label, int days) {
+    return '$label · $days days';
+  }
+
+  @override
+  String get mlLinksNone =>
+      'No clear links between sleep, stress, mood and energy yet.';
+
+  @override
+  String mlLinksNeeds(int have, int need) {
+    return 'Needs $need days with sleep or stress logged together with mood or energy; you have $have so far.';
+  }
+
+  @override
+  String get mlLinksCaution => 'A link is not proof that one causes the other.';
+
+  @override
+  String get mlForecastTitle => 'Mood and energy forecast';
+
+  @override
+  String get mlMetricMood => 'Mood';
+
+  @override
+  String get mlMetricEnergy => 'Energy';
+
+  @override
+  String mlForecastGood(String metric, String dates) {
+    return '$metric: likely better than usual on $dates';
+  }
+
+  @override
+  String mlForecastLow(String metric, String dates) {
+    return '$metric: may be lower than usual on $dates';
+  }
+
+  @override
+  String mlForecastSteady(String metric) {
+    return '$metric: no clear ups or downs expected in the next 2 weeks.';
+  }
+
+  @override
+  String mlForecastAccuracy(int percent) {
+    return 'Checked on your past cycles: $percent% closer than just using your average.';
+  }
+
+  @override
+  String mlForecastNeeds(String metric, int have) {
+    return '$metric: not enough to forecast yet. It needs at least 20 logs over 3 finished cycles, and must predict your past days better than your average does. You have $have logs so far.';
+  }
+
+  @override
+  String get mlForecastHow =>
+      'A forecast, not a promise: worked out from how your logs change across your cycle.';
+
+  @override
+  String get askTitle => 'Ask Tithi';
+
+  @override
+  String get askIntro =>
+      'Ask about your cycle. Answers are worked out on your phone from your own logs, using simple rules. Nothing is sent anywhere.';
+
+  @override
+  String get askOpen => 'Ask a question';
+
+  @override
+  String get askOptInTitle => 'Turn on Ask Tithi?';
+
+  @override
+  String get askOptInBody =>
+      'Ask Tithi answers questions using your own data, on your phone. It does not use the internet and does not keep your questions. It cannot diagnose anything.';
+
+  @override
+  String get askTurnOn => 'Turn on';
+
+  @override
+  String get askTurnOff => 'Turn off Ask Tithi';
+
+  @override
+  String get askHint => 'Type a question';
+
+  @override
+  String get askSend => 'Send';
+
+  @override
+  String get askSuggestions => 'Try asking';
+
+  @override
+  String get askQ_nextPeriod => 'When is my next period?';
+
+  @override
+  String get askQ_late => 'Why is my period late?';
+
+  @override
+  String get askQ_fertile => 'When is my fertile window?';
+
+  @override
+  String get askQ_regularity => 'How regular are my cycles?';
+
+  @override
+  String get askQ_patterns => 'What patterns do you see?';
+
+  @override
+  String get askQ_mood => 'How might I feel in the next 2 weeks?';
+
+  @override
+  String get askQ_doctor => 'What should I tell my doctor?';
+
+  @override
+  String get askQ_howItWorks => 'How do you make predictions?';
+
+  @override
+  String get askCrisis =>
+      'I\'m really sorry you\'re feeling this way. Please reach out now: call your local emergency number, or contact a crisis line or someone you trust. You don\'t have to go through this alone.';
+
+  @override
+  String get askUrgent =>
+      'That may need urgent care. Please contact a doctor now, or your local emergency number if you feel very unwell. Signs that need help quickly include soaking through a pad or tampon every hour, fainting, severe pain, a high fever, or bleeding during pregnancy.';
+
+  @override
+  String askNextPeriod(String start, String end, String confidence) {
+    return 'Your next period is likely between $start and $end. Confidence: $confidence.';
+  }
+
+  @override
+  String get askNoPrediction =>
+      'I can\'t predict your next period yet. Log a period start and I\'ll estimate the next one.';
+
+  @override
+  String get askPaused =>
+      'Predictions are paused in your current mode, so I can\'t estimate your next period.';
+
+  @override
+  String askLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Your period is about $days days later than the predicted range.',
+      one: 'Your period is about 1 day later than the predicted range.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String askNotLate(String start, String end) {
+    return 'Your period isn\'t late: it\'s expected between $start and $end.';
+  }
+
+  @override
+  String get askLateReasons =>
+      'Periods can come late because of stress, illness, travel, changes in weight or exercise, breastfeeding or changes in contraception. If you could be pregnant, a test can tell you. If your periods are often late or stop, consider talking to a doctor.';
+
+  @override
+  String askFertile(String start, String end, String ovulation) {
+    return 'Your estimated fertile window is $start to $end, with ovulation likely around $ovulation.';
+  }
+
+  @override
+  String get askNoFertile => 'I can\'t estimate your fertile window right now.';
+
+  @override
+  String get askPatternsNone =>
+      'I don\'t see clear patterns yet. The more you log, the more I can tell you.';
+
+  @override
+  String get askDoctorIntro => 'Things you could mention to your doctor:';
+
+  @override
+  String get askDoctorNothing =>
+      'Nothing in your logs stands out. Mention anything that worries you, even if it isn\'t here.';
+
+  @override
+  String get askHowItWorks =>
+      'Tithi predicts from your own period history: a weighted average of your recent cycles, and a small personal model once you have 3 or more cycles. If you log ovulation tests or temperature, it uses those too. Everything runs on your phone; nothing is sent anywhere.';
+
+  @override
+  String get askUnknown =>
+      'I\'m not sure I understood. Try one of these questions:';
+
+  @override
+  String get askDisclaimer =>
+      'Tithi is not a doctor, and this is not a diagnosis.';
+
+  @override
+  String get askYou => 'You';
+
+  @override
+  String get settingsAskTithi => 'Ask Tithi';
+
+  @override
+  String get settingsAskTithiHint =>
+      'Answers questions from your own data, on your phone';
 }

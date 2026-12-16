@@ -18,6 +18,7 @@ class EngineInput {
     this.lifeStage = LifeStage.track,
     this.pauses = const [],
     this.lateGraceDays = 0,
+    this.ovulationDates = const [],
   });
 
   /// In any order; the engine sorts them.
@@ -34,6 +35,11 @@ class EngineInput {
   /// Extra days after the predicted range before the period counts as late.
   /// Wider for conditions where long cycles are expected (see ModeRules).
   final int lateGraceDays;
+
+  /// Ovulation days estimated from logged ovulation tests and temperature
+  /// rises (see OvulationDetector), in any order. Only the personal model
+  /// uses them.
+  final List<LocalDate> ovulationDates;
 }
 
 /// Turns period history into today's cycle day, phase, next-period range,
@@ -41,7 +47,8 @@ class EngineInput {
 class CycleEngine {
   const CycleEngine({this.predictor = const BaselinePredictor()});
 
-  /// Layer A by default; Phase 6 wraps a personalized predictor around it.
+  /// Layer A by default; the app wraps the personal model (Layer B) around
+  /// it when the model is available.
   final PeriodPredictor predictor;
 
   /// Typical luteal phase length used to estimate ovulation.
@@ -117,6 +124,12 @@ class CycleEngine {
         lastPeriodStart: current.startDate,
         usedCycleLengths: used,
         typicalCycleLength: input.typicalCycleLength,
+        ovulationSignalDay: _signalDay(
+          input.ovulationDates,
+          current.startDate,
+          today,
+        ),
+        lutealHistory: lutealHistory(samples, input.ovulationDates),
       ),
     );
     final isLate = today.isAfter(
@@ -150,6 +163,45 @@ class CycleEngine {
       samples: samples,
       irregularity: irregularity,
     );
+  }
+
+  /// Luteal lengths of used cycles that have an estimated ovulation: days
+  /// from ovulation to the next period start. Oldest first.
+  static List<int> lutealHistory(
+    List<CycleSample> samples,
+    List<LocalDate> ovulations,
+  ) {
+    final out = <int>[];
+    for (final s in samples) {
+      if (!s.isUsed) continue;
+      final next = s.start.addDays(s.lengthDays);
+      LocalDate? found;
+      for (final o in ovulations) {
+        if (o.isWithin(s.start, next.addDays(-1)) &&
+            (found == null || o.isAfter(found))) {
+          found = o;
+        }
+      }
+      if (found != null) out.add(found.daysUntil(next));
+    }
+    return out;
+  }
+
+  /// Cycle day of the latest estimated ovulation in the current cycle. A
+  /// positive test today points to ovulation tomorrow, so that counts too.
+  static int? _signalDay(
+    List<LocalDate> ovulations,
+    LocalDate cycleStart,
+    LocalDate today,
+  ) {
+    LocalDate? found;
+    for (final o in ovulations) {
+      if (o.isWithin(cycleStart, today.addDays(1)) &&
+          (found == null || o.isAfter(found))) {
+        found = o;
+      }
+    }
+    return found == null ? null : cycleStart.daysUntil(found) + 1;
   }
 
   /// Measures each cycle (start to next start) and marks the ones that

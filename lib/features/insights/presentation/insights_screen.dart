@@ -7,6 +7,8 @@ import 'package:tithi/features/cycle_engine/domain/prediction.dart';
 import 'package:tithi/features/insights/domain/pattern_detector.dart';
 import 'package:tithi/features/insights/domain/pms_analyzer.dart';
 import 'package:tithi/features/insights/insights_providers.dart';
+import 'package:tithi/features/insights/presentation/insight_widgets.dart';
+import 'package:tithi/features/ml/presentation/ml_cards.dart';
 
 /// Patterns from the user's own logs. Every card shows how sure it is and
 /// how much data it rests on, or how much more it needs; none is shown
@@ -30,8 +32,12 @@ class InsightsScreen extends ConsumerWidget {
               children: [
                 Text(l10n.insightsIntro),
                 const SizedBox(height: 12),
+                const AskTithiCard(),
+                const PredictionModelCard(),
                 _CyclesCard(result: report.cycleStats),
+                const UnusualCard(),
                 _SymptomTimingCard(result: report.symptomTimings),
+                const SymptomLeadsCard(),
                 _PhaseAveragesCard(
                   cardKey: const Key('insightMood'),
                   title: l10n.insightsMood,
@@ -42,6 +48,8 @@ class InsightsScreen extends ConsumerWidget {
                   title: l10n.insightsEnergy,
                   result: report.energy,
                 ),
+                const FactorLinksCard(),
+                const ForecastCard(),
                 if (pms != null) _PmsInsightCard(report: pms),
                 const SizedBox(height: 12),
                 Text(l10n.insightsHowMeasured, style: text.bodySmall),
@@ -53,82 +61,6 @@ class InsightsScreen extends ConsumerWidget {
   }
 }
 
-/// A card with a title, content and a footer: the confidence and how much
-/// data it rests on, or how much more is needed.
-class _InsightCard extends StatelessWidget {
-  const _InsightCard({
-    required this.cardKey,
-    required this.title,
-    required this.children,
-    this.footer,
-  });
-
-  final Key cardKey;
-  final String title;
-  final List<Widget> children;
-  final Widget? footer;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Card(
-      key: cardKey,
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Semantics(
-              header: true,
-              child: Text(title, style: text.titleMedium),
-            ),
-            const SizedBox(height: 8),
-            ...children,
-            if (footer != null) ...[const SizedBox(height: 12), footer!],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _ConfidenceFooter extends StatelessWidget {
-  const _ConfidenceFooter({required this.confidence, required this.basedOn});
-
-  final Confidence confidence;
-  final String basedOn;
-
-  @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: 8,
-    runSpacing: 4,
-    crossAxisAlignment: WrapCrossAlignment.center,
-    children: [
-      Chip(
-        avatar: const Icon(Icons.insights_outlined, size: 18),
-        label: Text(context.l10n.confidence(confidence)),
-      ),
-      Text(basedOn, style: Theme.of(context).textTheme.bodySmall),
-    ],
-  );
-}
-
-class _NeedsMore extends StatelessWidget {
-  const _NeedsMore(this.message);
-
-  final String message;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      const Icon(Icons.hourglass_empty, size: 20),
-      const SizedBox(width: 8),
-      Expanded(child: Text(message)),
-    ],
-  );
-}
-
 class _CyclesCard extends StatelessWidget {
   const _CyclesCard({required this.result});
 
@@ -138,15 +70,15 @@ class _CyclesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return switch (result) {
-      NeedsMoreData(:final have, :final need) => _InsightCard(
+      NeedsMoreData(:final have, :final need) => InsightCard(
         cardKey: const Key('insightCycles'),
         title: l10n.insightsCycles,
-        children: [_NeedsMore(l10n.insightsNeedsCycles(have, need))],
+        children: [NeedsMoreRow(l10n.insightsNeedsCycles(have, need))],
       ),
-      Ready(value: final s, :final confidence, :final basedOn) => _InsightCard(
+      Ready(value: final s, :final confidence, :final basedOn) => InsightCard(
         cardKey: const Key('insightCycles'),
         title: l10n.insightsCycles,
-        footer: _ConfidenceFooter(
+        footer: ConfidenceFooter(
           confidence: confidence,
           basedOn: l10n.insightsBasedOnCycles(basedOn),
         ),
@@ -182,16 +114,16 @@ class _SymptomTimingCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return switch (result) {
-      NeedsMoreData(:final have, :final need) => _InsightCard(
+      NeedsMoreData(:final have, :final need) => InsightCard(
         cardKey: const Key('insightSymptoms'),
         title: l10n.insightsSymptomTiming,
-        children: [_NeedsMore(l10n.insightsNeedsCycles(have, need))],
+        children: [NeedsMoreRow(l10n.insightsNeedsCycles(have, need))],
       ),
       Ready(value: final timings, :final confidence, :final basedOn) =>
-        _InsightCard(
+        InsightCard(
           cardKey: const Key('insightSymptoms'),
           title: l10n.insightsSymptomTiming,
-          footer: _ConfidenceFooter(
+          footer: ConfidenceFooter(
             confidence: confidence,
             basedOn: l10n.insightsBasedOnCycles(basedOn),
           ),
@@ -244,15 +176,15 @@ class _PhaseAveragesCard extends StatelessWidget {
       Localizations.localeOf(context).toString(),
     );
     return switch (result) {
-      NeedsMoreData(:final have, :final need) => _InsightCard(
+      NeedsMoreData(:final have, :final need) => InsightCard(
         cardKey: cardKey,
         title: title,
-        children: [_NeedsMore(l10n.insightsNeedsDays(have, need))],
+        children: [NeedsMoreRow(l10n.insightsNeedsDays(have, need))],
       ),
-      Ready(value: final a, :final confidence, :final basedOn) => _InsightCard(
+      Ready(value: final a, :final confidence, :final basedOn) => InsightCard(
         cardKey: cardKey,
         title: title,
-        footer: _ConfidenceFooter(
+        footer: ConfidenceFooter(
           confidence: confidence,
           basedOn: l10n.insightsBasedOnDays(basedOn),
         ),
@@ -287,16 +219,16 @@ class _PmsInsightCard extends ConsumerWidget {
       return code == 'low_mood' ? l10n.symptom_low_mood : code;
     }
 
-    final footer = _ConfidenceFooter(
+    final footer = ConfidenceFooter(
       confidence: report.confidence,
       basedOn: l10n.insightsBasedOnCycles(report.cyclesAnalyzed),
     );
     return switch (report.pattern) {
-      PmsPattern.notEnoughData => _InsightCard(
+      PmsPattern.notEnoughData => InsightCard(
         cardKey: const Key('insightPms'),
         title: l10n.pmsTitle,
         children: [
-          _NeedsMore(
+          NeedsMoreRow(
             l10n.insightsNeedsCycles(
               report.cyclesAnalyzed,
               PmsAnalyzer.minCycles,
@@ -304,13 +236,13 @@ class _PmsInsightCard extends ConsumerWidget {
           ),
         ],
       ),
-      PmsPattern.none => _InsightCard(
+      PmsPattern.none => InsightCard(
         cardKey: const Key('insightPms'),
         title: l10n.pmsTitle,
         footer: footer,
         children: [Text(l10n.insightsNoPms)],
       ),
-      PmsPattern.pms || PmsPattern.pmddLike => _InsightCard(
+      PmsPattern.pms || PmsPattern.pmddLike => InsightCard(
         cardKey: const Key('insightPms'),
         title: l10n.pmsTitle,
         footer: footer,

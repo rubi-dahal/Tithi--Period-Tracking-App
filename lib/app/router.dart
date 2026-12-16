@@ -10,6 +10,7 @@ import 'package:tithi/features/daily_log/presentation/pain_map_screen.dart';
 import 'package:tithi/features/home/presentation/home_screen.dart';
 import 'package:tithi/features/insights/presentation/insights_screen.dart';
 import 'package:tithi/features/medications/presentation/medications_screen.dart';
+import 'package:tithi/features/ml/presentation/assistant_screen.dart';
 import 'package:tithi/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:tithi/features/planner/presentation/planner_screen.dart';
 import 'package:tithi/features/reminders/presentation/reminders_screen.dart';
@@ -22,6 +23,7 @@ abstract final class Routes {
   static const calendar = '/calendar';
   static const planner = '/planner';
   static const insights = '/insights';
+  static const ask = '/insights/ask';
   static const settings = '/settings';
   static const medications = '/settings/medications';
   static const reminders = '/settings/reminders';
@@ -108,6 +110,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: Routes.insights,
                 builder: (context, state) => const InsightsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'ask',
+                    builder: (context, state) => const AssistantScreen(),
+                  ),
+                ],
               ),
             ],
           ),

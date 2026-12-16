@@ -54,6 +54,24 @@ jobs:
           name: coverage
           path: coverage/lcov.info
 
+  ml-tests:
+    name: ML tooling tests (Python)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install NumPy
+        run: pip install numpy==2.5.5
+
+      - name: Unit tests (generator, baseline port, features, gate)
+        working-directory: ml
+        run: python -m unittest discover -s tests -v
+
   build-android:
     name: Build Android (debug APK)
     needs: analyze-and-test

@@ -1,0 +1,19 @@
+{
+  "name": "tithi-cycle-length",
+  "version": 1,
+  "featureVersion": 1,
+  "features": 14,
+  "outputs": [
+    "shift",
+    "logScale"
+  ],
+  "scaleDays": 10.0,
+  "gate": {
+    "minCycles": 3,
+    "maxScaleDays": 5.0,
+    "maxShiftDays": 30.0
+  },
+  "trainedOn": "2026-12-16",
+  "trainingCases": 151882,
+  "data": "synthetic only (see ml/README.md)"
+}

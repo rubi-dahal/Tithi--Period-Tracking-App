@@ -9,6 +9,24 @@ enum Confidence { low, medium, high }
 /// "why" text and the evaluation report do.
 enum PredictionSource { baseline, personalized }
 
+/// Why the personal model (Layer B) was not used for a prediction.
+enum FallbackReason {
+  /// Fewer than 3 cycles: the baseline only, and the UI says so.
+  coldStart,
+
+  /// The model file is missing or could not be loaded.
+  unavailable,
+
+  /// The model failed while running.
+  error,
+
+  /// The model was too unsure (its typical error was above the limit).
+  lowConfidence,
+
+  /// The output was not a number or far outside a sensible range.
+  implausible,
+}
+
 /// The four cycle phases, each drawn as a moon phase.
 enum CyclePhase { menstrual, follicular, ovulatory, luteal }
 
@@ -118,6 +136,8 @@ class PredictionBasis {
     required this.usedTypicalLength,
     required this.irregular,
     this.standardDeviation,
+    this.usedOvulationSignal = false,
+    this.lutealDays,
   });
 
   /// How many of the user's own cycles were used (at most 6).
@@ -133,6 +153,14 @@ class PredictionBasis {
   /// Spread of recent cycle lengths in days; null with fewer than 2 cycles.
   final double? standardDeviation;
 
+  /// Whether an ovulation test or temperature rise logged this cycle was
+  /// used (personal model only).
+  final bool usedOvulationSignal;
+
+  /// The user's own luteal length (ovulation to period) from past logs,
+  /// when the personal model used it.
+  final int? lutealDays;
+
   /// Cold start: fewer than 3 cycles. The UI says so.
   bool get isColdStart => cyclesUsed < 3;
 
@@ -142,11 +170,19 @@ class PredictionBasis {
       other.cyclesUsed == cyclesUsed &&
       other.usedTypicalLength == usedTypicalLength &&
       other.irregular == irregular &&
-      other.standardDeviation == standardDeviation;
+      other.standardDeviation == standardDeviation &&
+      other.usedOvulationSignal == usedOvulationSignal &&
+      other.lutealDays == lutealDays;
 
   @override
-  int get hashCode =>
-      Object.hash(cyclesUsed, usedTypicalLength, irregular, standardDeviation);
+  int get hashCode => Object.hash(
+    cyclesUsed,
+    usedTypicalLength,
+    irregular,
+    standardDeviation,
+    usedOvulationSignal,
+    lutealDays,
+  );
 }
 
 /// When the next period is likely to start. Always a range plus a
@@ -160,6 +196,7 @@ class PeriodPrediction {
     required this.predictedCycleLength,
     required this.basis,
     this.source = PredictionSource.baseline,
+    this.fallbackReason,
   });
 
   final DateRange range;
@@ -171,6 +208,19 @@ class PeriodPrediction {
   final PredictionBasis basis;
   final PredictionSource source;
 
+  /// Set when a personal model was available but the baseline answered.
+  final FallbackReason? fallbackReason;
+
+  /// The same prediction marked as a fallback for [reason].
+  PeriodPrediction asFallback(FallbackReason reason) => PeriodPrediction(
+    range: range,
+    expected: expected,
+    confidence: confidence,
+    predictedCycleLength: predictedCycleLength,
+    basis: basis,
+    fallbackReason: reason,
+  );
+
   @override
   bool operator ==(Object other) =>
       other is PeriodPrediction &&
@@ -179,7 +229,8 @@ class PeriodPrediction {
       other.confidence == confidence &&
       other.predictedCycleLength == predictedCycleLength &&
       other.basis == basis &&
-      other.source == source;
+      other.source == source &&
+      other.fallbackReason == fallbackReason;
 
   @override
   int get hashCode => Object.hash(
@@ -189,6 +240,7 @@ class PeriodPrediction {
     predictedCycleLength,
     basis,
     source,
+    fallbackReason,
   );
 
   @override

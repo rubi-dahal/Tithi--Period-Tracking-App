@@ -1,6 +1,6 @@
 # Copy review: inclusive and non-diagnostic
 
-**Date:** 2026-12-16 · **Scope:** every string in `lib/l10n/app_en.arb` (416 strings) · **Reviewed for:** Phase 4 and Phase 5 Quality Gates
+**Date:** 2026-12-16 · **Scope:** every string in `lib/l10n/app_en.arb` (496 strings) · **Reviewed for:** Phase 4, 5 and 6 Quality Gates
 
 ## Rules the copy follows
 
@@ -16,6 +16,7 @@
   `wom[ae]n|she|her|hers|girls?|lad(y|ies)|female|feminine|mother|mum|mom|wife|sanitary|hygiene|abnormal|normal|diagnos(e|is|ed)|you have|disorder|infertil*`
   - **Result (Phase 4, 318 strings):** 6 matches. All 6 are disclaimers ("not a diagnosis", "does not diagnose", "only a doctor can diagnose PMDD") plus "You have been trying…" in the TTC check-in, which describes the user's own goal. **No gendered or judging words.**
   - **Result (Phase 5, 416 strings):** 9 matches. The same 6, plus "You have a reminder." (the discreet notification) and the two "you have {have} so far" lines on the Insights "needs more data" rows. **No gendered or judging words.**
+  - **Result (Phase 6, 496 strings):** 15 matches. The 9 above, plus 4 "you have / once you have N" data counts, Ask Tithi's "It cannot diagnose anything" and its disclaimer "Tithi is not a doctor, and this is not a diagnosis." **No gendered or judging words.**
 - **Code check:**
   - `_NoticeCard` in `home_screen.dart` always shows `noticeNotDiagnosis`, and so does the PMS card.
   - `home_modes_test.dart` asserts that "This is not a diagnosis." appears on the notice card and inside the PMS card.
@@ -82,6 +83,34 @@ Every insight card shows a confidence chip (low, medium, high) and a "Based on�
 - **Widget:** "Cycle day {day}", "{phase} · period in about {days} days", "Period · day {day}", "Period expected". In discreet mode it shows only "Day {day}" and "Tithi".
 - **Planner reasons (planWhy\*):** "often", "many people" and "based on your own energy logs". These are suggestions, not rules. The planner never hides a day or stops the user picking one.
 - **Phase names** already end in "phase" ("Follicular phase"), so no string adds the word again. An earlier draft said "Follicular phase phase"; it was fixed and the widget and planner tests check the exact text.
+
+## Phase 6 strings (on-device AI)
+
+### Every AI insight shows a "why" and a confidence level
+
+| Card / answer | Why (shown) | Confidence (shown) |
+|---|---|---|
+| Next period (Today) | "Personal estimate from your last N cycles." plus "It also uses the ovulation sign you logged this cycle.", or the standard "Based on your last N cycles." | Confidence chip |
+| How your next period is predicted | Which estimate is used and why: personal; "the personal model starts once you have 3 cycles"; "your recent cycles vary too much for the personal model to be sure"; or the standard weighted average. Also the user's own luteal length when it was used. | Chip and "Based on N cycles" |
+| Unusual for you | "Your last cycle was 45 days. Yours are usually 28 to 29 days." It compares the cycle with the user's own range and says how many cycles that range comes from. | Chip, "Based on N cycles" |
+| When symptoms start | "(4 of 5 cycles)" on every line | Per line and for the card |
+| Links in your logs | "Strong / Moderate link · N days" | Chip, "Based on N logged days" |
+| Mood and energy forecast | "Checked on your past cycles: N% closer than just using your average." | Chip, "Based on N logged days" |
+| Ask Tithi | Each answer repeats the why lines above; the next-period answer states its confidence | In the answer text |
+
+### Wording checks
+
+- **Unusual for you:** it starts from the fact, then "One unusual cycle is often nothing to worry about. If it keeps happening, or you feel unwell, consider talking to a doctor.", then "This is not a diagnosis." It says "unusual for you", never "abnormal".
+- **Links:** "tends to", always followed by "A link is not proof that one causes the other."
+- **Forecast:** "likely better than usual" and "may be lower than usual", plus "A forecast, not a promise". No day is called "bad".
+- **Ask Tithi:**
+  - It is opt-in, and the opt-in text says it "does not use the internet and does not keep your questions. It cannot diagnose anything."
+  - Every answer ends with "Tithi is not a doctor, and this is not a diagnosis."
+  - Fertility answers add "An estimate only. Not a method of contraception."
+- **Safety answers:**
+  - Crisis words (for example "end my life", "self-harm") give a supportive message pointing to local emergency services, a crisis line or someone the user trusts. No country-specific number is given, because the app does not know where the user is.
+  - Urgent symptoms (soaking a pad hourly, fainting, severe pain, high fever, bleeding in pregnancy) say to contact a doctor now.
+  - Both are checked before any other matching, and `assistant_test.dart` asserts that order.
 
 ## Result
 

@@ -11,6 +11,8 @@ class PredictorInput {
     required this.lastPeriodStart,
     required this.usedCycleLengths,
     required this.typicalCycleLength,
+    this.ovulationSignalDay,
+    this.lutealHistory = const [],
   });
 
   final LocalDate lastPeriodStart;
@@ -20,6 +22,15 @@ class PredictorInput {
 
   /// From onboarding; blended in while there are fewer than 3 cycles.
   final int typicalCycleLength;
+
+  /// Cycle day of ovulation in the current cycle, estimated from a logged
+  /// ovulation test or temperature rise; null when there is none. The
+  /// baseline ignores it.
+  final int? ovulationSignalDay;
+
+  /// Past luteal lengths (estimated ovulation to the next period start),
+  /// oldest first. The baseline ignores it.
+  final List<int> lutealHistory;
 }
 
 abstract interface class PeriodPredictor {

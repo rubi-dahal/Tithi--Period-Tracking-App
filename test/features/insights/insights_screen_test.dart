@@ -34,13 +34,27 @@ void main() {
     await seed(tester, db);
     await openInsights(tester);
     expect(currentLocation(tester), '/insights');
-    expect(
-      find.text(
+    const needsCycles =
         'Needs 3 finished cycles; you have 0 so far. Keep logging '
-        'your periods.',
+        'your periods.';
+    for (final card in ['insightCycles', 'insightSymptoms', 'insightLeads']) {
+      await scrollTo(tester, find.byKey(Key(card)));
+      expect(
+        find.descendant(
+          of: find.byKey(Key(card)),
+          matching: find.text(needsCycles),
+        ),
+        findsOneWidget,
+        reason: card,
+      );
+    }
+    await scrollTo(tester, find.byKey(const Key('insightUnusual')));
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('insightUnusual')),
+        matching: find.textContaining('Needs 6 finished cycles'),
       ),
-      findsNWidgets(2),
-      reason: 'cycles and symptom timing',
+      findsOneWidget,
     );
     await scrollTo(tester, find.byKey(const Key('insightMood')));
     expect(
@@ -51,6 +65,8 @@ void main() {
       findsOneWidget,
     );
     // No confidence is shown for a pattern that was not computed.
+    await scrollTo(tester, find.byKey(const Key('insightCycles')));
+    expect(find.byKey(const Key('insightCycles')), findsOneWidget);
     expect(
       find.descendant(
         of: find.byKey(const Key('insightCycles')),
