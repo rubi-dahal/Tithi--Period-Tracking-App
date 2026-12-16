@@ -5,6 +5,7 @@ import 'package:tithi/features/conditions/domain/mode_advisor.dart';
 import 'package:tithi/features/cycle_engine/domain/prediction.dart';
 import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/daily_log/domain/pain.dart';
+import 'package:tithi/features/home/domain/greeting.dart';
 import 'package:tithi/features/medications/domain/medication.dart';
 import 'package:tithi/features/medications/domain/medication_schedule.dart';
 import 'package:tithi/features/planner/domain/plan_event.dart';
@@ -49,6 +50,17 @@ extension L10nContext on BuildContext {
 /// User-facing names for domain values. Kept here so domain code never
 /// contains display text.
 extension Labels on AppLocalizations {
+  /// "Good evening" or "Good evening, Asha". [name] is shown as typed.
+  String greeting(DayPart part, String? name) {
+    final hello = switch (part) {
+      DayPart.morning => greetingMorning,
+      DayPart.afternoon => greetingAfternoon,
+      DayPart.evening => greetingEvening,
+      DayPart.night => greetingNight,
+    };
+    return name == null ? hello : greetingWithName(hello, name);
+  }
+
   String phase(CyclePhase p) => switch (p) {
     CyclePhase.menstrual => phaseMenstrual,
     CyclePhase.follicular => phaseFollicular,

@@ -1,3 +1,4 @@
+import 'package:characters/characters.dart';
 import 'package:meta/meta.dart';
 import 'package:tithi/core/model_utils.dart';
 import 'package:tithi/core/time/local_date.dart';
@@ -43,6 +44,8 @@ class AppSettings {
     this.stageStartedOn,
     this.hideInRecents = true,
     this.discreetIcon = false,
+    this.userName,
+    this.askTithiSuggestionsSeen = false,
   });
 
   static const int defaultCycleLength = 28;
@@ -51,6 +54,21 @@ class AppSettings {
   static const int maxCycleLength = 90;
   static const int minPeriodLength = 1;
   static const int maxPeriodLength = 15;
+
+  /// Longest name kept, in characters (user-perceived, so an emoji or a
+  /// Devanagari syllable counts once).
+  static const int maxNameLength = 40;
+
+  /// The name as stored: trimmed, inner runs of spaces folded, cut to
+  /// [maxNameLength] characters; null when nothing is left.
+  static String? cleanName(String raw) {
+    final folded = raw.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (folded.isEmpty) return null;
+    final chars = folded.characters;
+    return chars.length <= maxNameLength
+        ? folded
+        : chars.take(maxNameLength).toString().trimRight();
+  }
 
   final bool onboardingDone;
 
@@ -88,6 +106,16 @@ class AppSettings {
   /// Shows a neutral "Planner" icon and name in the launcher (schema v5).
   final bool discreetIcon;
 
+  /// What the user likes to be called (schema v6); null when skipped.
+  /// Saved through [cleanName].
+  /// Kept on the device only: never put in notifications, the widget or
+  /// anything Ask Tithi reads.
+  final String? userName;
+
+  /// The Ask Tithi suggestions were shown once (schema v6). Kept through a
+  /// restore, so they never come back by surprise.
+  final bool askTithiSuggestionsSeen;
+
   /// Auto-lock choices offered in Settings, in seconds.
   static const List<int> autoLockChoices = [0, 60, 300, 900];
 
@@ -124,6 +152,8 @@ class AppSettings {
     Object? stageStartedOn = unset,
     bool? hideInRecents,
     bool? discreetIcon,
+    Object? userName = unset,
+    bool? askTithiSuggestionsSeen,
   }) {
     return AppSettings(
       onboardingDone: onboardingDone ?? this.onboardingDone,
@@ -142,6 +172,9 @@ class AppSettings {
       stageStartedOn: pick<LocalDate?>(stageStartedOn, this.stageStartedOn),
       hideInRecents: hideInRecents ?? this.hideInRecents,
       discreetIcon: discreetIcon ?? this.discreetIcon,
+      userName: pick<String?>(userName, this.userName),
+      askTithiSuggestionsSeen:
+          askTithiSuggestionsSeen ?? this.askTithiSuggestionsSeen,
     );
   }
 
@@ -164,10 +197,12 @@ class AppSettings {
       other.aiAssistantEnabled == aiAssistantEnabled &&
       other.stageStartedOn == stageStartedOn &&
       other.hideInRecents == hideInRecents &&
-      other.discreetIcon == discreetIcon;
+      other.discreetIcon == discreetIcon &&
+      other.userName == userName &&
+      other.askTithiSuggestionsSeen == askTithiSuggestionsSeen;
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     onboardingDone,
     averageCycleLength,
     averagePeriodLength,
@@ -184,5 +219,7 @@ class AppSettings {
     stageStartedOn,
     hideInRecents,
     discreetIcon,
-  );
+    userName,
+    askTithiSuggestionsSeen,
+  ]);
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/app/router.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
+import 'package:tithi/core/widgets/name_field.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/core/widgets/stepper_field.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
@@ -30,6 +31,16 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
         children: [
+          Card(
+            child: ListTile(
+              key: const Key('editName'),
+              leading: const Icon(Icons.person_outline),
+              title: Text(l10n.settingsName),
+              subtitle: Text(settings.userName ?? l10n.settingsNameNone),
+              trailing: const Icon(Icons.edit_outlined),
+              onTap: () => _editName(context, ref, settings),
+            ),
+          ),
           _Header(l10n.settingsAppearance),
           Text(l10n.settingsTheme, style: text.titleSmall),
           const SizedBox(height: 8),
@@ -181,6 +192,22 @@ class SettingsScreen extends ConsumerWidget {
                   save(settings.copyWith(aiAssistantEnabled: on)),
             ),
           ),
+          if (settings.askTithiSuggestionsSeen)
+            Card(
+              child: ListTile(
+                key: const Key('resetAskTips'),
+                leading: const Icon(Icons.lightbulb_outline),
+                title: Text(l10n.settingsAskTipsAgain),
+                subtitle: Text(l10n.settingsAskTipsAgainHint),
+                onTap: () async {
+                  final messenger = ScaffoldMessenger.of(context);
+                  await save(settings.copyWith(askTithiSuggestionsSeen: false));
+                  messenger.showSnackBar(
+                    SnackBar(content: Text(l10n.settingsAskTipsAgainDone)),
+                  );
+                },
+              ),
+            ),
           Card(
             child: ListTile(
               key: const Key('openSecurity'),
@@ -269,6 +296,79 @@ class SettingsScreen extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+Future<void> _editName(
+  BuildContext context,
+  WidgetRef ref,
+  AppSettings settings,
+) async {
+  final result = await showDialog<_NameResult>(
+    context: context,
+    builder: (_) => _NameDialog(initial: settings.userName ?? ''),
+  );
+  if (result == null) return;
+  final latest = await ref.read(settingsRepositoryProvider).get();
+  await ref
+      .read(settingsRepositoryProvider)
+      .save(latest.copyWith(userName: result.name));
+}
+
+/// The dialog's answer: a name to keep, or null to remove it.
+class _NameResult {
+  const _NameResult(this.name);
+  final String? name;
+}
+
+class _NameDialog extends StatefulWidget {
+  const _NameDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State<_NameDialog> createState() => _NameDialogState();
+}
+
+class _NameDialogState extends State<_NameDialog> {
+  late final _controller = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _save() =>
+      Navigator.of(context)
+          .pop(_NameResult(AppSettings.cleanName(_controller.text)));
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AlertDialog(
+      title: Text(l10n.settingsName),
+      content: SingleChildScrollView(
+        child: NameField(controller: _controller, onDone: _save),
+      ),
+      actions: [
+        if (widget.initial.isNotEmpty)
+          TextButton(
+            key: const Key('removeName'),
+            onPressed: () => Navigator.of(context).pop(const _NameResult(null)),
+            child: Text(l10n.settingsNameRemove),
+          ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.actionCancel),
+        ),
+        FilledButton(
+          key: const Key('saveName'),
+          onPressed: _save,
+          child: Text(l10n.actionSave),
+        ),
+      ],
     );
   }
 }

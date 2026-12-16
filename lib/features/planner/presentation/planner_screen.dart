@@ -12,12 +12,11 @@ import 'package:tithi/features/planner/domain/phase_forecast.dart';
 import 'package:tithi/features/planner/domain/plan_event.dart';
 import 'package:tithi/features/planner/domain/plan_suggestions.dart';
 
-/// Days shown with their expected phase. Plans further ahead are listed
-/// under "Later".
-const int plannerDays = 28;
-
 /// How far ahead plans can be made.
 const int plannerMaxDaysAhead = 365;
+
+/// How far ahead the Add plan form looks for suggested days.
+const int plannerSuggestionDays = 28;
 
 /// The user's phases from most to least energy, when their own logs show a
 /// clear difference; null otherwise.
@@ -31,16 +30,17 @@ final energyOrderProvider = Provider<List<CyclePhase>?>((ref) {
   return [for (final e in entries) e.key];
 });
 
-/// Plans for the coming weeks next to each day's expected phase, with
-/// suggested days for a new plan.
+/// The user's own plans, and one prominent "Add plan" button. No forecast
+/// dates or phases here: the day (and suggested days) are chosen inside the
+/// Add plan form only.
 class PlannerScreen extends ConsumerWidget {
   const PlannerScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
     final today = ref.watch(todayProvider);
-    final snapshot = ref.watch(cycleSnapshotProvider).value;
     final events = ref
         .watch(
           planEventsInRangeProvider((
@@ -49,75 +49,62 @@ class PlannerScreen extends ConsumerWidget {
           )),
         )
         .value;
-    if (snapshot == null || events == null) {
-      return Scaffold(
-        appBar: AppBar(title: ScreenTitle(l10n.plannerTitle)),
-        body: const Center(child: CircularProgressIndicator()),
-      );
-    }
-    final forecast = PhaseForecast.range(snapshot, today, plannerDays);
-    final hasForecast = forecast.first != null;
-    final byDay = <LocalDate, List<PlanEvent>>{};
-    for (final e in events) {
-      byDay.putIfAbsent(e.date, () => []).add(e);
-    }
-    final lastShown = today.addDays(plannerDays - 1);
-    final later = [
-      for (final e in events)
-        if (e.date.isAfter(lastShown)) e,
-    ];
 
-    Future<void> edit({PlanEvent? existing, LocalDate? on}) =>
-        _openEditor(context, ref, existing: existing, on: on ?? today);
+    Future<void> edit({PlanEvent? existing}) =>
+        _openEditor(context, ref, existing: existing, on: today);
 
     return Scaffold(
       appBar: AppBar(title: ScreenTitle(l10n.plannerTitle)),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const Key('addPlan'),
-        onPressed: edit,
-        icon: const Icon(Icons.add),
-        label: Text(l10n.plannerAdd),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l10n.plannerIntro),
-          if (!hasForecast)
-            Card(
-              key: const Key('plannerNoForecast'),
-              child: ListTile(
-                leading: const Icon(Icons.info_outline),
-                title: Text(l10n.plannerNoForecast),
-              ),
+          // Pinned above the list, so it stays in reach with many plans.
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+            child: FilledButton.icon(
+              key: const Key('addPlan'),
+              onPressed: edit,
+              icon: const Icon(Icons.add),
+              label: Text(l10n.plannerAdd),
             ),
-          const SizedBox(height: 8),
-          for (var i = 0; i < plannerDays; i++)
-            _DayRow(
-              date: today.addDays(i),
-              isToday: i == 0,
-              forecast: forecast[i],
-              events: byDay[today.addDays(i)] ?? const [],
-              onAdd: () => edit(on: today.addDays(i)),
-              onOpen: (e) => edit(existing: e),
+          ),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+              children: [
+                if (events == null)
+                  const Center(child: CircularProgressIndicator())
+                else if (events.isEmpty)
+                  Padding(
+                    key: const Key('plannerEmpty'),
+                    padding: const EdgeInsets.symmetric(vertical: 24),
+                    child: Column(
+                      children: [
+                        const Icon(Icons.event_note_outlined, size: 48),
+                        const SizedBox(height: 12),
+                        Text(
+                          l10n.plannerEmptyTitle,
+                          style: text.titleMedium,
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l10n.plannerEmptyBody,
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  )
+                else
+                  for (final e in events)
+                    _EventTile(
+                      event: e,
+                      when: context.weekdayDate(e.date),
+                      onTap: () => edit(existing: e),
+                    ),
+              ],
             ),
-          if (later.isNotEmpty) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(0, 16, 0, 8),
-              child: Semantics(
-                header: true,
-                child: Text(
-                  l10n.plannerLater,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-              ),
-            ),
-            for (final e in later)
-              _EventTile(
-                event: e,
-                subtitle: context.weekdayDate(e.date),
-                onTap: () => edit(existing: e),
-              ),
-          ],
+          ),
         ],
       ),
     );
@@ -152,103 +139,34 @@ class PlannerScreen extends ConsumerWidget {
   }
 }
 
-class _DayRow extends StatelessWidget {
-  const _DayRow({
-    required this.date,
-    required this.isToday,
-    required this.forecast,
-    required this.events,
-    required this.onAdd,
-    required this.onOpen,
+/// One plan: its title, its note if any, and its own date on a small line.
+class _EventTile extends StatelessWidget {
+  const _EventTile({
+    required this.event,
+    required this.when,
+    required this.onTap,
   });
 
-  final LocalDate date;
-  final bool isToday;
-  final ForecastDay? forecast;
-  final List<PlanEvent> events;
-  final VoidCallback onAdd;
-  final ValueChanged<PlanEvent> onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final text = Theme.of(context).textTheme;
-    final scheme = Theme.of(context).colorScheme;
-    final f = forecast;
-    final label = isToday
-        ? '${l10n.plannerToday} · ${context.weekdayDate(date)}'
-        : context.weekdayDate(date);
-    final notes = [
-      if (f != null) l10n.phase(f.phase),
-      if (f != null && f.periodLikely) l10n.plannerPeriodLikely,
-      if (f != null && f.fertile) l10n.plannerFertile,
-      if (f != null && f.projected) l10n.plannerRough,
-    ];
-    return Padding(
-      key: Key('planDay_${date.toIso()}'),
-      padding: const EdgeInsets.only(top: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      label,
-                      style: text.titleSmall?.copyWith(
-                        color: isToday ? scheme.primary : null,
-                      ),
-                    ),
-                    if (notes.isNotEmpty)
-                      Text(
-                        notes.join(' · '),
-                        style: text.bodySmall?.copyWith(
-                          fontStyle: f!.projected ? FontStyle.italic : null,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              IconButton(
-                key: Key('addPlan_${date.toIso()}'),
-                tooltip: l10n.plannerAddOn(context.weekdayDate(date)),
-                onPressed: onAdd,
-                icon: const Icon(Icons.add_circle_outline),
-              ),
-            ],
-          ),
-          for (final e in events) _EventTile(event: e, onTap: () => onOpen(e)),
-          const Divider(height: 8),
-        ],
-      ),
-    );
-  }
-}
-
-class _EventTile extends StatelessWidget {
-  const _EventTile({required this.event, required this.onTap, this.subtitle});
-
   final PlanEvent event;
+  final String when;
   final VoidCallback onTap;
-  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final details = [
-      ?subtitle,
-      l10n.planCategory(event.category),
-      ?event.notes,
-    ];
+    final text = Theme.of(context).textTheme;
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
     return Card(
       child: ListTile(
         key: Key('plan_${event.id}'),
         leading: Icon(categoryIcon(event.category)),
         title: Text(event.title),
-        subtitle: Text(details.join(' · ')),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (event.notes != null) Text(event.notes!),
+            Text(when, style: text.bodySmall?.copyWith(color: muted)),
+          ],
+        ),
         onTap: onTap,
       ),
     );
@@ -368,7 +286,7 @@ class _PlanEditorState extends ConsumerState<PlanEditor> {
         ? const <LocalDate>[]
         : PlanSuggestions.goodDays(
             _category,
-            PhaseForecast.range(snapshot, widget.today, plannerDays),
+            PhaseForecast.range(snapshot, widget.today, plannerSuggestionDays),
             busy: busy,
             energyOrder: energyOrder,
           );

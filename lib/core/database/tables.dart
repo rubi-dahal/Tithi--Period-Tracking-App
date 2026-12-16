@@ -176,6 +176,14 @@ class SettingsEntries extends Table {
   BoolColumn get hideInRecents => boolean().withDefault(const Constant(true))();
   BoolColumn get discreetIcon => boolean().withDefault(const Constant(false))();
 
+  /// Added in schema v6 (revision Phase 2): what the user likes to be
+  /// called (null when skipped), and whether the Ask Tithi suggestions
+  /// were already shown once.
+  TextColumn get userName =>
+      text().withLength(max: AppSettings.maxNameLength).nullable()();
+  BoolColumn get askTithiSuggestionsSeen =>
+      boolean().withDefault(const Constant(false))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }

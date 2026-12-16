@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
@@ -14,7 +16,8 @@ import 'package:tithi/features/ml/presentation/ml_cards.dart';
 
 /// Ask Tithi (Layer F): opt-in questions and answers about the user's own
 /// data, worked out on the phone with rules and templates. Questions are
-/// kept only while the screen is open.
+/// kept only while the screen is open. The suggested questions appear on
+/// the first visit only.
 class AssistantScreen extends ConsumerStatefulWidget {
   const AssistantScreen({super.key});
 
@@ -27,11 +30,37 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   final _field = TextEditingController();
   final _scroll = ScrollController();
 
+  /// Whether the suggestion chips are shown on this visit: only when they
+  /// were never seen before (or Settings asked to show them again).
+  bool? _showTips;
+  bool _savingSeen = false;
+
   @override
   void dispose() {
     _field.dispose();
     _scroll.dispose();
     super.dispose();
+  }
+
+  /// Saves that the suggestions were seen. It happens as soon as they are
+  /// shown, not when the screen closes: closing Tithi from recent apps
+  /// never runs closing code, and the tabs keep this screen alive. They
+  /// stay for the rest of this visit. A failure only means they may show
+  /// once more, so it is ignored.
+  Future<void> _markTipsSeen() async {
+    if (_savingSeen) return;
+    _savingSeen = true;
+    try {
+      final repo = ref.read(settingsRepositoryProvider);
+      final current = await repo.get();
+      if (!current.askTithiSuggestionsSeen) {
+        await repo.save(current.copyWith(askTithiSuggestionsSeen: true));
+      }
+    } on Object {
+      return;
+    } finally {
+      _savingSeen = false;
+    }
   }
 
   Future<void> _setEnabled(bool on) async {
@@ -95,6 +124,17 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       );
     }
 
+    final seen = settings.askTithiSuggestionsSeen;
+    // First build: show them if never seen. Later, a reset from Settings
+    // (seen turned back off) brings them back even on this same screen.
+    if (_showTips == null || (!seen && !_showTips!)) _showTips = !seen;
+    final showTips = _showTips!;
+    if (showTips && !seen) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_markTipsSeen());
+      });
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: ScreenTitle(l10n.askTitle),
@@ -124,25 +164,28 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                   _Bubble(text: t.question, mine: true),
                   _AnswerCard(answer: t.answer, key: Key('answer_$i')),
                 ],
-                const SizedBox(height: 8),
-                Text(
-                  l10n.askSuggestions,
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                const SizedBox(height: 4),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 4,
-                  children: [
-                    for (final intent in Assistant.suggestions)
-                      ActionChip(
-                        key: Key('ask_${intent.name}'),
-                        label: Text(suggestion(l10n, intent)),
-                        onPressed: () =>
-                            _ask(suggestion(l10n, intent), intent: intent),
-                      ),
-                  ],
-                ),
+                if (showTips) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    l10n.askSuggestions,
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    key: const Key('askSuggestions'),
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      for (final intent in Assistant.suggestions)
+                        ActionChip(
+                          key: Key('ask_${intent.name}'),
+                          label: Text(suggestion(l10n, intent)),
+                          onPressed: () =>
+                              _ask(suggestion(l10n, intent), intent: intent),
+                        ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),

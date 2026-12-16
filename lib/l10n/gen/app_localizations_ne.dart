@@ -43,6 +43,22 @@ class AppLocalizationsNe extends AppLocalizations {
   String get onboardingWelcomeTitle => 'तिथिमा स्वागत छ';
 
   @override
+  String get onboardingNameTitle => 'तपाईंलाई के भनेर बोलाऔँ?';
+
+  @override
+  String get onboardingNameHint =>
+      'यो एपभित्र तपाईंलाई अभिवादन गर्न मात्र प्रयोग हुन्छ। यो यही फोनमा रहन्छ, र सूचना वा विजेटमा कहिल्यै देखिँदैन।';
+
+  @override
+  String get onboardingNameSkip => 'छोड्नुहोस्';
+
+  @override
+  String get nameLabel => 'तपाईंको नाम';
+
+  @override
+  String get nameHelper => 'ऐच्छिक';
+
+  @override
   String get onboardingWelcomeBody => 'आफ्नो चक्र बुझ्ने शान्त, निजी ठाउँ।';
 
   @override
@@ -261,6 +277,23 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get homeLogToday => 'आज लेख्नुहोस्';
+
+  @override
+  String get greetingMorning => 'शुभ प्रभात';
+
+  @override
+  String get greetingAfternoon => 'शुभ दिउँसो';
+
+  @override
+  String get greetingEvening => 'शुभ साँझ';
+
+  @override
+  String get greetingNight => 'शुभ रात्रि';
+
+  @override
+  String greetingWithName(String greeting, String name) {
+    return '$greeting, $name';
+  }
 
   @override
   String get homeEditToday => 'आजको लेखाइ बदल्नुहोस्';
@@ -586,6 +619,15 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get settingsAppearance => 'रूप';
+
+  @override
+  String get settingsName => 'तपाईंको नाम';
+
+  @override
+  String get settingsNameNone => 'राखिएको छैन। थप्न ट्याप गर्नुहोस्';
+
+  @override
+  String get settingsNameRemove => 'नाम हटाउनुहोस्';
 
   @override
   String get settingsTheme => 'थिम';
@@ -1407,35 +1449,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get plannerTitle => 'योजना';
 
   @override
-  String get plannerIntro =>
-      'आफ्नो चक्रअनुसार योजना बनाउनुहोस्। चरणहरू अनुमान मात्र हुन्, र हरेक व्यक्ति फरक हुन्छ।';
-
-  @override
-  String get plannerNoForecast =>
-      'तिथिले तपाईंको चक्रको अनुमान गर्न सकेपछि चरणहरू यहाँ देखिन्छन्।';
-
-  @override
-  String get plannerToday => 'आज';
-
-  @override
-  String get plannerPeriodLikely => 'महिनावारी सम्भव';
-
-  @override
-  String get plannerFertile => 'गर्भधारण हुन सक्ने समय (अनुमान)';
-
-  @override
-  String get plannerRough => 'मोटामोटी अनुमान';
-
-  @override
-  String get plannerLater => 'पछि';
-
-  @override
   String get plannerAdd => 'योजना थप्नुहोस्';
-
-  @override
-  String plannerAddOn(String date) {
-    return '$date मा योजना थप्नुहोस्';
-  }
 
   @override
   String get plannerEdit => 'योजना बदल्नुहोस्';
@@ -1457,6 +1471,13 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get plannerDelete => 'योजना मेटाउनुहोस्';
+
+  @override
+  String get plannerEmptyTitle => 'अहिलेसम्म कुनै योजना छैन';
+
+  @override
+  String get plannerEmptyBody =>
+      'योजना थप्नुहोस् थिच्नुहोस्। दिन छान्दा, तिथिले तपाईंको योजनालाई प्रायः मिल्ने दिनहरू सुझाउन सक्छ।';
 
   @override
   String get plannerGoodDays => 'यसका लागि प्रायः उपयुक्त दिन';
@@ -1870,6 +1891,18 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get settingsAskTithiHint =>
       'तपाईंकै डाटाबाट, तपाईंको फोनमै प्रश्नको जवाफ दिन्छ';
+
+  @override
+  String get settingsAskTipsAgain =>
+      'तिथिलाई सोध्नुहोस्: सुझाव फेरि देखाउनुहोस्';
+
+  @override
+  String get settingsAskTipsAgainHint =>
+      'अर्को पटक तिथिलाई सोध्नुहोस् खोल्दा सुझाइएका प्रश्नहरू देखिन्छन्';
+
+  @override
+  String get settingsAskTipsAgainDone =>
+      'अर्को पटक तिथिलाई सोध्नुहोस् खोल्दा सुझावहरू देखिनेछन्।';
 
   @override
   String get settingsYourData => 'तपाईंको डाटा';

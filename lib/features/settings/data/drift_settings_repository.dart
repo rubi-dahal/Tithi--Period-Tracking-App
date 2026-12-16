@@ -53,6 +53,12 @@ class DriftSettingsRepository implements SettingsRepository {
             aiAssistantEnabled: Value(settings.aiAssistantEnabled),
             hideInRecents: Value(settings.hideInRecents),
             discreetIcon: Value(settings.discreetIcon),
+            userName: Value(
+              settings.userName == null
+                  ? null
+                  : AppSettings.cleanName(settings.userName!),
+            ),
+            askTithiSuggestionsSeen: Value(settings.askTithiSuggestionsSeen),
           ),
         );
   }
@@ -74,5 +80,7 @@ class DriftSettingsRepository implements SettingsRepository {
     aiAssistantEnabled: row.aiAssistantEnabled,
     hideInRecents: row.hideInRecents,
     discreetIcon: row.discreetIcon,
+    userName: row.userName,
+    askTithiSuggestionsSeen: row.askTithiSuggestionsSeen,
   );
 }

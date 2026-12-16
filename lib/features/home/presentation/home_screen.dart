@@ -4,17 +4,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/theme/tithi_colors.dart';
+import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/core/widgets/moon_phase.dart';
-import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/conditions/domain/mode_advisor.dart';
 import 'package:tithi/features/conditions/domain/stage_progress.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
 import 'package:tithi/features/cycle_engine/domain/prediction.dart';
+import 'package:tithi/features/home/domain/greeting.dart';
 import 'package:tithi/features/insights/domain/pms_analyzer.dart';
 import 'package:tithi/features/insights/insights_providers.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
-/// Today: moon, cycle day and phase, next-period range with confidence and
+/// Today: greeting, moon, cycle day and phase, next-period range with
+/// confidence and
 /// "why", fertile-window estimate, phase tips, and a one-tap "Log today".
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -26,33 +28,36 @@ class HomeScreen extends ConsumerWidget {
     final today = ref.watch(todayProvider);
     final todayLog = ref.watch(dayLogProvider(today)).value;
     return Scaffold(
-      appBar: AppBar(title: ScreenTitle(context.longDate(today))),
-      body: switch (snapshot) {
-        AsyncData(:final value) => ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-          children: [
-            _MoonHeader(snapshot: value),
-            const SizedBox(height: 20),
-            FilledButton.icon(
-              key: const Key('logToday'),
-              onPressed: () => context.push('/log/${today.toIso()}'),
-              icon: Icon(todayLog == null ? Icons.add : Icons.edit_outlined),
-              label: Text(
-                todayLog == null ? l10n.homeLogToday : l10n.homeEditToday,
+      body: SafeArea(
+        child: switch (snapshot) {
+          AsyncData(:final value) => ListView(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+            children: [
+              _GreetingHeader(today: today),
+              const SizedBox(height: 16),
+              _MoonHeader(snapshot: value),
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                key: const Key('logToday'),
+                onPressed: () => context.push('/log/${today.toIso()}'),
+                icon: Icon(todayLog == null ? Icons.add : Icons.edit_outlined),
+                label: Text(
+                  todayLog == null ? l10n.homeLogToday : l10n.homeEditToday,
+                ),
               ),
-            ),
-            const SizedBox(height: 16),
-            ..._statusCards(context, value),
-            ?_stageCard(ref),
-            for (final n in ref.watch(modeNoticesProvider))
-              _NoticeCard(notice: n),
-            ?_pmsCard(ref),
-            if (value.phase != null) _TipsCard(phase: value.phase!),
-          ],
-        ),
-        AsyncError() => Center(child: Text(l10n.homeNoDataBody)),
-        _ => const Center(child: CircularProgressIndicator()),
-      },
+              const SizedBox(height: 16),
+              ..._statusCards(context, value),
+              ?_stageCard(ref),
+              for (final n in ref.watch(modeNoticesProvider))
+                _NoticeCard(notice: n),
+              ?_pmsCard(ref),
+              if (value.phase != null) _TipsCard(phase: value.phase!),
+            ],
+          ),
+          AsyncError() => Center(child: Text(l10n.homeNoDataBody)),
+          _ => const Center(child: CircularProgressIndicator()),
+        },
+      ),
     );
   }
 
@@ -82,6 +87,39 @@ class HomeScreen extends ConsumerWidget {
         if (s.fertileWindow != null) _FertileCard(window: s.fertileWindow!),
       ],
     };
+  }
+}
+
+/// "Good evening, Asha" and today's date. The part of the day follows the
+/// device's clock; with no name, the greeting has none.
+class _GreetingHeader extends ConsumerWidget {
+  const _GreetingHeader({required this.today});
+
+  final LocalDate today;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    final part = ref.watch(dayPartProvider);
+    final name = ref.watch(settingsProvider.select((s) => s.value?.userName));
+    return Column(
+      key: const Key('greeting'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(l10n.greeting(part, name), style: text.headlineMedium),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          context.longDate(today),
+          style: text.bodyLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      ],
+    );
   }
 }
 

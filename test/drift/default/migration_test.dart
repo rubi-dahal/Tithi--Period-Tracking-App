@@ -10,6 +10,7 @@ import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/data/drift_cycle_repository.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
 import 'package:tithi/features/reminders/domain/reminder.dart';
+import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
 
 import 'generated/schema.dart';
@@ -17,6 +18,7 @@ import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
+import 'generated/schema_v5.dart' as v5;
 
 /// Schema snapshots live in drift_schemas/. When the schema changes:
 ///   1. bump `schemaVersion`, run `dart run drift_dev make-migrations`
@@ -48,6 +50,10 @@ void main() {
     (2, 5),
     (3, 5),
     (4, 5),
+    (1, 6),
+    (3, 6),
+    (4, 6),
+    (5, 6),
   ]) {
     test('schema upgrades cleanly from v$from to v$to', () async {
       final schema = await verifier.schemaAt(from);
@@ -266,12 +272,75 @@ void main() {
       addTearDown(db.close);
       await verifier.migrateAndValidate(db, 5);
 
-      final settings = await db.select(db.settingsEntries).getSingle();
-      expect(settings.discreetMode, isTrue);
-      expect(settings.localeCode, 'ne');
-      expect(settings.hideInRecents, isTrue);
-      expect(settings.discreetIcon, isFalse);
+      // Read as v5 (the app's own classes already expect v6 columns).
+      final row = await db
+          .customSelect(
+            'SELECT discreet_mode, locale_code, hide_in_recents, '
+            'discreet_icon FROM settings',
+          )
+          .getSingle();
+      expect(row.read<bool>('discreet_mode'), isTrue);
+      expect(row.read<String>('locale_code'), 'ne');
+      expect(row.read<bool>('hide_in_recents'), isTrue);
+      expect(row.read<bool>('discreet_icon'), isFalse);
       expect(await db.select(db.cycles).get(), hasLength(1));
+    },
+  );
+
+  test(
+    'upgrading v5 → v6 keeps every setting; no name, suggestions not seen',
+    () async {
+      final schema = await verifier.schemaAt(5);
+
+      final old = v5.DatabaseAtV5(schema.newConnection());
+      await old
+          .into(old.settings)
+          .insert(
+            v5.SettingsCompanion.insert(
+              onboardingDone: const Value(1),
+              discreetMode: const Value(1),
+              lockType: const Value('pin'),
+              localeCode: const Value('ne'),
+              aiAssistantEnabled: const Value(1),
+              hideInRecents: const Value(0),
+              discreetIcon: const Value(1),
+            ),
+          );
+      await old
+          .into(old.cycles)
+          .insert(
+            v5.CyclesCompanion.insert(
+              startDate: 20480,
+              periodEndDate: const Value(20484),
+            ),
+          );
+      await old
+          .into(old.plannerEvents)
+          .insert(
+            v5.PlannerEventsCompanion.insert(
+              date: 20500,
+              title: 'Trip',
+              category: 'travel',
+            ),
+          );
+      await old.close();
+
+      final db = AppDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 6);
+
+      final settings = await db.select(db.settingsEntries).getSingle();
+      expect(settings.onboardingDone, isTrue);
+      expect(settings.discreetMode, isTrue);
+      expect(settings.lockType, LockType.pin);
+      expect(settings.localeCode, 'ne');
+      expect(settings.aiAssistantEnabled, isTrue);
+      expect(settings.hideInRecents, isFalse);
+      expect(settings.discreetIcon, isTrue);
+      expect(settings.userName, isNull);
+      expect(settings.askTithiSuggestionsSeen, isFalse);
+      expect(await db.select(db.cycles).get(), hasLength(1));
+      expect((await db.select(db.plannerEvents).getSingle()).title, 'Trip');
     },
   );
 

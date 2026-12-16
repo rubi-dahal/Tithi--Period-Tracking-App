@@ -47,6 +47,10 @@ void main() {
     await pumpTithi(tester, db);
     await tester.tap(find.byKey(const Key('onboardingStart')));
     await tester.pumpAndSettle();
+    expect(find.text('What should we call you?'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('nameField')), '  Asha ');
+    await tester.tap(find.byKey(const Key('onboardingNext')));
+    await tester.pumpAndSettle();
     expect(find.text('When did your last period start?'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('onboardingDontRemember')));
@@ -73,16 +77,20 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Log your period to begin'), findsOneWidget);
+    expect(find.text('Good morning, Asha'), findsOneWidget);
     final s = await savedSettings(tester);
     expect(s.onboardingDone, isTrue);
     expect(s.averageCycleLength, 30);
     expect(s.averagePeriodLength, 4);
     expect(s.lifeStage, LifeStage.tryingToConceive);
+    expect(s.userName, 'Asha');
   });
 
   testWidgets('Back returns to the previous onboarding page', (tester) async {
     await pumpTithi(tester, db);
     await tester.tap(find.byKey(const Key('onboardingStart')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('onboardingNameSkip')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('onboardingNext')));
     await tester.pumpAndSettle();
@@ -90,6 +98,9 @@ void main() {
     await tester.tap(find.text('Back'));
     await tester.pumpAndSettle();
     expect(find.text('When did your last period start?'), findsOneWidget);
+    await tester.tap(find.text('Back'));
+    await tester.pumpAndSettle();
+    expect(find.text('What should we call you?'), findsOneWidget);
   });
 
   testWidgets('choosing a last-period date creates the first period', (
@@ -97,6 +108,10 @@ void main() {
   ) async {
     await pumpTithi(tester, db);
     await tester.tap(find.byKey(const Key('onboardingStart')));
+    await tester.pumpAndSettle();
+    // Typing a name and then skipping keeps no name.
+    await tester.enterText(find.byKey(const Key('nameField')), 'Asha');
+    await tester.tap(find.byKey(const Key('onboardingNameSkip')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('onboardingPickDate')));
     await tester.pumpAndSettle();
@@ -120,6 +135,8 @@ void main() {
     ))!;
     expect(cycles.single.startDate, testToday.addDays(-3));
     expect(cycles.single.periodEndDate, isNull, reason: 'still ongoing');
+    expect((await savedSettings(tester)).userName, isNull);
+    expect(find.text('Good morning'), findsOneWidget);
   });
 
   testWidgets('logging a period takes 3 taps: Log today, flow, Done', (

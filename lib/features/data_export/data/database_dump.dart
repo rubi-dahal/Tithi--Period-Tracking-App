@@ -60,6 +60,16 @@ class DatabaseDump {
     final parsed = _parse(bytes);
     try {
       await db.transaction(() async {
+        // Install-local: once the Ask Tithi suggestions were shown on this
+        // phone, restoring an older backup must not bring them back. Read
+        // as raw SQL, so a damaged settings row cannot stop a restore.
+        final tipsRow = await db
+            .customSelect(
+              'SELECT ask_tithi_suggestions_seen AS seen FROM settings '
+              'WHERE id = 1',
+            )
+            .getSingleOrNull();
+        final tipsSeen = tipsRow?.read<bool>('seen') ?? false;
         for (final table in _tables.reversed) {
           await db.customStatement(
             'DELETE FROM ${_quote(table.actualTableName)}',
@@ -81,6 +91,11 @@ class DatabaseDump {
         // A backup from an older version may lack newer tables or rows:
         // add the defaults (this changes nothing for a current backup).
         await db.seedDefaults();
+        if (tipsSeen) {
+          await db.customStatement(
+            'UPDATE settings SET ask_tithi_suggestions_seen = 1 WHERE id = 1',
+          );
+        }
       });
     } on Object catch (e) {
       throw BackupException(

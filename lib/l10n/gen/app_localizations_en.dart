@@ -43,6 +43,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingWelcomeTitle => 'Welcome to Tithi';
 
   @override
+  String get onboardingNameTitle => 'What should we call you?';
+
+  @override
+  String get onboardingNameHint =>
+      'Used only to greet you in the app. It stays on this phone and never appears in notifications or the widget.';
+
+  @override
+  String get onboardingNameSkip => 'Skip';
+
+  @override
+  String get nameLabel => 'Your name';
+
+  @override
+  String get nameHelper => 'Optional';
+
+  @override
   String get onboardingWelcomeBody =>
       'A calm, private space to understand your cycle.';
 
@@ -261,6 +277,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeLogToday => 'Log today';
+
+  @override
+  String get greetingMorning => 'Good morning';
+
+  @override
+  String get greetingAfternoon => 'Good afternoon';
+
+  @override
+  String get greetingEvening => 'Good evening';
+
+  @override
+  String get greetingNight => 'Good night';
+
+  @override
+  String greetingWithName(String greeting, String name) {
+    return '$greeting, $name';
+  }
 
   @override
   String get homeEditToday => 'Edit today\'s log';
@@ -586,6 +619,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsName => 'Your name';
+
+  @override
+  String get settingsNameNone => 'Not set. Tap to add one';
+
+  @override
+  String get settingsNameRemove => 'Remove name';
 
   @override
   String get settingsTheme => 'Theme';
@@ -1410,35 +1452,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plannerTitle => 'Planner';
 
   @override
-  String get plannerIntro =>
-      'Plan around your cycle. Phases are estimates, and everyone is different.';
-
-  @override
-  String get plannerNoForecast =>
-      'Phases show here when Tithi can predict your cycle.';
-
-  @override
-  String get plannerToday => 'Today';
-
-  @override
-  String get plannerPeriodLikely => 'period likely';
-
-  @override
-  String get plannerFertile => 'fertile window (estimate)';
-
-  @override
-  String get plannerRough => 'rough estimate';
-
-  @override
-  String get plannerLater => 'Later';
-
-  @override
   String get plannerAdd => 'Add plan';
-
-  @override
-  String plannerAddOn(String date) {
-    return 'Add a plan on $date';
-  }
 
   @override
   String get plannerEdit => 'Edit plan';
@@ -1460,6 +1474,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plannerDelete => 'Delete plan';
+
+  @override
+  String get plannerEmptyTitle => 'No plans yet';
+
+  @override
+  String get plannerEmptyBody =>
+      'Tap Add plan. When you choose a day, Tithi can suggest days that often suit your plan.';
 
   @override
   String get plannerGoodDays => 'Days that often suit this';
@@ -1871,6 +1892,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsAskTithiHint =>
       'Answers questions from your own data, on your phone';
+
+  @override
+  String get settingsAskTipsAgain => 'Show Ask Tithi tips again';
+
+  @override
+  String get settingsAskTipsAgainHint =>
+      'The suggested questions appear the next time you open Ask Tithi';
+
+  @override
+  String get settingsAskTipsAgainDone =>
+      'Tips will show the next time you open Ask Tithi.';
 
   @override
   String get settingsYourData => 'Your data';

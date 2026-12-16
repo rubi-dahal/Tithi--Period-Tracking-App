@@ -4,6 +4,7 @@ import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/core/widgets/moon_phase.dart';
+import 'package:tithi/core/widgets/name_field.dart';
 import 'package:tithi/core/widgets/stepper_field.dart';
 import 'package:tithi/features/onboarding/domain/onboarding_service.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
@@ -15,7 +16,7 @@ final onboardingServiceProvider = Provider<OnboardingService>(
   ),
 );
 
-/// Four short pages: welcome, last period, cycle length, goal. Every page
+/// Five short pages: welcome, name, last period, cycle length, goal. Every page
 /// can be skipped; the router leaves this screen once onboarding is done.
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -25,8 +26,9 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
-  static const _pageCount = 4;
+  static const _pageCount = 5;
   final _pages = PageController();
+  final _name = TextEditingController();
   int _page = 0;
   LocalDate? _lastPeriod;
   int _cycleLength = AppSettings.defaultCycleLength;
@@ -37,6 +39,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   void dispose() {
     _pages.dispose();
+    _name.dispose();
     super.dispose();
   }
 
@@ -63,6 +66,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             cycleLength: _cycleLength,
             periodLength: _periodLength,
             lifeStage: _lifeStage,
+            name: _name.text,
           ),
           today: ref.read(todayProvider),
         );
@@ -101,6 +105,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 onPageChanged: (p) => setState(() => _page = p),
                 children: [
                   _welcomePage(context),
+                  _namePage(context),
                   _lastPeriodPage(context),
                   _cyclePage(context),
                   _goalPage(context),
@@ -190,6 +195,30 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     ]);
   }
 
+  Widget _namePage(BuildContext context) {
+    final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
+    return _pageLayout(context, [
+      Text(l10n.onboardingNameTitle, style: text.headlineSmall),
+      const SizedBox(height: 8),
+      Text(l10n.onboardingNameHint, style: text.bodyMedium),
+      const SizedBox(height: 24),
+      NameField(controller: _name, onDone: () => _go(2)),
+      const SizedBox(height: 8),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton(
+          key: const Key('onboardingNameSkip'),
+          onPressed: () {
+            _name.clear();
+            _go(2);
+          },
+          child: Text(l10n.onboardingNameSkip),
+        ),
+      ),
+    ]);
+  }
+
   Widget _lastPeriodPage(BuildContext context) {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
@@ -214,7 +243,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         label: Text(l10n.onboardingDontRemember),
         onSelected: (_) {
           setState(() => _lastPeriod = null);
-          _go(2);
+          _go(3);
         },
       ),
     ]);

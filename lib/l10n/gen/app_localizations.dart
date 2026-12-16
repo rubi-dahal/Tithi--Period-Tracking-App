@@ -161,6 +161,36 @@ abstract class AppLocalizations {
   /// **'Welcome to Tithi'**
   String get onboardingWelcomeTitle;
 
+  /// No description provided for @onboardingNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get onboardingNameTitle;
+
+  /// No description provided for @onboardingNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only to greet you in the app. It stays on this phone and never appears in notifications or the widget.'**
+  String get onboardingNameHint;
+
+  /// No description provided for @onboardingNameSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingNameSkip;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get nameLabel;
+
+  /// No description provided for @nameHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get nameHelper;
+
   /// No description provided for @onboardingWelcomeBody.
   ///
   /// In en, this message translates to:
@@ -484,6 +514,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log today'**
   String get homeLogToday;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greetingAfternoon;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greetingEvening;
+
+  /// No description provided for @greetingNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Good night'**
+  String get greetingNight;
+
+  /// No description provided for @greetingWithName.
+  ///
+  /// In en, this message translates to:
+  /// **'{greeting}, {name}'**
+  String greetingWithName(String greeting, String name);
 
   /// No description provided for @homeEditToday.
   ///
@@ -1072,6 +1132,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appearance'**
   String get settingsAppearance;
+
+  /// No description provided for @settingsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get settingsName;
+
+  /// No description provided for @settingsNameNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set. Tap to add one'**
+  String get settingsNameNone;
+
+  /// No description provided for @settingsNameRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove name'**
+  String get settingsNameRemove;
 
   /// No description provided for @settingsTheme.
   ///
@@ -2386,59 +2464,11 @@ abstract class AppLocalizations {
   /// **'Planner'**
   String get plannerTitle;
 
-  /// No description provided for @plannerIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan around your cycle. Phases are estimates, and everyone is different.'**
-  String get plannerIntro;
-
-  /// No description provided for @plannerNoForecast.
-  ///
-  /// In en, this message translates to:
-  /// **'Phases show here when Tithi can predict your cycle.'**
-  String get plannerNoForecast;
-
-  /// No description provided for @plannerToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Today'**
-  String get plannerToday;
-
-  /// No description provided for @plannerPeriodLikely.
-  ///
-  /// In en, this message translates to:
-  /// **'period likely'**
-  String get plannerPeriodLikely;
-
-  /// No description provided for @plannerFertile.
-  ///
-  /// In en, this message translates to:
-  /// **'fertile window (estimate)'**
-  String get plannerFertile;
-
-  /// No description provided for @plannerRough.
-  ///
-  /// In en, this message translates to:
-  /// **'rough estimate'**
-  String get plannerRough;
-
-  /// No description provided for @plannerLater.
-  ///
-  /// In en, this message translates to:
-  /// **'Later'**
-  String get plannerLater;
-
   /// No description provided for @plannerAdd.
   ///
   /// In en, this message translates to:
   /// **'Add plan'**
   String get plannerAdd;
-
-  /// No description provided for @plannerAddOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a plan on {date}'**
-  String plannerAddOn(String date);
 
   /// No description provided for @plannerEdit.
   ///
@@ -2481,6 +2511,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete plan'**
   String get plannerDelete;
+
+  /// No description provided for @plannerEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No plans yet'**
+  String get plannerEmptyTitle;
+
+  /// No description provided for @plannerEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Add plan. When you choose a day, Tithi can suggest days that often suit your plan.'**
+  String get plannerEmptyBody;
 
   /// No description provided for @plannerGoodDays.
   ///
@@ -3081,6 +3123,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Answers questions from your own data, on your phone'**
   String get settingsAskTithiHint;
+
+  /// No description provided for @settingsAskTipsAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Ask Tithi tips again'**
+  String get settingsAskTipsAgain;
+
+  /// No description provided for @settingsAskTipsAgainHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The suggested questions appear the next time you open Ask Tithi'**
+  String get settingsAskTipsAgainHint;
+
+  /// No description provided for @settingsAskTipsAgainDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips will show the next time you open Ask Tithi.'**
+  String get settingsAskTipsAgainDone;
 
   /// No description provided for @settingsYourData.
   ///

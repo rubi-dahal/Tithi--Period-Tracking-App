@@ -89,6 +89,20 @@ Follow [NOTIFICATIONS_TEST_STEPS.md](NOTIFICATIONS_TEST_STEPS.md) (10 sections: 
 | ☐ | **Settings → Apps → Tithi → Permissions** | Only **Notifications** (and "Alarms & reminders" if you allowed exact reminders). No storage, location, camera or contacts. |
 | ☐ | Turn on **Discreet mode** in Tithi and look at a reminder and the widget | No mention of periods, cycles or medication names. |
 
+## 5a. Revision Phase 2: name, greeting, Ask Tithi tips, Planner
+
+| ✓ | Step | Expected |
+|---|---|---|
+| ☐ | Fresh install: on the second onboarding page, type your name and continue | Today says **Good morning / afternoon / evening / night, <name>**, with the date under it. |
+| ☐ | Open Tithi at different times of day (05:00, 12:00, 17:00 and 21:00 are the changes) | The greeting matches the time. Coming back to the app updates it. |
+| ☐ | **Settings → Your name**: change it, then use **Remove name** | Today follows the change. Without a name it says just "Good evening". |
+| ☐ | With a name set, look at a reminder and the widget (discreet mode on and off) | Your name never appears. |
+| ☐ | Turn on Ask Tithi and open it for the first time | The "Try asking" chips show. |
+| ☐ | Leave, or close Tithi from recent apps, and open Ask Tithi again | No chips, just the question box. |
+| ☐ | **Settings → Show Ask Tithi tips again**, then open Ask Tithi | The chips show once more. |
+| ☐ | Open **Planner** | Only an **Add plan** button and your plans (title, note, its own date). No list of days, phases or "Period likely" notes. |
+| ☐ | Add a plan: pick the day inside the form | Suggested days still appear in the form. The plan shows in the list with its date. Tap it to edit or delete. |
+
 ## 6. If something goes wrong
 
 - Note the step, what you expected and what happened; a screenshot helps.

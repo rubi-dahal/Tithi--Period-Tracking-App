@@ -11,7 +11,11 @@ class OnboardingAnswers {
     this.cycleLength = AppSettings.defaultCycleLength,
     this.periodLength = AppSettings.defaultPeriodLength,
     this.lifeStage = LifeStage.track,
+    this.name,
   });
+
+  /// What the user likes to be called; null or blank when skipped.
+  final String? name;
 
   /// Null when skipped or "I don't remember".
   final LocalDate? lastPeriodStart;
@@ -47,6 +51,9 @@ class OnboardingService {
         ),
         lifeStage: answers.lifeStage,
         stageStartedOn: today,
+        userName: answers.name == null
+            ? null
+            : AppSettings.cleanName(answers.name!),
       ),
     );
     final start = answers.lastPeriodStart;

@@ -5,6 +5,7 @@ import 'package:tithi/app/router.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/theme/tithi_theme.dart';
+import 'package:tithi/features/home/domain/greeting.dart';
 import 'package:tithi/features/home_widget/widget_providers.dart';
 import 'package:tithi/features/reminders/reminder_providers.dart';
 import 'package:tithi/features/security/app_lock.dart';
@@ -102,6 +103,7 @@ class _TithiAppState extends ConsumerState<TithiApp>
     // The date may have changed while the app was in the background.
     ref
       ..invalidate(todayProvider)
+      ..invalidate(dayPartProvider)
       ..invalidate(reminderPlanProvider);
     final plan = ref.read(reminderPlanProvider);
     if (plan != null) ref.read(reminderSyncProvider).refresh(plan);

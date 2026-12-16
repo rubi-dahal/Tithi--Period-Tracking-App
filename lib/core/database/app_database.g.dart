@@ -3070,6 +3070,33 @@ class $SettingsEntriesTable extends SettingsEntries
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _userNameMeta = const VerificationMeta(
+    'userName',
+  );
+  @override
+  late final GeneratedColumn<String> userName = GeneratedColumn<String>(
+    'user_name',
+    aliasedName,
+    true,
+    additionalChecks: GeneratedColumn.checkTextLength(),
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _askTithiSuggestionsSeenMeta =
+      const VerificationMeta('askTithiSuggestionsSeen');
+  @override
+  late final GeneratedColumn<bool> askTithiSuggestionsSeen =
+      GeneratedColumn<bool>(
+        'ask_tithi_suggestions_seen',
+        aliasedName,
+        false,
+        type: DriftSqlType.bool,
+        requiredDuringInsert: false,
+        defaultConstraints: GeneratedColumn.constraintIsAlways(
+          'CHECK ("ask_tithi_suggestions_seen" IN (0, 1))',
+        ),
+        defaultValue: const Constant(false),
+      );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3089,6 +3116,8 @@ class $SettingsEntriesTable extends SettingsEntries
     stageStartedOn,
     hideInRecents,
     discreetIcon,
+    userName,
+    askTithiSuggestionsSeen,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3183,6 +3212,21 @@ class $SettingsEntriesTable extends SettingsEntries
         ),
       );
     }
+    if (data.containsKey('user_name')) {
+      context.handle(
+        _userNameMeta,
+        userName.isAcceptableOrUnknown(data['user_name']!, _userNameMeta),
+      );
+    }
+    if (data.containsKey('ask_tithi_suggestions_seen')) {
+      context.handle(
+        _askTithiSuggestionsSeenMeta,
+        askTithiSuggestionsSeen.isAcceptableOrUnknown(
+          data['ask_tithi_suggestions_seen']!,
+          _askTithiSuggestionsSeenMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -3274,6 +3318,14 @@ class $SettingsEntriesTable extends SettingsEntries
         DriftSqlType.bool,
         data['${effectivePrefix}discreet_icon'],
       )!,
+      userName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_name'],
+      ),
+      askTithiSuggestionsSeen: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}ask_tithi_suggestions_seen'],
+      )!,
     );
   }
 
@@ -3324,6 +3376,12 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
   /// Added in schema v5 (Phase 9).
   final bool hideInRecents;
   final bool discreetIcon;
+
+  /// Added in schema v6 (revision Phase 2): what the user likes to be
+  /// called (null when skipped), and whether the Ask Tithi suggestions
+  /// were already shown once.
+  final String? userName;
+  final bool askTithiSuggestionsSeen;
   const SettingsRow({
     required this.id,
     required this.onboardingDone,
@@ -3342,6 +3400,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     this.stageStartedOn,
     required this.hideInRecents,
     required this.discreetIcon,
+    this.userName,
+    required this.askTithiSuggestionsSeen,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3393,6 +3453,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     }
     map['hide_in_recents'] = Variable<bool>(hideInRecents);
     map['discreet_icon'] = Variable<bool>(discreetIcon);
+    if (!nullToAbsent || userName != null) {
+      map['user_name'] = Variable<String>(userName);
+    }
+    map['ask_tithi_suggestions_seen'] = Variable<bool>(askTithiSuggestionsSeen);
     return map;
   }
 
@@ -3419,6 +3483,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           : Value(stageStartedOn),
       hideInRecents: Value(hideInRecents),
       discreetIcon: Value(discreetIcon),
+      userName: userName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(userName),
+      askTithiSuggestionsSeen: Value(askTithiSuggestionsSeen),
     );
   }
 
@@ -3459,6 +3527,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       stageStartedOn: serializer.fromJson<LocalDate?>(json['stageStartedOn']),
       hideInRecents: serializer.fromJson<bool>(json['hideInRecents']),
       discreetIcon: serializer.fromJson<bool>(json['discreetIcon']),
+      userName: serializer.fromJson<String?>(json['userName']),
+      askTithiSuggestionsSeen: serializer.fromJson<bool>(
+        json['askTithiSuggestionsSeen'],
+      ),
     );
   }
   @override
@@ -3492,6 +3564,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       'stageStartedOn': serializer.toJson<LocalDate?>(stageStartedOn),
       'hideInRecents': serializer.toJson<bool>(hideInRecents),
       'discreetIcon': serializer.toJson<bool>(discreetIcon),
+      'userName': serializer.toJson<String?>(userName),
+      'askTithiSuggestionsSeen': serializer.toJson<bool>(
+        askTithiSuggestionsSeen,
+      ),
     };
   }
 
@@ -3513,6 +3589,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     Value<LocalDate?> stageStartedOn = const Value.absent(),
     bool? hideInRecents,
     bool? discreetIcon,
+    Value<String?> userName = const Value.absent(),
+    bool? askTithiSuggestionsSeen,
   }) => SettingsRow(
     id: id ?? this.id,
     onboardingDone: onboardingDone ?? this.onboardingDone,
@@ -3533,6 +3611,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
         : this.stageStartedOn,
     hideInRecents: hideInRecents ?? this.hideInRecents,
     discreetIcon: discreetIcon ?? this.discreetIcon,
+    userName: userName.present ? userName.value : this.userName,
+    askTithiSuggestionsSeen:
+        askTithiSuggestionsSeen ?? this.askTithiSuggestionsSeen,
   );
   SettingsRow copyWithCompanion(SettingsEntriesCompanion data) {
     return SettingsRow(
@@ -3577,6 +3658,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       discreetIcon: data.discreetIcon.present
           ? data.discreetIcon.value
           : this.discreetIcon,
+      userName: data.userName.present ? data.userName.value : this.userName,
+      askTithiSuggestionsSeen: data.askTithiSuggestionsSeen.present
+          ? data.askTithiSuggestionsSeen.value
+          : this.askTithiSuggestionsSeen,
     );
   }
 
@@ -3599,7 +3684,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ..write('aiAssistantEnabled: $aiAssistantEnabled, ')
           ..write('stageStartedOn: $stageStartedOn, ')
           ..write('hideInRecents: $hideInRecents, ')
-          ..write('discreetIcon: $discreetIcon')
+          ..write('discreetIcon: $discreetIcon, ')
+          ..write('userName: $userName, ')
+          ..write('askTithiSuggestionsSeen: $askTithiSuggestionsSeen')
           ..write(')'))
         .toString();
   }
@@ -3623,6 +3710,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     stageStartedOn,
     hideInRecents,
     discreetIcon,
+    userName,
+    askTithiSuggestionsSeen,
   );
   @override
   bool operator ==(Object other) =>
@@ -3644,7 +3733,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           other.aiAssistantEnabled == this.aiAssistantEnabled &&
           other.stageStartedOn == this.stageStartedOn &&
           other.hideInRecents == this.hideInRecents &&
-          other.discreetIcon == this.discreetIcon);
+          other.discreetIcon == this.discreetIcon &&
+          other.userName == this.userName &&
+          other.askTithiSuggestionsSeen == this.askTithiSuggestionsSeen);
 }
 
 class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
@@ -3665,6 +3756,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
   final Value<LocalDate?> stageStartedOn;
   final Value<bool> hideInRecents;
   final Value<bool> discreetIcon;
+  final Value<String?> userName;
+  final Value<bool> askTithiSuggestionsSeen;
   const SettingsEntriesCompanion({
     this.id = const Value.absent(),
     this.onboardingDone = const Value.absent(),
@@ -3683,6 +3776,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     this.stageStartedOn = const Value.absent(),
     this.hideInRecents = const Value.absent(),
     this.discreetIcon = const Value.absent(),
+    this.userName = const Value.absent(),
+    this.askTithiSuggestionsSeen = const Value.absent(),
   });
   SettingsEntriesCompanion.insert({
     this.id = const Value.absent(),
@@ -3702,6 +3797,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     this.stageStartedOn = const Value.absent(),
     this.hideInRecents = const Value.absent(),
     this.discreetIcon = const Value.absent(),
+    this.userName = const Value.absent(),
+    this.askTithiSuggestionsSeen = const Value.absent(),
   });
   static Insertable<SettingsRow> custom({
     Expression<int>? id,
@@ -3721,6 +3818,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     Expression<int>? stageStartedOn,
     Expression<bool>? hideInRecents,
     Expression<bool>? discreetIcon,
+    Expression<String>? userName,
+    Expression<bool>? askTithiSuggestionsSeen,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3743,6 +3842,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
       if (stageStartedOn != null) 'stage_started_on': stageStartedOn,
       if (hideInRecents != null) 'hide_in_recents': hideInRecents,
       if (discreetIcon != null) 'discreet_icon': discreetIcon,
+      if (userName != null) 'user_name': userName,
+      if (askTithiSuggestionsSeen != null)
+        'ask_tithi_suggestions_seen': askTithiSuggestionsSeen,
     });
   }
 
@@ -3764,6 +3866,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     Value<LocalDate?>? stageStartedOn,
     Value<bool>? hideInRecents,
     Value<bool>? discreetIcon,
+    Value<String?>? userName,
+    Value<bool>? askTithiSuggestionsSeen,
   }) {
     return SettingsEntriesCompanion(
       id: id ?? this.id,
@@ -3783,6 +3887,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
       stageStartedOn: stageStartedOn ?? this.stageStartedOn,
       hideInRecents: hideInRecents ?? this.hideInRecents,
       discreetIcon: discreetIcon ?? this.discreetIcon,
+      userName: userName ?? this.userName,
+      askTithiSuggestionsSeen:
+          askTithiSuggestionsSeen ?? this.askTithiSuggestionsSeen,
     );
   }
 
@@ -3860,6 +3967,14 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     if (discreetIcon.present) {
       map['discreet_icon'] = Variable<bool>(discreetIcon.value);
     }
+    if (userName.present) {
+      map['user_name'] = Variable<String>(userName.value);
+    }
+    if (askTithiSuggestionsSeen.present) {
+      map['ask_tithi_suggestions_seen'] = Variable<bool>(
+        askTithiSuggestionsSeen.value,
+      );
+    }
     return map;
   }
 
@@ -3882,7 +3997,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
           ..write('aiAssistantEnabled: $aiAssistantEnabled, ')
           ..write('stageStartedOn: $stageStartedOn, ')
           ..write('hideInRecents: $hideInRecents, ')
-          ..write('discreetIcon: $discreetIcon')
+          ..write('discreetIcon: $discreetIcon, ')
+          ..write('userName: $userName, ')
+          ..write('askTithiSuggestionsSeen: $askTithiSuggestionsSeen')
           ..write(')'))
         .toString();
   }
@@ -7296,6 +7413,8 @@ typedef $$SettingsEntriesTableCreateCompanionBuilder =
       Value<LocalDate?> stageStartedOn,
       Value<bool> hideInRecents,
       Value<bool> discreetIcon,
+      Value<String?> userName,
+      Value<bool> askTithiSuggestionsSeen,
     });
 typedef $$SettingsEntriesTableUpdateCompanionBuilder =
     SettingsEntriesCompanion Function({
@@ -7316,6 +7435,8 @@ typedef $$SettingsEntriesTableUpdateCompanionBuilder =
       Value<LocalDate?> stageStartedOn,
       Value<bool> hideInRecents,
       Value<bool> discreetIcon,
+      Value<String?> userName,
+      Value<bool> askTithiSuggestionsSeen,
     });
 
 class $$SettingsEntriesTableFilterComposer
@@ -7418,6 +7539,16 @@ class $$SettingsEntriesTableFilterComposer
     column: $table.discreetIcon,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<String> get userName => $composableBuilder(
+    column: $table.userName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get askTithiSuggestionsSeen => $composableBuilder(
+    column: $table.askTithiSuggestionsSeen,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$SettingsEntriesTableOrderingComposer
@@ -7513,6 +7644,16 @@ class $$SettingsEntriesTableOrderingComposer
     column: $table.discreetIcon,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get userName => $composableBuilder(
+    column: $table.userName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get askTithiSuggestionsSeen => $composableBuilder(
+    column: $table.askTithiSuggestionsSeen,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettingsEntriesTableAnnotationComposer
@@ -7601,6 +7742,14 @@ class $$SettingsEntriesTableAnnotationComposer
     column: $table.discreetIcon,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get userName =>
+      $composableBuilder(column: $table.userName, builder: (column) => column);
+
+  GeneratedColumn<bool> get askTithiSuggestionsSeen => $composableBuilder(
+    column: $table.askTithiSuggestionsSeen,
+    builder: (column) => column,
+  );
 }
 
 class $$SettingsEntriesTableTableManager
@@ -7653,6 +7802,8 @@ class $$SettingsEntriesTableTableManager
                 Value<LocalDate?> stageStartedOn = const Value.absent(),
                 Value<bool> hideInRecents = const Value.absent(),
                 Value<bool> discreetIcon = const Value.absent(),
+                Value<String?> userName = const Value.absent(),
+                Value<bool> askTithiSuggestionsSeen = const Value.absent(),
               }) => SettingsEntriesCompanion(
                 id: id,
                 onboardingDone: onboardingDone,
@@ -7671,6 +7822,8 @@ class $$SettingsEntriesTableTableManager
                 stageStartedOn: stageStartedOn,
                 hideInRecents: hideInRecents,
                 discreetIcon: discreetIcon,
+                userName: userName,
+                askTithiSuggestionsSeen: askTithiSuggestionsSeen,
               ),
           createCompanionCallback:
               ({
@@ -7691,6 +7844,8 @@ class $$SettingsEntriesTableTableManager
                 Value<LocalDate?> stageStartedOn = const Value.absent(),
                 Value<bool> hideInRecents = const Value.absent(),
                 Value<bool> discreetIcon = const Value.absent(),
+                Value<String?> userName = const Value.absent(),
+                Value<bool> askTithiSuggestionsSeen = const Value.absent(),
               }) => SettingsEntriesCompanion.insert(
                 id: id,
                 onboardingDone: onboardingDone,
@@ -7709,6 +7864,8 @@ class $$SettingsEntriesTableTableManager
                 stageStartedOn: stageStartedOn,
                 hideInRecents: hideInRecents,
                 discreetIcon: discreetIcon,
+                userName: userName,
+                askTithiSuggestionsSeen: askTithiSuggestionsSeen,
               ),
           withReferenceMapper: (p0) => p0
               .map(

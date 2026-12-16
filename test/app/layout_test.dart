@@ -80,16 +80,16 @@ void main() {
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       }
 
-      testWidgets('onboarding, all four pages', (tester) async {
+      testWidgets('onboarding, all five pages', (tester) async {
         await setUpScreen(tester);
         await pumpTithi(tester, db, localeCode: localeCode);
         await scrollThrough(tester);
         await tester.ensureVisible(find.byKey(const Key('onboardingStart')));
         await tester.tap(find.byKey(const Key('onboardingStart')));
         await tester.pumpAndSettle();
-        for (var page = 1; page < 4; page++) {
+        for (var page = 1; page < 5; page++) {
           await scrollThrough(tester);
-          if (page < 3) {
+          if (page < 4) {
             await tester.tap(find.byKey(const Key('onboardingNext')));
             await tester.pumpAndSettle();
           }
@@ -97,9 +97,21 @@ void main() {
         expect(find.byKey(const Key('onboardingFinish')), findsOneWidget);
       });
 
-      testWidgets('Today with predictions', (tester) async {
+      testWidgets('Today with predictions, greeting a long name', (
+        tester,
+      ) async {
         await setUpScreen(tester);
         await seed(tester, db, periodStarts: regularStarts());
+        await tester.runAsync(() async {
+          final repo = DriftSettingsRepository(db);
+          await repo.save(
+            (await repo.get()).copyWith(
+              userName: localeCode == 'ne'
+                  ? 'आशा कुमारी श्रेष्ठ राई आशा कुमारी श्रेष्ठ'
+                  : 'Alexandra Bhattarai-Shrestha Rai Kumari',
+            ),
+          );
+        });
         await pumpTithi(tester, db, localeCode: localeCode);
         await scrollThrough(tester);
         expect(find.byKey(const Key('tipsCard')), findsOneWidget);

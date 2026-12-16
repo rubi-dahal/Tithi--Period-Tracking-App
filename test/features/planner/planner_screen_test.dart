@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/features/planner/data/drift_planner_repository.dart';
 import 'package:tithi/features/planner/domain/plan_event.dart';
+import 'package:tithi/features/planner/presentation/planner_screen.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
 import '../../helpers/app_harness.dart';
@@ -38,32 +39,102 @@ void main() {
                 .first,
       ))!;
 
-  testWidgets('each day shows its expected phase; today is marked', (
-    tester,
-  ) async {
+  /// Every text drawn on the Planner screen itself (not the tab bar).
+  List<String> screenTexts(WidgetTester tester) => [
+    for (final t in tester.widgetList<Text>(
+      find.descendant(
+        of: find.byType(PlannerScreen),
+        matching: find.byType(Text),
+      ),
+    ))
+      t.data ?? t.textSpan?.toPlainText() ?? '',
+  ];
+
+  void expectNoForecast(WidgetTester tester) {
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w.key is ValueKey<String> &&
+            (w.key! as ValueKey<String>).value.startsWith('planDay_'),
+      ),
+      findsNothing,
+    );
+    final all = screenTexts(tester).join('\n').toLowerCase();
+    for (final word in [
+      'phase',
+      'menstrual',
+      'follicular',
+      'ovulat',
+      'luteal',
+      'period likely',
+      'fertile',
+      'rough estimate',
+      'later',
+      'today',
+    ]) {
+      expect(all, isNot(contains(word)), reason: word);
+    }
+  }
+
+  testWidgets('only "Add plan" and an empty state: no days, phases or '
+      'dates', (tester) async {
     await openPlanner(tester);
     expect(currentLocation(tester), '/planner');
-    final today = find.byKey(Key('planDay_${testToday.toIso()}'));
-    expect(
-      find.descendant(of: today, matching: find.text('Today · Tue, Dec 15')),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(
-        of: today,
-        matching: find.textContaining('Follicular phase'),
-      ),
-      findsOneWidget,
-    );
-    expect(find.byKey(const Key('plannerNoForecast')), findsNothing);
+    expect(find.byKey(const Key('addPlan')), findsOneWidget);
+    expect(find.byKey(const Key('plannerEmpty')), findsOneWidget);
+    expectNoForecast(tester);
+    // No date of any kind: nothing on screen has a digit in it.
+    for (final text in screenTexts(tester)) {
+      expect(text, isNot(matches(RegExp(r'\d'))), reason: text);
+    }
   });
 
-  testWidgets('no predictions (pregnancy): days without phases, and why', (
+  testWidgets('plans are listed simply, soonest first, each with only its '
+      'own date', (tester) async {
+    await tester.runAsync(() async {
+      final repo = DriftPlannerRepository(db);
+      await repo.save(
+        PlanEvent(
+          date: testToday.addDays(60),
+          title: 'Holiday',
+          category: PlanCategory.travel,
+        ),
+      );
+      await repo.save(
+        PlanEvent(
+          date: testToday.addDays(2),
+          title: 'Team dinner',
+          category: PlanCategory.social,
+          notes: 'book table',
+        ),
+      );
+    });
+    await openPlanner(tester);
+    expect(find.byKey(const Key('plannerEmpty')), findsNothing);
+    expectNoForecast(tester);
+    expect(find.text('Team dinner'), findsOneWidget);
+    expect(find.text('book table'), findsOneWidget);
+    expect(find.text('Thu, Dec 17'), findsOneWidget);
+    expect(find.text('Holiday'), findsOneWidget);
+    expect(find.text('Sat, Feb 13'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Team dinner')).dy,
+      lessThan(tester.getTopLeft(find.text('Holiday')).dy),
+    );
+    // The only dates on screen are the plans' own.
+    final dated = [
+      for (final t in screenTexts(tester))
+        if (RegExp(r'\d').hasMatch(t)) t,
+    ];
+    expect(dated, ['Thu, Dec 17', 'Sat, Feb 13']);
+  });
+
+  testWidgets('no predictions (pregnancy): the same clean screen', (
     tester,
   ) async {
     await openPlanner(tester, stage: LifeStage.pregnancy);
-    expect(find.byKey(const Key('plannerNoForecast')), findsOneWidget);
-    expect(find.textContaining('phase'), findsNothing);
+    expect(find.byKey(const Key('addPlan')), findsOneWidget);
+    expectNoForecast(tester);
   });
 
   testWidgets('add a workout on a suggested day', (tester) async {
@@ -129,15 +200,22 @@ void main() {
     expect(await saved(tester), isEmpty);
   });
 
-  testWidgets('add on a chosen day, edit, then delete', (tester) async {
+  testWidgets('add on a day picked in the form, edit, then delete', (
+    tester,
+  ) async {
     await openPlanner(tester);
     final day = testToday.addDays(2);
-    await scrollTo(tester, find.byKey(Key('addPlan_${day.toIso()}')));
-    await tester.tap(find.byKey(Key('addPlan_${day.toIso()}')));
+    await tester.tap(find.byKey(const Key('addPlan')));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('planTitle')), 'Team dinner');
     await tester.tap(find.byKey(const Key('planCategory_social')));
     await tester.enterText(find.byKey(const Key('planNotes')), 'book table');
+    await scrollTo(tester, find.byKey(const Key('planDate')));
+    await tester.tap(find.byKey(const Key('planDate')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('17'));
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('savePlan')));
     await tester.pumpAndSettle();
 
@@ -146,9 +224,12 @@ void main() {
     expect(plans.single.notes, 'book table');
 
     final tile = find.byKey(Key('plan_${plans.single.id}'));
-    await scrollTo(tester, tile);
     expect(
-      find.descendant(of: tile, matching: find.text('Social · book table')),
+      find.descendant(of: tile, matching: find.text('book table')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: tile, matching: find.text('Thu, Dec 17')),
       findsOneWidget,
     );
     await tester.tap(tile);
@@ -158,28 +239,14 @@ void main() {
     await tester.pumpAndSettle();
     plans = await saved(tester);
     expect(plans.single.title, 'Dinner');
+    expect(find.text('Dinner'), findsOneWidget);
 
-    await scrollTo(tester, tile);
     await tester.tap(tile);
     await tester.pumpAndSettle();
+    await scrollTo(tester, find.byKey(const Key('deletePlan')));
     await tester.tap(find.byKey(const Key('deletePlan')));
     await tester.pumpAndSettle();
     expect(await saved(tester), isEmpty);
-  });
-
-  testWidgets('plans beyond 4 weeks are listed under "Later"', (tester) async {
-    await tester.runAsync(
-      () => DriftPlannerRepository(db).save(
-        PlanEvent(
-          date: testToday.addDays(60),
-          title: 'Holiday',
-          category: PlanCategory.travel,
-        ),
-      ),
-    );
-    await openPlanner(tester);
-    await scrollTo(tester, find.text('Holiday'));
-    expect(find.text('Later'), findsOneWidget);
-    expect(find.textContaining('Sat, Feb 13'), findsOneWidget);
+    expect(find.byKey(const Key('plannerEmpty')), findsOneWidget);
   });
 }

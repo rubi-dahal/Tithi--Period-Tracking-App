@@ -35,7 +35,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -71,6 +71,15 @@ class AppDatabase extends _$AppDatabase {
         // Phase 9: hide the app in recent apps, and the discreet icon.
         await m.addColumn(schema.settings, schema.settings.hideInRecents);
         await m.addColumn(schema.settings, schema.settings.discreetIcon);
+      },
+      from5To6: (m, schema) async {
+        // Revision Phase 2: the user's name, and whether the Ask Tithi
+        // suggestions were already shown.
+        await m.addColumn(schema.settings, schema.settings.userName);
+        await m.addColumn(
+          schema.settings,
+          schema.settings.askTithiSuggestionsSeen,
+        );
       },
     ),
     beforeOpen: (details) async {
