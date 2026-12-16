@@ -4051,7 +4051,7 @@ abstract class AppLocalizations {
   /// No description provided for @partnerIntro.
   ///
   /// In en, this message translates to:
-  /// **'Pick what to share. Your partner scans the QR code with their phone camera, or you send it as a message. Nothing is uploaded, and they only see what you pick, as it is today.'**
+  /// **'Pick what to share. Send it as a message or an image, or let your partner scan the QR code with their phone camera. Nothing is picked until you pick it. Nothing is uploaded, and they only see what you pick, as it is today.'**
   String get partnerIntro;
 
   /// No description provided for @partnerFields.
@@ -4197,6 +4197,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Symptoms today: none logged.'**
   String get partnerNoSymptoms;
+
+  /// No description provided for @partnerOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'How it reads'**
+  String get partnerOptions;
+
+  /// No description provided for @partnerNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral wording'**
+  String get partnerNeutral;
+
+  /// No description provided for @partnerNeutralHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaves out words like \"period\", for a message other people might see.'**
+  String get partnerNeutralHint;
+
+  /// No description provided for @partnerFertileNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available with neutral wording'**
+  String get partnerFertileNeutral;
+
+  /// No description provided for @partnerIncludeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Include my name'**
+  String get partnerIncludeName;
+
+  /// No description provided for @partnerIncludeNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds \"{name}\" to the message.'**
+  String partnerIncludeNameHint(String name);
+
+  /// No description provided for @partnerNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your name in Settings to use this.'**
+  String get partnerNoName;
+
+  /// No description provided for @partnerSupportSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a \"how to support\" line'**
+  String get partnerSupportSwitch;
+
+  /// No description provided for @partnerSupportSwitchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A short, general tip for your partner.'**
+  String get partnerSupportSwitchHint;
+
+  /// No description provided for @partnerShareImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as an image'**
+  String get partnerShareImage;
+
+  /// No description provided for @partnerCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary card'**
+  String get partnerCardLabel;
+
+  /// No description provided for @partnerHeaderNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}, via Tithi, {date}:'**
+  String partnerHeaderNamed(String name, String date);
+
+  /// No description provided for @partnerHeaderNeutral.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick update, {date}:'**
+  String partnerHeaderNeutral(String date);
+
+  /// No description provided for @partnerHeaderNeutralNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'A quick update from {name}, {date}:'**
+  String partnerHeaderNeutralNamed(String name, String date);
+
+  /// No description provided for @partnerNeutralNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next rest days likely {start} to {end}.'**
+  String partnerNeutralNext(String start, String end);
+
+  /// No description provided for @partnerNeutralNextUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Next rest days: not known yet.'**
+  String get partnerNeutralNextUnknown;
+
+  /// No description provided for @partnerNeutralOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: a rest day (day {day}).'**
+  String partnerNeutralOn(int day);
+
+  /// No description provided for @partnerNeutralOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: not a rest day.'**
+  String get partnerNeutralOff;
+
+  /// No description provided for @partnerNeutralPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'This week: {label}.'**
+  String partnerNeutralPhase(String label);
+
+  /// No description provided for @partnerNeutralPhaseUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'This week: not known yet.'**
+  String get partnerNeutralPhaseUnknown;
+
+  /// No description provided for @partnerNeutralRest.
+  ///
+  /// In en, this message translates to:
+  /// **'rest days'**
+  String get partnerNeutralRest;
+
+  /// No description provided for @partnerNeutralBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'energy building'**
+  String get partnerNeutralBuilding;
+
+  /// No description provided for @partnerNeutralHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'high-energy days'**
+  String get partnerNeutralHigh;
+
+  /// No description provided for @partnerNeutralWinding.
+  ///
+  /// In en, this message translates to:
+  /// **'winding down'**
+  String get partnerNeutralWinding;
+
+  /// No description provided for @partnerNeutralUnwell.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: not feeling 100%.'**
+  String get partnerNeutralUnwell;
+
+  /// No description provided for @partnerNeutralFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: nothing to flag.'**
+  String get partnerNeutralFine;
+
+  /// No description provided for @partnerSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'How to support: ask what would help today, and listen. Small things count, like a warm drink, a quiet evening or taking a chore off the list.'**
+  String get partnerSupport;
 
   /// No description provided for @pdfTitle.
   ///

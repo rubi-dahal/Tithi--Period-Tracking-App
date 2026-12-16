@@ -2477,7 +2477,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get partnerIntro =>
-      'के साझा गर्ने छान्नुहोस्। तपाईंको पार्टनरले फोनको क्यामेराले QR कोड स्क्यान गर्छन्, वा तपाईं सन्देशमा पठाउनुहुन्छ। कहीँ अपलोड हुँदैन, र उनले तपाईंले छानेको कुरा मात्र, आजको अवस्थामा देख्छन्।';
+      'के साझा गर्ने छान्नुहोस्। सन्देश वा तस्बिरको रूपमा पठाउनुहोस्, वा तपाईंको पार्टनरले फोनको क्यामेराले QR कोड स्क्यान गर्न सक्छन्। सुरुमा केही पनि छानिएको हुँदैन। कहीँ अपलोड हुँदैन, र उनले तपाईंले छानेको कुरा मात्र, आजको अवस्थामा देख्छन्।';
 
   @override
   String get partnerFields => 'के साझा गर्ने';
@@ -2566,6 +2566,104 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get partnerNoSymptoms => 'आजका लक्षण: केही लेखिएको छैन।';
+
+  @override
+  String get partnerOptions => 'कसरी पढिन्छ';
+
+  @override
+  String get partnerNeutral => 'तटस्थ शब्द';
+
+  @override
+  String get partnerNeutralHint =>
+      '\"महिनावारी\" जस्ता शब्द हटाउँछ, अरूले पनि देख्न सक्ने सन्देशका लागि।';
+
+  @override
+  String get partnerFertileNeutral => 'तटस्थ शब्दमा उपलब्ध छैन';
+
+  @override
+  String get partnerIncludeName => 'मेरो नाम समावेश गर्नुहोस्';
+
+  @override
+  String partnerIncludeNameHint(String name) {
+    return 'सन्देशमा \"$name\" थप्छ।';
+  }
+
+  @override
+  String get partnerNoName => 'यो प्रयोग गर्न सेटिङमा आफ्नो नाम थप्नुहोस्।';
+
+  @override
+  String get partnerSupportSwitch => '\"कसरी साथ दिने\" लाइन थप्नुहोस्';
+
+  @override
+  String get partnerSupportSwitchHint =>
+      'तपाईंको पार्टनरका लागि छोटो, सामान्य सुझाव।';
+
+  @override
+  String get partnerShareImage => 'तस्बिरको रूपमा सेयर गर्नुहोस्';
+
+  @override
+  String get partnerCardLabel => 'सारांश कार्ड';
+
+  @override
+  String partnerHeaderNamed(String name, String date) {
+    return '$name बाट, Tithi मार्फत, $date:';
+  }
+
+  @override
+  String partnerHeaderNeutral(String date) {
+    return 'छोटो अपडेट, $date:';
+  }
+
+  @override
+  String partnerHeaderNeutralNamed(String name, String date) {
+    return '$name बाट छोटो अपडेट, $date:';
+  }
+
+  @override
+  String partnerNeutralNext(String start, String end) {
+    return 'अर्को आरामका दिन सम्भवतः $start देखि $end सम्म।';
+  }
+
+  @override
+  String get partnerNeutralNextUnknown => 'अर्को आरामका दिन: अझै थाहा छैन।';
+
+  @override
+  String partnerNeutralOn(int day) {
+    return 'आज: आरामको दिन (दिन $day)।';
+  }
+
+  @override
+  String get partnerNeutralOff => 'आज: आरामको दिन होइन।';
+
+  @override
+  String partnerNeutralPhase(String label) {
+    return 'यो हप्ता: $label।';
+  }
+
+  @override
+  String get partnerNeutralPhaseUnknown => 'यो हप्ता: अझै थाहा छैन।';
+
+  @override
+  String get partnerNeutralRest => 'आरामका दिन';
+
+  @override
+  String get partnerNeutralBuilding => 'ऊर्जा बढ्दै';
+
+  @override
+  String get partnerNeutralHigh => 'धेरै ऊर्जाका दिन';
+
+  @override
+  String get partnerNeutralWinding => 'बिस्तारै शान्त हुँदै';
+
+  @override
+  String get partnerNeutralUnwell => 'आज: पूरा ठीक महसुस छैन।';
+
+  @override
+  String get partnerNeutralFine => 'आज: खास केही छैन।';
+
+  @override
+  String get partnerSupport =>
+      'कसरी साथ दिने: आज के ले मद्दत गर्छ सोध्नुहोस्, र सुन्नुहोस्। तातो पेय, शान्त साँझ वा एउटा काम आफैँ गरिदिनु जस्ता साना कुराले पनि फरक पार्छ।';
 
   @override
   String get pdfTitle => 'Cycle health summary';

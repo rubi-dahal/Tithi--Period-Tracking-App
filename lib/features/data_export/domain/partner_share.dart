@@ -14,12 +14,20 @@ enum PartnerField {
   symptoms,
 }
 
+/// Fields that cannot be worded neutrally: the fertile window always
+/// carries a contraception caveat, which would give the topic away.
+const Set<PartnerField> notInNeutralWording = {PartnerField.fertileWindow};
+
 /// The shared details for today. A field the user did not pick is never
 /// read into this object, so it cannot leak into the message or QR code.
+/// The same goes for the name: it is only here when the user chose it.
 class PartnerShare {
   const PartnerShare._({
     required this.date,
     required this.fields,
+    required this.neutral,
+    required this.supportLine,
+    this.name,
     this.nextPeriod,
     this.periodDay,
     this.phase,
@@ -29,18 +37,28 @@ class PartnerShare {
     this.symptoms,
   });
 
-  /// Builds the share from today's picture, copying only [fields].
+  /// Builds the share from today's picture, copying only [fields]. With
+  /// [neutral] wording, fields in [notInNeutralWording] are dropped. [name]
+  /// is passed only when the user chose to include it; blank counts as none.
   factory PartnerShare.build({
     required Set<PartnerField> fields,
     required CycleSnapshot snapshot,
     required DayLog? todayLog,
     required List<SymptomType> todaySymptoms,
+    bool neutral = false,
+    bool supportLine = false,
+    String? name,
   }) {
-    bool has(PartnerField f) => fields.contains(f);
+    final picked = neutral ? fields.difference(notInNeutralWording) : fields;
+    bool has(PartnerField f) => picked.contains(f);
     final onPeriod = _onPeriod(snapshot, todayLog);
+    final trimmed = name?.trim();
     return PartnerShare._(
       date: snapshot.today,
-      fields: Set.unmodifiable(fields),
+      fields: Set.unmodifiable(picked),
+      neutral: neutral,
+      supportLine: supportLine,
+      name: trimmed == null || trimmed.isEmpty ? null : trimmed,
       nextPeriod: has(PartnerField.nextPeriod)
           ? snapshot.nextPeriod?.range
           : null,
@@ -75,6 +93,17 @@ class PartnerShare {
   final int? energy;
   final List<SymptomType>? symptoms;
 
+  /// Worded so it does not mention periods, for a message others may see.
+  final bool neutral;
+
+  /// Adds a short, general "how to support" line.
+  final bool supportLine;
+
+  /// The user's name, only when they chose to include it.
+  final String? name;
+
+  /// Nothing picked: there is nothing to share (a name or the support line
+  /// alone is not a message).
   bool get isEmpty => fields.isEmpty;
 
   /// On period today: the current cycle's logged bleeding covers today, or

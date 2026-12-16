@@ -4,6 +4,7 @@ import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle_engine.dart';
+import 'package:tithi/features/cycle_engine/domain/prediction.dart';
 import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/data_export/domain/partner_share.dart';
 import 'package:tithi/features/data_export/presentation/partner_share_screen.dart';
@@ -32,6 +33,9 @@ PartnerShare shareOf(
   int daysAgo = 2,
   DayLog? log,
   List<SymptomType> symptoms = const [cramps, custom],
+  bool neutral = false,
+  bool supportLine = false,
+  String? name,
 }) {
   final last = today.addDays(-daysAgo);
   final snapshot = const CycleEngine().analyze(
@@ -53,8 +57,17 @@ PartnerShare shareOf(
     todayLog:
         log ?? DayLog(date: today, mood: 4, energy: 2, flow: FlowLevel.medium),
     todaySymptoms: symptoms,
+    neutral: neutral,
+    supportLine: supportLine,
+    name: name,
   );
 }
+
+/// Words neutral wording must never use, in English.
+final giveaways = RegExp(
+  'period|menstrua|fertile|ovulat|contracept|cycle|cramp|jaw ache|tithi',
+  caseSensitive: false,
+);
 
 /// Text that only the line for each field contains.
 final markers = <PartnerField, String>{
@@ -195,5 +208,147 @@ void main() {
     );
     expect(text, contains('S7'));
     expect(text, isNot(contains('S8')));
+  });
+
+  group('neutral wording', () {
+    test('every combination says nothing that gives the topic away', () {
+      const all = PartnerField.values;
+      for (var mask = 0; mask < 1 << all.length; mask++) {
+        final picked = {
+          for (final (i, f) in all.indexed)
+            if (mask & (1 << i) != 0) f,
+        };
+        for (final name in [null, 'Asha']) {
+          final share = shareOf(picked, neutral: true, name: name);
+          final lines = partnerLines(l10n, share, iso);
+          final shown = picked.difference(notInNeutralWording);
+          // One line per picked field (the fertile window is dropped).
+          expect(lines, hasLength(1 + shown.length), reason: '$picked');
+          expect(share.fertileWindow, isNull);
+          expect(
+            lines.join('\n'),
+            isNot(matches(giveaways)),
+            reason: '$picked',
+          );
+        }
+      }
+    });
+
+    test('the full neutral message reads naturally', () {
+      final lines = partnerLines(
+        l10n,
+        shareOf(PartnerField.values.toSet(), neutral: true),
+        iso,
+      );
+      expect(lines, [
+        'A quick update, 2026-12-15:',
+        startsWith('Next rest days likely 2027-01-'),
+        'Today: a rest day (day 3).',
+        'This week: rest days.',
+        'Today: mood ${l10n.mood(4)}, energy ${l10n.energy(2)}.',
+        'Today: not feeling 100%.',
+      ]);
+    });
+
+    test('each phase has its own neutral words', () {
+      final labels = {for (final p in CyclePhase.values) neutralPhase(l10n, p)};
+      expect(labels, hasLength(CyclePhase.values.length));
+      for (final label in labels) {
+        expect(label, isNot(matches(giveaways)));
+      }
+    });
+
+    test('with nothing logged or predicted it still says so neutrally', () {
+      final share = PartnerShare.build(
+        fields: PartnerField.values.toSet(),
+        snapshot: const CycleEngine().analyze(
+          EngineInput(cycles: const [], today: today),
+        ),
+        todayLog: null,
+        todaySymptoms: const [],
+        neutral: true,
+      );
+      final text = partnerMessage(l10n, share, iso);
+      expect(text, contains(l10n.partnerNeutralNextUnknown));
+      expect(text, contains(l10n.partnerNeutralPhaseUnknown));
+      expect(text, contains(l10n.partnerNeutralOff));
+      expect(text, contains(l10n.partnerNeutralFine));
+      expect(text, isNot(matches(giveaways)));
+    });
+  });
+
+  group('name', () {
+    test('only there when passed, in either wording', () {
+      for (final neutral in [false, true]) {
+        final without = partnerLines(
+          l10n,
+          shareOf({PartnerField.phase}, neutral: neutral),
+          iso,
+        );
+        expect(without.first, isNot(contains('Asha')));
+        final named = partnerLines(
+          l10n,
+          shareOf({PartnerField.phase}, neutral: neutral, name: ' Asha '),
+          iso,
+        );
+        expect(named.first, contains('Asha'));
+        expect(named.skip(1).join(), isNot(contains('Asha')));
+      }
+      expect(
+        partnerLines(
+          l10n,
+          shareOf({PartnerField.phase}, name: 'Asha'),
+          iso,
+        ).first,
+        'From Asha, via Tithi, 2026-12-15:',
+      );
+    });
+
+    test('a blank name counts as none', () {
+      final share = shareOf({PartnerField.phase}, name: '   ');
+      expect(share.name, isNull);
+      expect(partnerLines(l10n, share, iso).first, 'From Tithi, 2026-12-15:');
+    });
+  });
+
+  group('how to support', () {
+    test('added last, only when chosen, the same in either wording', () {
+      for (final neutral in [false, true]) {
+        final off = partnerLines(
+          l10n,
+          shareOf({PartnerField.mood}, neutral: neutral),
+          iso,
+        );
+        expect(off, isNot(contains(l10n.partnerSupport)));
+        final on = partnerLines(
+          l10n,
+          shareOf({PartnerField.mood}, neutral: neutral, supportLine: true),
+          iso,
+        );
+        expect(on.last, l10n.partnerSupport);
+        expect(on, hasLength(off.length + 1));
+      }
+    });
+
+    test('is general and respectful: no stereotypes, no diagnosis', () {
+      expect(l10n.partnerSupport, isNot(matches(giveaways)));
+      expect(
+        l10n.partnerSupport,
+        isNot(
+          matches(
+            RegExp(
+              'moody|hormonal|emotional|crazy|drama|her |she |women|girl|'
+              'diagnos|disorder|PMS',
+              caseSensitive: false,
+            ),
+          ),
+        ),
+      );
+    });
+
+    test('a name or the support line alone is not a message', () {
+      final share = shareOf(const {}, name: 'Asha', supportLine: true);
+      expect(share.isEmpty, isTrue);
+    });
   });
 }

@@ -505,7 +505,50 @@ void main() {
           await tester.pumpAndSettle();
           await scrollThrough(tester);
         }
-        expect(find.byKey(const Key('partnerSend')), findsOneWidget);
+        expect(find.byKey(const Key('partnerNothing')), findsOneWidget);
+      });
+
+      testWidgets('partner share with every field, the name and support', (
+        tester,
+      ) async {
+        await setUpScreen(tester);
+        await seed(tester, db, periodStarts: regularStarts());
+        await tester.runAsync(() async {
+          final settings = DriftSettingsRepository(db);
+          await settings.save(
+            (await settings.get()).copyWith(userName: 'Anjali Shrestha'),
+          );
+        });
+        await pumpTithi(tester, db, localeCode: localeCode);
+        goTo(tester, Routes.partner);
+        await tester.pumpAndSettle();
+        for (final key in [
+          'partner_nextPeriod',
+          'partner_periodNow',
+          'partner_phase',
+          'partner_fertileWindow',
+          'partner_mood',
+          'partner_symptoms',
+          'partnerName',
+          'partnerSupport',
+        ]) {
+          await scrollTo(tester, find.byKey(Key(key)));
+          await tester.tap(find.byKey(Key(key)));
+          await tester.pumpAndSettle();
+        }
+        await scrollTo(tester, find.byKey(const Key('partnerSupportLine')));
+        expect(find.byKey(const Key('partnerSupportLine')), findsOneWidget);
+        await tester.drag(
+          find.byType(Scrollable).hitTestable().first,
+          const Offset(0, 5000),
+        );
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        // Neutral wording too.
+        await scrollTo(tester, find.byKey(const Key('partnerNeutral')));
+        await tester.tap(find.byKey(const Key('partnerNeutral')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
       });
     });
   }

@@ -133,6 +133,21 @@ Follow [NOTIFICATIONS_TEST_STEPS.md](NOTIFICATIONS_TEST_STEPS.md) (10 sections: 
 | ☐ | Turn **Track weight** off | Weight disappears everywhere again; your weights are kept for when you turn it back on. |
 | ☐ | TalkBack on the Weight screen | The chart is read as one sentence (count, dates, lowest, highest). |
 
+## 5d. Revision Phase 5: share with a partner
+
+| ✓ | Step | Expected |
+|---|---|---|
+| ☐ | Settings → Your data → **Share with a partner** | Every box and switch is off. "Pick at least one thing to share." No QR code. |
+| ☐ | Tick **next period** and **cycle phase** | A card appears with a heading and those two lines, then the QR code and two buttons. |
+| ☐ | **Send as a message** | Android's share sheet opens with the same text. |
+| ☐ | **Share as an image** | The share sheet opens with a picture of the card (sharp, readable). Try sending it to yourself. |
+| ☐ | Turn on **Include my name** | The heading says "From [your name], via Tithi". (If no name is saved, the switch says to add one in Settings.) |
+| ☐ | Turn on **Add a "how to support" line** | A tinted tip appears at the bottom of the card. |
+| ☐ | Turn on **Neutral wording** | The card no longer mentions periods, phases or Tithi. The fertile window box is greyed out. The shared image file is called "update.png". |
+| ☐ | Settings → turn on discreet mode, then open the screen again | Neutral wording starts on. |
+| ☐ | Switch the phone to dark mode and share an image | The card is dark too, and readable. |
+| ☐ | Scan the QR code with another phone's camera | It shows the same text. |
+
 ## 6. If something goes wrong
 
 - Note the step, what you expected and what happened; a screenshot helps.

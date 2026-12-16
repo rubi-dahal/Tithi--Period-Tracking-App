@@ -139,6 +139,16 @@ Every insight card shows a confidence chip (low, medium, high) and a "Based on�
 
 Checked: none of the new strings contain BMI, ideal, healthy, overweight, obese, diet, calorie, fat or slim, in either language.
 
+## Revision Phase 5 strings (partner share)
+
+27 new strings (English and Nepali); the intro was updated. Choices made:
+
+- **Neutral wording never names the topic.** "A quick update", "Next rest days likely…", "Today: a rest day (day 3)", "This week: rest days / energy building / high-energy days / winding down", "Today: not feeling 100%" or "nothing to flag". A test checks every combination for period, menstrual, fertile, ovulation, contraception, cycle, symptom names and "Tithi".
+- **The fertile window is not offered in neutral wording,** because its safety line ("This is not a method of contraception.") cannot be kept without giving the topic away, and must not be dropped. The box says "Not available with neutral wording".
+- **"How to support"** is general, gender-neutral and practical: "ask what would help today, and listen. Small things count, like a warm drink, a quiet evening or taking a chore off the list." It has no "moody" or "hormonal", no "she", no diagnosis, and it doesn't depend on the data. A test checks the stereotype and diagnosis words.
+- **The name is the user's choice:** "Include my name", off, with "Adds "Asha" to the message"; without a saved name: "Add your name in Settings to use this."
+- **Nepali** uses "पार्टनर" as the existing strings do, "आरामका दिन" for rest days, and "कसरी साथ दिने" for "how to support".
+
 ## Result
 
 **Pass.** No gendered or judging words were found. Every alert describes what was logged, suggests a sensible next step and shows "This is not a diagnosis." Every fertility-related string, including the fertile-window notification, says it is not a method of contraception.

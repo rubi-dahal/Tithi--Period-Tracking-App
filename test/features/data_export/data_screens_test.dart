@@ -3,7 +3,6 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 import 'package:tithi/app/router.dart';
 import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/core/l10n/l10n.dart';
@@ -316,58 +315,6 @@ void main() {
       for (final t in texts) {
         expect(t, anyOf(contains('Nothing was changed'), contains('kept')));
       }
-    });
-  });
-
-  group('partner share', () {
-    testWidgets('shows the default picks as text and a QR code', (
-      tester,
-    ) async {
-      await seed(tester, db, periodStarts: regularStarts());
-      final files = FakeFileGateway();
-      await pumpTithi(tester, db, files: files);
-      goTo(tester, Routes.partner);
-      await tester.pumpAndSettle();
-
-      final preview = find.byKey(const Key('partnerPreview'));
-      await scrollTo(tester, preview);
-      String shown() => tester.widget<SelectableText>(preview).data!;
-      expect(shown(), contains('Next period expected'));
-      expect(shown(), contains('Cycle phase'));
-      expect(shown(), isNot(contains('Fertile window')));
-      final qr = tester.widget<QrImageView>(find.byKey(const Key('partnerQr')));
-      expect(qr, isNotNull);
-
-      await tapKey(tester, 'partner_fertileWindow');
-      await scrollTo(tester, preview);
-      expect(shown(), contains('Fertile window'));
-      expect(shown(), contains('contraception'));
-
-      await tapKey(tester, 'partnerSend');
-      expect(files.sharedTexts.single, shown());
-    });
-
-    testWidgets('with nothing picked there is nothing to share', (
-      tester,
-    ) async {
-      await seed(tester, db, periodStarts: regularStarts());
-      await pumpTithi(tester, db);
-      goTo(tester, Routes.partner);
-      await tester.pumpAndSettle();
-      await tapKey(tester, 'partner_nextPeriod');
-      await tapKey(tester, 'partner_phase');
-      await scrollTo(tester, find.byKey(const Key('partnerNothing')));
-      expect(find.byKey(const Key('partnerQr')), findsNothing);
-      expect(find.byKey(const Key('partnerSend')), findsNothing);
-    });
-
-    testWidgets('a failing share sheet is reported', (tester) async {
-      await seed(tester, db, periodStarts: regularStarts());
-      await pumpTithi(tester, db, files: FakeFileGateway(fail: true));
-      goTo(tester, Routes.partner);
-      await tester.pumpAndSettle();
-      await tapKey(tester, 'partnerSend');
-      expect(find.text(l10n.exportFailed), findsOneWidget);
     });
   });
 }

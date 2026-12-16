@@ -2478,7 +2478,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partnerIntro =>
-      'Pick what to share. Your partner scans the QR code with their phone camera, or you send it as a message. Nothing is uploaded, and they only see what you pick, as it is today.';
+      'Pick what to share. Send it as a message or an image, or let your partner scan the QR code with their phone camera. Nothing is picked until you pick it. Nothing is uploaded, and they only see what you pick, as it is today.';
 
   @override
   String get partnerFields => 'What to share';
@@ -2566,6 +2566,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get partnerNoSymptoms => 'Symptoms today: none logged.';
+
+  @override
+  String get partnerOptions => 'How it reads';
+
+  @override
+  String get partnerNeutral => 'Neutral wording';
+
+  @override
+  String get partnerNeutralHint =>
+      'Leaves out words like \"period\", for a message other people might see.';
+
+  @override
+  String get partnerFertileNeutral => 'Not available with neutral wording';
+
+  @override
+  String get partnerIncludeName => 'Include my name';
+
+  @override
+  String partnerIncludeNameHint(String name) {
+    return 'Adds \"$name\" to the message.';
+  }
+
+  @override
+  String get partnerNoName => 'Add your name in Settings to use this.';
+
+  @override
+  String get partnerSupportSwitch => 'Add a \"how to support\" line';
+
+  @override
+  String get partnerSupportSwitchHint =>
+      'A short, general tip for your partner.';
+
+  @override
+  String get partnerShareImage => 'Share as an image';
+
+  @override
+  String get partnerCardLabel => 'Summary card';
+
+  @override
+  String partnerHeaderNamed(String name, String date) {
+    return 'From $name, via Tithi, $date:';
+  }
+
+  @override
+  String partnerHeaderNeutral(String date) {
+    return 'A quick update, $date:';
+  }
+
+  @override
+  String partnerHeaderNeutralNamed(String name, String date) {
+    return 'A quick update from $name, $date:';
+  }
+
+  @override
+  String partnerNeutralNext(String start, String end) {
+    return 'Next rest days likely $start to $end.';
+  }
+
+  @override
+  String get partnerNeutralNextUnknown => 'Next rest days: not known yet.';
+
+  @override
+  String partnerNeutralOn(int day) {
+    return 'Today: a rest day (day $day).';
+  }
+
+  @override
+  String get partnerNeutralOff => 'Today: not a rest day.';
+
+  @override
+  String partnerNeutralPhase(String label) {
+    return 'This week: $label.';
+  }
+
+  @override
+  String get partnerNeutralPhaseUnknown => 'This week: not known yet.';
+
+  @override
+  String get partnerNeutralRest => 'rest days';
+
+  @override
+  String get partnerNeutralBuilding => 'energy building';
+
+  @override
+  String get partnerNeutralHigh => 'high-energy days';
+
+  @override
+  String get partnerNeutralWinding => 'winding down';
+
+  @override
+  String get partnerNeutralUnwell => 'Today: not feeling 100%.';
+
+  @override
+  String get partnerNeutralFine => 'Today: nothing to flag.';
+
+  @override
+  String get partnerSupport =>
+      'How to support: ask what would help today, and listen. Small things count, like a warm drink, a quiet evening or taking a chore off the list.';
 
   @override
   String get pdfTitle => 'Cycle health summary';
