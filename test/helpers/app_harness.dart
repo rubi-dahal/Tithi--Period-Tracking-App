@@ -9,6 +9,8 @@ import 'package:tithi/core/time/clock.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/data/drift_cycle_repository.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
+import 'package:tithi/features/data_export/domain/backup_codec.dart';
+import 'package:tithi/features/data_export/export_providers.dart';
 import 'package:tithi/features/home_widget/widget_providers.dart';
 import 'package:tithi/features/ml/data/litert_cycle_model.dart';
 import 'package:tithi/features/ml/ml_providers.dart';
@@ -44,6 +46,7 @@ Future<void> pumpTithi(
   FakeNotificationGateway? notifications,
   FakeHomeWidgetGateway? widgets,
   LoadedModel? model,
+  FakeFileGateway? files,
 }) async {
   if (tester.view.devicePixelRatio != 2.625) usePhoneScreen(tester);
   await tester.pumpWidget(
@@ -60,6 +63,15 @@ Future<void> pumpTithi(
         // The baseline only, unless a test passes a model: the real TFLite
         // model is covered by test/features/ml.
         cycleModelProvider.overrideWith((ref) async => model),
+        fileGatewayProvider.overrideWithValue(files ?? FakeFileGateway()),
+        // Light Argon2 settings, on the test's own isolate: the real
+        // settings are covered by test/features/data_export/backup_test.
+        backupCodecProvider.overrideWithValue(
+          BackupCodec(
+            kdf: const KdfParams(memoryKiB: 64, iterations: 1, parallelism: 1),
+            isolate: false,
+          ),
+        ),
       ],
       child: const TithiApp(),
     ),

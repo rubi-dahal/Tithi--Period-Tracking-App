@@ -1,0 +1,95 @@
+# Phone Test Guide
+
+Everything to check on a real Android phone, in one place, with a box to tick for each step. Automated tests already cover the logic on the PC; this list covers what only a real phone can show: encryption on disk, notifications, the home-screen widget, the system file pickers, speed and network use.
+
+Write down the phone model and Android version first: ____________________
+
+## 0. Install the app
+
+Pick **one** of these.
+
+### A. Copy the app file (no cable setup needed)
+
+1. Build it on the PC (or use the one already built):
+   ```powershell
+   cd C:\dev\tithi
+   $env:Path = "C:\dev\flutter\bin;$env:Path"
+   flutter build apk --release
+   ```
+2. The file is `C:\dev\tithi\build\app\outputs\flutter-apk\app-release.apk`. Send it to the phone (cable, Google Drive or a chat to yourself).
+3. On the phone, tap the file. Allow "Install unknown apps" for the app you opened it from, then tap **Install**.
+
+> Until Phase 11 the release build is signed with the debug key. Android may warn that the app is from an unknown developer; that is expected for a test build.
+
+### B. Install from the PC over USB (needed for the automated phone tests)
+
+1. Phone: **Settings → About phone**, tap **Build number** 7 times (Developer options turn on).
+2. Phone: **Settings → System → Developer options**, switch on **USB debugging**.
+3. Plug in the cable; on the phone tap **Allow** on "Allow USB debugging?".
+4. PC (PowerShell):
+   ```powershell
+   cd C:\dev\tithi
+   $env:Path = "C:\dev\flutter\bin;$env:Path"
+   flutter devices            # the phone must be listed
+   flutter run --release      # installs and opens Tithi
+   ```
+
+## 1. Automated tests on the phone (option B only)
+
+| ✓ | Command | Passes when |
+|---|---|---|
+| ☐ | `flutter test integration_test/app_launch_test.dart` | All tests pass: the encrypted database opens and the key is kept in the Keystore. |
+| ☐ | `flutter test integration_test/ml_inference_test.dart` | All tests pass: the personal model loads and runs in under 100 ms (p99). |
+| ☐ | `flutter drive --profile --driver=test_driver/integration_test.dart --target=integration_test/performance_test.dart` | Frame times are printed; the report says whether scrolling stays at 60 fps. Copy the numbers into the Phase 10 report. |
+
+## 2. First run and everyday use
+
+| ✓ | Step | Expected |
+|---|---|---|
+| ☐ | Open Tithi for the first time | Onboarding appears; finish it with your typical cycle and period length. |
+| ☐ | Log a period start on Today | Today shows cycle day 1 and the menstrual phase (moon). |
+| ☐ | Open Calendar | Logged and predicted period days are marked; tap a day to open its log. |
+| ☐ | Log a full day: flow, mood, energy, symptoms, pain map, notes | Everything saves; reopen the day and it is all there. |
+| ☐ | Close the app fully (swipe it away) and reopen | All data is still there. |
+| ☐ | Turn on dark mode in Android | Tithi follows it; text is readable everywhere. |
+| ☐ | Make the system font size largest | No text is cut off on Today, Calendar, Insights or Settings. |
+
+## 3. Reminders and the home-screen widget
+
+Follow [NOTIFICATIONS_TEST_STEPS.md](NOTIFICATIONS_TEST_STEPS.md) (10 sections: permission, on-time delivery, after a restart, after an update, time zone, battery saver, each reminder type, discreet mode, the widget, planner and insights).
+
+## 4. Your data (Phase 7): Settings → Your data
+
+| ✓ | Step | Expected |
+|---|---|---|
+| ☐ | **Doctor report** → Last 6 months → **Save to phone** | Android's own save screen opens. Pick Downloads. "Saved." appears. |
+| ☐ | Open the PDF from the Files app | A clean A4 report: summary, cycle table, symptoms, pain, PMS check, medications. Page numbers at the bottom. |
+| ☐ | Make it again with **Everything**, a name and **Include your notes** on | The name is at the top; a "Patient's notes" table appears; long histories continue onto more pages with the table header repeated. |
+| ☐ | Doctor report → **Share** | The share sheet opens with the PDF attached (try sending it to yourself). |
+| ☐ | **Export to a spreadsheet** → Save, then open the CSV in Google Sheets or Excel | One row per logged day; notes with commas stay in one cell; Nepali or other non-English notes show correctly. |
+| ☐ | **Encrypted backup**: type a 5-letter password and tap Save backup | "Use at least 8 characters". |
+| ☐ | Type two different passwords | "The passwords don't match". |
+| ☐ | Type a good password twice → **Save backup** | Takes about a second, then the save screen opens; the file name ends in `.tithibackup`. |
+| ☐ | Delete one period in the app, then **Choose a backup file**, pick the backup, type a **wrong** password → Open backup | A red box: "Couldn't open the backup: the password is wrong, or the file was changed or damaged. Nothing was changed." The deleted period is still deleted. |
+| ☐ | Type the right password → Open backup | A dialog shows the backup date and how many periods and days it holds. |
+| ☐ | Tap **Cancel** | Nothing changes. |
+| ☐ | Open it again and tap **Replace** | "Your data was restored." The deleted period is back, with everything else. |
+| ☐ | Choose a file that is not a backup (a photo) and open it | "This file isn't a Tithi backup. Nothing was changed." |
+| ☐ | **New-phone test (optional):** uninstall Tithi, reinstall, finish onboarding, restore the backup | All data comes back. |
+| ☐ | **Share with a partner** | "Next period" and "Cycle phase" are ticked; the preview and a QR code show only those two lines. |
+| ☐ | Tick "fertile window", untick everything else | The preview and QR show only the fertile window line, with "This is not a method of contraception." |
+| ☐ | Scan the QR code with another phone's camera | The camera shows exactly the preview text. Nothing is uploaded. |
+| ☐ | **Send as a message** | The share sheet opens with the same text. |
+
+## 5. Privacy
+
+| ✓ | Step | Expected |
+|---|---|---|
+| ☐ | After using everything above: **Settings → Apps → Tithi → Mobile data & Wi-Fi** (wording varies by phone) | **0 B** used. Tithi has no internet permission. |
+| ☐ | **Settings → Apps → Tithi → Permissions** | Only **Notifications** (and "Alarms & reminders" if you allowed exact reminders). No storage, location, camera or contacts. |
+| ☐ | Turn on **Discreet mode** in Tithi and look at a reminder and the widget | No mention of periods, cycles or medication names. |
+
+## 6. If something goes wrong
+
+- Note the step, what you expected and what happened; a screenshot helps.
+- If the app closes by itself, connect by USB and run `flutter logs` while you repeat the step, then share the output. Tithi never writes health data to logs.

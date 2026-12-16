@@ -3077,6 +3077,942 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Answers questions from your own data, on your phone'**
   String get settingsAskTithiHint;
+
+  /// No description provided for @settingsYourData.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get settingsYourData;
+
+  /// No description provided for @settingsReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor report (PDF)'**
+  String get settingsReport;
+
+  /// No description provided for @settingsReportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A summary of your cycles, symptoms and medications for a doctor'**
+  String get settingsReportHint;
+
+  /// No description provided for @settingsExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to a spreadsheet (CSV)'**
+  String get settingsExport;
+
+  /// No description provided for @settingsExportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every logged day in one file'**
+  String get settingsExportHint;
+
+  /// No description provided for @settingsBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted backup'**
+  String get settingsBackup;
+
+  /// No description provided for @settingsBackupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save all your data to a file only your password opens, or restore one'**
+  String get settingsBackupHint;
+
+  /// No description provided for @settingsPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with a partner'**
+  String get settingsPartner;
+
+  /// No description provided for @settingsPartnerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a few details to show as a QR code or a message'**
+  String get settingsPartnerHint;
+
+  /// No description provided for @exportRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Time covered'**
+  String get exportRange;
+
+  /// No description provided for @rangeMonths3.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 3 months'**
+  String get rangeMonths3;
+
+  /// No description provided for @rangeMonths6.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 months'**
+  String get rangeMonths6;
+
+  /// No description provided for @rangeYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 12 months'**
+  String get rangeYear;
+
+  /// No description provided for @rangeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get rangeAll;
+
+  /// No description provided for @exportSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to phone'**
+  String get exportSave;
+
+  /// No description provided for @exportShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get exportShare;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get exportSaved;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save or share the file. Nothing was changed.'**
+  String get exportFailed;
+
+  /// No description provided for @exportNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is logged in this time yet.'**
+  String get exportNothing;
+
+  /// No description provided for @exportWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Making your file…'**
+  String get exportWorking;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor report'**
+  String get reportTitle;
+
+  /// No description provided for @reportIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A clear PDF summary of your cycles, bleeding, symptoms, pain and medications. It is made on your phone; nothing is uploaded.'**
+  String get reportIntro;
+
+  /// No description provided for @reportName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name on the report (optional)'**
+  String get reportName;
+
+  /// No description provided for @reportNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved anywhere'**
+  String get reportNameHint;
+
+  /// No description provided for @reportIncludeNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Include your notes'**
+  String get reportIncludeNotes;
+
+  /// No description provided for @reportIncludeNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes can be personal. Leave this off unless you want your doctor to read them.'**
+  String get reportIncludeNotesHint;
+
+  /// No description provided for @reportLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'The report is in English, the language most clinics use.'**
+  String get reportLanguage;
+
+  /// No description provided for @csvTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export to a spreadsheet'**
+  String get csvTitle;
+
+  /// No description provided for @csvIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'One row for each day with anything logged: flow, mood, symptoms, pain, products, medications and notes. It opens in any spreadsheet app.'**
+  String get csvIntro;
+
+  /// No description provided for @csvWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is not encrypted: anyone who gets it can read it.'**
+  String get csvWarning;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted backup'**
+  String get backupTitle;
+
+  /// No description provided for @backupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Save everything you\'ve logged to one file, locked with a password. Keep it somewhere safe, like your computer. You can restore it on this phone or a new one.'**
+  String get backupIntro;
+
+  /// No description provided for @backupCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup'**
+  String get backupCreate;
+
+  /// No description provided for @backupPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get backupPassword;
+
+  /// No description provided for @backupConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the password again'**
+  String get backupConfirm;
+
+  /// No description provided for @backupPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {min} characters'**
+  String backupPasswordShort(int min);
+
+  /// No description provided for @backupPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords don\'t match'**
+  String get backupPasswordMismatch;
+
+  /// No description provided for @backupWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'If you forget this password, nobody can open the backup, not even us. Write it down somewhere safe.'**
+  String get backupWarning;
+
+  /// No description provided for @backupSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save backup'**
+  String get backupSave;
+
+  /// No description provided for @backupShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share backup'**
+  String get backupShare;
+
+  /// No description provided for @backupWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Locking your data…'**
+  String get backupWorking;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved.'**
+  String get backupSaved;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup'**
+  String get restoreTitle;
+
+  /// No description provided for @restoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces everything on this phone with the data in a backup file.'**
+  String get restoreBody;
+
+  /// No description provided for @restoreChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a backup file'**
+  String get restoreChoose;
+
+  /// No description provided for @restoreChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'File: {name}'**
+  String restoreChosen(String name);
+
+  /// No description provided for @restorePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup password'**
+  String get restorePassword;
+
+  /// No description provided for @restoreOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open backup'**
+  String get restoreOpen;
+
+  /// No description provided for @restoreWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocking the backup…'**
+  String get restoreWorking;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace your data?'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made on {date}. It holds {periods} periods and {days} logged days. Everything on this phone now will be replaced, and this can\'t be undone.'**
+  String restoreConfirmBody(String date, int periods, int days);
+
+  /// No description provided for @restoreReplace.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get restoreReplace;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data was restored.'**
+  String get restoreDone;
+
+  /// No description provided for @backupErrNotABackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn\'t a Tithi backup. Nothing was changed.'**
+  String get backupErrNotABackup;
+
+  /// No description provided for @backupErrNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of Tithi. Update the app, then try again. Nothing was changed.'**
+  String get backupErrNewer;
+
+  /// No description provided for @backupErrDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup file is damaged or incomplete. Nothing was changed.'**
+  String get backupErrDamaged;
+
+  /// No description provided for @backupErrPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the backup: the password is wrong, or the file was changed or damaged. Nothing was changed.'**
+  String get backupErrPassword;
+
+  /// No description provided for @backupErrRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup opened, but its data couldn\'t be restored. Your data was kept exactly as it was.'**
+  String get backupErrRestore;
+
+  /// No description provided for @backupErrRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read that file. Nothing was changed.'**
+  String get backupErrRead;
+
+  /// No description provided for @partnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with a partner'**
+  String get partnerTitle;
+
+  /// No description provided for @partnerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick what to share. Your partner scans the QR code with their phone camera, or you send it as a message. Nothing is uploaded, and they only see what you pick, as it is today.'**
+  String get partnerIntro;
+
+  /// No description provided for @partnerFields.
+  ///
+  /// In en, this message translates to:
+  /// **'What to share'**
+  String get partnerFields;
+
+  /// No description provided for @partnerFieldNextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'When your next period is expected'**
+  String get partnerFieldNextPeriod;
+
+  /// No description provided for @partnerFieldPeriodNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Whether your period is on now'**
+  String get partnerFieldPeriodNow;
+
+  /// No description provided for @partnerFieldPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle phase today'**
+  String get partnerFieldPhase;
+
+  /// No description provided for @partnerFieldFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your estimated fertile window'**
+  String get partnerFieldFertile;
+
+  /// No description provided for @partnerFieldMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mood and energy today'**
+  String get partnerFieldMood;
+
+  /// No description provided for @partnerFieldSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms you logged today'**
+  String get partnerFieldSymptoms;
+
+  /// No description provided for @partnerPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'What they\'ll see'**
+  String get partnerPreview;
+
+  /// No description provided for @partnerNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one thing to share.'**
+  String get partnerNothing;
+
+  /// No description provided for @partnerSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send as a message'**
+  String get partnerSend;
+
+  /// No description provided for @partnerQrHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan with a phone camera'**
+  String get partnerQrHint;
+
+  /// No description provided for @partnerHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'From Tithi, {date}:'**
+  String partnerHeader(String date);
+
+  /// No description provided for @partnerNextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period expected {start} to {end}.'**
+  String partnerNextPeriod(String start, String end);
+
+  /// No description provided for @partnerNextPeriodUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period: not predicted yet.'**
+  String get partnerNextPeriodUnknown;
+
+  /// No description provided for @partnerPeriodOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Period: on now (day {day}).'**
+  String partnerPeriodOn(int day);
+
+  /// No description provided for @partnerPeriodOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Period: not on now.'**
+  String get partnerPeriodOff;
+
+  /// No description provided for @partnerPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle phase: {phase}.'**
+  String partnerPhase(String phase);
+
+  /// No description provided for @partnerPhaseUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle phase: not known yet.'**
+  String get partnerPhaseUnknown;
+
+  /// No description provided for @partnerFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window (estimate): {start} to {end}. This is not a method of contraception.'**
+  String partnerFertile(String start, String end);
+
+  /// No description provided for @partnerFertileUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window: not estimated right now.'**
+  String get partnerFertileUnknown;
+
+  /// No description provided for @partnerMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: mood {mood}, energy {energy}.'**
+  String partnerMood(String mood, String energy);
+
+  /// No description provided for @partnerNotLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'not logged'**
+  String get partnerNotLogged;
+
+  /// No description provided for @partnerSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms today: {list}.'**
+  String partnerSymptoms(String list);
+
+  /// No description provided for @partnerNoSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms today: none logged.'**
+  String get partnerNoSymptoms;
+
+  /// No description provided for @pdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle health summary'**
+  String get pdfTitle;
+
+  /// No description provided for @pdfName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name: {name}'**
+  String pdfName(String name);
+
+  /// No description provided for @pdfCovers.
+  ///
+  /// In en, this message translates to:
+  /// **'Covers {from} to {to}'**
+  String pdfCovers(String from, String to);
+
+  /// No description provided for @pdfPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepared on {date}'**
+  String pdfPrepared(String date);
+
+  /// No description provided for @pdfSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by the patient from their own logs in the Tithi app. Tithi does not diagnose any condition.'**
+  String get pdfSource;
+
+  /// No description provided for @pdfGlance.
+  ///
+  /// In en, this message translates to:
+  /// **'At a glance'**
+  String get pdfGlance;
+
+  /// No description provided for @pdfPeriodsStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods started in this time'**
+  String get pdfPeriodsStarted;
+
+  /// No description provided for @pdfLoggedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with logs'**
+  String get pdfLoggedDays;
+
+  /// No description provided for @pdfTypicalCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Typical cycle length (median)'**
+  String get pdfTypicalCycle;
+
+  /// No description provided for @pdfCycleValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{median} days, range {low} to {high}, from {count} cycles'**
+  String pdfCycleValue(String median, int low, int high, int count);
+
+  /// No description provided for @pdfCycleOne.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days, from 1 cycle'**
+  String pdfCycleOne(int days);
+
+  /// No description provided for @pdfVariation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle-to-cycle variation'**
+  String get pdfVariation;
+
+  /// No description provided for @pdfRegular.
+  ///
+  /// In en, this message translates to:
+  /// **'Regular: recent cycles differ by {days} days'**
+  String pdfRegular(int days);
+
+  /// No description provided for @pdfIrregular.
+  ///
+  /// In en, this message translates to:
+  /// **'Irregular: recent cycles differ by {days} days'**
+  String pdfIrregular(int days);
+
+  /// No description provided for @pdfStdDev.
+  ///
+  /// In en, this message translates to:
+  /// **'standard deviation {sd} days'**
+  String pdfStdDev(String sd);
+
+  /// No description provided for @pdfTypicalPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Typical period length (median)'**
+  String get pdfTypicalPeriod;
+
+  /// No description provided for @pdfDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String pdfDays(String days);
+
+  /// No description provided for @pdfNextPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Next period expected'**
+  String get pdfNextPeriod;
+
+  /// No description provided for @pdfDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String pdfDateRange(String start, String end);
+
+  /// No description provided for @pdfMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking mode'**
+  String get pdfMode;
+
+  /// No description provided for @pdfConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions noted by the patient'**
+  String get pdfConditions;
+
+  /// No description provided for @pdfNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get pdfNone;
+
+  /// No description provided for @pdfNotEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data'**
+  String get pdfNotEnough;
+
+  /// No description provided for @pdfCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle history'**
+  String get pdfCycles;
+
+  /// No description provided for @pdfColStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Period started'**
+  String get pdfColStart;
+
+  /// No description provided for @pdfColPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period days'**
+  String get pdfColPeriod;
+
+  /// No description provided for @pdfColCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle length'**
+  String get pdfColCycle;
+
+  /// No description provided for @pdfColNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get pdfColNotes;
+
+  /// No description provided for @pdfCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Current cycle'**
+  String get pdfCurrent;
+
+  /// No description provided for @pdfShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short cycle (under 21 days)'**
+  String get pdfShort;
+
+  /// No description provided for @pdfLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long cycle (over 35 days)'**
+  String get pdfLong;
+
+  /// No description provided for @pdfExUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Left out of averages by the patient'**
+  String get pdfExUser;
+
+  /// No description provided for @pdfExPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pregnancy or postpartum'**
+  String get pdfExPause;
+
+  /// No description provided for @pdfExMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Probably a missed log'**
+  String get pdfExMissed;
+
+  /// No description provided for @pdfExShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 10 days: probably not a period'**
+  String get pdfExShort;
+
+  /// No description provided for @pdfNoCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'No periods started in this time.'**
+  String get pdfNoCycles;
+
+  /// No description provided for @pdfBleeding.
+  ///
+  /// In en, this message translates to:
+  /// **'Bleeding'**
+  String get pdfBleeding;
+
+  /// No description provided for @pdfHeavyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy or very heavy days per period (average)'**
+  String get pdfHeavyDays;
+
+  /// No description provided for @pdfMostProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Most period products used in one day'**
+  String get pdfMostProducts;
+
+  /// No description provided for @pdfSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get pdfSymptoms;
+
+  /// No description provided for @pdfColSymptom.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptom'**
+  String get pdfColSymptom;
+
+  /// No description provided for @pdfColDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get pdfColDays;
+
+  /// No description provided for @pdfColSeverity.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual severity (1 mild to 3 severe)'**
+  String get pdfColSeverity;
+
+  /// No description provided for @pdfColBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'In the 7 days before a period'**
+  String get pdfColBefore;
+
+  /// No description provided for @pdfNoSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'No symptoms logged in this time.'**
+  String get pdfNoSymptoms;
+
+  /// No description provided for @pdfPain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pain'**
+  String get pdfPain;
+
+  /// No description provided for @pdfColArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Area'**
+  String get pdfColArea;
+
+  /// No description provided for @pdfColHighest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest (1 to 10)'**
+  String get pdfColHighest;
+
+  /// No description provided for @pdfColAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get pdfColAverage;
+
+  /// No description provided for @pdfNoPain.
+  ///
+  /// In en, this message translates to:
+  /// **'No pain logged in this time.'**
+  String get pdfNoPain;
+
+  /// No description provided for @pdfPms.
+  ///
+  /// In en, this message translates to:
+  /// **'Premenstrual symptoms (PMS and PMDD screen)'**
+  String get pdfPms;
+
+  /// No description provided for @pdfPmsNotEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough logged cycles to check.'**
+  String get pdfPmsNotEnough;
+
+  /// No description provided for @pdfPmsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms were not clearly worse before periods (worse in {symptomatic} of {analyzed} cycles).'**
+  String pdfPmsNone(int symptomatic, int analyzed);
+
+  /// No description provided for @pdfPmsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms were clearly worse in the week before periods and eased after, in {symptomatic} of {analyzed} cycles.'**
+  String pdfPmsFound(int symptomatic, int analyzed);
+
+  /// No description provided for @pdfPmdd.
+  ///
+  /// In en, this message translates to:
+  /// **'A pattern similar to PMDD: several symptoms, including strong mood symptoms, in the week before periods in {symptomatic} of {analyzed} cycles. Only a clinician can diagnose PMDD.'**
+  String pdfPmdd(int symptomatic, int analyzed);
+
+  /// No description provided for @pdfPmsTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Most common before periods: {list}'**
+  String pdfPmsTop(String list);
+
+  /// No description provided for @pdfUnusual.
+  ///
+  /// In en, this message translates to:
+  /// **'Unusual changes compared with the patient\'s own history'**
+  String get pdfUnusual;
+
+  /// No description provided for @pdfUnusualNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing unusual in the latest cycle and period.'**
+  String get pdfUnusualNone;
+
+  /// No description provided for @pdfUnusualNeedsMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs {need} finished cycles to compare; has {have}.'**
+  String pdfUnusualNeedsMore(int need, int have);
+
+  /// No description provided for @pdfMedications.
+  ///
+  /// In en, this message translates to:
+  /// **'Medications and supplements'**
+  String get pdfMedications;
+
+  /// No description provided for @pdfColName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get pdfColName;
+
+  /// No description provided for @pdfColType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get pdfColType;
+
+  /// No description provided for @pdfColTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get pdfColTaken;
+
+  /// No description provided for @pdfColSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get pdfColSkipped;
+
+  /// No description provided for @pdfColLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get pdfColLate;
+
+  /// No description provided for @pdfNoMedications.
+  ///
+  /// In en, this message translates to:
+  /// **'None recorded.'**
+  String get pdfNoMedications;
+
+  /// No description provided for @pdfNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient\'s notes'**
+  String get pdfNotes;
+
+  /// No description provided for @pdfColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get pdfColDate;
+
+  /// No description provided for @pdfColNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get pdfColNote;
+
+  /// No description provided for @pdfFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Tithi cycle health summary · page {page} of {pages}'**
+  String pdfFooter(int page, int pages);
+
+  /// No description provided for @pdfDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This summary comes from self-logged data and simple calculations made on the patient\'s phone. It is not a diagnosis.'**
+  String get pdfDisclaimer;
 }
 
 class _AppLocalizationsDelegate

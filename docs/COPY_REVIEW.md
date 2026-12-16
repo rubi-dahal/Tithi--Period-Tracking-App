@@ -1,6 +1,6 @@
 # Copy review: inclusive and non-diagnostic
 
-**Date:** 2026-12-16 · **Scope:** every string in `lib/l10n/app_en.arb` (496 strings) · **Reviewed for:** Phase 4, 5 and 6 Quality Gates
+**Date:** 2026-12-16 · **Scope:** every string in `lib/l10n/app_en.arb` (653 strings) · **Reviewed for:** Phase 4, 5, 6 and 7 Quality Gates
 
 ## Rules the copy follows
 
@@ -17,6 +17,7 @@
   - **Result (Phase 4, 318 strings):** 6 matches. All 6 are disclaimers ("not a diagnosis", "does not diagnose", "only a doctor can diagnose PMDD") plus "You have been trying…" in the TTC check-in, which describes the user's own goal. **No gendered or judging words.**
   - **Result (Phase 5, 416 strings):** 9 matches. The same 6, plus "You have a reminder." (the discreet notification) and the two "you have {have} so far" lines on the Insights "needs more data" rows. **No gendered or judging words.**
   - **Result (Phase 6, 496 strings):** 15 matches. The 9 above, plus 4 "you have / once you have N" data counts, Ask Tithi's "It cannot diagnose anything" and its disclaimer "Tithi is not a doctor, and this is not a diagnosis." **No gendered or judging words.**
+  - **Result (Phase 7, 653 strings):** 18 matches. The 15 above, plus three report disclaimers: "Tithi does not diagnose any condition.", "Only a clinician can diagnose PMDD." and "It is not a diagnosis." **No gendered or judging words.**
 - **Code check:**
   - `_NoticeCard` in `home_screen.dart` always shows `noticeNotDiagnosis`, and so does the PMS card.
   - `home_modes_test.dart` asserts that "This is not a diagnosis." appears on the notice card and inside the PMS card.
@@ -111,6 +112,17 @@ Every insight card shows a confidence chip (low, medium, high) and a "Based on�
   - Crisis words (for example "end my life", "self-harm") give a supportive message pointing to local emergency services, a crisis line or someone the user trusts. No country-specific number is given, because the app does not know where the user is.
   - Urgent symptoms (soaking a pad hourly, fainting, severe pain, high fever, bleeding in pregnancy) say to contact a doctor now.
   - Both are checked before any other matching, and `assistant_test.dart` asserts that order.
+
+## Phase 7 strings (reports, backup, export, partner share)
+
+156 new strings. Choices made:
+
+- **The doctor report speaks about "the patient"**, in the third person, because a clinician reads it. It says where the numbers come from ("Made by the patient from their own logs in the Tithi app") and ends with "It is not a diagnosis."
+- **PMS and PMDD:** the report says "A pattern similar to PMDD … Only a clinician can diagnose PMDD.", never "has PMDD". Unusual changes are "compared with the patient's own history".
+- **Cycle flags describe, not judge:** "Short cycle (under 21 days)", "Long cycle (over 35 days)", "Probably a missed log", "Left out of averages by the patient".
+- **Backup errors always say what happened and that nothing changed:** "This file isn't a Tithi backup. Nothing was changed."; "Couldn't open the backup: the password is wrong, or the file was changed or damaged. Nothing was changed."; "The backup opened, but its data couldn't be restored. Your data was kept exactly as it was." AES-GCM cannot tell a wrong password from a changed file, so the message names both instead of guessing.
+- **Honest warnings:** the backup warns "If you forget this password, nobody can open the backup, not even us."; the CSV screen says "The file is not encrypted: anyone who gets it can read it."; the notes switch says "Notes can be personal. Leave this off unless you want your doctor to read them."
+- **Partner share:** the user picks every line; the fertile window line always adds "This is not a method of contraception." The intro says "Nothing is uploaded, and they only see what you pick, as it is today."
 
 ## Result
 

@@ -1871,4 +1871,547 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsAskTithiHint =>
       'Answers questions from your own data, on your phone';
+
+  @override
+  String get settingsYourData => 'Your data';
+
+  @override
+  String get settingsReport => 'Doctor report (PDF)';
+
+  @override
+  String get settingsReportHint =>
+      'A summary of your cycles, symptoms and medications for a doctor';
+
+  @override
+  String get settingsExport => 'Export to a spreadsheet (CSV)';
+
+  @override
+  String get settingsExportHint => 'Every logged day in one file';
+
+  @override
+  String get settingsBackup => 'Encrypted backup';
+
+  @override
+  String get settingsBackupHint =>
+      'Save all your data to a file only your password opens, or restore one';
+
+  @override
+  String get settingsPartner => 'Share with a partner';
+
+  @override
+  String get settingsPartnerHint =>
+      'Pick a few details to show as a QR code or a message';
+
+  @override
+  String get exportRange => 'Time covered';
+
+  @override
+  String get rangeMonths3 => 'Last 3 months';
+
+  @override
+  String get rangeMonths6 => 'Last 6 months';
+
+  @override
+  String get rangeYear => 'Last 12 months';
+
+  @override
+  String get rangeAll => 'Everything';
+
+  @override
+  String get exportSave => 'Save to phone';
+
+  @override
+  String get exportShare => 'Share';
+
+  @override
+  String get exportSaved => 'Saved.';
+
+  @override
+  String get exportFailed =>
+      'Couldn\'t save or share the file. Nothing was changed.';
+
+  @override
+  String get exportNothing => 'Nothing is logged in this time yet.';
+
+  @override
+  String get exportWorking => 'Making your file…';
+
+  @override
+  String get reportTitle => 'Doctor report';
+
+  @override
+  String get reportIntro =>
+      'A clear PDF summary of your cycles, bleeding, symptoms, pain and medications. It is made on your phone; nothing is uploaded.';
+
+  @override
+  String get reportName => 'Name on the report (optional)';
+
+  @override
+  String get reportNameHint => 'Not saved anywhere';
+
+  @override
+  String get reportIncludeNotes => 'Include your notes';
+
+  @override
+  String get reportIncludeNotesHint =>
+      'Notes can be personal. Leave this off unless you want your doctor to read them.';
+
+  @override
+  String get reportLanguage =>
+      'The report is in English, the language most clinics use.';
+
+  @override
+  String get csvTitle => 'Export to a spreadsheet';
+
+  @override
+  String get csvIntro =>
+      'One row for each day with anything logged: flow, mood, symptoms, pain, products, medications and notes. It opens in any spreadsheet app.';
+
+  @override
+  String get csvWarning =>
+      'The file is not encrypted: anyone who gets it can read it.';
+
+  @override
+  String get backupTitle => 'Encrypted backup';
+
+  @override
+  String get backupIntro =>
+      'Save everything you\'ve logged to one file, locked with a password. Keep it somewhere safe, like your computer. You can restore it on this phone or a new one.';
+
+  @override
+  String get backupCreate => 'Make a backup';
+
+  @override
+  String get backupPassword => 'Password';
+
+  @override
+  String get backupConfirm => 'Type the password again';
+
+  @override
+  String backupPasswordShort(int min) {
+    return 'Use at least $min characters';
+  }
+
+  @override
+  String get backupPasswordMismatch => 'The passwords don\'t match';
+
+  @override
+  String get backupWarning =>
+      'If you forget this password, nobody can open the backup, not even us. Write it down somewhere safe.';
+
+  @override
+  String get backupSave => 'Save backup';
+
+  @override
+  String get backupShare => 'Share backup';
+
+  @override
+  String get backupWorking => 'Locking your data…';
+
+  @override
+  String get backupSaved => 'Backup saved.';
+
+  @override
+  String get restoreTitle => 'Restore from a backup';
+
+  @override
+  String get restoreBody =>
+      'Replaces everything on this phone with the data in a backup file.';
+
+  @override
+  String get restoreChoose => 'Choose a backup file';
+
+  @override
+  String restoreChosen(String name) {
+    return 'File: $name';
+  }
+
+  @override
+  String get restorePassword => 'Backup password';
+
+  @override
+  String get restoreOpen => 'Open backup';
+
+  @override
+  String get restoreWorking => 'Unlocking the backup…';
+
+  @override
+  String get restoreConfirmTitle => 'Replace your data?';
+
+  @override
+  String restoreConfirmBody(String date, int periods, int days) {
+    return 'This backup was made on $date. It holds $periods periods and $days logged days. Everything on this phone now will be replaced, and this can\'t be undone.';
+  }
+
+  @override
+  String get restoreReplace => 'Replace';
+
+  @override
+  String get restoreDone => 'Your data was restored.';
+
+  @override
+  String get backupErrNotABackup =>
+      'This file isn\'t a Tithi backup. Nothing was changed.';
+
+  @override
+  String get backupErrNewer =>
+      'This backup was made by a newer version of Tithi. Update the app, then try again. Nothing was changed.';
+
+  @override
+  String get backupErrDamaged =>
+      'This backup file is damaged or incomplete. Nothing was changed.';
+
+  @override
+  String get backupErrPassword =>
+      'Couldn\'t open the backup: the password is wrong, or the file was changed or damaged. Nothing was changed.';
+
+  @override
+  String get backupErrRestore =>
+      'The backup opened, but its data couldn\'t be restored. Your data was kept exactly as it was.';
+
+  @override
+  String get backupErrRead => 'Couldn\'t read that file. Nothing was changed.';
+
+  @override
+  String get partnerTitle => 'Share with a partner';
+
+  @override
+  String get partnerIntro =>
+      'Pick what to share. Your partner scans the QR code with their phone camera, or you send it as a message. Nothing is uploaded, and they only see what you pick, as it is today.';
+
+  @override
+  String get partnerFields => 'What to share';
+
+  @override
+  String get partnerFieldNextPeriod => 'When your next period is expected';
+
+  @override
+  String get partnerFieldPeriodNow => 'Whether your period is on now';
+
+  @override
+  String get partnerFieldPhase => 'Your cycle phase today';
+
+  @override
+  String get partnerFieldFertile => 'Your estimated fertile window';
+
+  @override
+  String get partnerFieldMood => 'Your mood and energy today';
+
+  @override
+  String get partnerFieldSymptoms => 'Symptoms you logged today';
+
+  @override
+  String get partnerPreview => 'What they\'ll see';
+
+  @override
+  String get partnerNothing => 'Pick at least one thing to share.';
+
+  @override
+  String get partnerSend => 'Send as a message';
+
+  @override
+  String get partnerQrHint => 'Scan with a phone camera';
+
+  @override
+  String partnerHeader(String date) {
+    return 'From Tithi, $date:';
+  }
+
+  @override
+  String partnerNextPeriod(String start, String end) {
+    return 'Next period expected $start to $end.';
+  }
+
+  @override
+  String get partnerNextPeriodUnknown => 'Next period: not predicted yet.';
+
+  @override
+  String partnerPeriodOn(int day) {
+    return 'Period: on now (day $day).';
+  }
+
+  @override
+  String get partnerPeriodOff => 'Period: not on now.';
+
+  @override
+  String partnerPhase(String phase) {
+    return 'Cycle phase: $phase.';
+  }
+
+  @override
+  String get partnerPhaseUnknown => 'Cycle phase: not known yet.';
+
+  @override
+  String partnerFertile(String start, String end) {
+    return 'Fertile window (estimate): $start to $end. This is not a method of contraception.';
+  }
+
+  @override
+  String get partnerFertileUnknown =>
+      'Fertile window: not estimated right now.';
+
+  @override
+  String partnerMood(String mood, String energy) {
+    return 'Today: mood $mood, energy $energy.';
+  }
+
+  @override
+  String get partnerNotLogged => 'not logged';
+
+  @override
+  String partnerSymptoms(String list) {
+    return 'Symptoms today: $list.';
+  }
+
+  @override
+  String get partnerNoSymptoms => 'Symptoms today: none logged.';
+
+  @override
+  String get pdfTitle => 'Cycle health summary';
+
+  @override
+  String pdfName(String name) {
+    return 'Name: $name';
+  }
+
+  @override
+  String pdfCovers(String from, String to) {
+    return 'Covers $from to $to';
+  }
+
+  @override
+  String pdfPrepared(String date) {
+    return 'Prepared on $date';
+  }
+
+  @override
+  String get pdfSource =>
+      'Made by the patient from their own logs in the Tithi app. Tithi does not diagnose any condition.';
+
+  @override
+  String get pdfGlance => 'At a glance';
+
+  @override
+  String get pdfPeriodsStarted => 'Periods started in this time';
+
+  @override
+  String get pdfLoggedDays => 'Days with logs';
+
+  @override
+  String get pdfTypicalCycle => 'Typical cycle length (median)';
+
+  @override
+  String pdfCycleValue(String median, int low, int high, int count) {
+    return '$median days, range $low to $high, from $count cycles';
+  }
+
+  @override
+  String pdfCycleOne(int days) {
+    return '$days days, from 1 cycle';
+  }
+
+  @override
+  String get pdfVariation => 'Cycle-to-cycle variation';
+
+  @override
+  String pdfRegular(int days) {
+    return 'Regular: recent cycles differ by $days days';
+  }
+
+  @override
+  String pdfIrregular(int days) {
+    return 'Irregular: recent cycles differ by $days days';
+  }
+
+  @override
+  String pdfStdDev(String sd) {
+    return 'standard deviation $sd days';
+  }
+
+  @override
+  String get pdfTypicalPeriod => 'Typical period length (median)';
+
+  @override
+  String pdfDays(String days) {
+    return '$days days';
+  }
+
+  @override
+  String get pdfNextPeriod => 'Next period expected';
+
+  @override
+  String pdfDateRange(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String get pdfMode => 'Tracking mode';
+
+  @override
+  String get pdfConditions => 'Conditions noted by the patient';
+
+  @override
+  String get pdfNone => 'None';
+
+  @override
+  String get pdfNotEnough => 'Not enough data';
+
+  @override
+  String get pdfCycles => 'Cycle history';
+
+  @override
+  String get pdfColStart => 'Period started';
+
+  @override
+  String get pdfColPeriod => 'Period days';
+
+  @override
+  String get pdfColCycle => 'Cycle length';
+
+  @override
+  String get pdfColNotes => 'Notes';
+
+  @override
+  String get pdfCurrent => 'Current cycle';
+
+  @override
+  String get pdfShort => 'Short cycle (under 21 days)';
+
+  @override
+  String get pdfLong => 'Long cycle (over 35 days)';
+
+  @override
+  String get pdfExUser => 'Left out of averages by the patient';
+
+  @override
+  String get pdfExPause => 'Pregnancy or postpartum';
+
+  @override
+  String get pdfExMissed => 'Probably a missed log';
+
+  @override
+  String get pdfExShort => 'Under 10 days: probably not a period';
+
+  @override
+  String get pdfNoCycles => 'No periods started in this time.';
+
+  @override
+  String get pdfBleeding => 'Bleeding';
+
+  @override
+  String get pdfHeavyDays => 'Heavy or very heavy days per period (average)';
+
+  @override
+  String get pdfMostProducts => 'Most period products used in one day';
+
+  @override
+  String get pdfSymptoms => 'Symptoms';
+
+  @override
+  String get pdfColSymptom => 'Symptom';
+
+  @override
+  String get pdfColDays => 'Days';
+
+  @override
+  String get pdfColSeverity => 'Usual severity (1 mild to 3 severe)';
+
+  @override
+  String get pdfColBefore => 'In the 7 days before a period';
+
+  @override
+  String get pdfNoSymptoms => 'No symptoms logged in this time.';
+
+  @override
+  String get pdfPain => 'Pain';
+
+  @override
+  String get pdfColArea => 'Area';
+
+  @override
+  String get pdfColHighest => 'Highest (1 to 10)';
+
+  @override
+  String get pdfColAverage => 'Average';
+
+  @override
+  String get pdfNoPain => 'No pain logged in this time.';
+
+  @override
+  String get pdfPms => 'Premenstrual symptoms (PMS and PMDD screen)';
+
+  @override
+  String get pdfPmsNotEnough => 'Not enough logged cycles to check.';
+
+  @override
+  String pdfPmsNone(int symptomatic, int analyzed) {
+    return 'Symptoms were not clearly worse before periods (worse in $symptomatic of $analyzed cycles).';
+  }
+
+  @override
+  String pdfPmsFound(int symptomatic, int analyzed) {
+    return 'Symptoms were clearly worse in the week before periods and eased after, in $symptomatic of $analyzed cycles.';
+  }
+
+  @override
+  String pdfPmdd(int symptomatic, int analyzed) {
+    return 'A pattern similar to PMDD: several symptoms, including strong mood symptoms, in the week before periods in $symptomatic of $analyzed cycles. Only a clinician can diagnose PMDD.';
+  }
+
+  @override
+  String pdfPmsTop(String list) {
+    return 'Most common before periods: $list';
+  }
+
+  @override
+  String get pdfUnusual =>
+      'Unusual changes compared with the patient\'s own history';
+
+  @override
+  String get pdfUnusualNone =>
+      'Nothing unusual in the latest cycle and period.';
+
+  @override
+  String pdfUnusualNeedsMore(int need, int have) {
+    return 'Needs $need finished cycles to compare; has $have.';
+  }
+
+  @override
+  String get pdfMedications => 'Medications and supplements';
+
+  @override
+  String get pdfColName => 'Name';
+
+  @override
+  String get pdfColType => 'Type';
+
+  @override
+  String get pdfColTaken => 'Taken';
+
+  @override
+  String get pdfColSkipped => 'Skipped';
+
+  @override
+  String get pdfColLate => 'Late';
+
+  @override
+  String get pdfNoMedications => 'None recorded.';
+
+  @override
+  String get pdfNotes => 'Patient\'s notes';
+
+  @override
+  String get pdfColDate => 'Date';
+
+  @override
+  String get pdfColNote => 'Note';
+
+  @override
+  String pdfFooter(int page, int pages) {
+    return 'Tithi cycle health summary · page $page of $pages';
+  }
+
+  @override
+  String get pdfDisclaimer =>
+      'This summary comes from self-logged data and simple calculations made on the patient\'s phone. It is not a diagnosis.';
 }

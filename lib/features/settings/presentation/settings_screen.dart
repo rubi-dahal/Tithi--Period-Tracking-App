@@ -180,6 +180,47 @@ class SettingsScreen extends ConsumerWidget {
                   save(settings.copyWith(aiAssistantEnabled: on)),
             ),
           ),
+          _Header(l10n.settingsYourData),
+          for (final (key, icon, title, hint, route) in [
+            (
+              'openReport',
+              Icons.description_outlined,
+              l10n.settingsReport,
+              l10n.settingsReportHint,
+              Routes.report,
+            ),
+            (
+              'openCsv',
+              Icons.table_chart_outlined,
+              l10n.settingsExport,
+              l10n.settingsExportHint,
+              Routes.csvExport,
+            ),
+            (
+              'openBackup',
+              Icons.enhanced_encryption_outlined,
+              l10n.settingsBackup,
+              l10n.settingsBackupHint,
+              Routes.backup,
+            ),
+            (
+              'openPartner',
+              Icons.qr_code_2_outlined,
+              l10n.settingsPartner,
+              l10n.settingsPartnerHint,
+              Routes.partner,
+            ),
+          ])
+            Card(
+              child: ListTile(
+                key: Key(key),
+                leading: Icon(icon),
+                title: Text(title),
+                subtitle: Text(hint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push(route),
+              ),
+            ),
           _Header(l10n.settingsAbout),
           Card(
             child: ListTile(

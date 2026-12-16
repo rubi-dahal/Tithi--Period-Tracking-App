@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:tithi/features/data_export/data/file_gateway.dart';
 import 'package:tithi/features/home_widget/data/home_widget_gateway.dart';
 import 'package:tithi/features/reminders/data/notification_gateway.dart';
 import 'package:tithi/features/reminders/domain/reminder_planner.dart';
@@ -92,5 +95,57 @@ class FakeHomeWidgetGateway implements HomeWidgetGateway {
     stored = null;
     scheduled = const [];
     clears++;
+  }
+}
+
+/// Records saved and shared files; [pick] returns [toOpen].
+class FakeFileGateway implements FileGateway {
+  FakeFileGateway({this.cancelSave = false, this.fail = false});
+
+  /// The user backs out of the save dialog.
+  bool cancelSave;
+
+  /// The system picker or share sheet throws.
+  bool fail;
+
+  /// What the user picks in the open dialog (null: they cancel).
+  PickedFile? toOpen;
+
+  final saved = <({String name, Uint8List bytes, String mimeType})>[];
+  final sharedFiles = <({String name, Uint8List bytes, String mimeType})>[];
+  final sharedTexts = <String>[];
+
+  @override
+  Future<bool> save({
+    required String fileName,
+    required Uint8List bytes,
+    required String mimeType,
+  }) async {
+    if (fail) throw StateError('save failed');
+    if (cancelSave) return false;
+    saved.add((name: fileName, bytes: bytes, mimeType: mimeType));
+    return true;
+  }
+
+  @override
+  Future<void> shareFile({
+    required String fileName,
+    required Uint8List bytes,
+    required String mimeType,
+  }) async {
+    if (fail) throw StateError('share failed');
+    sharedFiles.add((name: fileName, bytes: bytes, mimeType: mimeType));
+  }
+
+  @override
+  Future<void> shareText(String text) async {
+    if (fail) throw StateError('share failed');
+    sharedTexts.add(text);
+  }
+
+  @override
+  Future<PickedFile?> pick() async {
+    if (fail) throw StateError('pick failed');
+    return toOpen;
   }
 }

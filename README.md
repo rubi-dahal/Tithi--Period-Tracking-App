@@ -9,7 +9,7 @@
 | **Store title** | Tithi: Period & Cycle Tracker |
 | **Package ID** | `com.tithi.periodtracker` |
 | **Platform** | Android first (code kept iOS-ready) |
-| **Status** | Phases 0–6 done: data layer, cycle engine, core UI (onboarding, Today, calendar, daily log, pain map, settings) and extended tracking (31 symptoms plus your own, wellbeing, fertility signs, products, medications, PMS/PMDD, condition and life-stage modes). Phase 5 adds insights with confidence levels, an irregular-cycle alert, reminders (period, fertile window, medication, product change) with discreet mode, a home-screen widget and a cycle-synced planner. Phase 6 adds on-device AI: a 7 KB personal prediction model (TFLite, with safe fallback), unusual-cycle detection, symptom and sleep/mood patterns, a mood and energy forecast and the opt-in "Ask Tithi" assistant. On-device checks (encryption, 60 fps, notifications after reboot and time zone change, the widget) are waiting for the phone test. |
+| **Status** | Phases 0–7 done: data layer, cycle engine, core UI (onboarding, Today, calendar, daily log, pain map, settings) and extended tracking (31 symptoms plus your own, wellbeing, fertility signs, products, medications, PMS/PMDD, condition and life-stage modes). Phase 5 adds insights with confidence levels, an irregular-cycle alert, reminders (period, fertile window, medication, product change) with discreet mode, a home-screen widget and a cycle-synced planner. Phase 6 adds on-device AI: a 7 KB personal prediction model (TFLite, with safe fallback), unusual-cycle detection, symptom and sleep/mood patterns, a mood and energy forecast and the opt-in "Ask Tithi" assistant. Phase 7 adds a doctor report PDF, encrypted backup and restore (Argon2id + AES-256-GCM), CSV export and a partner share by QR code or message, with only the fields you pick. On-device checks (encryption, 60 fps, notifications after reboot and time zone change, the widget) are waiting for the phone test. |
 | **Version target** | v1.0, offline app with on-device AI |
 
 > ⚠️ **Medical disclaimer.** Tithi is for information and self-tracking only. It does not diagnose, treat or prevent any condition. It is **not a method of contraception** and must not be used to prevent pregnancy. Always talk to a qualified health professional about your health.
@@ -108,6 +108,7 @@ Privacy is the core of the product, not an afterthought.
 | **Hidden in recents** | When the lock is on, the app's preview in the task switcher is hidden. Full screenshot blocking is an extra opt-in setting. |
 | **One-tap delete** | Deletes the database, the encryption keys, backups and cached files. |
 | **Your own backups** | Encrypted, password-protected backup file that you control (no cloud needed). |
+| **Where files go** | Your logs live only in the encrypted database inside the app's private storage. A report, CSV or backup is saved where *you* choose in Android's own Save screen (for example Downloads), or handed to the share sheet. Tithi has no storage permission and keeps no copy. |
 
 Android's automatic cloud backup is **turned off** for Tithi's data. A database restored to a new phone without its key could not be read, so you move data with Tithi's own encrypted backup instead.
 
@@ -398,9 +399,9 @@ Tithi **never** asks for location, contacts, camera, microphone or storage. Heal
 | 4 | Extended tracking | All symptoms, wellbeing, fertility signs, meds, products, PMS/PMDD, condition & life-stage modes | ✅ Done ([report](docs/PHASE_4_REPORT.md), [copy review](docs/COPY_REVIEW.md)) |
 | 5 | Insights & reminders | Pattern detection, alerts, notifications, home widget, planner | 🟡 Built; device checks pending ([report](docs/PHASE_5_REPORT.md), [device steps](docs/NOTIFICATIONS_TEST_STEPS.md)) |
 | 6 | On-device AI | Synthetic data, Layers B–F, evaluation report | 🟡 Built; phone inference check pending ([report](docs/PHASE_6_REPORT.md), [evaluation](ml/EVALUATION.md)) |
-| 7 | Reports & backup | Doctor PDF, encrypted backup/restore, CSV, partner share | ⏭️ Next |
+| 7 | Reports & backup | Doctor PDF, encrypted backup/restore, CSV, partner share | 🟡 Built; phone checks pending ([report](docs/PHASE_7_REPORT.md), [phone guide](docs/PHONE_TEST_GUIDE.md)) |
 | 8 | Wearables | Health Connect (**moved to v1.1**) | ⏸️ Deferred |
-| 9 | Security & accessibility | Lock, discreet mode, delete-all, privacy screen, TalkBack, Nepali | ⬜ |
+| 9 | Security & accessibility | Lock, discreet mode, delete-all, privacy screen, TalkBack, Nepali | ⏭️ Next |
 | 10 | QA & performance | Full test sweep, profiling, app size, monkey test | ⬜ |
 | 11 | Release prep | Icons, splash, signing, R8, signed AAB | ⬜ |
 | 12 | Play Store launch | Privacy policy, Data Safety, listing, screenshots, closed test, rollout | ⬜ |
@@ -463,6 +464,8 @@ Decided in Phase 0 (details in [docs/PHASE_0_PLAN.md](docs/PHASE_0_PLAN.md#6-dec
 | `docs/DATA_SAFETY.md` | *(Phase 12)* Google Play Data Safety answers |
 | `docs/TEST_MATRIX.md` | *(Phase 10)* Manual device test matrix |
 | [docs/PHASE_6_REPORT.md](docs/PHASE_6_REPORT.md) | Phase 6 deliverables and Quality Gate results |
+| [docs/PHASE_7_REPORT.md](docs/PHASE_7_REPORT.md) | Phase 7 deliverables and Quality Gate results |
+| [docs/PHONE_TEST_GUIDE.md](docs/PHONE_TEST_GUIDE.md) | How to install Tithi on a phone and everything to check there |
 | [ml/EVALUATION.md](ml/EVALUATION.md) | AI accuracy report per cycle profile (generated) |
 | [ml/README.md](ml/README.md) | How the personal model is trained, exported and kept identical in Python and Dart |
 

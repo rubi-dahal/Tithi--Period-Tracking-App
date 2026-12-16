@@ -7,6 +7,10 @@ import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/calendar/presentation/calendar_screen.dart';
 import 'package:tithi/features/daily_log/presentation/daily_log_screen.dart';
 import 'package:tithi/features/daily_log/presentation/pain_map_screen.dart';
+import 'package:tithi/features/data_export/presentation/backup_screen.dart';
+import 'package:tithi/features/data_export/presentation/csv_export_screen.dart';
+import 'package:tithi/features/data_export/presentation/partner_share_screen.dart';
+import 'package:tithi/features/data_export/presentation/report_screen.dart';
 import 'package:tithi/features/home/presentation/home_screen.dart';
 import 'package:tithi/features/insights/presentation/insights_screen.dart';
 import 'package:tithi/features/medications/presentation/medications_screen.dart';
@@ -27,6 +31,10 @@ abstract final class Routes {
   static const settings = '/settings';
   static const medications = '/settings/medications';
   static const reminders = '/settings/reminders';
+  static const report = '/settings/report';
+  static const csvExport = '/settings/export';
+  static const backup = '/settings/backup';
+  static const partner = '/settings/partner';
   static String log(LocalDate d) => '/log/${d.toIso()}';
 }
 
@@ -132,6 +140,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'reminders',
                     builder: (context, state) => const RemindersScreen(),
+                  ),
+                  GoRoute(
+                    path: 'report',
+                    builder: (context, state) => const ReportScreen(),
+                  ),
+                  GoRoute(
+                    path: 'export',
+                    builder: (context, state) => const CsvExportScreen(),
+                  ),
+                  GoRoute(
+                    path: 'backup',
+                    builder: (context, state) => const BackupScreen(),
+                  ),
+                  GoRoute(
+                    path: 'partner',
+                    builder: (context, state) => const PartnerShareScreen(),
                   ),
                 ],
               ),

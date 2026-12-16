@@ -1,0 +1,57 @@
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:tithi/core/database/database_providers.dart';
+import 'package:tithi/core/repository_providers.dart';
+import 'package:tithi/core/time/clock.dart';
+import 'package:tithi/features/data_export/data/backup_service.dart';
+import 'package:tithi/features/data_export/data/database_dump.dart';
+import 'package:tithi/features/data_export/data/export_data_loader.dart';
+import 'package:tithi/features/data_export/data/file_gateway.dart';
+import 'package:tithi/features/data_export/data/pdf_report_renderer.dart';
+import 'package:tithi/features/data_export/domain/backup_codec.dart';
+
+/// The system file pickers and share sheet; tests override it.
+final fileGatewayProvider = Provider<FileGateway>(
+  (ref) => const SystemFileGateway(),
+);
+
+/// The encryption used for new backups; tests use lighter Argon2 settings.
+final backupCodecProvider = Provider<BackupCodec>((ref) => BackupCodec());
+
+final backupServiceProvider = Provider<BackupService>(
+  (ref) => BackupService(
+    dump: DatabaseDump(ref.watch(appDatabaseProvider)),
+    codec: ref.watch(backupCodecProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+
+final exportDataLoaderProvider = Provider<ExportDataLoader>(
+  (ref) => ExportDataLoader(
+    settings: ref.watch(settingsRepositoryProvider),
+    cycles: ref.watch(cycleRepositoryProvider),
+    dayLogs: ref.watch(dayLogRepositoryProvider),
+    symptoms: ref.watch(symptomRepositoryProvider),
+    pain: ref.watch(painRepositoryProvider),
+    products: ref.watch(productRepositoryProvider),
+    medications: ref.watch(medicationRepositoryProvider),
+  ),
+);
+
+/// The app's own fonts, embedded in the PDF: Inter for text, Noto Sans
+/// Devanagari for characters Inter lacks. Null if they cannot be read; the
+/// report then uses the PDF's built-in font.
+final reportFontsProvider = FutureProvider<ReportFonts?>((ref) async {
+  try {
+    final inter = pw.Font.ttf(
+      await rootBundle.load('assets/fonts/Inter-Variable.ttf'),
+    );
+    final devanagari = pw.Font.ttf(
+      await rootBundle.load('assets/fonts/NotoSansDevanagari-Variable.ttf'),
+    );
+    return ReportFonts(base: inter, bold: inter, fallback: [devanagari]);
+  } on Object {
+    return null;
+  }
+});
