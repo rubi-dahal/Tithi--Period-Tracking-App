@@ -19,7 +19,9 @@ Pick **one** of these.
 2. The file is `C:\dev\tithi\build\app\outputs\flutter-apk\app-release.apk`. Send it to the phone (cable, Google Drive or a chat to yourself).
 3. On the phone, tap the file. Allow "Install unknown apps" for the app you opened it from, then tap **Install**.
 
-> Until Phase 11 the release build is signed with the debug key. Android may warn that the app is from an unknown developer; that is expected for a test build.
+> **From 1.1.0 the release build is signed with Tithi's upload key** (see [RELEASE.md](RELEASE.md)); older test builds used the debug key. Android can't update across different keys and shows **"App not installed"**. If an older Tithi is on the phone, back up your data (Settings → Your data → Backup), **uninstall the old Tithi**, then install the new file and restore. Android may also warn that the app is from an unknown developer; that's expected for a file not from the Play Store.
+>
+> The ready-made 1.1.0 file is also in the project folder on the Desktop as `Tithi-1.1.0.apk`.
 
 ### B. Install from the PC over USB (needed for the automated phone tests)
 

@@ -494,8 +494,11 @@ Decided in Phase 0 (details in [docs/PHASE_0_PLAN.md](docs/PHASE_0_PLAN.md#6-dec
 | [docs/PHASE_5_REPORT.md](docs/PHASE_5_REPORT.md) | Phase 5 deliverables and Quality Gate results |
 | [docs/NOTIFICATIONS_TEST_STEPS.md](docs/NOTIFICATIONS_TEST_STEPS.md) | Device steps for reminders (reboot, time zone, battery) and the home-screen widget |
 | [docs/COPY_REVIEW.md](docs/COPY_REVIEW.md) | Inclusive, non-diagnostic copy review of every alert string |
-| `docs/PRIVACY_POLICY.md` | *(Phase 12)* Privacy policy, ready to host |
-| `docs/DATA_SAFETY.md` | *(Phase 12)* Google Play Data Safety answers |
+| [docs/PRIVACY_AND_DATA_SAFETY.md](docs/PRIVACY_AND_DATA_SAFETY.md) | Privacy policy text, Play Data Safety answers and the 1.1.0 privacy review |
+| [docs/RELEASE.md](docs/RELEASE.md) | Building the signed AAB and APK, and keeping the upload key safe |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
+| [docs/store/screenshots/](docs/store/screenshots/) | Play Store screenshots (made by `tool/render_screenshots_test.dart`) |
+| [docs/revision/](docs/revision/) | The revision brief and its phase reports (Phases 1–8) |
 | `docs/TEST_MATRIX.md` | *(Phase 10)* Manual device test matrix |
 | [docs/PHASE_6_REPORT.md](docs/PHASE_6_REPORT.md) | Phase 6 deliverables and Quality Gate results |
 | [docs/PHASE_7_REPORT.md](docs/PHASE_7_REPORT.md) | Phase 7 deliverables and Quality Gate results |
