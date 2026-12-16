@@ -139,6 +139,38 @@ void main() {
         await scrollThrough(tester);
       });
 
+      testWidgets('calendar day menu and the period editor', (tester) async {
+        await setUpScreen(tester);
+        await seed(tester, db, periodStarts: regularStarts());
+        await pumpTithi(tester, db, localeCode: localeCode);
+        await tester.tap(find.byKey(const Key('navCalendar')));
+        await tester.pumpAndSettle();
+        await scrollTo(tester, find.byKey(const Key('day_2026-12-07')));
+        await tester.tap(find.byKey(const Key('day_2026-12-07')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('dayActionEditPeriod')), findsOneWidget);
+        expectNoClippedText(tester);
+        await tester.tap(find.byKey(const Key('dayActionEditPeriod')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        // A long, overlapping period shows both notes.
+        await tester.tap(find.byKey(const Key('periodOngoing')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        expect(find.byKey(const Key('periodLongWarning')), findsOneWidget);
+        await tester.tap(find.byType(CloseButton));
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.byKey(const Key('addPeriod')),
+          -300,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.tap(find.byKey(const Key('addPeriod')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        expect(find.byKey(const Key('periodSave')), findsOneWidget);
+      });
+
       testWidgets('daily log and pain map', (tester) async {
         await setUpScreen(tester);
         await seed(tester, db);

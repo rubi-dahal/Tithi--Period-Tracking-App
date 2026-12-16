@@ -7,9 +7,14 @@ import 'package:tithi/core/theme/tithi_colors.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/calendar/domain/calendar_month.dart';
+import 'package:tithi/features/calendar/presentation/period_editor_page.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
+import 'package:tithi/features/cycle_engine/domain/cycle.dart';
+import 'package:tithi/features/cycle_engine/domain/period_editor.dart';
 
-/// Month view with colour-coded days. Colour is never the only signal:
+/// Month view with colour-coded days, an "Add period" button, and a menu on
+/// each past day to log it or set a period's start or end, for any month or
+/// year. Colour is never the only signal:
 /// period days are filled, predicted days dashed, fertile days tinted with a
 /// dot, today ringed, and every day has a full spoken description.
 class CalendarScreen extends ConsumerStatefulWidget {
@@ -24,6 +29,132 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
 
   void _shift(int months) =>
       setState(() => _month = LocalDate(_month.year, _month.month + months, 1));
+
+  /// Jump to any month, back as far as the period editor allows.
+  Future<void> _chooseMonth() async {
+    final today = ref.read(todayProvider);
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: (_month.isAfter(today) ? today : _month).toDateTimeUtc(),
+      firstDate: DateTime.utc(today.year - PeriodEditor.maxYearsBack),
+      lastDate: today.addDays(366).toDateTimeUtc(),
+      initialDatePickerMode: DatePickerMode.year,
+      initialEntryMode: DatePickerEntryMode.calendarOnly,
+    );
+    if (picked != null) {
+      setState(
+        () =>
+            _month = CalendarMonth.firstOfMonth(LocalDate.fromDateTime(picked)),
+      );
+    }
+  }
+
+  Future<void> _edit({
+    Cycle? editing,
+    LocalDate? start,
+    LocalDate? end,
+    bool ongoing = false,
+  }) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final result = await openPeriodEditor(
+      context,
+      editing: editing,
+      start: start,
+      end: end,
+      ongoing: ongoing,
+    );
+    if (result == null) return;
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          result == PeriodEditResult.saved
+              ? l10n.periodSaved
+              : l10n.periodDeleted,
+        ),
+      ),
+    );
+  }
+
+  /// Tapping a past day or today: log it, or use it as a period's start or
+  /// end, or edit the period it belongs to.
+  Future<void> _onDayTap(LocalDate day) async {
+    final l10n = context.l10n;
+    // A "Period saved" note would sit over the menu's last item.
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    final today = ref.read(todayProvider);
+    final cycles = ref.read(cyclesProvider).value ?? const <Cycle>[];
+    final inPeriod = PeriodEditor.periodOn(day, existing: cycles, today: today);
+    final ending = inPeriod == null
+        ? PeriodEditor.periodEndingOn(day, existing: cycles)
+        : null;
+    final action = await showModalBottomSheet<_DayAction>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                child: Text(
+                  context.fullDate(day),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              ListTile(
+                key: const Key('dayActionLog'),
+                leading: const Icon(Icons.edit_note),
+                title: Text(l10n.dayActionLog),
+                onTap: () => Navigator.of(context).pop(_DayAction.log),
+              ),
+              if (inPeriod != null)
+                ListTile(
+                  key: const Key('dayActionEditPeriod'),
+                  leading: const Icon(Icons.edit_calendar_outlined),
+                  title: Text(l10n.dayActionEditPeriod),
+                  onTap: () => Navigator.of(context).pop(_DayAction.edit),
+                )
+              else ...[
+                ListTile(
+                  key: const Key('dayActionStart'),
+                  leading: const Icon(Icons.first_page),
+                  title: Text(l10n.dayActionStart),
+                  onTap: () => Navigator.of(context).pop(_DayAction.start),
+                ),
+                if (ending != null)
+                  ListTile(
+                    key: const Key('dayActionEnd'),
+                    leading: const Icon(Icons.last_page),
+                    title: Text(l10n.dayActionEnd),
+                    onTap: () => Navigator.of(context).pop(_DayAction.end),
+                  ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+    if (!mounted || action == null) return;
+    switch (action) {
+      case _DayAction.log:
+        await context.push('/log/${day.toIso()}');
+      case _DayAction.edit:
+        await _edit(editing: inPeriod);
+      case _DayAction.start:
+        final typical =
+            ref.read(settingsProvider).value?.averagePeriodLength ?? 5;
+        final guess = day.addDays(typical - 1);
+        final later = cycles.any((c) => c.startDate.isAfter(day));
+        // Still going if it would reach past today and nothing came after.
+        final ongoing = !later && !guess.isBefore(today);
+        await _edit(start: day, end: ongoing ? null : guess, ongoing: ongoing);
+      case _DayAction.end:
+        await _edit(editing: ending, end: day);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,11 +190,18 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 icon: const Icon(Icons.chevron_left),
               ),
               Expanded(
-                child: Text(
-                  context.monthYear(_month),
-                  key: const Key('monthTitle'),
-                  textAlign: TextAlign.center,
-                  style: text.titleLarge,
+                child: TextButton(
+                  key: const Key('chooseMonth'),
+                  onPressed: _chooseMonth,
+                  child: Text(
+                    context.monthYear(_month),
+                    key: const Key('monthTitle'),
+                    textAlign: TextAlign.center,
+                    style: text.titleLarge,
+                    semanticsLabel:
+                        '${context.monthYear(_month)}, '
+                        '${l10n.calendarChooseMonth}',
+                  ),
                 ),
               ),
               IconButton(
@@ -72,6 +210,28 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
                 onPressed: () => _shift(1),
                 icon: const Icon(Icons.chevron_right),
               ),
+            ],
+          ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              FilledButton.tonalIcon(
+                key: const Key('addPeriod'),
+                onPressed: _edit,
+                icon: const Icon(Icons.add),
+                label: Text(l10n.calendarAddPeriod),
+              ),
+              if (_month != CalendarMonth.firstOfMonth(today))
+                OutlinedButton.icon(
+                  key: const Key('thisMonth'),
+                  onPressed: () => setState(
+                    () => _month = CalendarMonth.firstOfMonth(today),
+                  ),
+                  icon: const Icon(Icons.today),
+                  label: Text(l10n.calendarThisMonth),
+                ),
             ],
           ),
           const SizedBox(height: 8),
@@ -94,7 +254,9 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
             Row(
               children: [
                 for (var d = 0; d < 7; d++)
-                  Expanded(child: _DayCell(day: days[week * 7 + d])),
+                  Expanded(
+                    child: _DayCell(day: days[week * 7 + d], onTap: _onDayTap),
+                  ),
               ],
             ),
           const SizedBox(height: 16),
@@ -105,10 +267,13 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
   }
 }
 
+enum _DayAction { log, edit, start, end }
+
 class _DayCell extends StatelessWidget {
-  const _DayCell({required this.day});
+  const _DayCell({required this.day, required this.onTap});
 
   final CalendarDay day;
+  final ValueChanged<LocalDate> onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -148,9 +313,7 @@ class _DayCell extends StatelessWidget {
       child: InkWell(
         key: Key('day_${day.date.toIso()}'),
         borderRadius: BorderRadius.circular(24),
-        onTap: day.isFuture
-            ? null
-            : () => context.push('/log/${day.date.toIso()}'),
+        onTap: day.isFuture ? null : () => onTap(day.date),
         child: AspectRatio(
           aspectRatio: 1,
           child: Padding(

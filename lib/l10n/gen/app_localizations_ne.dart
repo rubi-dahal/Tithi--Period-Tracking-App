@@ -603,6 +603,169 @@ class AppLocalizationsNe extends AppLocalizations {
   String get legendLogged => 'केही लेखिएको';
 
   @override
+  String get calendarAddPeriod => 'महिनावारी थप्नुहोस्';
+
+  @override
+  String get calendarChooseMonth => 'महिना छान्नुहोस्';
+
+  @override
+  String get calendarThisMonth => 'यो महिना';
+
+  @override
+  String get dayActionLog => 'यो दिन लग गर्नुहोस्';
+
+  @override
+  String get dayActionEditPeriod => 'यो महिनावारी सम्पादन गर्नुहोस्';
+
+  @override
+  String get dayActionStart => 'महिनावारी यही दिन सुरु भयो';
+
+  @override
+  String get dayActionEnd => 'महिनावारी यही दिन सकियो';
+
+  @override
+  String get periodAddTitle => 'महिनावारी थप्नुहोस्';
+
+  @override
+  String get periodEditTitle => 'महिनावारी सम्पादन';
+
+  @override
+  String get periodEditorIntro =>
+      'पहिलेका वर्षहरूको समेत कुनै पनि पुरानो महिनावारी थप्नुहोस्। सेभ गर्नेबित्तिकै अनुमानहरू अद्यावधिक हुन्छन्।';
+
+  @override
+  String get periodStartLabel => 'सुरु भएको';
+
+  @override
+  String get periodEndLabel => 'सकिएको';
+
+  @override
+  String get periodOngoing => 'अझै जारी छ';
+
+  @override
+  String get periodOngoingHint => 'अहिलेसम्म अन्तिम मिति छैन';
+
+  @override
+  String periodLength(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन',
+      one: '१ दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodLengthSoFar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'अहिलेसम्म $count दिन',
+      one: 'अहिलेसम्म पहिलो दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodProblemEndBeforeStart =>
+      'अन्तिम मिति सुरु मितिभन्दा अगाडि हुन सक्दैन।';
+
+  @override
+  String get periodProblemStartInFuture => 'सुरु मिति भविष्यमा हुन सक्दैन।';
+
+  @override
+  String get periodProblemEndInFuture =>
+      'अन्तिम मिति भविष्यमा हुन सक्दैन। अझै जारी छ भने, \'अझै जारी छ\' खोल्नुहोस्।';
+
+  @override
+  String get periodProblemOngoingNotLatest =>
+      'सबैभन्दा पछिल्लो महिनावारी मात्र जारी रहन सक्छ। कृपया अन्तिम मिति थप्नुहोस्।';
+
+  @override
+  String get periodWarningLong =>
+      'यो १० दिनभन्दा लामो छ। तपाईं यसलाई अझै सेभ गर्न सक्नुहुन्छ। रक्तस्राव प्रायः यति लामो हुन्छ भने, डाक्टरलाई भन्नु राम्रो हुन्छ।';
+
+  @override
+  String get periodOverlapNote =>
+      'यो तपाईंले पहिले लग गरेको महिनावारीसँग खप्टिन्छ। सेभ गर्दा तिनलाई एउटै बनाउने विकल्प आउँछ।';
+
+  @override
+  String get periodMergeTitle => 'महिनावारीहरू एउटै बनाउने?';
+
+  @override
+  String periodMergeBody(int count, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'तपाईंले लग गरेका $count वटा महिनावारी',
+      one: 'तपाईंले लग गरेको एउटा महिनावारी',
+    );
+    return 'यो $_temp0सँग खप्टिन्छ। तिनलाई एउटै महिनावारी बनाउने: $range?';
+  }
+
+  @override
+  String get periodMerge => 'एउटै बनाउनुहोस्';
+
+  @override
+  String periodRange(String start, String end) {
+    return '$start देखि $end सम्म';
+  }
+
+  @override
+  String periodOngoingRange(String start) {
+    return '$start देखि, अझै जारी';
+  }
+
+  @override
+  String get periodOrphanTitle => 'नयाँ मितिबाहिरको रक्तस्राव हटाउने?';
+
+  @override
+  String periodOrphanBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन',
+      one: '१ दिन',
+    );
+    return 'तपाईंले $_temp0 रक्तस्राव लग गर्नुभएको थियो, जुन अब यो महिनावारीभित्र पर्दैन। त्यहाँको रक्तस्राव हटाउने? तपाईंले लग गरेका अरू कुरा रहन्छन्।';
+  }
+
+  @override
+  String get periodOrphanKeep => 'राख्नुहोस्';
+
+  @override
+  String get periodOrphanClear => 'हटाउनुहोस्';
+
+  @override
+  String get periodDelete => 'महिनावारी मेटाउनुहोस्';
+
+  @override
+  String get periodDeleteTitle => 'यो महिनावारी मेटाउने?';
+
+  @override
+  String periodDeleteBody(String range) {
+    return '$range। अनुमानहरू अद्यावधिक हुनेछन्।';
+  }
+
+  @override
+  String periodDeleteClearFlow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ती $count दिन',
+      one: 'त्यो दिन',
+    );
+    return '$_temp0 लग गरिएको रक्तस्राव पनि हटाउनुहोस्';
+  }
+
+  @override
+  String get periodSaved => 'महिनावारी सेभ भयो। अनुमानहरू अद्यावधिक भए।';
+
+  @override
+  String get periodDeleted => 'महिनावारी मेटियो। अनुमानहरू अद्यावधिक भए।';
+
+  @override
   String get semPeriod => 'महिनावारी';
 
   @override

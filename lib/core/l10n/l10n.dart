@@ -33,6 +33,14 @@ extension L10nContext on BuildContext {
   String longDate(LocalDate d) =>
       DateFormat.MMMMEEEEd(_locale).format(d.toDateTimeUtc());
 
+  /// "Tuesday, December 15, 2026": used where the year matters.
+  String fullDate(LocalDate d) =>
+      DateFormat.yMMMMEEEEd(_locale).format(d.toDateTimeUtc());
+
+  /// "Dec 15, 2026"
+  String shortYearDate(LocalDate d) =>
+      DateFormat.yMMMd(_locale).format(d.toDateTimeUtc());
+
   /// "December 2026"
   String monthYear(LocalDate d) =>
       DateFormat.yMMMM(_locale).format(d.toDateTimeUtc());

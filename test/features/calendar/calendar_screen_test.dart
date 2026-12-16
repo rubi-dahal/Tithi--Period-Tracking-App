@@ -73,6 +73,8 @@ void main() {
     await openCalendar(tester);
     await tester.tap(find.byKey(const Key('day_2026-12-03')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('dayActionLog')));
+    await tester.pumpAndSettle();
     expect(currentLocation(tester), '/log/2026-12-03');
     expect(find.text('Thursday, December 3'), findsOneWidget);
   });

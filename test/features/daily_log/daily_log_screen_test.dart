@@ -119,6 +119,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(Key('day_${day.toIso()}')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('dayActionLog')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('logDone')));
     await tester.pumpAndSettle();
     expect(currentLocation(tester), '/calendar');

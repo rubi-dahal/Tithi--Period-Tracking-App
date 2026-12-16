@@ -5,6 +5,7 @@ import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/data/drift_cycle_repository.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle_repository.dart';
+import 'package:tithi/features/cycle_engine/domain/period_editor.dart';
 import 'package:tithi/features/daily_log/data/drift_day_log_repository.dart';
 import 'package:tithi/features/daily_log/data/drift_pain_repository.dart';
 import 'package:tithi/features/daily_log/domain/daily_log_service.dart';
@@ -89,6 +90,16 @@ final dailyLogServiceProvider = Provider<DailyLogService>((ref) {
   return DailyLogService(
     dayLogs: ref.watch(dayLogRepositoryProvider),
     cycles: ref.watch(cycleRepositoryProvider),
+    transaction: <T>(action) => db.transaction(action),
+  );
+});
+
+/// Adds, edits, merges and deletes whole periods by date.
+final periodServiceProvider = Provider<PeriodService>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return PeriodService(
+    cycles: ref.watch(cycleRepositoryProvider),
+    dayLogs: ref.watch(dayLogRepositoryProvider),
     transaction: <T>(action) => db.transaction(action),
   );
 });

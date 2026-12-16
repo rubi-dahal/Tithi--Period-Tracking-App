@@ -1097,6 +1097,228 @@ abstract class AppLocalizations {
   /// **'Something logged'**
   String get legendLogged;
 
+  /// No description provided for @calendarAddPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Add period'**
+  String get calendarAddPeriod;
+
+  /// No description provided for @calendarChooseMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'choose a month'**
+  String get calendarChooseMonth;
+
+  /// No description provided for @calendarThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get calendarThisMonth;
+
+  /// No description provided for @dayActionLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log this day'**
+  String get dayActionLog;
+
+  /// No description provided for @dayActionEditPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this period'**
+  String get dayActionEditPeriod;
+
+  /// No description provided for @dayActionStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Period started this day'**
+  String get dayActionStart;
+
+  /// No description provided for @dayActionEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Period ended this day'**
+  String get dayActionEnd;
+
+  /// No description provided for @periodAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add period'**
+  String get periodAddTitle;
+
+  /// No description provided for @periodEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit period'**
+  String get periodEditTitle;
+
+  /// No description provided for @periodEditorIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add any past period, even from earlier years. Predictions update as soon as you save.'**
+  String get periodEditorIntro;
+
+  /// No description provided for @periodStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get periodStartLabel;
+
+  /// No description provided for @periodEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get periodEndLabel;
+
+  /// No description provided for @periodOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still going'**
+  String get periodOngoing;
+
+  /// No description provided for @periodOngoingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No end date yet'**
+  String get periodOngoingHint;
+
+  /// No description provided for @periodLength.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String periodLength(int count);
+
+  /// No description provided for @periodLengthSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Day 1 so far} other{{count} days so far}}'**
+  String periodLengthSoFar(int count);
+
+  /// No description provided for @periodProblemEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The end can\'t be before the start.'**
+  String get periodProblemEndBeforeStart;
+
+  /// No description provided for @periodProblemStartInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The start can\'t be in the future.'**
+  String get periodProblemStartInFuture;
+
+  /// No description provided for @periodProblemEndInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The end can\'t be in the future. If it\'s still going, turn on Still going.'**
+  String get periodProblemEndInFuture;
+
+  /// No description provided for @periodProblemOngoingNotLatest.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your most recent period can still be going. Please add an end date.'**
+  String get periodProblemOngoingNotLatest;
+
+  /// No description provided for @periodWarningLong.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s longer than 10 days. You can still save it. If bleeding often lasts this long, it\'s worth mentioning to a doctor.'**
+  String get periodWarningLong;
+
+  /// No description provided for @periodOverlapNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This overlaps a period you already logged. Saving will offer to merge them.'**
+  String get periodOverlapNote;
+
+  /// No description provided for @periodMergeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge periods?'**
+  String get periodMergeTitle;
+
+  /// No description provided for @periodMergeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This overlaps {count, plural, =1{a period you logged} other{{count} periods you logged}}. Merge them into one period: {range}?'**
+  String periodMergeBody(int count, String range);
+
+  /// No description provided for @periodMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get periodMerge;
+
+  /// No description provided for @periodRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String periodRange(String start, String end);
+
+  /// No description provided for @periodOngoingRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start}, still going'**
+  String periodOngoingRange(String start);
+
+  /// No description provided for @periodOrphanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear flow outside the new dates?'**
+  String get periodOrphanTitle;
+
+  /// No description provided for @periodOrphanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged bleeding on {count, plural, =1{1 day that is} other{{count} days that are}} no longer in this period. Clear the flow there? Everything else you logged stays.'**
+  String periodOrphanBody(int count);
+
+  /// No description provided for @periodOrphanKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get periodOrphanKeep;
+
+  /// No description provided for @periodOrphanClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get periodOrphanClear;
+
+  /// No description provided for @periodDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete period'**
+  String get periodDelete;
+
+  /// No description provided for @periodDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this period?'**
+  String get periodDeleteTitle;
+
+  /// No description provided for @periodDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{range}. Predictions will update.'**
+  String periodDeleteBody(String range);
+
+  /// No description provided for @periodDeleteClearFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Also clear the flow logged on {count, plural, =1{that day} other{those {count} days}}'**
+  String periodDeleteClearFlow(int count);
+
+  /// No description provided for @periodSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Period saved. Predictions updated.'**
+  String get periodSaved;
+
+  /// No description provided for @periodDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Period deleted. Predictions updated.'**
+  String get periodDeleted;
+
   /// No description provided for @semPeriod.
   ///
   /// In en, this message translates to:

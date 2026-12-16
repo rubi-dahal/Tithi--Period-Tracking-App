@@ -603,6 +603,169 @@ class AppLocalizationsEn extends AppLocalizations {
   String get legendLogged => 'Something logged';
 
   @override
+  String get calendarAddPeriod => 'Add period';
+
+  @override
+  String get calendarChooseMonth => 'choose a month';
+
+  @override
+  String get calendarThisMonth => 'This month';
+
+  @override
+  String get dayActionLog => 'Log this day';
+
+  @override
+  String get dayActionEditPeriod => 'Edit this period';
+
+  @override
+  String get dayActionStart => 'Period started this day';
+
+  @override
+  String get dayActionEnd => 'Period ended this day';
+
+  @override
+  String get periodAddTitle => 'Add period';
+
+  @override
+  String get periodEditTitle => 'Edit period';
+
+  @override
+  String get periodEditorIntro =>
+      'Add any past period, even from earlier years. Predictions update as soon as you save.';
+
+  @override
+  String get periodStartLabel => 'Started';
+
+  @override
+  String get periodEndLabel => 'Ended';
+
+  @override
+  String get periodOngoing => 'Still going';
+
+  @override
+  String get periodOngoingHint => 'No end date yet';
+
+  @override
+  String periodLength(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String periodLengthSoFar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days so far',
+      one: 'Day 1 so far',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get periodProblemEndBeforeStart =>
+      'The end can\'t be before the start.';
+
+  @override
+  String get periodProblemStartInFuture => 'The start can\'t be in the future.';
+
+  @override
+  String get periodProblemEndInFuture =>
+      'The end can\'t be in the future. If it\'s still going, turn on Still going.';
+
+  @override
+  String get periodProblemOngoingNotLatest =>
+      'Only your most recent period can still be going. Please add an end date.';
+
+  @override
+  String get periodWarningLong =>
+      'That\'s longer than 10 days. You can still save it. If bleeding often lasts this long, it\'s worth mentioning to a doctor.';
+
+  @override
+  String get periodOverlapNote =>
+      'This overlaps a period you already logged. Saving will offer to merge them.';
+
+  @override
+  String get periodMergeTitle => 'Merge periods?';
+
+  @override
+  String periodMergeBody(int count, String range) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count periods you logged',
+      one: 'a period you logged',
+    );
+    return 'This overlaps $_temp0. Merge them into one period: $range?';
+  }
+
+  @override
+  String get periodMerge => 'Merge';
+
+  @override
+  String periodRange(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String periodOngoingRange(String start) {
+    return '$start, still going';
+  }
+
+  @override
+  String get periodOrphanTitle => 'Clear flow outside the new dates?';
+
+  @override
+  String periodOrphanBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days that are',
+      one: '1 day that is',
+    );
+    return 'You logged bleeding on $_temp0 no longer in this period. Clear the flow there? Everything else you logged stays.';
+  }
+
+  @override
+  String get periodOrphanKeep => 'Keep';
+
+  @override
+  String get periodOrphanClear => 'Clear';
+
+  @override
+  String get periodDelete => 'Delete period';
+
+  @override
+  String get periodDeleteTitle => 'Delete this period?';
+
+  @override
+  String periodDeleteBody(String range) {
+    return '$range. Predictions will update.';
+  }
+
+  @override
+  String periodDeleteClearFlow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'those $count days',
+      one: 'that day',
+    );
+    return 'Also clear the flow logged on $_temp0';
+  }
+
+  @override
+  String get periodSaved => 'Period saved. Predictions updated.';
+
+  @override
+  String get periodDeleted => 'Period deleted. Predictions updated.';
+
+  @override
   String get semPeriod => 'period';
 
   @override

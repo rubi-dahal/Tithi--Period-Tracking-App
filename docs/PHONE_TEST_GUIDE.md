@@ -103,6 +103,19 @@ Follow [NOTIFICATIONS_TEST_STEPS.md](NOTIFICATIONS_TEST_STEPS.md) (10 sections: 
 | ☐ | Open **Planner** | Only an **Add plan** button and your plans (title, note, its own date). No list of days, phases or "Period likely" notes. |
 | ☐ | Add a plan: pick the day inside the form | Suggested days still appear in the form. The plan shows in the list with its date. Tap it to edit or delete. |
 
+## 5b. Revision Phase 3: periods on the calendar
+
+| ✓ | Step | Expected |
+|---|---|---|
+| ☐ | Calendar → tap the month name → pick a year two years ago | The calendar jumps there. **This month** brings you back. |
+| ☐ | In that old month, tap a day → **Period started this day** → Save | The days show as a period. "Period saved. Predictions updated." |
+| ☐ | Tap a day 2 days after it → **Period ended this day** → Save | The period is longer. |
+| ☐ | Tap a day inside → **Edit this period** → **Delete period** | Gone. If you had logged bleeding, the checkbox clears it too. |
+| ☐ | **Add period** with dates that overlap a period you logged | "Merge periods?" Merge makes one period; Cancel changes nothing. |
+| ☐ | Make a period 11 days long | A gentle note appears; it still saves. |
+| ☐ | Add a period that started today | Today shows Day 1; the widget updates. |
+| ☐ | `flutter test integration_test/calendar_period_test.dart` (phone connected) | Passes and leaves no data behind. |
+
 ## 6. If something goes wrong
 
 - Note the step, what you expected and what happened; a screenshot helps.
