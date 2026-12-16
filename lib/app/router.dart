@@ -8,8 +8,11 @@ import 'package:tithi/features/calendar/presentation/calendar_screen.dart';
 import 'package:tithi/features/daily_log/presentation/daily_log_screen.dart';
 import 'package:tithi/features/daily_log/presentation/pain_map_screen.dart';
 import 'package:tithi/features/home/presentation/home_screen.dart';
+import 'package:tithi/features/insights/presentation/insights_screen.dart';
 import 'package:tithi/features/medications/presentation/medications_screen.dart';
 import 'package:tithi/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:tithi/features/planner/presentation/planner_screen.dart';
+import 'package:tithi/features/reminders/presentation/reminders_screen.dart';
 import 'package:tithi/features/settings/presentation/settings_screen.dart';
 
 abstract final class Routes {
@@ -17,8 +20,11 @@ abstract final class Routes {
   static const onboarding = '/onboarding';
   static const today = '/today';
   static const calendar = '/calendar';
+  static const planner = '/planner';
+  static const insights = '/insights';
   static const settings = '/settings';
   static const medications = '/settings/medications';
+  static const reminders = '/settings/reminders';
   static String log(LocalDate d) => '/log/${d.toIso()}';
 }
 
@@ -92,12 +98,32 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
+                path: Routes.planner,
+                builder: (context, state) => const PlannerScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.insights,
+                builder: (context, state) => const InsightsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
                 path: Routes.settings,
                 builder: (context, state) => const SettingsScreen(),
                 routes: [
                   GoRoute(
                     path: 'medications',
                     builder: (context, state) => const MedicationsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'reminders',
+                    builder: (context, state) => const RemindersScreen(),
                   ),
                 ],
               ),
@@ -163,6 +189,18 @@ class _Shell extends StatelessWidget {
             icon: const Icon(Icons.calendar_month_outlined),
             selectedIcon: const Icon(Icons.calendar_month),
             label: l10n.navCalendar,
+          ),
+          NavigationDestination(
+            key: const Key('navPlanner'),
+            icon: const Icon(Icons.event_note_outlined),
+            selectedIcon: const Icon(Icons.event_note),
+            label: l10n.navPlanner,
+          ),
+          NavigationDestination(
+            key: const Key('navInsights'),
+            icon: const Icon(Icons.insights_outlined),
+            selectedIcon: const Icon(Icons.insights),
+            label: l10n.navInsights,
           ),
           NavigationDestination(
             key: const Key('navSettings'),

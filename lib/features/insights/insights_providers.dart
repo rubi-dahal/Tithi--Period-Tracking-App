@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/features/conditions/domain/mode_advisor.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
+import 'package:tithi/features/insights/domain/pattern_detector.dart';
 import 'package:tithi/features/insights/domain/pms_analyzer.dart';
 
 /// How far back insights look. PMS needs several cycles; notes need
@@ -62,5 +63,34 @@ final pmsReportProvider = Provider<PmsReport?>((ref) {
     dayLogs: logs,
     symptomLogs: symptoms,
     symptomTypes: types,
+  );
+});
+
+/// Cycle statistics, symptom timing and mood and energy by phase over the
+/// last [insightLookbackDays] days; null while loading.
+final patternReportProvider = Provider<PatternReport?>((ref) {
+  final today = ref.watch(todayProvider);
+  final range = (today.addDays(-insightLookbackDays), today);
+  final settings = ref.watch(settingsProvider).value;
+  final cycles = ref.watch(cyclesProvider).value;
+  final snapshot = ref.watch(cycleSnapshotProvider).value;
+  final logs = ref.watch(dayLogsInRangeProvider(range)).value;
+  final symptoms = ref.watch(symptomLogsInRangeProvider(range)).value;
+  final types = ref.watch(symptomTypesProvider).value;
+  if (settings == null ||
+      cycles == null ||
+      snapshot == null ||
+      logs == null ||
+      symptoms == null ||
+      types == null) {
+    return null;
+  }
+  return PatternDetector.analyze(
+    cycles: cycles,
+    samples: snapshot.samples,
+    dayLogs: logs,
+    symptomLogs: symptoms,
+    symptomTypes: types,
+    typicalPeriodLength: settings.averagePeriodLength,
   );
 });

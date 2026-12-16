@@ -8,6 +8,8 @@ import 'package:tithi/core/database/converters.dart';
 import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/daily_log/domain/pain.dart';
 import 'package:tithi/features/medications/domain/medication.dart';
+import 'package:tithi/features/planner/domain/plan_event.dart';
+import 'package:tithi/features/reminders/domain/reminder.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
@@ -198,8 +200,48 @@ class ProductLogs extends Table {
   IntColumn get count =>
       integer().check(count.isBetweenValues(1, ProductLog.maxCount))();
 
+  /// Added in v4: when the count last went up today, for the change
+  /// reminder. Null for older rows and for days other than today.
+  DateTimeColumn get lastChangedAt => dateTime().nullable()();
+
   @override
   List<Set<Column<Object>>> get uniqueKeys => [
     {date, product},
   ];
+}
+
+/// Added in schema v4 (Phase 5): one settings row per reminder type.
+@DataClassName('ReminderRow')
+class Reminders extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get type => textEnum<ReminderType>().unique()();
+  BoolColumn get enabled => boolean().withDefault(const Constant(false))();
+
+  /// Minutes after midnight.
+  IntColumn get minuteOfDay => integer()
+      .withDefault(const Constant(9 * 60))
+      .check(minuteOfDay.isBetweenValues(0, 24 * 60 - 1))();
+  IntColumn get leadDays => integer()
+      .withDefault(const Constant(0))
+      .check(leadDays.isBetweenValues(0, ReminderSetting.maxLeadDays))();
+  IntColumn get intervalHours => integer()
+      .withDefault(const Constant(ReminderSetting.defaultIntervalHours))
+      .check(
+        intervalHours.isBetweenValues(
+          ReminderSetting.minIntervalHours,
+          ReminderSetting.maxIntervalHours,
+        ),
+      )();
+}
+
+/// Added in schema v4 (Phase 5): the cycle-synced planner.
+@DataClassName('PlanEventRow')
+class PlannerEvents extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get date => integer().map(const LocalDateConverter())();
+  TextColumn get title =>
+      text().withLength(min: 1, max: PlanEvent.maxTitleLength)();
+  TextColumn get category => textEnum<PlanCategory>()();
+  TextColumn get notes =>
+      text().withLength(max: PlanEvent.maxNotesLength).nullable()();
 }

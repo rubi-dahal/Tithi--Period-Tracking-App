@@ -12,12 +12,6 @@ final _allMedicationsProvider = StreamProvider<List<Medication>>(
   (ref) => ref.watch(medicationRepositoryProvider).watchAll(),
 );
 
-final _dosesTodayProvider = StreamProvider<List<MedicationLog>>(
-  (ref) => ref
-      .watch(medicationRepositoryProvider)
-      .watchDosesOn(ref.watch(todayProvider)),
-);
-
 /// Pills, patches, rings, injections and supplements: what is due today
 /// (mark taken or skipped) and the full list. Reminder notifications build
 /// on this data.
@@ -30,7 +24,7 @@ class MedicationsScreen extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final today = ref.watch(todayProvider);
     final meds = ref.watch(_allMedicationsProvider).value ?? const [];
-    final doses = ref.watch(_dosesTodayProvider).value ?? const [];
+    final doses = ref.watch(dosesTodayProvider).value ?? const [];
     final active = meds.where((m) => m.active).toList();
     final dueToday = active
         .where((m) => m.isDueOn(today) || m.schedule is AsNeededSchedule)

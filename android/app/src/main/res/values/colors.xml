@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home-screen widget, light: Tithi's cream, ink and dusk indigo. -->
+    <color name="widget_background">#FFFBF6EE</color>
+    <color name="widget_text">#FF1F1B3A</color>
+    <color name="widget_text_secondary">#FF5A5470</color>
+    <color name="widget_accent">#FF2E2A5C</color>
+</resources>

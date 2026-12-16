@@ -9,11 +9,13 @@ import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/data/drift_cycle_repository.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
+import 'package:tithi/features/reminders/domain/reminder.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
 
 import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
+import 'generated/schema_v3.dart' as v3;
 
 /// Schema snapshots live in drift_schemas/. When the schema changes:
 ///   1. bump `schemaVersion`, run `dart run drift_dev make-migrations`
@@ -34,7 +36,7 @@ void main() {
     await db.validateDatabaseSchema();
   });
 
-  for (final (from, to) in [(1, 2), (1, 3), (2, 3)]) {
+  for (final (from, to) in [(1, 2), (1, 3), (2, 3), (1, 4), (2, 4), (3, 4)]) {
     test('schema upgrades cleanly from v$from to v$to', () async {
       final schema = await verifier.schemaAt(from);
       final db = AppDatabase(schema.newConnection());
@@ -174,6 +176,53 @@ void main() {
     expect(await db.select(db.cycles).get(), hasLength(1));
     expect(await db.select(db.productLogs).get(), isEmpty);
   });
+
+  test(
+    'upgrading v3 → v4 keeps every row and adds switched-off reminders',
+    () async {
+      final schema = await verifier.schemaAt(3);
+
+      final old = v3.DatabaseAtV3(schema.newConnection());
+      await old
+          .into(old.settings)
+          .insert(
+            v3.SettingsCompanion.insert(
+              discreetMode: const Value(1),
+              stageStartedOn: const Value(20400),
+            ),
+          );
+      await old
+          .into(old.productLogs)
+          .insert(
+            v3.ProductLogsCompanion.insert(
+              date: 20500,
+              product: 'tampon',
+              count: 4,
+            ),
+          );
+      await old
+          .into(old.cycles)
+          .insert(v3.CyclesCompanion.insert(startDate: 20480));
+      await old.close();
+
+      final db = AppDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 4);
+
+      final settings = await db.select(db.settingsEntries).getSingle();
+      expect(settings.discreetMode, isTrue);
+      expect(settings.stageStartedOn, const LocalDate.fromEpochDay(20400));
+      final product = await db.select(db.productLogs).getSingle();
+      expect(product.count, 4);
+      expect(product.lastChangedAt, isNull);
+      expect(await db.select(db.cycles).get(), hasLength(1));
+
+      final reminders = await db.select(db.reminders).get();
+      expect(reminders.map((r) => r.type).toSet(), ReminderType.values.toSet());
+      expect(reminders.every((r) => !r.enabled), isTrue);
+      expect(await db.select(db.plannerEvents).get(), isEmpty);
+    },
+  );
 
   test(
     'reopening an existing database keeps data and does not re-seed',

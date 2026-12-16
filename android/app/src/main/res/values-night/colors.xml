@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home-screen widget, dark: night surface, cream text, lavender. -->
+    <color name="widget_background">#FF1E1C3B</color>
+    <color name="widget_text">#FFF3EDE2</color>
+    <color name="widget_text_secondary">#FFB9B3CC</color>
+    <color name="widget_accent">#FFC9BFF5</color>
+</resources>

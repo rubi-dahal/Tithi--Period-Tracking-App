@@ -6,6 +6,8 @@ import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/daily_log/domain/pain.dart';
 import 'package:tithi/features/medications/domain/medication.dart';
+import 'package:tithi/features/planner/domain/plan_event.dart';
+import 'package:tithi/features/reminders/domain/reminder.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
@@ -23,6 +25,8 @@ part 'app_database.g.dart';
     SettingsEntries,
     PainLogs,
     ProductLogs,
+    Reminders,
+    PlannerEvents,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -31,7 +35,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -52,7 +56,16 @@ class AppDatabase extends _$AppDatabase {
         // built-in symptoms (mood and condition-related).
         await m.createTable(schema.productLogs);
         await m.addColumn(schema.settings, schema.settings.stageStartedOn);
-        await seedDefaults();
+        // Only what exists at v3: the reminders table comes in v4.
+        await seedSymptoms();
+      },
+      from3To4: (m, schema) async {
+        // Phase 5: reminders, the planner, and when a product was last
+        // changed (for the change reminder).
+        await m.createTable(schema.reminders);
+        await m.createTable(schema.plannerEvents);
+        await m.addColumn(schema.productLogs, schema.productLogs.lastChangedAt);
+        await seedReminders();
       },
     ),
     beforeOpen: (details) async {
@@ -60,8 +73,15 @@ class AppDatabase extends _$AppDatabase {
     },
   );
 
-  /// Inserts the settings row and the built-in symptoms. Safe to run twice.
+  /// Inserts the settings row, the built-in symptoms and one (switched off)
+  /// row per reminder type. Safe to run twice.
   Future<void> seedDefaults() async {
+    await seedSymptoms();
+    await seedReminders();
+  }
+
+  /// The settings row and the built-in symptoms (tables of every version).
+  Future<void> seedSymptoms() async {
     await into(settingsEntries).insert(
       const SettingsEntriesCompanion(id: Value(1)),
       mode: InsertMode.insertOrIgnore,
@@ -74,6 +94,24 @@ class AppDatabase extends _$AppDatabase {
             code: code,
             category: category,
             sortOrder: Value(index),
+          ),
+          mode: InsertMode.insertOrIgnore,
+        );
+      }
+    });
+  }
+
+  /// One switched-off row per reminder type (schema v4 and later).
+  Future<void> seedReminders() async {
+    await batch((b) {
+      for (final type in ReminderType.values) {
+        final d = ReminderSetting.defaults(type);
+        b.insert(
+          reminders,
+          RemindersCompanion.insert(
+            type: type,
+            leadDays: Value(d.leadDays),
+            intervalHours: Value(d.intervalHours),
           ),
           mode: InsertMode.insertOrIgnore,
         );

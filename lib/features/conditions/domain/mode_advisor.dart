@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:meta/meta.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/conditions/domain/mode_rules.dart';
@@ -15,6 +17,7 @@ enum NoticeKind {
   severePain,
   cyclesShort,
   cyclesLong,
+  cyclesVary,
   noPeriod,
   menopauseMilestone,
   bleedingInPregnancy,
@@ -97,6 +100,9 @@ abstract final class ModeAdvisor {
 
   /// A pain map entry this strong counts as severe pain.
   static const int severePainMapIntensity = 8;
+
+  /// How many recent cycles the variation note looks at.
+  static const int variationCycles = 6;
 
   static List<ModeNotice> evaluate(AdvisorInput input) {
     final rules = input.rules;
@@ -200,6 +206,10 @@ abstract final class ModeAdvisor {
         notices.add(ModeNotice(NoticeKind.cyclesShort, rules.typicalCycleMin));
       } else if (long >= 2) {
         notices.add(ModeNotice(NoticeKind.cyclesLong, rules.typicalCycleMax));
+      } else if (_variation(cycles) case final v?
+          when rules.cycleVariationDays != null &&
+              v >= rules.cycleVariationDays!) {
+        notices.add(ModeNotice(NoticeKind.cyclesVary, v));
       }
     }
 
@@ -216,6 +226,30 @@ abstract final class ModeAdvisor {
     }
 
     return notices;
+  }
+
+  /// Longest minus shortest of the last [variationCycles] measured cycles,
+  /// leaving out the one furthest from the median (a single unusual cycle
+  /// is common and not worth a note), or null with fewer than 4. Cycles
+  /// the user excluded, and gaps that are implausibly short or over 90
+  /// days, are left out: those are covered by other notes.
+  static int? _variation(List<Cycle> sorted) {
+    final lengths = <int>[
+      for (var i = 0; i < sorted.length - 1; i++)
+        if (!sorted[i].excludeFromStats)
+          sorted[i].startDate.daysUntil(sorted[i + 1].startDate),
+    ].where((l) => l >= 10 && l <= 90).toList();
+    if (lengths.length < 4) return null;
+    final recent = lengths.length <= variationCycles
+        ? lengths
+        : lengths.sublist(lengths.length - variationCycles);
+    final ordered = [...recent]..sort();
+    final median = ordered[ordered.length ~/ 2];
+    final outlier = recent.reduce(
+      (a, b) => (b - median).abs() > (a - median).abs() ? b : a,
+    );
+    final kept = [...recent]..remove(outlier);
+    return kept.reduce(math.max) - kept.reduce(math.min);
   }
 
   /// Bleeding days in [period]: its recorded span, or the logged bleeding

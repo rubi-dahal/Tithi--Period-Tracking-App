@@ -117,6 +117,18 @@ void main() {
       final p = rules(LifeStage.pregnancy, {ConditionMode.pcos});
       expect(p.noPeriodDays, isNull);
       expect(p.predictsPeriods, isFalse);
+
+      // Variation is expected with PCOS, so endometriosis does not turn
+      // the note back on.
+      expect(ModeRules.standard.cycleVariationDays, 10);
+      expect(
+        rules(LifeStage.track, {
+          ConditionMode.pcos,
+          ConditionMode.endometriosis,
+        }).cycleVariationDays,
+        isNull,
+      );
+      expect(rules(LifeStage.perimenopause, {}).cycleVariationDays, isNull);
     });
 
     test('order of conditions does not matter', () {

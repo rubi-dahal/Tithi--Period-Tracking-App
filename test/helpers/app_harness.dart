@@ -9,8 +9,14 @@ import 'package:tithi/core/time/clock.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/data/drift_cycle_repository.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
+import 'package:tithi/features/home_widget/widget_providers.dart';
+import 'package:tithi/features/reminders/reminder_providers.dart';
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
+
+import 'fake_platform.dart';
+
+export 'fake_platform.dart';
 
 /// "Now" for every widget test: Tuesday 15 December 2026, 10:00.
 final testNow = DateTime(2026, 12, 15, 10);
@@ -30,13 +36,24 @@ void usePhoneScreen(WidgetTester tester, {Size logicalSize = phoneSize}) {
 
 /// Pumps the whole app (router, theme, l10n) on [db] with a fixed clock, on
 /// a phone-sized screen unless the test already chose one.
-Future<void> pumpTithi(WidgetTester tester, AppDatabase db) async {
+Future<void> pumpTithi(
+  WidgetTester tester,
+  AppDatabase db, {
+  FakeNotificationGateway? notifications,
+  FakeHomeWidgetGateway? widgets,
+}) async {
   if (tester.view.devicePixelRatio != 2.625) usePhoneScreen(tester);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         clockProvider.overrideWithValue(FixedClock(testNow)),
+        notificationGatewayProvider.overrideWithValue(
+          notifications ?? FakeNotificationGateway(),
+        ),
+        homeWidgetGatewayProvider.overrideWithValue(
+          widgets ?? FakeHomeWidgetGateway(),
+        ),
       ],
       child: const TithiApp(),
     ),

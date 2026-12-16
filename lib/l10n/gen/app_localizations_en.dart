@@ -1119,4 +1119,420 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get medsNotMarked => 'not marked yet';
+
+  @override
+  String noticeCyclesVary(int days) {
+    return 'Your recent cycles varied by $days days. Cycles that vary this much are worth mentioning to a doctor.';
+  }
+
+  @override
+  String get navPlanner => 'Planner';
+
+  @override
+  String get navInsights => 'Insights';
+
+  @override
+  String get notifChannelName => 'Reminders';
+
+  @override
+  String get notifChannelDescription =>
+      'Period, fertile window, medication and product reminders you set up in Tithi.';
+
+  @override
+  String get notifDiscreetTitle => 'Tithi';
+
+  @override
+  String get notifDiscreetBody => 'You have a reminder.';
+
+  @override
+  String get notifPeriodTitle => 'Period coming up';
+
+  @override
+  String notifPeriodBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Your period may start in about $days days.',
+      one: 'Your period may start tomorrow.',
+      zero: 'Your period may start today.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifFertileTitle => 'Fertile window';
+
+  @override
+  String notifFertileBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Your estimated fertile window starts in $days days.',
+      one: 'Your estimated fertile window starts tomorrow.',
+      zero: 'Your estimated fertile window starts today.',
+    );
+    return '$_temp0 It is an estimate, not a method of contraception.';
+  }
+
+  @override
+  String notifMedicationTitle(String name) {
+    return 'Time for $name';
+  }
+
+  @override
+  String get notifMedicationBody => 'Open Tithi to mark it taken.';
+
+  @override
+  String get notifProductTitle => 'Time to check your period product';
+
+  @override
+  String notifProductBody(int hours) {
+    return 'It has been about $hours hours. Changing regularly helps prevent irritation and infection.';
+  }
+
+  @override
+  String get notifTestTitle => 'Test reminder';
+
+  @override
+  String get notifTestBody => 'Reminders from Tithi will look like this.';
+
+  @override
+  String get remindersTitle => 'Reminders';
+
+  @override
+  String get remindersIntro =>
+      'Reminders are off until you turn them on. They are worked out on your phone; nothing is sent anywhere.';
+
+  @override
+  String get reminderPeriod => 'Period';
+
+  @override
+  String get reminderPeriodHint => 'Before your next predicted period';
+
+  @override
+  String get reminderFertile => 'Fertile window';
+
+  @override
+  String get reminderFertileHint =>
+      'Before your estimated fertile window. Not a method of contraception.';
+
+  @override
+  String get reminderMedication => 'Medications';
+
+  @override
+  String get reminderMedicationHint =>
+      'At each medication\'s own time, set in Medications';
+
+  @override
+  String get reminderProduct => 'Product change';
+
+  @override
+  String get reminderProductHint =>
+      'A few hours after you log a pad, tampon, cup or other product today';
+
+  @override
+  String get reminderTime => 'Time';
+
+  @override
+  String reminderDaysBefore(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days before',
+      one: '1 day before',
+      zero: 'On the day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reminderAfterHours(int hours) {
+    return 'After $hours hours';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Notifications are turned off for Tithi. Turn them on in your phone\'s settings to get reminders.';
+
+  @override
+  String get reminderSyncError =>
+      'Reminders could not be scheduled. Tithi will try again the next time you open it.';
+
+  @override
+  String get reminderNotPredicting =>
+      'Period and fertile window reminders are paused while Tithi is not predicting periods (for example in pregnancy or menopause mode).';
+
+  @override
+  String get reminderExactTitle => 'Exact medication times';
+
+  @override
+  String get reminderExactBody =>
+      'To save battery, Android may deliver reminders a few minutes late. Allow exact alarms so medication reminders arrive on time.';
+
+  @override
+  String get reminderExactAllow => 'Allow';
+
+  @override
+  String get reminderTest => 'Send a test reminder';
+
+  @override
+  String get reminderTestSent => 'Test reminder sent.';
+
+  @override
+  String get reminderBatteryTitle => 'If reminders don\'t arrive';
+
+  @override
+  String get reminderBatteryBody =>
+      'Some phones stop apps in the background to save battery. If reminders are late or missing, set Tithi\'s battery use to Unrestricted in your phone\'s settings.';
+
+  @override
+  String get settingsRemindersHint =>
+      'Period, fertile window, medications, products';
+
+  @override
+  String get settingsDiscreet => 'Discreet mode';
+
+  @override
+  String get settingsDiscreetHint =>
+      'Notifications and the home-screen widget never mention periods, cycles or medication names.';
+
+  @override
+  String get insightsTitle => 'Insights';
+
+  @override
+  String get insightsIntro =>
+      'Patterns from your own logs. Each one shows how sure it is and how much data it uses.';
+
+  @override
+  String get insightsCycles => 'Your cycles';
+
+  @override
+  String insightsCycleAverage(int days) {
+    return 'Average cycle: $days days';
+  }
+
+  @override
+  String insightsCycleRange(int shortest, int longest) {
+    return 'Shortest $shortest days, longest $longest days';
+  }
+
+  @override
+  String insightsPeriodAverage(int days) {
+    return 'Average period: $days days';
+  }
+
+  @override
+  String get insightsCyclesSteady =>
+      'Your cycle lengths have been fairly steady.';
+
+  @override
+  String insightsCyclesVary(int days) {
+    return 'Your cycle lengths vary by $days days. Some variation is common; cycles that often vary by more than 7 to 9 days are worth mentioning to a doctor.';
+  }
+
+  @override
+  String insightsBasedOnCycles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Based on $count cycles',
+      one: 'Based on 1 cycle',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsBasedOnDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Based on $count logged days',
+      one: 'Based on 1 logged day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String insightsNeedsCycles(int have, int need) {
+    return 'Needs $need finished cycles; you have $have so far. Keep logging your periods.';
+  }
+
+  @override
+  String insightsNeedsDays(int have, int need) {
+    return 'Needs $need logged days across at least 2 finished cycles; you have $have so far.';
+  }
+
+  @override
+  String get insightsSymptomTiming => 'Symptom timing';
+
+  @override
+  String insightsSymptomInPhase(
+    String symptom,
+    String phase,
+    int count,
+    int total,
+  ) {
+    return '$symptom: mostly in the $phase ($count of $total cycles)';
+  }
+
+  @override
+  String get insightsNoSymptomTiming =>
+      'No symptom clearly follows your cycle yet.';
+
+  @override
+  String get insightsMood => 'Mood across your cycle';
+
+  @override
+  String get insightsEnergy => 'Energy across your cycle';
+
+  @override
+  String insightsLowHigh(String lowest, String highest) {
+    return 'Usually lowest in the $lowest and highest in the $highest.';
+  }
+
+  @override
+  String get insightsSteady => 'Fairly steady across your cycle.';
+
+  @override
+  String insightsPhaseAverage(String phase, String value) {
+    return '$phase: $value out of 5';
+  }
+
+  @override
+  String get insightsNoPms =>
+      'Your logs show no clear pattern of symptoms in the week before your period.';
+
+  @override
+  String get insightsHowMeasured =>
+      'How this works: the phases of past cycles are estimated from your logged period starts, with ovulation about 14 days before the next period. Only finished cycles are used.';
+
+  @override
+  String get plannerTitle => 'Planner';
+
+  @override
+  String get plannerIntro =>
+      'Plan around your cycle. Phases are estimates, and everyone is different.';
+
+  @override
+  String get plannerNoForecast =>
+      'Phases show here when Tithi can predict your cycle.';
+
+  @override
+  String get plannerToday => 'Today';
+
+  @override
+  String get plannerPeriodLikely => 'period likely';
+
+  @override
+  String get plannerFertile => 'fertile window (estimate)';
+
+  @override
+  String get plannerRough => 'rough estimate';
+
+  @override
+  String get plannerLater => 'Later';
+
+  @override
+  String get plannerAdd => 'Add plan';
+
+  @override
+  String plannerAddOn(String date) {
+    return 'Add a plan on $date';
+  }
+
+  @override
+  String get plannerEdit => 'Edit plan';
+
+  @override
+  String get plannerWhat => 'What';
+
+  @override
+  String get plannerTitleRequired => 'Give your plan a name.';
+
+  @override
+  String get plannerDay => 'Day';
+
+  @override
+  String get plannerNotes => 'Notes (optional)';
+
+  @override
+  String get plannerSave => 'Save';
+
+  @override
+  String get plannerDelete => 'Delete plan';
+
+  @override
+  String get plannerGoodDays => 'Days that often suit this';
+
+  @override
+  String get planCategoryWorkout => 'Workout';
+
+  @override
+  String get planCategoryWork => 'Work';
+
+  @override
+  String get planCategorySocial => 'Social';
+
+  @override
+  String get planCategorySelfCare => 'Self-care';
+
+  @override
+  String get planCategoryTravel => 'Travel';
+
+  @override
+  String get planCategoryOther => 'Other';
+
+  @override
+  String get planWhyWorkout =>
+      'Energy is often higher in the follicular and ovulatory phases.';
+
+  @override
+  String get planWhyWork =>
+      'Focus and energy are often higher in the follicular and ovulatory phases.';
+
+  @override
+  String get planWhySocial => 'Many people feel most social around ovulation.';
+
+  @override
+  String get planWhySelfCare =>
+      'Rest often helps most around your period and late in the luteal phase.';
+
+  @override
+  String get planWhyTravel => 'Days outside your predicted period.';
+
+  @override
+  String get planWhyPersonal => 'Based on your own energy logs.';
+
+  @override
+  String get widgetFallback => 'Open Tithi to log today';
+
+  @override
+  String widgetCycleDay(int day) {
+    return 'Cycle day $day';
+  }
+
+  @override
+  String widgetDiscreetDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String widgetPhaseLine(String phase, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$phase · period in about $days days',
+      one: '$phase · period may start tomorrow',
+      zero: '$phase · period may start today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String widgetPeriodLine(int day) {
+    return 'Period · day $day';
+  }
+
+  @override
+  String get widgetPeriodExpected => 'Period expected';
 }

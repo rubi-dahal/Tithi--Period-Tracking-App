@@ -7,8 +7,9 @@ import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/widgets/stepper_field.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
-/// Appearance, cycle defaults, mode, privacy and disclaimer. Security,
-/// discreet mode, language and data deletion join in Phase 9.
+/// Appearance, cycle defaults, mode, medications, reminders, discreet mode,
+/// privacy and disclaimer. Security, language and data deletion join in
+/// Phase 9.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -146,6 +147,26 @@ class SettingsScreen extends ConsumerWidget {
               subtitle: Text(l10n.medsSettingsHint),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(Routes.medications),
+            ),
+          ),
+          Card(
+            child: ListTile(
+              key: const Key('openReminders'),
+              leading: const Icon(Icons.notifications_outlined),
+              title: Text(l10n.remindersTitle),
+              subtitle: Text(l10n.settingsRemindersHint),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.reminders),
+            ),
+          ),
+          Card(
+            child: SwitchListTile(
+              key: const Key('discreetMode'),
+              secondary: const Icon(Icons.visibility_off_outlined),
+              title: Text(l10n.settingsDiscreet),
+              subtitle: Text(l10n.settingsDiscreetHint),
+              value: settings.discreetMode,
+              onChanged: (on) => save(settings.copyWith(discreetMode: on)),
             ),
           ),
           _Header(l10n.settingsAbout),

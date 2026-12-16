@@ -1980,6 +1980,617 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'not marked yet'**
   String get medsNotMarked;
+
+  /// No description provided for @noticeCyclesVary.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recent cycles varied by {days} days. Cycles that vary this much are worth mentioning to a doctor.'**
+  String noticeCyclesVary(int days);
+
+  /// No description provided for @navPlanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Planner'**
+  String get navPlanner;
+
+  /// No description provided for @navInsights.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get navInsights;
+
+  /// No description provided for @notifChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get notifChannelName;
+
+  /// No description provided for @notifChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Period, fertile window, medication and product reminders you set up in Tithi.'**
+  String get notifChannelDescription;
+
+  /// No description provided for @notifDiscreetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tithi'**
+  String get notifDiscreetTitle;
+
+  /// No description provided for @notifDiscreetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a reminder.'**
+  String get notifDiscreetBody;
+
+  /// No description provided for @notifPeriodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Period coming up'**
+  String get notifPeriodTitle;
+
+  /// No description provided for @notifPeriodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Your period may start today.} =1{Your period may start tomorrow.} other{Your period may start in about {days} days.}}'**
+  String notifPeriodBody(int days);
+
+  /// No description provided for @notifFertileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window'**
+  String get notifFertileTitle;
+
+  /// No description provided for @notifFertileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Your estimated fertile window starts today.} =1{Your estimated fertile window starts tomorrow.} other{Your estimated fertile window starts in {days} days.}} It is an estimate, not a method of contraception.'**
+  String notifFertileBody(int days);
+
+  /// No description provided for @notifMedicationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for {name}'**
+  String notifMedicationTitle(String name);
+
+  /// No description provided for @notifMedicationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Tithi to mark it taken.'**
+  String get notifMedicationBody;
+
+  /// No description provided for @notifProductTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to check your period product'**
+  String get notifProductTitle;
+
+  /// No description provided for @notifProductBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It has been about {hours} hours. Changing regularly helps prevent irritation and infection.'**
+  String notifProductBody(int hours);
+
+  /// No description provided for @notifTestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Test reminder'**
+  String get notifTestTitle;
+
+  /// No description provided for @notifTestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders from Tithi will look like this.'**
+  String get notifTestBody;
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are off until you turn them on. They are worked out on your phone; nothing is sent anywhere.'**
+  String get remindersIntro;
+
+  /// No description provided for @reminderPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get reminderPeriod;
+
+  /// No description provided for @reminderPeriodHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Before your next predicted period'**
+  String get reminderPeriodHint;
+
+  /// No description provided for @reminderFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window'**
+  String get reminderFertile;
+
+  /// No description provided for @reminderFertileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Before your estimated fertile window. Not a method of contraception.'**
+  String get reminderFertileHint;
+
+  /// No description provided for @reminderMedication.
+  ///
+  /// In en, this message translates to:
+  /// **'Medications'**
+  String get reminderMedication;
+
+  /// No description provided for @reminderMedicationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At each medication\'s own time, set in Medications'**
+  String get reminderMedicationHint;
+
+  /// No description provided for @reminderProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Product change'**
+  String get reminderProduct;
+
+  /// No description provided for @reminderProductHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A few hours after you log a pad, tampon, cup or other product today'**
+  String get reminderProductHint;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get reminderTime;
+
+  /// No description provided for @reminderDaysBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{On the day} =1{1 day before} other{{days} days before}}'**
+  String reminderDaysBefore(int days);
+
+  /// No description provided for @reminderAfterHours.
+  ///
+  /// In en, this message translates to:
+  /// **'After {hours} hours'**
+  String reminderAfterHours(int hours);
+
+  /// No description provided for @reminderPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off for Tithi. Turn them on in your phone\'s settings to get reminders.'**
+  String get reminderPermissionDenied;
+
+  /// No description provided for @reminderSyncError.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders could not be scheduled. Tithi will try again the next time you open it.'**
+  String get reminderSyncError;
+
+  /// No description provided for @reminderNotPredicting.
+  ///
+  /// In en, this message translates to:
+  /// **'Period and fertile window reminders are paused while Tithi is not predicting periods (for example in pregnancy or menopause mode).'**
+  String get reminderNotPredicting;
+
+  /// No description provided for @reminderExactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact medication times'**
+  String get reminderExactTitle;
+
+  /// No description provided for @reminderExactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To save battery, Android may deliver reminders a few minutes late. Allow exact alarms so medication reminders arrive on time.'**
+  String get reminderExactBody;
+
+  /// No description provided for @reminderExactAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get reminderExactAllow;
+
+  /// No description provided for @reminderTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a test reminder'**
+  String get reminderTest;
+
+  /// No description provided for @reminderTestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Test reminder sent.'**
+  String get reminderTestSent;
+
+  /// No description provided for @reminderBatteryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'If reminders don\'t arrive'**
+  String get reminderBatteryTitle;
+
+  /// No description provided for @reminderBatteryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Some phones stop apps in the background to save battery. If reminders are late or missing, set Tithi\'s battery use to Unrestricted in your phone\'s settings.'**
+  String get reminderBatteryBody;
+
+  /// No description provided for @settingsRemindersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Period, fertile window, medications, products'**
+  String get settingsRemindersHint;
+
+  /// No description provided for @settingsDiscreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Discreet mode'**
+  String get settingsDiscreet;
+
+  /// No description provided for @settingsDiscreetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications and the home-screen widget never mention periods, cycles or medication names.'**
+  String get settingsDiscreetHint;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns from your own logs. Each one shows how sure it is and how much data it uses.'**
+  String get insightsIntro;
+
+  /// No description provided for @insightsCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycles'**
+  String get insightsCycles;
+
+  /// No description provided for @insightsCycleAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average cycle: {days} days'**
+  String insightsCycleAverage(int days);
+
+  /// No description provided for @insightsCycleRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortest {shortest} days, longest {longest} days'**
+  String insightsCycleRange(int shortest, int longest);
+
+  /// No description provided for @insightsPeriodAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average period: {days} days'**
+  String insightsPeriodAverage(int days);
+
+  /// No description provided for @insightsCyclesSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle lengths have been fairly steady.'**
+  String get insightsCyclesSteady;
+
+  /// No description provided for @insightsCyclesVary.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cycle lengths vary by {days} days. Some variation is common; cycles that often vary by more than 7 to 9 days are worth mentioning to a doctor.'**
+  String insightsCyclesVary(int days);
+
+  /// No description provided for @insightsBasedOnCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Based on 1 cycle} other{Based on {count} cycles}}'**
+  String insightsBasedOnCycles(int count);
+
+  /// No description provided for @insightsBasedOnDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Based on 1 logged day} other{Based on {count} logged days}}'**
+  String insightsBasedOnDays(int count);
+
+  /// No description provided for @insightsNeedsCycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs {need} finished cycles; you have {have} so far. Keep logging your periods.'**
+  String insightsNeedsCycles(int have, int need);
+
+  /// No description provided for @insightsNeedsDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs {need} logged days across at least 2 finished cycles; you have {have} so far.'**
+  String insightsNeedsDays(int have, int need);
+
+  /// No description provided for @insightsSymptomTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptom timing'**
+  String get insightsSymptomTiming;
+
+  /// No description provided for @insightsSymptomInPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'{symptom}: mostly in the {phase} ({count} of {total} cycles)'**
+  String insightsSymptomInPhase(
+    String symptom,
+    String phase,
+    int count,
+    int total,
+  );
+
+  /// No description provided for @insightsNoSymptomTiming.
+  ///
+  /// In en, this message translates to:
+  /// **'No symptom clearly follows your cycle yet.'**
+  String get insightsNoSymptomTiming;
+
+  /// No description provided for @insightsMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood across your cycle'**
+  String get insightsMood;
+
+  /// No description provided for @insightsEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy across your cycle'**
+  String get insightsEnergy;
+
+  /// No description provided for @insightsLowHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually lowest in the {lowest} and highest in the {highest}.'**
+  String insightsLowHigh(String lowest, String highest);
+
+  /// No description provided for @insightsSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Fairly steady across your cycle.'**
+  String get insightsSteady;
+
+  /// No description provided for @insightsPhaseAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'{phase}: {value} out of 5'**
+  String insightsPhaseAverage(String phase, String value);
+
+  /// No description provided for @insightsNoPms.
+  ///
+  /// In en, this message translates to:
+  /// **'Your logs show no clear pattern of symptoms in the week before your period.'**
+  String get insightsNoPms;
+
+  /// No description provided for @insightsHowMeasured.
+  ///
+  /// In en, this message translates to:
+  /// **'How this works: the phases of past cycles are estimated from your logged period starts, with ovulation about 14 days before the next period. Only finished cycles are used.'**
+  String get insightsHowMeasured;
+
+  /// No description provided for @plannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Planner'**
+  String get plannerTitle;
+
+  /// No description provided for @plannerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan around your cycle. Phases are estimates, and everyone is different.'**
+  String get plannerIntro;
+
+  /// No description provided for @plannerNoForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Phases show here when Tithi can predict your cycle.'**
+  String get plannerNoForecast;
+
+  /// No description provided for @plannerToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get plannerToday;
+
+  /// No description provided for @plannerPeriodLikely.
+  ///
+  /// In en, this message translates to:
+  /// **'period likely'**
+  String get plannerPeriodLikely;
+
+  /// No description provided for @plannerFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'fertile window (estimate)'**
+  String get plannerFertile;
+
+  /// No description provided for @plannerRough.
+  ///
+  /// In en, this message translates to:
+  /// **'rough estimate'**
+  String get plannerRough;
+
+  /// No description provided for @plannerLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get plannerLater;
+
+  /// No description provided for @plannerAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add plan'**
+  String get plannerAdd;
+
+  /// No description provided for @plannerAddOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a plan on {date}'**
+  String plannerAddOn(String date);
+
+  /// No description provided for @plannerEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit plan'**
+  String get plannerEdit;
+
+  /// No description provided for @plannerWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What'**
+  String get plannerWhat;
+
+  /// No description provided for @plannerTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Give your plan a name.'**
+  String get plannerTitleRequired;
+
+  /// No description provided for @plannerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get plannerDay;
+
+  /// No description provided for @plannerNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get plannerNotes;
+
+  /// No description provided for @plannerSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get plannerSave;
+
+  /// No description provided for @plannerDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete plan'**
+  String get plannerDelete;
+
+  /// No description provided for @plannerGoodDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days that often suit this'**
+  String get plannerGoodDays;
+
+  /// No description provided for @planCategoryWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout'**
+  String get planCategoryWorkout;
+
+  /// No description provided for @planCategoryWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get planCategoryWork;
+
+  /// No description provided for @planCategorySocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Social'**
+  String get planCategorySocial;
+
+  /// No description provided for @planCategorySelfCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-care'**
+  String get planCategorySelfCare;
+
+  /// No description provided for @planCategoryTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get planCategoryTravel;
+
+  /// No description provided for @planCategoryOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get planCategoryOther;
+
+  /// No description provided for @planWhyWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy is often higher in the follicular and ovulatory phases.'**
+  String get planWhyWorkout;
+
+  /// No description provided for @planWhyWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus and energy are often higher in the follicular and ovulatory phases.'**
+  String get planWhyWork;
+
+  /// No description provided for @planWhySocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Many people feel most social around ovulation.'**
+  String get planWhySocial;
+
+  /// No description provided for @planWhySelfCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest often helps most around your period and late in the luteal phase.'**
+  String get planWhySelfCare;
+
+  /// No description provided for @planWhyTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Days outside your predicted period.'**
+  String get planWhyTravel;
+
+  /// No description provided for @planWhyPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on your own energy logs.'**
+  String get planWhyPersonal;
+
+  /// No description provided for @widgetFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Tithi to log today'**
+  String get widgetFallback;
+
+  /// No description provided for @widgetCycleDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle day {day}'**
+  String widgetCycleDay(int day);
+
+  /// No description provided for @widgetDiscreetDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String widgetDiscreetDay(int day);
+
+  /// No description provided for @widgetPhaseLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{{phase} · period may start today} =1{{phase} · period may start tomorrow} other{{phase} · period in about {days} days}}'**
+  String widgetPhaseLine(String phase, int days);
+
+  /// No description provided for @widgetPeriodLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Period · day {day}'**
+  String widgetPeriodLine(int day);
+
+  /// No description provided for @widgetPeriodExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Period expected'**
+  String get widgetPeriodExpected;
 }
 
 class _AppLocalizationsDelegate

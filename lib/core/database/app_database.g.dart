@@ -4133,8 +4133,26 @@ class $ProductLogsTable extends ProductLogs
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _lastChangedAtMeta = const VerificationMeta(
+    'lastChangedAt',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, date, product, count];
+  late final GeneratedColumn<DateTime> lastChangedAt =
+      GeneratedColumn<DateTime>(
+        'last_changed_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    date,
+    product,
+    count,
+    lastChangedAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -4157,6 +4175,15 @@ class $ProductLogsTable extends ProductLogs
       );
     } else if (isInserting) {
       context.missing(_countMeta);
+    }
+    if (data.containsKey('last_changed_at')) {
+      context.handle(
+        _lastChangedAtMeta,
+        lastChangedAt.isAcceptableOrUnknown(
+          data['last_changed_at']!,
+          _lastChangedAtMeta,
+        ),
+      );
     }
     return context;
   }
@@ -4191,6 +4218,10 @@ class $ProductLogsTable extends ProductLogs
         DriftSqlType.int,
         data['${effectivePrefix}count'],
       )!,
+      lastChangedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_changed_at'],
+      ),
     );
   }
 
@@ -4210,11 +4241,16 @@ class ProductLogRow extends DataClass implements Insertable<ProductLogRow> {
   final LocalDate date;
   final PeriodProduct product;
   final int count;
+
+  /// Added in v4: when the count last went up today, for the change
+  /// reminder. Null for older rows and for days other than today.
+  final DateTime? lastChangedAt;
   const ProductLogRow({
     required this.id,
     required this.date,
     required this.product,
     required this.count,
+    this.lastChangedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -4229,6 +4265,9 @@ class ProductLogRow extends DataClass implements Insertable<ProductLogRow> {
       );
     }
     map['count'] = Variable<int>(count);
+    if (!nullToAbsent || lastChangedAt != null) {
+      map['last_changed_at'] = Variable<DateTime>(lastChangedAt);
+    }
     return map;
   }
 
@@ -4238,6 +4277,9 @@ class ProductLogRow extends DataClass implements Insertable<ProductLogRow> {
       date: Value(date),
       product: Value(product),
       count: Value(count),
+      lastChangedAt: lastChangedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastChangedAt),
     );
   }
 
@@ -4253,6 +4295,7 @@ class ProductLogRow extends DataClass implements Insertable<ProductLogRow> {
         serializer.fromJson<String>(json['product']),
       ),
       count: serializer.fromJson<int>(json['count']),
+      lastChangedAt: serializer.fromJson<DateTime?>(json['lastChangedAt']),
     );
   }
   @override
@@ -4265,6 +4308,7 @@ class ProductLogRow extends DataClass implements Insertable<ProductLogRow> {
         $ProductLogsTable.$converterproduct.toJson(product),
       ),
       'count': serializer.toJson<int>(count),
+      'lastChangedAt': serializer.toJson<DateTime?>(lastChangedAt),
     };
   }
 
@@ -4273,11 +4317,15 @@ class ProductLogRow extends DataClass implements Insertable<ProductLogRow> {
     LocalDate? date,
     PeriodProduct? product,
     int? count,
+    Value<DateTime?> lastChangedAt = const Value.absent(),
   }) => ProductLogRow(
     id: id ?? this.id,
     date: date ?? this.date,
     product: product ?? this.product,
     count: count ?? this.count,
+    lastChangedAt: lastChangedAt.present
+        ? lastChangedAt.value
+        : this.lastChangedAt,
   );
   ProductLogRow copyWithCompanion(ProductLogsCompanion data) {
     return ProductLogRow(
@@ -4285,6 +4333,9 @@ class ProductLogRow extends DataClass implements Insertable<ProductLogRow> {
       date: data.date.present ? data.date.value : this.date,
       product: data.product.present ? data.product.value : this.product,
       count: data.count.present ? data.count.value : this.count,
+      lastChangedAt: data.lastChangedAt.present
+          ? data.lastChangedAt.value
+          : this.lastChangedAt,
     );
   }
 
@@ -4294,13 +4345,14 @@ class ProductLogRow extends DataClass implements Insertable<ProductLogRow> {
           ..write('id: $id, ')
           ..write('date: $date, ')
           ..write('product: $product, ')
-          ..write('count: $count')
+          ..write('count: $count, ')
+          ..write('lastChangedAt: $lastChangedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, date, product, count);
+  int get hashCode => Object.hash(id, date, product, count, lastChangedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -4308,7 +4360,8 @@ class ProductLogRow extends DataClass implements Insertable<ProductLogRow> {
           other.id == this.id &&
           other.date == this.date &&
           other.product == this.product &&
-          other.count == this.count);
+          other.count == this.count &&
+          other.lastChangedAt == this.lastChangedAt);
 }
 
 class ProductLogsCompanion extends UpdateCompanion<ProductLogRow> {
@@ -4316,17 +4369,20 @@ class ProductLogsCompanion extends UpdateCompanion<ProductLogRow> {
   final Value<LocalDate> date;
   final Value<PeriodProduct> product;
   final Value<int> count;
+  final Value<DateTime?> lastChangedAt;
   const ProductLogsCompanion({
     this.id = const Value.absent(),
     this.date = const Value.absent(),
     this.product = const Value.absent(),
     this.count = const Value.absent(),
+    this.lastChangedAt = const Value.absent(),
   });
   ProductLogsCompanion.insert({
     this.id = const Value.absent(),
     required LocalDate date,
     required PeriodProduct product,
     required int count,
+    this.lastChangedAt = const Value.absent(),
   }) : date = Value(date),
        product = Value(product),
        count = Value(count);
@@ -4335,12 +4391,14 @@ class ProductLogsCompanion extends UpdateCompanion<ProductLogRow> {
     Expression<int>? date,
     Expression<String>? product,
     Expression<int>? count,
+    Expression<DateTime>? lastChangedAt,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (date != null) 'date': date,
       if (product != null) 'product': product,
       if (count != null) 'count': count,
+      if (lastChangedAt != null) 'last_changed_at': lastChangedAt,
     });
   }
 
@@ -4349,12 +4407,14 @@ class ProductLogsCompanion extends UpdateCompanion<ProductLogRow> {
     Value<LocalDate>? date,
     Value<PeriodProduct>? product,
     Value<int>? count,
+    Value<DateTime?>? lastChangedAt,
   }) {
     return ProductLogsCompanion(
       id: id ?? this.id,
       date: date ?? this.date,
       product: product ?? this.product,
       count: count ?? this.count,
+      lastChangedAt: lastChangedAt ?? this.lastChangedAt,
     );
   }
 
@@ -4377,6 +4437,9 @@ class ProductLogsCompanion extends UpdateCompanion<ProductLogRow> {
     if (count.present) {
       map['count'] = Variable<int>(count.value);
     }
+    if (lastChangedAt.present) {
+      map['last_changed_at'] = Variable<DateTime>(lastChangedAt.value);
+    }
     return map;
   }
 
@@ -4386,7 +4449,779 @@ class ProductLogsCompanion extends UpdateCompanion<ProductLogRow> {
           ..write('id: $id, ')
           ..write('date: $date, ')
           ..write('product: $product, ')
-          ..write('count: $count')
+          ..write('count: $count, ')
+          ..write('lastChangedAt: $lastChangedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $RemindersTable extends Reminders
+    with TableInfo<$RemindersTable, ReminderRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $RemindersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<ReminderType, String> type =
+      GeneratedColumn<String>(
+        'type',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+        defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+      ).withConverter<ReminderType>($RemindersTable.$convertertype);
+  static const VerificationMeta _enabledMeta = const VerificationMeta(
+    'enabled',
+  );
+  @override
+  late final GeneratedColumn<bool> enabled = GeneratedColumn<bool>(
+    'enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _minuteOfDayMeta = const VerificationMeta(
+    'minuteOfDay',
+  );
+  @override
+  late final GeneratedColumn<int> minuteOfDay = GeneratedColumn<int>(
+    'minute_of_day',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(minuteOfDay).isBetweenValues(0, 24 * 60 - 1),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(9 * 60),
+  );
+  static const VerificationMeta _leadDaysMeta = const VerificationMeta(
+    'leadDays',
+  );
+  @override
+  late final GeneratedColumn<int> leadDays = GeneratedColumn<int>(
+    'lead_days',
+    aliasedName,
+    false,
+    check: () =>
+        ComparableExpr(leadDays)
+            .isBetweenValues(0, ReminderSetting.maxLeadDays),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _intervalHoursMeta = const VerificationMeta(
+    'intervalHours',
+  );
+  @override
+  late final GeneratedColumn<int> intervalHours = GeneratedColumn<int>(
+    'interval_hours',
+    aliasedName,
+    false,
+    check: () => ComparableExpr(intervalHours).isBetweenValues(
+      ReminderSetting.minIntervalHours,
+      ReminderSetting.maxIntervalHours,
+    ),
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(ReminderSetting.defaultIntervalHours),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    type,
+    enabled,
+    minuteOfDay,
+    leadDays,
+    intervalHours,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'reminders';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ReminderRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('enabled')) {
+      context.handle(
+        _enabledMeta,
+        enabled.isAcceptableOrUnknown(data['enabled']!, _enabledMeta),
+      );
+    }
+    if (data.containsKey('minute_of_day')) {
+      context.handle(
+        _minuteOfDayMeta,
+        minuteOfDay.isAcceptableOrUnknown(
+          data['minute_of_day']!,
+          _minuteOfDayMeta,
+        ),
+      );
+    }
+    if (data.containsKey('lead_days')) {
+      context.handle(
+        _leadDaysMeta,
+        leadDays.isAcceptableOrUnknown(data['lead_days']!, _leadDaysMeta),
+      );
+    }
+    if (data.containsKey('interval_hours')) {
+      context.handle(
+        _intervalHoursMeta,
+        intervalHours.isAcceptableOrUnknown(
+          data['interval_hours']!,
+          _intervalHoursMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ReminderRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ReminderRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      type: $RemindersTable.$convertertype.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}type'],
+        )!,
+      ),
+      enabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}enabled'],
+      )!,
+      minuteOfDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}minute_of_day'],
+      )!,
+      leadDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}lead_days'],
+      )!,
+      intervalHours: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}interval_hours'],
+      )!,
+    );
+  }
+
+  @override
+  $RemindersTable createAlias(String alias) {
+    return $RemindersTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<ReminderType, String, String> $convertertype =
+      const EnumNameConverter<ReminderType>(ReminderType.values);
+}
+
+class ReminderRow extends DataClass implements Insertable<ReminderRow> {
+  final int id;
+  final ReminderType type;
+  final bool enabled;
+
+  /// Minutes after midnight.
+  final int minuteOfDay;
+  final int leadDays;
+  final int intervalHours;
+  const ReminderRow({
+    required this.id,
+    required this.type,
+    required this.enabled,
+    required this.minuteOfDay,
+    required this.leadDays,
+    required this.intervalHours,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['type'] = Variable<String>(
+        $RemindersTable.$convertertype.toSql(type),
+      );
+    }
+    map['enabled'] = Variable<bool>(enabled);
+    map['minute_of_day'] = Variable<int>(minuteOfDay);
+    map['lead_days'] = Variable<int>(leadDays);
+    map['interval_hours'] = Variable<int>(intervalHours);
+    return map;
+  }
+
+  RemindersCompanion toCompanion(bool nullToAbsent) {
+    return RemindersCompanion(
+      id: Value(id),
+      type: Value(type),
+      enabled: Value(enabled),
+      minuteOfDay: Value(minuteOfDay),
+      leadDays: Value(leadDays),
+      intervalHours: Value(intervalHours),
+    );
+  }
+
+  factory ReminderRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ReminderRow(
+      id: serializer.fromJson<int>(json['id']),
+      type: $RemindersTable.$convertertype.fromJson(
+        serializer.fromJson<String>(json['type']),
+      ),
+      enabled: serializer.fromJson<bool>(json['enabled']),
+      minuteOfDay: serializer.fromJson<int>(json['minuteOfDay']),
+      leadDays: serializer.fromJson<int>(json['leadDays']),
+      intervalHours: serializer.fromJson<int>(json['intervalHours']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'type': serializer.toJson<String>(
+        $RemindersTable.$convertertype.toJson(type),
+      ),
+      'enabled': serializer.toJson<bool>(enabled),
+      'minuteOfDay': serializer.toJson<int>(minuteOfDay),
+      'leadDays': serializer.toJson<int>(leadDays),
+      'intervalHours': serializer.toJson<int>(intervalHours),
+    };
+  }
+
+  ReminderRow copyWith({
+    int? id,
+    ReminderType? type,
+    bool? enabled,
+    int? minuteOfDay,
+    int? leadDays,
+    int? intervalHours,
+  }) => ReminderRow(
+    id: id ?? this.id,
+    type: type ?? this.type,
+    enabled: enabled ?? this.enabled,
+    minuteOfDay: minuteOfDay ?? this.minuteOfDay,
+    leadDays: leadDays ?? this.leadDays,
+    intervalHours: intervalHours ?? this.intervalHours,
+  );
+  ReminderRow copyWithCompanion(RemindersCompanion data) {
+    return ReminderRow(
+      id: data.id.present ? data.id.value : this.id,
+      type: data.type.present ? data.type.value : this.type,
+      enabled: data.enabled.present ? data.enabled.value : this.enabled,
+      minuteOfDay: data.minuteOfDay.present
+          ? data.minuteOfDay.value
+          : this.minuteOfDay,
+      leadDays: data.leadDays.present ? data.leadDays.value : this.leadDays,
+      intervalHours: data.intervalHours.present
+          ? data.intervalHours.value
+          : this.intervalHours,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ReminderRow(')
+          ..write('id: $id, ')
+          ..write('type: $type, ')
+          ..write('enabled: $enabled, ')
+          ..write('minuteOfDay: $minuteOfDay, ')
+          ..write('leadDays: $leadDays, ')
+          ..write('intervalHours: $intervalHours')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, type, enabled, minuteOfDay, leadDays, intervalHours);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ReminderRow &&
+          other.id == this.id &&
+          other.type == this.type &&
+          other.enabled == this.enabled &&
+          other.minuteOfDay == this.minuteOfDay &&
+          other.leadDays == this.leadDays &&
+          other.intervalHours == this.intervalHours);
+}
+
+class RemindersCompanion extends UpdateCompanion<ReminderRow> {
+  final Value<int> id;
+  final Value<ReminderType> type;
+  final Value<bool> enabled;
+  final Value<int> minuteOfDay;
+  final Value<int> leadDays;
+  final Value<int> intervalHours;
+  const RemindersCompanion({
+    this.id = const Value.absent(),
+    this.type = const Value.absent(),
+    this.enabled = const Value.absent(),
+    this.minuteOfDay = const Value.absent(),
+    this.leadDays = const Value.absent(),
+    this.intervalHours = const Value.absent(),
+  });
+  RemindersCompanion.insert({
+    this.id = const Value.absent(),
+    required ReminderType type,
+    this.enabled = const Value.absent(),
+    this.minuteOfDay = const Value.absent(),
+    this.leadDays = const Value.absent(),
+    this.intervalHours = const Value.absent(),
+  }) : type = Value(type);
+  static Insertable<ReminderRow> custom({
+    Expression<int>? id,
+    Expression<String>? type,
+    Expression<bool>? enabled,
+    Expression<int>? minuteOfDay,
+    Expression<int>? leadDays,
+    Expression<int>? intervalHours,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (type != null) 'type': type,
+      if (enabled != null) 'enabled': enabled,
+      if (minuteOfDay != null) 'minute_of_day': minuteOfDay,
+      if (leadDays != null) 'lead_days': leadDays,
+      if (intervalHours != null) 'interval_hours': intervalHours,
+    });
+  }
+
+  RemindersCompanion copyWith({
+    Value<int>? id,
+    Value<ReminderType>? type,
+    Value<bool>? enabled,
+    Value<int>? minuteOfDay,
+    Value<int>? leadDays,
+    Value<int>? intervalHours,
+  }) {
+    return RemindersCompanion(
+      id: id ?? this.id,
+      type: type ?? this.type,
+      enabled: enabled ?? this.enabled,
+      minuteOfDay: minuteOfDay ?? this.minuteOfDay,
+      leadDays: leadDays ?? this.leadDays,
+      intervalHours: intervalHours ?? this.intervalHours,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(
+        $RemindersTable.$convertertype.toSql(type.value),
+      );
+    }
+    if (enabled.present) {
+      map['enabled'] = Variable<bool>(enabled.value);
+    }
+    if (minuteOfDay.present) {
+      map['minute_of_day'] = Variable<int>(minuteOfDay.value);
+    }
+    if (leadDays.present) {
+      map['lead_days'] = Variable<int>(leadDays.value);
+    }
+    if (intervalHours.present) {
+      map['interval_hours'] = Variable<int>(intervalHours.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('RemindersCompanion(')
+          ..write('id: $id, ')
+          ..write('type: $type, ')
+          ..write('enabled: $enabled, ')
+          ..write('minuteOfDay: $minuteOfDay, ')
+          ..write('leadDays: $leadDays, ')
+          ..write('intervalHours: $intervalHours')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PlannerEventsTable extends PlannerEvents
+    with TableInfo<$PlannerEventsTable, PlanEventRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlannerEventsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate, int> date =
+      GeneratedColumn<int>(
+        'date',
+        aliasedName,
+        false,
+        type: DriftSqlType.int,
+        requiredDuringInsert: true,
+      ).withConverter<LocalDate>($PlannerEventsTable.$converterdate);
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(minTextLength: 1),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<PlanCategory, String> category =
+      GeneratedColumn<String>(
+        'category',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<PlanCategory>($PlannerEventsTable.$convertercategory);
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    additionalChecks: GeneratedColumn.checkTextLength(),
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, date, title, category, notes];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'planner_events';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlanEventRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlanEventRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlanEventRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      date: $PlannerEventsTable.$converterdate.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.int,
+          data['${effectivePrefix}date'],
+        )!,
+      ),
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      category: $PlannerEventsTable.$convertercategory.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}category'],
+        )!,
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+    );
+  }
+
+  @override
+  $PlannerEventsTable createAlias(String alias) {
+    return $PlannerEventsTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<LocalDate, int> $converterdate =
+      const LocalDateConverter();
+  static JsonTypeConverter2<PlanCategory, String, String> $convertercategory =
+      const EnumNameConverter<PlanCategory>(PlanCategory.values);
+}
+
+class PlanEventRow extends DataClass implements Insertable<PlanEventRow> {
+  final int id;
+  final LocalDate date;
+  final String title;
+  final PlanCategory category;
+  final String? notes;
+  const PlanEventRow({
+    required this.id,
+    required this.date,
+    required this.title,
+    required this.category,
+    this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['date'] = Variable<int>(
+        $PlannerEventsTable.$converterdate.toSql(date),
+      );
+    }
+    map['title'] = Variable<String>(title);
+    {
+      map['category'] = Variable<String>(
+        $PlannerEventsTable.$convertercategory.toSql(category),
+      );
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    return map;
+  }
+
+  PlannerEventsCompanion toCompanion(bool nullToAbsent) {
+    return PlannerEventsCompanion(
+      id: Value(id),
+      date: Value(date),
+      title: Value(title),
+      category: Value(category),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+    );
+  }
+
+  factory PlanEventRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlanEventRow(
+      id: serializer.fromJson<int>(json['id']),
+      date: serializer.fromJson<LocalDate>(json['date']),
+      title: serializer.fromJson<String>(json['title']),
+      category: $PlannerEventsTable.$convertercategory.fromJson(
+        serializer.fromJson<String>(json['category']),
+      ),
+      notes: serializer.fromJson<String?>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'date': serializer.toJson<LocalDate>(date),
+      'title': serializer.toJson<String>(title),
+      'category': serializer.toJson<String>(
+        $PlannerEventsTable.$convertercategory.toJson(category),
+      ),
+      'notes': serializer.toJson<String?>(notes),
+    };
+  }
+
+  PlanEventRow copyWith({
+    int? id,
+    LocalDate? date,
+    String? title,
+    PlanCategory? category,
+    Value<String?> notes = const Value.absent(),
+  }) => PlanEventRow(
+    id: id ?? this.id,
+    date: date ?? this.date,
+    title: title ?? this.title,
+    category: category ?? this.category,
+    notes: notes.present ? notes.value : this.notes,
+  );
+  PlanEventRow copyWithCompanion(PlannerEventsCompanion data) {
+    return PlanEventRow(
+      id: data.id.present ? data.id.value : this.id,
+      date: data.date.present ? data.date.value : this.date,
+      title: data.title.present ? data.title.value : this.title,
+      category: data.category.present ? data.category.value : this.category,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlanEventRow(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('title: $title, ')
+          ..write('category: $category, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, date, title, category, notes);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlanEventRow &&
+          other.id == this.id &&
+          other.date == this.date &&
+          other.title == this.title &&
+          other.category == this.category &&
+          other.notes == this.notes);
+}
+
+class PlannerEventsCompanion extends UpdateCompanion<PlanEventRow> {
+  final Value<int> id;
+  final Value<LocalDate> date;
+  final Value<String> title;
+  final Value<PlanCategory> category;
+  final Value<String?> notes;
+  const PlannerEventsCompanion({
+    this.id = const Value.absent(),
+    this.date = const Value.absent(),
+    this.title = const Value.absent(),
+    this.category = const Value.absent(),
+    this.notes = const Value.absent(),
+  });
+  PlannerEventsCompanion.insert({
+    this.id = const Value.absent(),
+    required LocalDate date,
+    required String title,
+    required PlanCategory category,
+    this.notes = const Value.absent(),
+  }) : date = Value(date),
+       title = Value(title),
+       category = Value(category);
+  static Insertable<PlanEventRow> custom({
+    Expression<int>? id,
+    Expression<int>? date,
+    Expression<String>? title,
+    Expression<String>? category,
+    Expression<String>? notes,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (date != null) 'date': date,
+      if (title != null) 'title': title,
+      if (category != null) 'category': category,
+      if (notes != null) 'notes': notes,
+    });
+  }
+
+  PlannerEventsCompanion copyWith({
+    Value<int>? id,
+    Value<LocalDate>? date,
+    Value<String>? title,
+    Value<PlanCategory>? category,
+    Value<String?>? notes,
+  }) {
+    return PlannerEventsCompanion(
+      id: id ?? this.id,
+      date: date ?? this.date,
+      title: title ?? this.title,
+      category: category ?? this.category,
+      notes: notes ?? this.notes,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (date.present) {
+      map['date'] = Variable<int>(
+        $PlannerEventsTable.$converterdate.toSql(date.value),
+      );
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(
+        $PlannerEventsTable.$convertercategory.toSql(category.value),
+      );
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlannerEventsCompanion(')
+          ..write('id: $id, ')
+          ..write('date: $date, ')
+          ..write('title: $title, ')
+          ..write('category: $category, ')
+          ..write('notes: $notes')
           ..write(')'))
         .toString();
   }
@@ -4406,6 +5241,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $PainLogsTable painLogs = $PainLogsTable(this);
   late final $ProductLogsTable productLogs = $ProductLogsTable(this);
+  late final $RemindersTable reminders = $RemindersTable(this);
+  late final $PlannerEventsTable plannerEvents = $PlannerEventsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4420,6 +5257,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     settingsEntries,
     painLogs,
     productLogs,
+    reminders,
+    plannerEvents,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -6940,6 +7779,7 @@ typedef $$ProductLogsTableCreateCompanionBuilder =
       required LocalDate date,
       required PeriodProduct product,
       required int count,
+      Value<DateTime?> lastChangedAt,
     });
 typedef $$ProductLogsTableUpdateCompanionBuilder =
     ProductLogsCompanion Function({
@@ -6947,6 +7787,7 @@ typedef $$ProductLogsTableUpdateCompanionBuilder =
       Value<LocalDate> date,
       Value<PeriodProduct> product,
       Value<int> count,
+      Value<DateTime?> lastChangedAt,
     });
 
 class $$ProductLogsTableFilterComposer
@@ -6979,6 +7820,11 @@ class $$ProductLogsTableFilterComposer
     column: $table.count,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<DateTime> get lastChangedAt => $composableBuilder(
+    column: $table.lastChangedAt,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$ProductLogsTableOrderingComposer
@@ -7009,6 +7855,11 @@ class $$ProductLogsTableOrderingComposer
     column: $table.count,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<DateTime> get lastChangedAt => $composableBuilder(
+    column: $table.lastChangedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ProductLogsTableAnnotationComposer
@@ -7031,6 +7882,11 @@ class $$ProductLogsTableAnnotationComposer
 
   GeneratedColumn<int> get count =>
       $composableBuilder(column: $table.count, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get lastChangedAt => $composableBuilder(
+    column: $table.lastChangedAt,
+    builder: (column) => column,
+  );
 }
 
 class $$ProductLogsTableTableManager
@@ -7068,11 +7924,13 @@ class $$ProductLogsTableTableManager
                 Value<LocalDate> date = const Value.absent(),
                 Value<PeriodProduct> product = const Value.absent(),
                 Value<int> count = const Value.absent(),
+                Value<DateTime?> lastChangedAt = const Value.absent(),
               }) => ProductLogsCompanion(
                 id: id,
                 date: date,
                 product: product,
                 count: count,
+                lastChangedAt: lastChangedAt,
               ),
           createCompanionCallback:
               ({
@@ -7080,11 +7938,13 @@ class $$ProductLogsTableTableManager
                 required LocalDate date,
                 required PeriodProduct product,
                 required int count,
+                Value<DateTime?> lastChangedAt = const Value.absent(),
               }) => ProductLogsCompanion.insert(
                 id: id,
                 date: date,
                 product: product,
                 count: count,
+                lastChangedAt: lastChangedAt,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -7120,6 +7980,436 @@ typedef $$ProductLogsTableProcessedTableManager =
       ProductLogRow,
       PrefetchHooks Function()
     >;
+typedef $$RemindersTableCreateCompanionBuilder = RemindersCompanion Function({
+  Value<int> id,
+  required ReminderType type,
+  Value<bool> enabled,
+  Value<int> minuteOfDay,
+  Value<int> leadDays,
+  Value<int> intervalHours,
+});
+typedef $$RemindersTableUpdateCompanionBuilder = RemindersCompanion Function({
+  Value<int> id,
+  Value<ReminderType> type,
+  Value<bool> enabled,
+  Value<int> minuteOfDay,
+  Value<int> leadDays,
+  Value<int> intervalHours,
+});
+
+class $$RemindersTableFilterComposer
+    extends Composer<_$AppDatabase, $RemindersTable> {
+  $$RemindersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<ReminderType, ReminderType, String> get type =>
+      $composableBuilder(
+        column: $table.type,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get minuteOfDay => $composableBuilder(
+    column: $table.minuteOfDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get leadDays => $composableBuilder(
+    column: $table.leadDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get intervalHours => $composableBuilder(
+    column: $table.intervalHours,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$RemindersTableOrderingComposer
+    extends Composer<_$AppDatabase, $RemindersTable> {
+  $$RemindersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get enabled => $composableBuilder(
+    column: $table.enabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get minuteOfDay => $composableBuilder(
+    column: $table.minuteOfDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get leadDays => $composableBuilder(
+    column: $table.leadDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get intervalHours => $composableBuilder(
+    column: $table.intervalHours,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$RemindersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $RemindersTable> {
+  $$RemindersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<ReminderType, String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<bool> get enabled =>
+      $composableBuilder(column: $table.enabled, builder: (column) => column);
+
+  GeneratedColumn<int> get minuteOfDay => $composableBuilder(
+    column: $table.minuteOfDay,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get leadDays =>
+      $composableBuilder(column: $table.leadDays, builder: (column) => column);
+
+  GeneratedColumn<int> get intervalHours => $composableBuilder(
+    column: $table.intervalHours,
+    builder: (column) => column,
+  );
+}
+
+class $$RemindersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $RemindersTable,
+          ReminderRow,
+          $$RemindersTableFilterComposer,
+          $$RemindersTableOrderingComposer,
+          $$RemindersTableAnnotationComposer,
+          $$RemindersTableCreateCompanionBuilder,
+          $$RemindersTableUpdateCompanionBuilder,
+          (
+            ReminderRow,
+            BaseReferences<_$AppDatabase, $RemindersTable, ReminderRow>,
+          ),
+          ReminderRow,
+          PrefetchHooks Function()
+        > {
+  $$RemindersTableTableManager(_$AppDatabase db, $RemindersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$RemindersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$RemindersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$RemindersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<ReminderType> type = const Value.absent(),
+                Value<bool> enabled = const Value.absent(),
+                Value<int> minuteOfDay = const Value.absent(),
+                Value<int> leadDays = const Value.absent(),
+                Value<int> intervalHours = const Value.absent(),
+              }) => RemindersCompanion(
+                id: id,
+                type: type,
+                enabled: enabled,
+                minuteOfDay: minuteOfDay,
+                leadDays: leadDays,
+                intervalHours: intervalHours,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required ReminderType type,
+                Value<bool> enabled = const Value.absent(),
+                Value<int> minuteOfDay = const Value.absent(),
+                Value<int> leadDays = const Value.absent(),
+                Value<int> intervalHours = const Value.absent(),
+              }) => RemindersCompanion.insert(
+                id: id,
+                type: type,
+                enabled: enabled,
+                minuteOfDay: minuteOfDay,
+                leadDays: leadDays,
+                intervalHours: intervalHours,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$RemindersTable, ReminderRow>(table),
+                  BaseReferences<_$AppDatabase, $RemindersTable, ReminderRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$RemindersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $RemindersTable,
+      ReminderRow,
+      $$RemindersTableFilterComposer,
+      $$RemindersTableOrderingComposer,
+      $$RemindersTableAnnotationComposer,
+      $$RemindersTableCreateCompanionBuilder,
+      $$RemindersTableUpdateCompanionBuilder,
+      (
+        ReminderRow,
+        BaseReferences<_$AppDatabase, $RemindersTable, ReminderRow>,
+      ),
+      ReminderRow,
+      PrefetchHooks Function()
+    >;
+typedef $$PlannerEventsTableCreateCompanionBuilder =
+    PlannerEventsCompanion Function({
+      Value<int> id,
+      required LocalDate date,
+      required String title,
+      required PlanCategory category,
+      Value<String?> notes,
+    });
+typedef $$PlannerEventsTableUpdateCompanionBuilder =
+    PlannerEventsCompanion Function({
+      Value<int> id,
+      Value<LocalDate> date,
+      Value<String> title,
+      Value<PlanCategory> category,
+      Value<String?> notes,
+    });
+
+class $$PlannerEventsTableFilterComposer
+    extends Composer<_$AppDatabase, $PlannerEventsTable> {
+  $$PlannerEventsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LocalDate, LocalDate, int> get date =>
+      $composableBuilder(
+        column: $table.date,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<PlanCategory, PlanCategory, String>
+  get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PlannerEventsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PlannerEventsTable> {
+  $$PlannerEventsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get date => $composableBuilder(
+    column: $table.date,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PlannerEventsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PlannerEventsTable> {
+  $$PlannerEventsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<LocalDate, int> get date =>
+      $composableBuilder(column: $table.date, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<PlanCategory, String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+}
+
+class $$PlannerEventsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PlannerEventsTable,
+          PlanEventRow,
+          $$PlannerEventsTableFilterComposer,
+          $$PlannerEventsTableOrderingComposer,
+          $$PlannerEventsTableAnnotationComposer,
+          $$PlannerEventsTableCreateCompanionBuilder,
+          $$PlannerEventsTableUpdateCompanionBuilder,
+          (
+            PlanEventRow,
+            BaseReferences<_$AppDatabase, $PlannerEventsTable, PlanEventRow>,
+          ),
+          PlanEventRow,
+          PrefetchHooks Function()
+        > {
+  $$PlannerEventsTableTableManager(_$AppDatabase db, $PlannerEventsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlannerEventsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PlannerEventsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PlannerEventsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<LocalDate> date = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<PlanCategory> category = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+              }) => PlannerEventsCompanion(
+                id: id,
+                date: date,
+                title: title,
+                category: category,
+                notes: notes,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required LocalDate date,
+                required String title,
+                required PlanCategory category,
+                Value<String?> notes = const Value.absent(),
+              }) => PlannerEventsCompanion.insert(
+                id: id,
+                date: date,
+                title: title,
+                category: category,
+                notes: notes,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PlannerEventsTable, PlanEventRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $PlannerEventsTable,
+                    PlanEventRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PlannerEventsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PlannerEventsTable,
+      PlanEventRow,
+      $$PlannerEventsTableFilterComposer,
+      $$PlannerEventsTableOrderingComposer,
+      $$PlannerEventsTableAnnotationComposer,
+      $$PlannerEventsTableCreateCompanionBuilder,
+      $$PlannerEventsTableUpdateCompanionBuilder,
+      (
+        PlanEventRow,
+        BaseReferences<_$AppDatabase, $PlannerEventsTable, PlanEventRow>,
+      ),
+      PlanEventRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7142,4 +8432,8 @@ class $AppDatabaseManager {
       $$PainLogsTableTableManager(_db, _db.painLogs);
   $$ProductLogsTableTableManager get productLogs =>
       $$ProductLogsTableTableManager(_db, _db.productLogs);
+  $$RemindersTableTableManager get reminders =>
+      $$RemindersTableTableManager(_db, _db.reminders);
+  $$PlannerEventsTableTableManager get plannerEvents =>
+      $$PlannerEventsTableTableManager(_db, _db.plannerEvents);
 }

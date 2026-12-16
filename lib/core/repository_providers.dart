@@ -14,6 +14,10 @@ import 'package:tithi/features/daily_log/domain/pain.dart';
 import 'package:tithi/features/medications/data/drift_medication_repository.dart';
 import 'package:tithi/features/medications/domain/medication.dart';
 import 'package:tithi/features/medications/domain/medication_repository.dart';
+import 'package:tithi/features/planner/data/drift_planner_repository.dart';
+import 'package:tithi/features/planner/domain/plan_event.dart';
+import 'package:tithi/features/reminders/data/drift_reminder_repository.dart';
+import 'package:tithi/features/reminders/domain/reminder.dart';
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/settings/domain/settings_repository.dart';
@@ -110,7 +114,10 @@ final painForDayProvider = StreamProvider.family<List<PainLog>, LocalDate>(
 );
 
 final productRepositoryProvider = Provider<ProductRepository>(
-  (ref) => DriftProductRepository(ref.watch(appDatabaseProvider)),
+  (ref) => DriftProductRepository(
+    ref.watch(appDatabaseProvider),
+    clock: ref.watch(clockProvider),
+  ),
 );
 
 final productsForDayProvider =
@@ -137,3 +144,35 @@ final productsInRangeProvider =
       (ref, range) =>
           ref.watch(productRepositoryProvider).watchRange(range.$1, range.$2),
     );
+
+/// When a period product was last added today (for the change reminder).
+final lastProductChangeProvider = StreamProvider<DateTime?>(
+  (ref) => ref.watch(productRepositoryProvider).watchLastChange(),
+);
+
+final reminderRepositoryProvider = Provider<ReminderRepository>(
+  (ref) => DriftReminderRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// One setting per reminder type, in enum order.
+final reminderSettingsProvider = StreamProvider<List<ReminderSetting>>(
+  (ref) => ref.watch(reminderRepositoryProvider).watchAll(),
+);
+
+final plannerRepositoryProvider = Provider<PlannerRepository>(
+  (ref) => DriftPlannerRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// Plans from the first to the second date, inclusive.
+final planEventsInRangeProvider =
+    StreamProvider.family<List<PlanEvent>, (LocalDate, LocalDate)>(
+      (ref, range) =>
+          ref.watch(plannerRepositoryProvider).watchRange(range.$1, range.$2),
+    );
+
+/// Doses marked taken or skipped today.
+final dosesTodayProvider = StreamProvider<List<MedicationLog>>(
+  (ref) => ref
+      .watch(medicationRepositoryProvider)
+      .watchDosesOn(ref.watch(todayProvider)),
+);

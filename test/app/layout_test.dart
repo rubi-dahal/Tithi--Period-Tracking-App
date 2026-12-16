@@ -1,6 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/database/app_database.dart';
+import 'package:tithi/features/planner/data/drift_planner_repository.dart';
+import 'package:tithi/features/planner/domain/plan_event.dart';
+import 'package:tithi/features/reminders/data/drift_reminder_repository.dart';
+import 'package:tithi/features/reminders/domain/reminder.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
 import '../helpers/app_harness.dart';
@@ -173,6 +177,72 @@ void main() {
         await pumpTithi(tester, db);
         await scrollThrough(tester);
         expect(find.byKey(const Key('pregnancyCard')), findsOneWidget);
+      });
+
+      testWidgets('planner with plans, and the plan editor', (tester) async {
+        await setUpScreen(tester);
+        await seed(tester, db, periodStarts: regularStarts());
+        await tester.runAsync(() async {
+          final repo = DriftPlannerRepository(db);
+          for (final (i, c) in PlanCategory.values.indexed) {
+            await repo.save(
+              PlanEvent(
+                date: testToday.addDays(i * 3),
+                title: 'A plan with a fairly long title number $i',
+                category: c,
+                notes: 'Some notes that go on for a while',
+              ),
+            );
+          }
+        });
+        await pumpTithi(tester, db);
+        await tester.tap(find.byKey(const Key('navPlanner')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        await tester.tap(find.byKey(const Key('addPlan')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        expect(find.byKey(const Key('savePlan')), findsOneWidget);
+      });
+
+      testWidgets('insights with data', (tester) async {
+        await setUpScreen(tester);
+        await seed(
+          tester,
+          db,
+          periodStarts: [
+            for (var i = 5; i >= 0; i--) testToday.addDays(-10 - 28 * i),
+          ],
+        );
+        await pumpTithi(tester, db);
+        await tester.tap(find.byKey(const Key('navInsights')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        await scrollTo(tester, find.byKey(const Key('insightCycles')));
+        expect(find.byKey(const Key('insightCycles')), findsOneWidget);
+      });
+
+      testWidgets('reminders, all on', (tester) async {
+        await setUpScreen(tester);
+        await seed(tester, db, periodStarts: regularStarts());
+        await tester.runAsync(() async {
+          final repo = DriftReminderRepository(db);
+          for (final t in ReminderType.values) {
+            await repo.save(
+              ReminderSetting.defaults(t).copyWith(enabled: true),
+            );
+          }
+        });
+        await pumpTithi(
+          tester,
+          db,
+          notifications: FakeNotificationGateway(granted: false, exact: false),
+        );
+        goTo(tester, '/settings/reminders');
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        await scrollTo(tester, find.byKey(const Key('sendTest')));
+        expect(find.byKey(const Key('sendTest')), findsOneWidget);
       });
 
       testWidgets('settings', (tester) async {

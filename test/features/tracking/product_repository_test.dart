@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tithi/core/database/app_database.dart';
+import 'package:tithi/core/time/clock.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/daily_log/data/drift_pain_repository.dart';
 import 'package:tithi/features/daily_log/domain/pain.dart';
@@ -98,4 +99,58 @@ void main() {
     expect(await symptoms.watchRange(day, day.addDays(5)).first, hasLength(2));
     expect(await pain.watchRange(day.addDays(-5), day).first, hasLength(2));
   });
+
+  group('change time for the reminder', () {
+    late _Clock clock;
+    late DriftProductRepository timed;
+
+    setUp(() {
+      clock = _Clock(DateTime(2026, 12, 15, 8));
+      timed = DriftProductRepository(db, clock: clock);
+    });
+
+    test('nothing logged: no change time', () async {
+      expect(await timed.watchLastChange().first, isNull);
+    });
+
+    test('adding a product today records the time', () async {
+      await timed.setCount(day, PeriodProduct.pad, 1);
+      expect(await timed.watchLastChange().first, DateTime(2026, 12, 15, 8));
+
+      clock.moment = DateTime(2026, 12, 15, 13, 30);
+      await timed.setCount(day, PeriodProduct.pad, 2);
+      expect(
+        await timed.watchLastChange().first,
+        DateTime(2026, 12, 15, 13, 30),
+      );
+    });
+
+    test('lowering a count does not restart the timer', () async {
+      await timed.setCount(day, PeriodProduct.tampon, 3);
+      clock.moment = DateTime(2026, 12, 15, 12);
+      await timed.setCount(day, PeriodProduct.tampon, 2);
+      expect(await timed.watchLastChange().first, DateTime(2026, 12, 15, 8));
+    });
+
+    test('logging a past day never starts the timer', () async {
+      await timed.setCount(day.addDays(-1), PeriodProduct.pad, 4);
+      expect(await timed.watchLastChange().first, isNull);
+    });
+
+    test('the latest change across products wins', () async {
+      await timed.setCount(day, PeriodProduct.pad, 1);
+      clock.moment = DateTime(2026, 12, 15, 9);
+      await timed.setCount(day, PeriodProduct.cup, 1);
+      expect(await timed.watchLastChange().first, DateTime(2026, 12, 15, 9));
+    });
+  });
+}
+
+class _Clock implements Clock {
+  _Clock(this.moment);
+
+  DateTime moment;
+
+  @override
+  DateTime now() => moment;
 }

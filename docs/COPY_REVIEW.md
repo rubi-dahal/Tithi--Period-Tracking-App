@@ -1,6 +1,6 @@
 # Copy review: inclusive and non-diagnostic
 
-**Date:** 2026-12-16 · **Scope:** every string in `lib/l10n/app_en.arb` (318 strings) · **Reviewed for:** Phase 4 Quality Gate
+**Date:** 2026-12-16 · **Scope:** every string in `lib/l10n/app_en.arb` (416 strings) · **Reviewed for:** Phase 4 and Phase 5 Quality Gates
 
 ## Rules the copy follows
 
@@ -14,7 +14,8 @@
 
 - **Word scan** over the whole ARB file (case-insensitive, whole words):
   `wom[ae]n|she|her|hers|girls?|lad(y|ies)|female|feminine|mother|mum|mom|wife|sanitary|hygiene|abnormal|normal|diagnos(e|is|ed)|you have|disorder|infertil*`
-  - **Result:** 6 matches. All 6 are disclaimers ("not a diagnosis", "does not diagnose", "only a doctor can diagnose PMDD") plus "You have been trying…" in the TTC check-in, which describes the user's own goal. **No gendered or judging words.**
+  - **Result (Phase 4, 318 strings):** 6 matches. All 6 are disclaimers ("not a diagnosis", "does not diagnose", "only a doctor can diagnose PMDD") plus "You have been trying…" in the TTC check-in, which describes the user's own goal. **No gendered or judging words.**
+  - **Result (Phase 5, 416 strings):** 9 matches. The same 6, plus "You have a reminder." (the discreet notification) and the two "you have {have} so far" lines on the Insights "needs more data" rows. **No gendered or judging words.**
 - **Code check:**
   - `_NoticeCard` in `home_screen.dart` always shows `noticeNotDiagnosis`, and so does the PMS card.
   - `home_modes_test.dart` asserts that "This is not a diagnosis." appears on the notice card and inside the PMS card.
@@ -52,6 +53,36 @@ The card titles are "Worth knowing" (gentle) and "Please check this" (urgent).
 - **Modes:** called "Mode" in settings, with the goals "Track my cycle", "Trying to conceive", "Pregnant", "Postpartum", "Perimenopause" and "Menopause". Conditions are listed by name only. Choosing one changes thresholds and copy; it never tells the user they have it.
 - **Colour is never the only signal:** urgent notices use the error colour **and** the "Please check this" title **and** a different icon.
 
+## Phase 5 strings
+
+### Alerts and insights
+
+| Key | Where | Text | Verdict |
+|---|---|---|---|
+| noticeCyclesVary | Today notice card | Your recent cycles varied by {days} days. Cycles that vary this much are worth mentioning to a doctor. | ✅ It sits on `_NoticeCard`, so "This is not a diagnosis." is always shown under it. One outlier cycle is ignored before measuring, so a single late period does not trigger it. Off for PCOS and perimenopause, where wide variation is expected. |
+| insightsCyclesVary | Insights, cycle card | Your cycle lengths vary by {days} days. Some variation is common; cycles that often vary by more than 7 to 9 days are worth mentioning to a doctor. | ✅ Says "common". "This is not a diagnosis." is rendered directly under it, and `insights_screen_test.dart` asserts that. |
+| insightsSymptomInPhase | Insights | {symptom}: mostly in the {phase} ({count} of {total} cycles) | ✅ Describes the logs and shows the count it is based on. |
+| insightsHowMeasured | Insights footer | How this works: the phases of past cycles are estimated from your logged period starts… Only finished cycles are used. | ✅ Explains the method. It is followed by "This is not a diagnosis." |
+| insightsNeedsCycles / insightsNeedsDays | Insights | Needs {need} finished cycles; you have {have} so far. Keep logging your periods. | ✅ States the minimum honestly instead of guessing from too little data. |
+
+Every insight card shows a confidence chip (low, medium, high) and a "Based on…" line.
+
+### Notifications
+
+| Key | Text | Verdict |
+|---|---|---|
+| notifPeriodTitle / Body | Period coming up · Your period may start in about {days} days. | ✅ "May" and "about", not a promise. |
+| notifFertileTitle / Body | Fertile window · Your estimated fertile window starts in {days} days. It is an estimate, not a method of contraception. | ✅ Includes the contraception disclaimer. `reminder_planner_test.dart` asserts it. |
+| notifMedicationTitle / Body | Time for {name} · Open Tithi to mark it taken. | ✅ Neutral. |
+| notifProductTitle / Body | Time to check your period product · It has been about {hours} hours. Changing regularly helps prevent irritation and infection. | ✅ Practical, not alarming. Doesn't say "hygiene". |
+| notifDiscreetTitle / Body | Tithi · You have a reminder. | ✅ With **discreet mode** on, every notification uses only this text, so nothing about periods, fertility or medication names appears on the lock screen. Notifications are also posted with lock-screen visibility "private". |
+
+### Widget and planner
+
+- **Widget:** "Cycle day {day}", "{phase} · period in about {days} days", "Period · day {day}", "Period expected". In discreet mode it shows only "Day {day}" and "Tithi".
+- **Planner reasons (planWhy\*):** "often", "many people" and "based on your own energy logs". These are suggestions, not rules. The planner never hides a day or stops the user picking one.
+- **Phase names** already end in "phase" ("Follicular phase"), so no string adds the word again. An earlier draft said "Follicular phase phase"; it was fixed and the widget and planner tests check the exact text.
+
 ## Result
 
-**Pass.** No gendered or judging words were found. Every alert describes what was logged, suggests a sensible next step and shows "This is not a diagnosis."
+**Pass.** No gendered or judging words were found. Every alert describes what was logged, suggests a sensible next step and shows "This is not a diagnosis." Every fertility-related string, including the fertile-window notification, says it is not a method of contraception.

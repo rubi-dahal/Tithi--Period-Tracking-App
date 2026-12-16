@@ -304,6 +304,48 @@ void main() {
     test('needs at least 3 measured cycles', () {
       expect(run(cycles: lengths([40, 41])), isEmpty);
     });
+
+    test('cycles that keep varying by 10+ days are noted with the spread', () {
+      // Without the 36, the rest still span 24..34 = 10 days.
+      expect(run(cycles: lengths([24, 34, 26, 36, 25])), [
+        const ModeNotice(NoticeKind.cyclesVary, 10),
+      ]);
+    });
+
+    test('a spread of 9 days is not noted', () {
+      expect(run(cycles: lengths([24, 33, 26, 35, 25])), isEmpty);
+    });
+
+    test('one unusual cycle among steady ones is not a variation', () {
+      expect(run(cycles: lengths([28, 27, 45, 29, 28])), isEmpty);
+    });
+
+    test('only the last 6 cycles count', () {
+      expect(
+        run(cycles: lengths([22, 38, 23, 37, 28, 28, 29, 28, 27, 28])),
+        isEmpty,
+      );
+    });
+
+    test('needs 4 measured cycles', () {
+      expect(run(cycles: lengths([24, 34, 25])), isEmpty);
+    });
+
+    test('expected with PCOS and in perimenopause', () {
+      final varying = lengths([24, 34, 26, 36, 25]);
+      expect(run(modes: {ConditionMode.pcos}, cycles: varying), isEmpty);
+      expect(run(stage: LifeStage.perimenopause, cycles: varying), isEmpty);
+      expect(
+        run(modes: {ConditionMode.perimenopause}, cycles: varying),
+        isEmpty,
+      );
+    });
+
+    test('short or long cycles get their own note instead', () {
+      expect(kinds(run(cycles: lengths([28, 40, 22, 41]))), {
+        NoticeKind.cyclesLong,
+      });
+    });
   });
 
   group('bleeding that should be checked', () {

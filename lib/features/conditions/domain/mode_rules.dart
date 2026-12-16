@@ -24,6 +24,7 @@ class ModeRules {
     this.menopauseMilestoneDays,
     this.anyBleedingIsNotable = false,
     this.ttcCheckInDays,
+    this.cycleVariationDays = 10,
   });
 
   /// Combines the life stage and every condition mode. When several apply,
@@ -79,6 +80,11 @@ class ModeRules {
   /// Days of trying to conceive after which a check-in note is shown.
   final int? ttcCheckInDays;
 
+  /// Difference in days between the longest and shortest of the recent
+  /// cycles that gets a note; null means no such note (variation is
+  /// expected, e.g. PCOS or perimenopause).
+  final int? cycleVariationDays;
+
   /// The defaults for someone tracking with no condition modes.
   static const standard = ModeRules();
 
@@ -110,6 +116,7 @@ class ModeRules {
     ConditionMode.pcos => const ModeRules(
       lateGraceDays: 14,
       typicalCycleMax: 60,
+      cycleVariationDays: null,
     ),
     // Pain is the main signal, so it is flagged sooner.
     ConditionMode.endometriosis => const ModeRules(severePainDaysPerCycle: 2),
@@ -128,6 +135,7 @@ class ModeRules {
     typicalCycleMax: 60,
     noPeriodDays: null,
     menopauseMilestoneDays: 365,
+    cycleVariationDays: null,
   );
 
   static const _menopause = ModeRules(
@@ -152,6 +160,7 @@ class ModeRules {
     menopauseMilestoneDays: menopauseMilestoneDays ?? o.menopauseMilestoneDays,
     anyBleedingIsNotable: anyBleedingIsNotable || o.anyBleedingIsNotable,
     ttcCheckInDays: ttcCheckInDays ?? o.ttcCheckInDays,
+    cycleVariationDays: _minOrNull(cycleVariationDays, o.cycleVariationDays),
   );
 
   /// A null limit means "no note", and switching a note off wins: e.g. in
@@ -174,7 +183,8 @@ class ModeRules {
       other.noPeriodDays == noPeriodDays &&
       other.menopauseMilestoneDays == menopauseMilestoneDays &&
       other.anyBleedingIsNotable == anyBleedingIsNotable &&
-      other.ttcCheckInDays == ttcCheckInDays;
+      other.ttcCheckInDays == ttcCheckInDays &&
+      other.cycleVariationDays == cycleVariationDays;
 
   @override
   int get hashCode => Object.hash(
@@ -190,5 +200,6 @@ class ModeRules {
     menopauseMilestoneDays,
     anyBleedingIsNotable,
     ttcCheckInDays,
+    cycleVariationDays,
   );
 }

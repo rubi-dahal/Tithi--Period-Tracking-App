@@ -42,6 +42,10 @@ abstract interface class ProductRepository {
 
   Stream<List<ProductLog>> watchRange(LocalDate from, LocalDate to);
 
-  /// Sets the count for one product on one day; 0 removes it.
+  /// Sets the count for one product on one day; 0 removes it. When the
+  /// count for today goes up, the time is kept for the change reminder.
   Future<void> setCount(LocalDate date, PeriodProduct product, int count);
+
+  /// The last time a product count went up on its own day, or null.
+  Stream<DateTime?> watchLastChange();
 }

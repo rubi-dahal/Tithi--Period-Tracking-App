@@ -7,6 +7,7 @@ import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/daily_log/domain/pain.dart';
 import 'package:tithi/features/medications/domain/medication.dart';
 import 'package:tithi/features/medications/domain/medication_schedule.dart';
+import 'package:tithi/features/planner/domain/plan_event.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/product.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
@@ -22,6 +23,10 @@ extension L10nContext on BuildContext {
   /// "Dec 15"
   String shortDate(LocalDate d) =>
       DateFormat.MMMd(_locale).format(d.toDateTimeUtc());
+
+  /// "Wed, Dec 16"
+  String weekdayDate(LocalDate d) =>
+      DateFormat.MMMEd(_locale).format(d.toDateTimeUtc());
 
   /// "Monday, December 15"
   String longDate(LocalDate d) =>
@@ -209,6 +214,7 @@ extension Labels on AppLocalizations {
       NoticeKind.severePain => noticeSeverePain(v),
       NoticeKind.cyclesShort => noticeCyclesShort(v),
       NoticeKind.cyclesLong => noticeCyclesLong(v),
+      NoticeKind.cyclesVary => noticeCyclesVary(v),
       NoticeKind.noPeriod => noticeNoPeriod(v),
       NoticeKind.menopauseMilestone => noticeMenopauseMilestone(v),
       NoticeKind.bleedingInPregnancy => noticeBleedingInPregnancy,
@@ -259,4 +265,36 @@ extension Labels on AppLocalizations {
       (tipCategorySocial, tipLutealSocial),
     ],
   };
+
+  String planCategory(PlanCategory c) => switch (c) {
+    PlanCategory.workout => planCategoryWorkout,
+    PlanCategory.work => planCategoryWork,
+    PlanCategory.social => planCategorySocial,
+    PlanCategory.selfCare => planCategorySelfCare,
+    PlanCategory.travel => planCategoryTravel,
+    PlanCategory.other => planCategoryOther,
+  };
+
+  /// Why the suggested days suit [c] (general guidance).
+  String planWhy(PlanCategory c) => switch (c) {
+    PlanCategory.workout => planWhyWorkout,
+    PlanCategory.work => planWhyWork,
+    PlanCategory.social => planWhySocial,
+    PlanCategory.selfCare => planWhySelfCare,
+    PlanCategory.travel => planWhyTravel,
+    PlanCategory.other => '',
+  };
+}
+
+/// Localizations outside the widget tree (notifications, the home-screen
+/// widget): the chosen language, else the device's, else English.
+AppLocalizations appLocalizationsFor(String? code) {
+  final locale = code == null
+      ? WidgetsBinding.instance.platformDispatcher.locale
+      : Locale(code);
+  return lookupAppLocalizations(
+    AppLocalizations.delegate.isSupported(locale)
+        ? Locale(locale.languageCode)
+        : const Locale('en'),
+  );
 }
