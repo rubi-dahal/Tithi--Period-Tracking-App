@@ -83,6 +83,12 @@ extension Labels on AppLocalizations {
     return name == null ? hello : greetingWithName(hello, name);
   }
 
+  String palette(ThemeChoice p) => switch (p) {
+    ThemeChoice.dustyRose => paletteDustyRose,
+    ThemeChoice.plum => palettePlum,
+    ThemeChoice.lavender => paletteLavender,
+  };
+
   String weightUnit(WeightUnit u) => switch (u) {
     WeightUnit.kg => unitKg,
     WeightUnit.lb => unitLb,

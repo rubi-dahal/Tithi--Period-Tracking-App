@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
+import 'package:tithi/core/theme/tithi_tokens.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
@@ -420,13 +421,21 @@ class _PartnerShareScreenState extends ConsumerState<PartnerShareScreen> {
                 child: Container(
                   // A QR code needs dark modules on a light background to
                   // scan, whatever the app theme.
-                  color: Colors.white,
+                  color: TithiTokens.qrBackground,
                   padding: const EdgeInsets.all(12),
                   child: QrImageView(
                     key: const Key('partnerQr'),
                     data: message,
                     size: 220,
-                    backgroundColor: Colors.white,
+                    backgroundColor: TithiTokens.qrBackground,
+                    eyeStyle: const QrEyeStyle(
+                      eyeShape: QrEyeShape.square,
+                      color: TithiTokens.qrForeground,
+                    ),
+                    dataModuleStyle: const QrDataModuleStyle(
+                      dataModuleShape: QrDataModuleShape.square,
+                      color: TithiTokens.qrForeground,
+                    ),
                   ),
                 ),
               ),

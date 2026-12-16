@@ -44,18 +44,23 @@ final exportDataLoaderProvider = Provider<ExportDataLoader>(
   ),
 );
 
-/// The app's own fonts, embedded in the PDF: Inter for text, Noto Sans
-/// Devanagari for characters Inter lacks. Null if they cannot be read; the
-/// report then uses the PDF's built-in font.
+/// The app's own fonts, embedded in the PDF: Nunito for text (static
+/// Regular and Bold instances, since a PDF draws a variable font at its
+/// default weight, which for Nunito is ExtraLight), Noto Sans Devanagari for
+/// characters Nunito lacks. Null if they cannot be read; the report then
+/// uses the PDF's built-in font.
 final reportFontsProvider = FutureProvider<ReportFonts?>((ref) async {
   try {
-    final inter = pw.Font.ttf(
-      await rootBundle.load('assets/fonts/Inter-Variable.ttf'),
+    final regular = pw.Font.ttf(
+      await rootBundle.load('assets/fonts/Nunito-Regular.ttf'),
+    );
+    final bold = pw.Font.ttf(
+      await rootBundle.load('assets/fonts/Nunito-Bold.ttf'),
     );
     final devanagari = pw.Font.ttf(
       await rootBundle.load('assets/fonts/NotoSansDevanagari-Variable.ttf'),
     );
-    return ReportFonts(base: inter, bold: inter, fallback: [devanagari]);
+    return ReportFonts(base: regular, bold: bold, fallback: [devanagari]);
   } on Object {
     return null;
   }

@@ -2,4 +2,4 @@
 <!-- Resources used only by name at run time (notification icon) or by
      the widget; keep them when resources are shrunk. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_stat_tithi,@drawable/widget_*,@layout/tithi_widget,@xml/tithi_widget_info" />
+    tools:keep="@drawable/ic_stat_tithi,@drawable/widget_*,@layout/tithi_widget*,@xml/tithi_widget_info" />

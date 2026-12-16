@@ -251,8 +251,8 @@ void main() {
         File('assets/fonts/$file').readAsBytesSync().buffer.asByteData(),
       );
       final fonts = ReportFonts(
-        base: font('Inter-Variable.ttf'),
-        bold: font('Inter-Variable.ttf'),
+        base: font('Nunito-Regular.ttf'),
+        bold: font('Nunito-Bold.ttf'),
         fallback: [font('NotoSansDevanagari-Variable.ttf')],
       );
       final pdf = await PdfReportRenderer(

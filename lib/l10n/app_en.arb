@@ -246,6 +246,11 @@
   "semLogged": "has a log",
 
   "settingsAppearance": "Appearance",
+  "settingsPalette": "Colour",
+  "settingsPaletteHint": "One soft colour in light and deep tones.",
+  "paletteDustyRose": "Dusty Rose",
+  "palettePlum": "Plum",
+  "paletteLavender": "Lavender",
   "settingsName": "Your name",
   "settingsNameNone": "Not set. Tap to add one",
   "settingsNameRemove": "Remove name",

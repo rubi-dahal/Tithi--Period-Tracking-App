@@ -26,14 +26,20 @@ class TithiWidgetProvider : HomeWidgetProvider() {
         appWidgetIds: IntArray,
         widgetData: SharedPreferences,
     ) {
+        val json = widgetData.getString(DATA_KEY, null)
+        val layout = when (paletteOf(json)) {
+            "plum" -> R.layout.tithi_widget_plum
+            "lavender" -> R.layout.tithi_widget_lavender
+            else -> R.layout.tithi_widget
+        }
         val (title, body) = linesFor(
-            widgetData.getString(DATA_KEY, null),
+            json,
             LocalDate.now().toEpochDay(),
             context.getString(R.string.widget_fallback_title) to
                 context.getString(R.string.widget_fallback_body),
         )
         for (id in appWidgetIds) {
-            val views = RemoteViews(context.packageName, R.layout.tithi_widget).apply {
+            val views = RemoteViews(context.packageName, layout).apply {
                 setTextViewText(R.id.widget_title, title)
                 setTextViewText(R.id.widget_body, body)
                 setContentDescription(R.id.widget_root, "$title. $body")
@@ -75,6 +81,16 @@ class TithiWidgetProvider : HomeWidgetProvider() {
 
         /** The home_widget plugin's storage (app-private). */
         private const val PREFERENCES = "HomeWidgetPreferences"
+
+        /** The palette name in the stored JSON, or "dustyRose". */
+        fun paletteOf(json: String?): String {
+            if (json == null) return "dustyRose"
+            return try {
+                JSONObject(json).optString("palette", "dustyRose")
+            } catch (e: JSONException) {
+                "dustyRose"
+            }
+        }
 
         /**
          * Today's title and body from the stored JSON, else its fallback,

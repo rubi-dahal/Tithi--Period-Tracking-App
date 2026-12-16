@@ -149,6 +149,14 @@ Checked: none of the new strings contain BMI, ideal, healthy, overweight, obese,
 - **The name is the user's choice:** "Include my name", off, with "Adds "Asha" to the message"; without a saved name: "Add your name in Settings to use this."
 - **Nepali** uses "पार्टनर" as the existing strings do, "आरामका दिन" for rest days, and "कसरी साथ दिने" for "how to support".
 
+## Revision Phase 6 strings (look and logo)
+
+5 new strings (English and Nepali):
+
+- **"Colour"** with the hint "One soft colour in light and deep tones." It describes what the choice does; "theme" would suggest more changes than it makes. The palette names are **Dusty Rose, Plum, Lavender**. Nepali uses "धूमिल गुलाबी" for Dusty Rose and loan words for the other two, as people say them.
+- **No colour words in instructions.** With one hue, no string says "the pink days" or similar. The calendar legend names each marker by meaning (period, predicted period, fertile window, today), and the shapes do the rest.
+- The lock screen keeps its plain lock icon, not the logo, so a locked phone shows nothing about the app's topic.
+
 ## Result
 
 **Pass.** No gendered or judging words were found. Every alert describes what was logged, suggests a sensible next step and shows "This is not a diagnosis." Every fertility-related string, including the fertile-window notification, says it is not a method of contraception.

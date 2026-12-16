@@ -1355,6 +1355,36 @@ abstract class AppLocalizations {
   /// **'Appearance'**
   String get settingsAppearance;
 
+  /// No description provided for @settingsPalette.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get settingsPalette;
+
+  /// No description provided for @settingsPaletteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One soft colour in light and deep tones.'**
+  String get settingsPaletteHint;
+
+  /// No description provided for @paletteDustyRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Dusty Rose'**
+  String get paletteDustyRose;
+
+  /// No description provided for @palettePlum.
+  ///
+  /// In en, this message translates to:
+  /// **'Plum'**
+  String get palettePlum;
+
+  /// No description provided for @paletteLavender.
+  ///
+  /// In en, this message translates to:
+  /// **'Lavender'**
+  String get paletteLavender;
+
   /// No description provided for @settingsName.
   ///
   /// In en, this message translates to:

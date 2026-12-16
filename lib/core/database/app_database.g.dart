@@ -2942,7 +2942,7 @@ class $SettingsEntriesTable extends SettingsEntries
         false,
         type: DriftSqlType.string,
         requiredDuringInsert: false,
-        defaultValue: Constant(ThemeChoice.dusk.name),
+        defaultValue: Constant(ThemeChoice.dustyRose.name),
       ).withConverter<ThemeChoice>($SettingsEntriesTable.$convertertheme);
   @override
   late final GeneratedColumnWithTypeConverter<AppThemeMode, String> themeMode =

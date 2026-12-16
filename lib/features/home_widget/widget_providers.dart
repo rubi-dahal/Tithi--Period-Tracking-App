@@ -49,5 +49,6 @@ final widgetPayloadProvider = Provider<WidgetPayload?>((ref) {
     discreet: settings.discreetMode,
     today: ref.watch(todayProvider),
     copy: L10nWidgetCopy(ref.watch(appL10nProvider)),
+    palette: settings.theme,
   );
 });

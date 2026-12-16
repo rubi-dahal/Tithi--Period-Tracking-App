@@ -33,7 +33,7 @@ void main() {
       averagePeriodLength: 6,
       lifeStage: LifeStage.tryingToConceive,
       conditionModes: {ConditionMode.pcos, ConditionMode.endometriosis},
-      theme: ThemeChoice.highContrast,
+      theme: ThemeChoice.lavender,
       themeMode: AppThemeMode.dark,
       discreetMode: true,
       lockType: LockType.biometric,

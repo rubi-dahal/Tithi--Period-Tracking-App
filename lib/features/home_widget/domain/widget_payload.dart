@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/domain/prediction.dart';
 import 'package:tithi/features/planner/domain/phase_forecast.dart';
+import 'package:tithi/features/settings/domain/app_settings.dart';
 
 /// The words of the home-screen widget.
 abstract interface class WidgetCopy {
@@ -47,7 +48,11 @@ class WidgetDay {
 /// in discreet mode those never mention periods or phases.
 @immutable
 class WidgetPayload {
-  const WidgetPayload({required this.days, required this.fallback});
+  const WidgetPayload({
+    required this.days,
+    required this.fallback,
+    this.palette = ThemeChoice.dustyRose,
+  });
 
   /// Days ahead to prepare. After that the widget shows [fallback] until
   /// Tithi is opened again.
@@ -57,11 +62,15 @@ class WidgetPayload {
   final Map<int, WidgetDay> days;
   final WidgetDay fallback;
 
+  /// The app's palette: the widget uses the matching layout and colours.
+  final ThemeChoice palette;
+
   static WidgetPayload build({
     required CycleSnapshot? snapshot,
     required bool discreet,
     required LocalDate today,
     required WidgetCopy copy,
+    ThemeChoice palette = ThemeChoice.dustyRose,
   }) {
     final fallback = WidgetDay(copy.appName, copy.fallbackBody);
     final days = <int, WidgetDay>{};
@@ -89,13 +98,15 @@ class WidgetPayload {
         days[f.date.epochDay] = WidgetDay(copy.cycleDay(f.cycleDay), body);
       }
     }
-    return WidgetPayload(days: days, fallback: fallback);
+    return WidgetPayload(days: days, fallback: fallback, palette: palette);
   }
 
-  /// The JSON the native widget reads: a version `v`, a `fallback` pair
-  /// and `days`, mapping each epoch day (as a string) to a title and body.
+  /// The JSON the native widget reads: a version `v`, the `palette`, a
+  /// `fallback` pair and `days`, mapping each epoch day (as a string) to a
+  /// title and body.
   String toJson() => jsonEncode({
     'v': 1,
+    'palette': palette.name,
     'fallback': [fallback.title, fallback.body],
     'days': {
       for (final MapEntry(:key, :value) in days.entries)
@@ -106,12 +117,14 @@ class WidgetPayload {
   @override
   bool operator ==(Object other) =>
       other is WidgetPayload &&
+      other.palette == palette &&
       other.fallback == fallback &&
       other.days.length == days.length &&
       days.entries.every((e) => other.days[e.key] == e.value);
 
   @override
   int get hashCode => Object.hash(
+    palette,
     fallback,
     Object.hashAllUnordered(
       days.entries.map((e) => Object.hash(e.key, e.value)),

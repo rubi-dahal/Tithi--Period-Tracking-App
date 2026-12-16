@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Home-screen widget, light: Tithi's cream, ink and dusk indigo. -->
-    <color name="widget_background">#FFFBF6EE</color>
-    <color name="widget_text">#FF1F1B3A</color>
-    <color name="widget_text_secondary">#FF5A5470</color>
-    <color name="widget_accent">#FF2E2A5C</color>
-    <!-- The discreet "Planner" launcher icon: neutral slate. -->
+    <!-- The discreet "Planner" launcher icon: a deliberately plain, neutral
+         slate so it looks like any calendar app (not Tithi's palette). The
+         rest of Tithi's colours are generated into tithi_colors.xml. -->
     <color name="discreet_icon_background">#FF3F5566</color>
 </resources>

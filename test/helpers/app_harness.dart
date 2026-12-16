@@ -60,6 +60,7 @@ Future<void> pumpTithi(
   AppEnvironment? environment,
   Clock? clock,
   String? localeCode,
+  Widget Function(Widget app)? wrap,
 }) async {
   if (tester.view.devicePixelRatio != 2.625) usePhoneScreen(tester);
   if (localeCode != null) {
@@ -68,51 +69,50 @@ Future<void> pumpTithi(
       await repo.save((await repo.get()).copyWith(localeCode: localeCode));
     });
   }
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        appDatabaseProvider.overrideWithValue(db),
-        clockProvider.overrideWithValue(clock ?? FixedClock(testNow)),
-        appEnvironmentProvider.overrideWithValue(
-          environment ?? testEnvironment(),
+  final app = ProviderScope(
+    overrides: [
+      appDatabaseProvider.overrideWithValue(db),
+      clockProvider.overrideWithValue(clock ?? FixedClock(testNow)),
+      appEnvironmentProvider.overrideWithValue(
+        environment ?? testEnvironment(),
+      ),
+      privacyPlatformProvider.overrideWithValue(
+        privacy ?? FakePrivacyPlatform(),
+      ),
+      biometricGatewayProvider.overrideWithValue(
+        biometric ?? FakeBiometricGateway(available: false),
+      ),
+      // Light Argon2 settings on the test's own isolate.
+      lockStoreProvider.overrideWith(
+        (ref) => LockStore(
+          ref.watch(secretStoreProvider),
+          clock: ref.watch(clockProvider),
+          kdf: const KdfParams(memoryKiB: 64, iterations: 1, parallelism: 1),
+          isolate: false,
         ),
-        privacyPlatformProvider.overrideWithValue(
-          privacy ?? FakePrivacyPlatform(),
+      ),
+      notificationGatewayProvider.overrideWithValue(
+        notifications ?? FakeNotificationGateway(),
+      ),
+      homeWidgetGatewayProvider.overrideWithValue(
+        widgets ?? FakeHomeWidgetGateway(),
+      ),
+      // The baseline only, unless a test passes a model: the real TFLite
+      // model is covered by test/features/ml.
+      cycleModelProvider.overrideWith((ref) async => model),
+      fileGatewayProvider.overrideWithValue(files ?? FakeFileGateway()),
+      // Light Argon2 settings, on the test's own isolate: the real
+      // settings are covered by test/features/data_export/backup_test.
+      backupCodecProvider.overrideWithValue(
+        BackupCodec(
+          kdf: const KdfParams(memoryKiB: 64, iterations: 1, parallelism: 1),
+          isolate: false,
         ),
-        biometricGatewayProvider.overrideWithValue(
-          biometric ?? FakeBiometricGateway(available: false),
-        ),
-        // Light Argon2 settings on the test's own isolate.
-        lockStoreProvider.overrideWith(
-          (ref) => LockStore(
-            ref.watch(secretStoreProvider),
-            clock: ref.watch(clockProvider),
-            kdf: const KdfParams(memoryKiB: 64, iterations: 1, parallelism: 1),
-            isolate: false,
-          ),
-        ),
-        notificationGatewayProvider.overrideWithValue(
-          notifications ?? FakeNotificationGateway(),
-        ),
-        homeWidgetGatewayProvider.overrideWithValue(
-          widgets ?? FakeHomeWidgetGateway(),
-        ),
-        // The baseline only, unless a test passes a model: the real TFLite
-        // model is covered by test/features/ml.
-        cycleModelProvider.overrideWith((ref) async => model),
-        fileGatewayProvider.overrideWithValue(files ?? FakeFileGateway()),
-        // Light Argon2 settings, on the test's own isolate: the real
-        // settings are covered by test/features/data_export/backup_test.
-        backupCodecProvider.overrideWithValue(
-          BackupCodec(
-            kdf: const KdfParams(memoryKiB: 64, iterations: 1, parallelism: 1),
-            isolate: false,
-          ),
-        ),
-      ],
-      child: const TithiApp(),
-    ),
+      ),
+    ],
+    child: const TithiApp(),
   );
+  await tester.pumpWidget(wrap == null ? app : wrap(app));
   await tester.pumpAndSettle();
 }
 
@@ -148,12 +148,12 @@ TestEnvironment testEnvironment() {
   return TestEnvironment._(data, cache, MemorySecretStore(), _Counter());
 }
 
-/// Loads the app's own fonts (Inter, Fraunces, Noto Sans Devanagari), so
+/// Loads the app's own fonts (Nunito, Fraunces, Noto Sans Devanagari), so
 /// text is measured as on a phone rather than in the test font, which draws
 /// every character as a full square.
 Future<void> loadAppFonts() async {
   for (final (family, file) in [
-    ('Inter', 'Inter-Variable.ttf'),
+    ('Nunito', 'Nunito-Variable.ttf'),
     ('Fraunces', 'Fraunces-Variable.ttf'),
     ('NotoSansDevanagari', 'NotoSansDevanagari-Variable.ttf'),
   ]) {

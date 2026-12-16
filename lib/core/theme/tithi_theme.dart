@@ -1,135 +1,196 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:tithi/core/theme/tithi_colors.dart';
+import 'package:tithi/core/theme/tithi_tokens.dart';
+import 'package:tithi/features/settings/domain/app_settings.dart';
 
-/// Material 3 themes for the default "Dusk" palette, with the bundled
-/// Fraunces (display) and Inter (body) fonts. The other selectable themes
-/// (Sage Night, High Contrast) arrive with the settings work in Phase 9.
+/// Material 3 themes built only from [TithiTokens]: three monochrome
+/// palettes (Dusty Rose, Plum, Lavender), each light and dark. Soft and
+/// elegant: Fraunces for headings, rounded Nunito for text, rounded cards
+/// and sheets (24–28 dp), low soft shadows and generous spacing.
 abstract final class TithiTheme {
-  static ThemeData light() {
-    const scheme = ColorScheme(
-      brightness: Brightness.light,
-      primary: TithiColors.duskIndigo,
-      onPrimary: TithiColors.cream,
-      primaryContainer: TithiColors.lavender,
-      onPrimaryContainer: TithiColors.ink,
-      secondary: TithiColors.rose,
-      onSecondary: Colors.white,
-      secondaryContainer: Color(0xFFF4DDE3),
-      onSecondaryContainer: TithiColors.ink,
-      tertiary: Color(0xFF8A6414),
-      onTertiary: Colors.white,
-      error: Color(0xFFB3261E),
-      onError: Colors.white,
-      surface: TithiColors.cream,
-      onSurface: TithiColors.ink,
-      onSurfaceVariant: TithiColors.inkSoft,
-      surfaceContainerLowest: Colors.white,
-      surfaceContainerLow: Color(0xFFF7F1E7),
-      surfaceContainer: Color(0xFFF2ECE2),
-      surfaceContainerHigh: Color(0xFFECE6DC),
-      surfaceContainerHighest: Color(0xFFE6E0D6),
-      outline: Color(0xFF7A7490),
-      outlineVariant: Color(0xFFCFC9DA),
-    );
-    return _build(scheme, PhaseColors.light);
-  }
+  static ThemeData of(ThemeChoice choice, Brightness brightness) => _build(
+    TithiTokens.scheme(choice, brightness),
+    TithiTokens.phaseStyle(choice, brightness),
+  );
 
-  static ThemeData dark() {
-    const scheme = ColorScheme(
-      brightness: Brightness.dark,
-      primary: TithiColors.lavenderLight,
-      onPrimary: TithiColors.ink,
-      primaryContainer: TithiColors.duskIndigo,
-      onPrimaryContainer: TithiColors.creamText,
-      secondary: TithiColors.roseLight,
-      onSecondary: TithiColors.ink,
-      secondaryContainer: Color(0xFF5C2737),
-      onSecondaryContainer: TithiColors.creamText,
-      tertiary: Color(0xFFE8C27A),
-      onTertiary: TithiColors.ink,
-      error: Color(0xFFF2B8B5),
-      onError: Color(0xFF601410),
-      surface: TithiColors.night,
-      onSurface: TithiColors.creamText,
-      onSurfaceVariant: TithiColors.creamTextSoft,
-      surfaceContainerLowest: Color(0xFF0E0D20),
-      surfaceContainerLow: Color(0xFF191834),
-      surfaceContainer: TithiColors.nightSurface,
-      surfaceContainerHigh: Color(0xFF262446),
-      surfaceContainerHighest: Color(0xFF302E52),
-      outline: Color(0xFF8F89A6),
-      outlineVariant: Color(0xFF45425F),
-    );
-    return _build(scheme, PhaseColors.dark);
-  }
+  /// The default palette, light.
+  static ThemeData light([ThemeChoice choice = ThemeChoice.dustyRose]) =>
+      of(choice, Brightness.light);
 
-  static const String bodyFont = 'Inter';
-  static const String displayFont = 'Fraunces';
-  static const List<String> fallbackFonts = ['NotoSansDevanagari'];
+  /// The default palette, dark.
+  static ThemeData dark([ThemeChoice choice = ThemeChoice.dustyRose]) =>
+      of(choice, Brightness.dark);
 
-  /// Inter for UI text, Fraunces for display and headlines. Both are
+  /// Nunito for UI text, Fraunces for display and headlines. Both are
   /// variable fonts, so each style also sets the matching 'wght' axis.
   static TextTheme _textTheme(TextTheme base, Color onSurface) {
-    TextStyle style(TextStyle? s, String family) {
-      final weight = (s?.fontWeight ?? FontWeight.w400).value.toDouble();
+    TextStyle style(TextStyle? s, String family, {FontWeight? weight}) {
+      final w = weight ?? s?.fontWeight ?? FontWeight.w400;
       return (s ?? const TextStyle()).copyWith(
         fontFamily: family,
-        fontFamilyFallback: fallbackFonts,
-        fontVariations: [FontVariation.weight(weight)],
+        fontFamilyFallback: TithiTokens.fallbackFonts,
+        fontWeight: w,
+        fontVariations: [FontVariation.weight(w.value.toDouble())],
         color: onSurface,
       );
     }
 
+    const display = TithiTokens.displayFont;
+    const body = TithiTokens.bodyFont;
     return TextTheme(
-      displayLarge: style(base.displayLarge, displayFont),
-      displayMedium: style(base.displayMedium, displayFont),
-      displaySmall: style(base.displaySmall, displayFont),
-      headlineLarge: style(base.headlineLarge, displayFont),
-      headlineMedium: style(base.headlineMedium, displayFont),
-      headlineSmall: style(base.headlineSmall, displayFont),
-      titleLarge: style(base.titleLarge, displayFont),
-      titleMedium: style(base.titleMedium, bodyFont),
-      titleSmall: style(base.titleSmall, bodyFont),
-      bodyLarge: style(base.bodyLarge, bodyFont),
-      bodyMedium: style(base.bodyMedium, bodyFont),
-      bodySmall: style(base.bodySmall, bodyFont),
-      labelLarge: style(base.labelLarge, bodyFont),
-      labelMedium: style(base.labelMedium, bodyFont),
-      labelSmall: style(base.labelSmall, bodyFont),
+      displayLarge: style(base.displayLarge, display),
+      displayMedium: style(base.displayMedium, display),
+      displaySmall: style(base.displaySmall, display),
+      headlineLarge: style(base.headlineLarge, display),
+      headlineMedium: style(base.headlineMedium, display),
+      headlineSmall: style(base.headlineSmall, display),
+      titleLarge: style(base.titleLarge, display),
+      titleMedium: style(base.titleMedium, body, weight: FontWeight.w700),
+      titleSmall: style(base.titleSmall, body, weight: FontWeight.w700),
+      bodyLarge: style(base.bodyLarge, body),
+      bodyMedium: style(base.bodyMedium, body),
+      bodySmall: style(base.bodySmall, body),
+      labelLarge: style(base.labelLarge, body, weight: FontWeight.w700),
+      labelMedium: style(base.labelMedium, body, weight: FontWeight.w600),
+      labelSmall: style(base.labelSmall, body, weight: FontWeight.w600),
     );
   }
 
-  static ThemeData _build(ColorScheme scheme, PhaseColors phases) {
+  static ThemeData _build(ColorScheme scheme, PhaseStyle phases) {
     final base = ThemeData(useMaterial3: true, brightness: scheme.brightness);
+    final light = scheme.brightness == Brightness.light;
+    final textTheme = _textTheme(base.textTheme, scheme.onSurface);
+    final cardColor = light
+        ? scheme.surfaceContainerLowest
+        : scheme.surfaceContainerLow;
+    final shadow = scheme.shadow.withValues(alpha: TithiTokens.shadowAlpha);
+    RoundedRectangleBorder rounded(double r) =>
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(r));
+    final fieldBorder = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(TithiTokens.radiusField),
+    );
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      fontFamily: bodyFont,
-      fontFamilyFallback: fallbackFonts,
-      textTheme: _textTheme(base.textTheme, scheme.onSurface),
+      fontFamily: TithiTokens.bodyFont,
+      fontFamilyFallback: TithiTokens.fallbackFonts,
+      textTheme: textTheme,
       scaffoldBackgroundColor: scheme.surface,
       extensions: [phases],
       visualDensity: VisualDensity.standard,
       materialTapTargetSize: MaterialTapTargetSize.padded,
+      appBarTheme: AppBarTheme(
+        backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
+        surfaceTintColor: scheme.surface,
+        scrolledUnderElevation: 0,
+        titleTextStyle: textTheme.titleLarge,
+      ),
       // Hints, helpers and errors wrap instead of being cut short, so long
       // translations and large text stay readable.
-      inputDecorationTheme: const InputDecorationTheme(
+      inputDecorationTheme: InputDecorationTheme(
         helperMaxLines: 3,
         hintMaxLines: 3,
         errorMaxLines: 3,
+        border: fieldBorder,
+        enabledBorder: fieldBorder.copyWith(
+          borderSide: BorderSide(color: scheme.outline),
+        ),
+        focusedBorder: fieldBorder.copyWith(
+          borderSide: BorderSide(color: scheme.primary, width: 2),
+        ),
       ),
       cardTheme: CardThemeData(
-        color: scheme.surfaceContainerLowest,
-        elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        color: cardColor,
+        surfaceTintColor: cardColor,
+        elevation: TithiTokens.elevationCard,
+        shadowColor: shadow,
+        margin: const EdgeInsets.symmetric(vertical: TithiTokens.space2 - 2),
+        shape: rounded(TithiTokens.radiusCard),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: scheme.surfaceContainerLow,
+        surfaceTintColor: scheme.surfaceContainerLow,
+        shape: rounded(TithiTokens.radiusSheet),
+        titleTextStyle: textTheme.headlineSmall,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: scheme.surfaceContainerLow,
+        surfaceTintColor: scheme.surfaceContainerLow,
+        elevation: TithiTokens.elevationSheet,
+        shadowColor: shadow,
+        showDragHandle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(TithiTokens.radiusSheet),
+          ),
+        ),
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: scheme.surfaceContainerLow,
+        surfaceTintColor: scheme.surfaceContainerLow,
+        shape: rounded(TithiTokens.radiusSheet),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(64, 52),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
+          shape: rounded(TithiTokens.radiusButton),
+          textStyle: textTheme.labelLarge,
         ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(64, TithiTokens.minTouchTarget),
+          shape: rounded(TithiTokens.radiusButton),
+          side: BorderSide(color: scheme.outline),
+          textStyle: textTheme.labelLarge,
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          minimumSize: const Size(48, TithiTokens.minTouchTarget),
+          shape: rounded(TithiTokens.radiusButton),
+          textStyle: textTheme.labelLarge,
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          minimumSize: const Size(48, TithiTokens.minTouchTarget),
+          shape: rounded(TithiTokens.radiusButton),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        shape: rounded(TithiTokens.radiusSmall),
+        side: BorderSide(color: scheme.outlineVariant),
+        labelStyle: textTheme.labelLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+          fontVariations: const [FontVariation.weight(600)],
+        ),
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: rounded(TithiTokens.radiusCard),
+        iconColor: scheme.onSurfaceVariant,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: scheme.surfaceContainerLow,
+        surfaceTintColor: scheme.surfaceContainerLow,
+        indicatorColor: scheme.primaryContainer,
+        elevation: 0,
+        labelTextStyle: WidgetStatePropertyAll(textTheme.labelMedium),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        shape: rounded(TithiTokens.radiusField),
+      ),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.primary,
+        linearTrackColor: scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(TithiTokens.radiusSmall),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+        },
       ),
     );
   }

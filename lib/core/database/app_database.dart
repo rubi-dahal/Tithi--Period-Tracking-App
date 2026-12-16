@@ -36,7 +36,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -88,6 +88,22 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(schema.settings, schema.settings.weightEnabled);
         await m.addColumn(schema.settings, schema.settings.weightUnit);
         await m.addColumn(schema.settings, schema.settings.goalWeightKg);
+      },
+      from7To8: (m, schema) async {
+        // Revision Phase 6: the palettes are now Dusty Rose, Plum and
+        // Lavender. The table is rebuilt for the new default, and every old
+        // value (dusk, sageNight, highContrast) becomes dustyRose.
+        await m.alterTable(
+          TableMigration(
+            schema.settings,
+            columnTransformer: {
+              schema.settings.theme: const CustomExpression<String>(
+                "CASE WHEN theme IN ('dustyRose', 'plum', 'lavender') "
+                "THEN theme ELSE 'dustyRose' END",
+              ),
+            },
+          ),
+        );
       },
     ),
     beforeOpen: (details) async {

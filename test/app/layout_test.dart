@@ -445,6 +445,9 @@ void main() {
         await tester.pumpAndSettle();
         expectNoClippedText(tester);
         expect(find.byKey(const Key('deleteEverything')), findsOneWidget);
+        // At large text sizes the dialog body scrolls.
+        await tester.ensureVisible(find.byKey(const Key('deleteUnderstand')));
+        await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('deleteUnderstand')));
         await tester.pumpAndSettle();
         expectNoClippedText(tester);

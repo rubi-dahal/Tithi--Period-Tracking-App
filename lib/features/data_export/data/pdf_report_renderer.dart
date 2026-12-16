@@ -2,9 +2,11 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart' show Color;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:tithi/core/l10n/l10n.dart';
+import 'package:tithi/core/theme/tithi_tokens.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/domain/prediction.dart';
 import 'package:tithi/features/data_export/domain/doctor_report.dart';
@@ -47,9 +49,12 @@ class PdfReportRenderer {
   final NumberFormat _decimal;
 
   static const String mimeType = 'application/pdf';
-  static final _accent = PdfColor.fromHex('#5B3A6E');
-  static final _shade = PdfColor.fromHex('#F4EFF6');
-  static final _muted = PdfColor.fromHex('#555555');
+  static final _accent = _pdf(TithiTokens.reportAccent);
+  static final _onAccent = _pdf(TithiTokens.reportOnAccent);
+  static final _shade = _pdf(TithiTokens.reportShade);
+  static final _muted = _pdf(TithiTokens.reportMuted);
+
+  static PdfColor _pdf(Color c) => PdfColor.fromInt(c.toARGB32());
   static const _maxNoteLength = 600;
 
   /// e.g. `tithi-report-2026-12-16.pdf`.
@@ -159,10 +164,10 @@ class PdfReportRenderer {
     headers: headers,
     data: rows,
     columnWidths: widths,
-    headerStyle: const pw.TextStyle(
+    headerStyle: pw.TextStyle(
       fontSize: 9,
       fontWeight: pw.FontWeight.bold,
-      color: PdfColors.white,
+      color: _onAccent,
     ),
     headerDecoration: pw.BoxDecoration(color: _accent),
     headerAlignment: pw.Alignment.centerLeft,

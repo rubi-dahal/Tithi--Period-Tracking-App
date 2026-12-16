@@ -1,9 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
-import 'package:tithi/core/theme/tithi_colors.dart';
+import 'package:tithi/core/theme/tithi_tokens.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/calendar/domain/calendar_month.dart';
@@ -279,7 +281,7 @@ class _DayCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
-    final phases = Theme.of(context).extension<PhaseColors>()!;
+    final phases = Theme.of(context).extension<PhaseStyle>()!;
     final text = Theme.of(context).textTheme;
     final details = [
       if (day.isToday) l10n.semToday,
@@ -290,20 +292,12 @@ class _DayCell extends StatelessWidget {
     ];
     final label = [context.longDate(day.date), ...details].join(', ');
 
-    final Color? fill;
-    final Color textColor;
-    if (day.isPeriod) {
-      fill = phases.menstrual;
-      textColor = scheme.brightness == Brightness.dark
-          ? scheme.surface
-          : Colors.white;
-    } else if (day.isFertile) {
-      fill = phases.ovulatory.withValues(alpha: 0.18);
-      textColor = scheme.onSurface;
-    } else {
-      fill = null;
-      textColor = day.inMonth ? scheme.onSurface : scheme.onSurfaceVariant;
-    }
+    // Never colour alone: a period day is a filled disc, a predicted one a
+    // dashed ring, a fertile one a dotted ring on a faint fill, today a
+    // solid ring, and a logged day has a dot. Tones only add to that.
+    final textColor = day.isPeriod
+        ? phases.onPeriod
+        : (day.inMonth ? scheme.onSurface : scheme.onSurfaceVariant);
 
     return Semantics(
       container: true,
@@ -320,9 +314,15 @@ class _DayCell extends StatelessWidget {
             padding: const EdgeInsets.all(3),
             child: CustomPaint(
               painter: _CellPainter(
-                fill: fill,
-                predictedColor: day.isPredictedPeriod ? phases.menstrual : null,
+                fill: day.isPeriod
+                    ? phases.period
+                    : (day.isFertile ? phases.fertileFill : null),
+                dashed: day.isPredictedPeriod && !day.isPeriod
+                    ? phases.marker
+                    : null,
+                dotted: day.isFertile && !day.isPeriod ? phases.marker : null,
                 todayRing: day.isToday ? scheme.primary : null,
+                todayGap: day.isToday && day.isPeriod ? scheme.surface : null,
               ),
               child: Stack(
                 alignment: Alignment.center,
@@ -334,7 +334,7 @@ class _DayCell extends StatelessWidget {
                       style: text.bodyMedium?.copyWith(color: textColor),
                     ),
                   ),
-                  if (day.hasLog || day.isFertile)
+                  if (day.hasLog)
                     Positioned(
                       bottom: 4,
                       child: Container(
@@ -342,11 +342,7 @@ class _DayCell extends StatelessWidget {
                         height: 5,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: day.isPeriod
-                              ? textColor
-                              : (day.hasLog
-                                    ? scheme.primary
-                                    : phases.ovulatory),
+                          color: day.isPeriod ? textColor : scheme.primary,
                         ),
                       ),
                     ),
@@ -361,36 +357,78 @@ class _DayCell extends StatelessWidget {
 }
 
 class _CellPainter extends CustomPainter {
-  _CellPainter({this.fill, this.predictedColor, this.todayRing});
+  _CellPainter({
+    this.fill,
+    this.dashed,
+    this.dotted,
+    this.todayRing,
+    this.todayGap,
+  });
 
+  /// A filled disc (a period day) or a faint fill (a fertile day).
   final Color? fill;
-  final Color? predictedColor;
+
+  /// A dashed ring: a predicted period day.
+  final Color? dashed;
+
+  /// A ring of dots: a fertile day.
+  final Color? dotted;
+
+  /// A solid ring: today.
   final Color? todayRing;
+
+  /// A thin gap between a filled disc and today's ring, so the ring shows.
+  final Color? todayGap;
+
+  static const double _twoPi = 2 * math.pi;
 
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
     final r = size.shortestSide / 2 - 1;
     if (fill != null) canvas.drawCircle(c, r, Paint()..color = fill!);
-    if (predictedColor != null) {
-      // Dashed circle for a predicted period day.
+    if (dashed != null) {
       final paint = Paint()
-        ..color = predictedColor!
+        ..color = dashed!
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6;
-      const dashes = 12;
+        ..strokeWidth = 1.8
+        ..strokeCap = StrokeCap.round;
+      const dashes = 8;
       final rect = Rect.fromCircle(center: c, radius: r - 1);
       for (var i = 0; i < dashes; i++) {
         canvas.drawArc(
           rect,
-          i * 2 * 3.14159 / dashes,
-          3.14159 / dashes,
+          i * _twoPi / dashes,
+          _twoPi / dashes * 0.55,
           false,
           paint,
         );
       }
     }
+    if (dotted != null) {
+      final paint = Paint()..color = dotted!;
+      const dots = 16;
+      final dotR = math.max(1.1, r * 0.06);
+      for (var i = 0; i < dots; i++) {
+        final a = i * _twoPi / dots;
+        canvas.drawCircle(
+          c + Offset(math.cos(a), math.sin(a)) * (r - dotR),
+          dotR,
+          paint,
+        );
+      }
+    }
     if (todayRing != null) {
+      if (todayGap != null) {
+        canvas.drawCircle(
+          c,
+          r - 2.6,
+          Paint()
+            ..color = todayGap!
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.4,
+        );
+      }
       canvas.drawCircle(
         c,
         r,
@@ -405,8 +443,10 @@ class _CellPainter extends CustomPainter {
   @override
   bool shouldRepaint(_CellPainter old) =>
       old.fill != fill ||
-      old.predictedColor != predictedColor ||
-      old.todayRing != todayRing;
+      old.dashed != dashed ||
+      old.dotted != dotted ||
+      old.todayRing != todayRing ||
+      old.todayGap != todayGap;
 }
 
 class _Legend extends StatelessWidget {
@@ -416,7 +456,7 @@ class _Legend extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
-    final phases = Theme.of(context).extension<PhaseColors>()!;
+    final phases = Theme.of(context).extension<PhaseStyle>()!;
     Widget item(Widget swatch, String label) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -433,19 +473,18 @@ class _Legend extends StatelessWidget {
         child: Column(
           children: [
             item(
-              CustomPaint(painter: _CellPainter(fill: phases.menstrual)),
+              CustomPaint(painter: _CellPainter(fill: phases.period)),
               l10n.legendPeriod,
             ),
             item(
-              CustomPaint(
-                painter: _CellPainter(predictedColor: phases.menstrual),
-              ),
+              CustomPaint(painter: _CellPainter(dashed: phases.marker)),
               l10n.legendPredicted,
             ),
             item(
               CustomPaint(
                 painter: _CellPainter(
-                  fill: phases.ovulatory.withValues(alpha: 0.18),
+                  fill: phases.fertileFill,
+                  dotted: phases.marker,
                 ),
               ),
               l10n.legendFertile,

@@ -784,6 +784,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppearance => 'Appearance';
 
   @override
+  String get settingsPalette => 'Colour';
+
+  @override
+  String get settingsPaletteHint => 'One soft colour in light and deep tones.';
+
+  @override
+  String get paletteDustyRose => 'Dusty Rose';
+
+  @override
+  String get palettePlum => 'Plum';
+
+  @override
+  String get paletteLavender => 'Lavender';
+
+  @override
   String get settingsName => 'Your name';
 
   @override

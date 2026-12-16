@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/database/app_database.dart';
+import 'package:tithi/core/theme/tithi_tokens.dart';
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
@@ -30,6 +31,32 @@ void main() {
     expect((await saved(tester)).themeMode, AppThemeMode.dark);
     final context = tester.element(find.text('Appearance'));
     expect(Theme.of(context).brightness, Brightness.dark);
+  });
+
+  testWidgets('picking a palette saves it and recolours the app at once', (
+    tester,
+  ) async {
+    await openSettings(tester);
+    expect((await saved(tester)).theme, ThemeChoice.dustyRose);
+    for (final choice in [
+      ThemeChoice.plum,
+      ThemeChoice.lavender,
+      ThemeChoice.dustyRose,
+    ]) {
+      await tester.tap(find.byKey(Key('palette_${choice.name}')));
+      await tester.pumpAndSettle();
+      expect((await saved(tester)).theme, choice);
+      final context = tester.element(find.text('Appearance'));
+      expect(
+        Theme.of(context).colorScheme.primary,
+        TithiTokens.scheme(choice, Brightness.light).primary,
+      );
+      // Screen readers hear which palette is chosen.
+      expect(
+        tester.getSemantics(find.byKey(Key('palette_${choice.name}'))),
+        isSemantics(isSelected: true, hasSelectedState: true),
+      );
+    }
   });
 
   testWidgets('cycle and period lengths step and save', (tester) async {

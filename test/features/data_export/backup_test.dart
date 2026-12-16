@@ -184,6 +184,44 @@ void main() {
     });
   });
 
+  group('older palettes', () {
+    for (final old in ['dusk', 'highContrast']) {
+      test(
+        'a backup with the retired "$old" theme restores as dusty rose',
+        () async {
+          final payload = await DatabaseDump(db).export(createdAt: now);
+          final json = jsonDecode(utf8.decode(payload)) as Map<String, Object?>;
+          final settings =
+              (json['tables']! as Map<String, Object?>)['settings']!
+                  as Map<String, Object?>;
+          final column = (settings['columns']! as List).indexOf('theme');
+          expect(column, isNot(-1));
+          ((settings['rows']! as List).single as List)[column] = old;
+          json['schemaVersion'] = 7;
+          final fresh = newTestDatabase();
+          addTearDown(() => closeTestDatabase(fresh));
+          await fresh.seedDefaults();
+          await DatabaseDump(fresh)
+              .restore(Uint8List.fromList(utf8.encode(jsonEncode(json))));
+          final after = await snapshot(fresh);
+          expect(after['settings']!.single['theme'], 'dustyRose');
+          expect(after['cycles'], hasLength(11));
+        },
+      );
+    }
+
+    test('a current palette survives the round trip', () async {
+      await db.customStatement("UPDATE settings SET theme = 'lavender'");
+      final payload = await DatabaseDump(db).export(createdAt: now);
+      final fresh = newTestDatabase();
+      addTearDown(() => closeTestDatabase(fresh));
+      await fresh.seedDefaults();
+      await DatabaseDump(fresh).restore(payload);
+      final after = await snapshot(fresh);
+      expect(after['settings']!.single['theme'], 'lavender');
+    });
+  });
+
   group('fails safely', () {
     late Uint8List file;
     late Map<String, List<Map<String, Object?>>> before;

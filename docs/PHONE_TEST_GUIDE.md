@@ -148,6 +148,22 @@ Follow [NOTIFICATIONS_TEST_STEPS.md](NOTIFICATIONS_TEST_STEPS.md) (10 sections: 
 | ☐ | Switch the phone to dark mode and share an image | The card is dark too, and readable. |
 | ☐ | Scan the QR code with another phone's camera | It shows the same text. |
 
+## 5e. Revision Phase 6: new look and logo
+
+| ✓ | Step | Expected |
+|---|---|---|
+| ☐ | Look at the app icon on the home screen | A crescent moon holding a small flower, on a soft rose background (deep wine when the phone is in dark mode). Clear even when small. |
+| ☐ | Android 13+: turn on **themed icons** (long-press the home screen → Wallpaper & style) | The icon turns into a one-colour version of the same moon and flower. |
+| ☐ | Open the app from cold | The splash shows the moon and flower on cream (dark brown in dark mode), then the app. |
+| ☐ | Settings → Appearance → **Colour**: tap Plum, then Lavender, then Dusty Rose | The whole app changes colour at once each time; the tick moves. |
+| ☐ | Switch light / dark / system in each colour | Everything stays readable; no bright white flashes in dark mode. |
+| ☐ | Open the Calendar | Period days are filled circles, predicted ones dashed rings, fertile days dotted rings, today a solid ring. The legend matches. |
+| ☐ | Phone settings → Accessibility → **colour correction / grayscale** on, then open the Calendar | You can still tell period, predicted and fertile days apart by shape. Turn it off after. |
+| ☐ | Add the home-screen widget, then change the colour in Settings | The widget follows the new colour after a moment. |
+| ☐ | Get any reminder notification | The small icon is the moon and flower; the accent is rose. |
+| ☐ | Phone font size at the largest, display size at the largest | No cut-off words on Today, Calendar, Settings, Weight or Partner share. |
+| ☐ | Scroll Calendar, Insights and History quickly | Scrolling feels smooth, with no stutter (the 60 fps check). |
+
 ## 6. If something goes wrong
 
 - Note the step, what you expected and what happened; a screenshot helps.

@@ -3,9 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
-import 'package:tithi/core/theme/tithi_colors.dart';
+import 'package:tithi/core/theme/tithi_tokens.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/core/widgets/moon_phase.dart';
+import 'package:tithi/core/widgets/tithi_mark.dart';
 import 'package:tithi/features/conditions/domain/mode_advisor.dart';
 import 'package:tithi/features/conditions/domain/stage_progress.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
@@ -103,21 +104,33 @@ class _GreetingHeader extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final part = ref.watch(dayPartProvider);
     final name = ref.watch(settingsProvider.select((s) => s.value?.userName));
-    return Column(
-      key: const Key('greeting'),
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(
-          header: true,
-          child: Text(l10n.greeting(part, name), style: text.headlineMedium),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          context.longDate(today),
-          style: text.bodyLarge?.copyWith(
-            color: Theme.of(context).colorScheme.onSurfaceVariant,
+        Expanded(
+          child: Column(
+            key: const Key('greeting'),
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                header: true,
+                child: Text(
+                  l10n.greeting(part, name),
+                  style: text.headlineMedium,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                context.longDate(today),
+                style: text.bodyLarge?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
           ),
         ),
+        const SizedBox(width: 12),
+        const TithiMark(key: Key('homeMark'), size: 44),
       ],
     );
   }
@@ -165,15 +178,8 @@ class _MoonHeader extends StatelessWidget {
   }
 }
 
-Color _phaseColor(BuildContext context, CyclePhase phase) {
-  final colors = Theme.of(context).extension<PhaseColors>()!;
-  return switch (phase) {
-    CyclePhase.menstrual => colors.menstrual,
-    CyclePhase.follicular => colors.follicular,
-    CyclePhase.ovulatory => colors.ovulatory,
-    CyclePhase.luteal => colors.luteal,
-  };
-}
+Color _phaseColor(BuildContext context, CyclePhase phase) =>
+    Theme.of(context).extension<PhaseStyle>()!.toneOf(phase);
 
 class _NextPeriodCard extends StatelessWidget {
   const _NextPeriodCard({required this.snapshot});

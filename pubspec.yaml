@@ -88,9 +88,9 @@ flutter:
   generate: true
 
   fonts:
-    - family: Inter
+    - family: Nunito
       fonts:
-        - asset: assets/fonts/Inter-Variable.ttf
+        - asset: assets/fonts/Nunito-Variable.ttf
     - family: Fraunces
       fonts:
         - asset: assets/fonts/Fraunces-Variable.ttf
@@ -101,6 +101,10 @@ flutter:
   # The personal cycle model (Layer B) and its metadata. See ml/README.md.
   assets:
     - assets/ml/
+    # Static Nunito instances for the PDF report (see reportFontsProvider).
+    - assets/fonts/Nunito-Regular.ttf
+    - assets/fonts/Nunito-Bold.ttf
+    - assets/brand/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

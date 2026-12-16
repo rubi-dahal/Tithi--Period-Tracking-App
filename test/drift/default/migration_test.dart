@@ -9,7 +9,6 @@ import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/data/drift_cycle_repository.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
-import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/reminders/domain/reminder.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
@@ -21,6 +20,7 @@ import 'generated/schema_v3.dart' as v3;
 import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
 import 'generated/schema_v6.dart' as v6;
+import 'generated/schema_v7.dart' as v7;
 
 /// Schema snapshots live in drift_schemas/. When the schema changes:
 ///   1. bump `schemaVersion`, run `dart run drift_dev make-migrations`
@@ -60,6 +60,9 @@ void main() {
     (3, 7),
     (5, 7),
     (6, 7),
+    (1, 8),
+    (6, 8),
+    (7, 8),
   ]) {
     test('schema upgrades cleanly from v$from to v$to', () async {
       final schema = await verifier.schemaAt(from);
@@ -398,33 +401,43 @@ void main() {
     addTearDown(db.close);
     await verifier.migrateAndValidate(db, 7);
 
-    final settings = await db.select(db.settingsEntries).getSingle();
-    expect(settings.onboardingDone, isTrue);
-    expect(settings.discreetMode, isTrue);
-    expect(settings.lockType, LockType.pin);
-    expect(settings.localeCode, 'ne');
-    expect(settings.userName, 'Asha');
-    expect(settings.askTithiSuggestionsSeen, isTrue);
-    expect(settings.weightEnabled, isFalse);
-    expect(settings.weightUnit, WeightUnit.kg);
-    expect(settings.goalWeightKg, isNull);
-    expect(await db.select(db.weightLogs).get(), isEmpty);
-    final cycle = await db.select(db.cycles).getSingle();
-    expect(cycle.startDate, const LocalDate.fromEpochDay(20480));
-    expect(cycle.periodEndDate, const LocalDate.fromEpochDay(20484));
-    final log = await db.select(db.dayLogs).getSingle();
-    expect(log.date, const LocalDate.fromEpochDay(20481));
-    expect(log.flow, FlowLevel.medium);
+    // Read with plain SQL: the app's classes describe the newest schema.
+    final settings =
+        (await db
+                .customSelect(
+                  'SELECT onboarding_done, discreet_mode, lock_type, locale_code, '
+                  'user_name, ask_tithi_suggestions_seen, weight_enabled, '
+                  'weight_unit, goal_weight_kg FROM settings',
+                )
+                .getSingle())
+            .data;
+    expect(settings['onboarding_done'], 1);
+    expect(settings['discreet_mode'], 1);
+    expect(settings['lock_type'], 'pin');
+    expect(settings['locale_code'], 'ne');
+    expect(settings['user_name'], 'Asha');
+    expect(settings['ask_tithi_suggestions_seen'], 1);
+    expect(settings['weight_enabled'], 0);
+    expect(settings['weight_unit'], 'kg');
+    expect(settings['goal_weight_kg'], isNull);
+    expect(await db.customSelect('SELECT * FROM weight_logs').get(), isEmpty);
+    final cycle =
+        (await db
+                .customSelect('SELECT start_date, period_end_date FROM cycles')
+                .getSingle())
+            .data;
+    expect(cycle['start_date'], 20480);
+    expect(cycle['period_end_date'], 20484);
+    final log =
+        (await db.customSelect('SELECT date, flow FROM day_logs').getSingle())
+            .data;
+    expect(log['date'], 20481);
+    expect(log['flow'], 'medium');
 
     // The new table works and enforces its range.
-    await db
-        .into(db.weightLogs)
-        .insert(
-          WeightLogsCompanion.insert(
-            date: const Value(LocalDate.fromEpochDay(20490)),
-            kg: 61.5,
-          ),
-        );
+    await db.customStatement(
+      'INSERT INTO weight_logs (date, kg) VALUES (20490, 61.5)',
+    );
     await expectLater(
       db.customStatement(
         'INSERT INTO weight_logs (date, kg) VALUES (20491, 5)',
@@ -432,6 +445,83 @@ void main() {
       throwsA(anything),
     );
   });
+
+  for (final (old, expected) in [
+    ('dusk', ThemeChoice.dustyRose),
+    ('highContrast', ThemeChoice.dustyRose),
+  ]) {
+    test('upgrading v7 → v8 maps the old "$old" theme to '
+        '${expected.name} and keeps everything else', () async {
+      final schema = await verifier.schemaAt(7);
+
+      final before = v7.DatabaseAtV7(schema.newConnection());
+      await before
+          .into(before.settings)
+          .insert(
+            v7.SettingsCompanion.insert(
+              onboardingDone: const Value(1),
+              theme: Value(old),
+              themeMode: const Value('dark'),
+              discreetMode: const Value(1),
+              localeCode: const Value('ne'),
+              userName: const Value('Asha'),
+              weightEnabled: const Value(1),
+              weightUnit: const Value('lb'),
+              goalWeightKg: const Value(58.5),
+            ),
+          );
+      await before
+          .into(before.cycles)
+          .insert(
+            v7.CyclesCompanion.insert(
+              startDate: 20480,
+              periodEndDate: const Value(20484),
+            ),
+          );
+      await before
+          .into(before.weightLogs)
+          .insert(
+            v7.WeightLogsCompanion.insert(date: const Value(20481), kg: 61.2),
+          );
+      await before.close();
+
+      final db = AppDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 8);
+
+      final settings = await db.select(db.settingsEntries).getSingle();
+      expect(settings.theme, expected);
+      expect(settings.themeMode, AppThemeMode.dark);
+      expect(settings.onboardingDone, isTrue);
+      expect(settings.discreetMode, isTrue);
+      expect(settings.localeCode, 'ne');
+      expect(settings.userName, 'Asha');
+      expect(settings.weightEnabled, isTrue);
+      expect(settings.weightUnit, WeightUnit.lb);
+      expect(settings.goalWeightKg, 58.5);
+      final cycle = await db.select(db.cycles).getSingle();
+      expect(cycle.startDate, const LocalDate.fromEpochDay(20480));
+      final weight = await db.select(db.weightLogs).getSingle();
+      expect(weight.kg, 61.2);
+    });
+  }
+
+  for (final kept in ['plum', 'lavender', 'dustyRose']) {
+    test('upgrading v7 → v8 keeps a "$kept" theme', () async {
+      final schema = await verifier.schemaAt(7);
+      final before = v7.DatabaseAtV7(schema.newConnection());
+      await before
+          .into(before.settings)
+          .insert(v7.SettingsCompanion.insert(theme: Value(kept)));
+      await before.close();
+
+      final db = AppDatabase(schema.newConnection());
+      addTearDown(db.close);
+      await verifier.migrateAndValidate(db, 8);
+      final settings = await db.select(db.settingsEntries).getSingle();
+      expect(settings.theme.name, kept);
+    });
+  }
 
   test(
     'reopening an existing database keeps data and does not re-seed',

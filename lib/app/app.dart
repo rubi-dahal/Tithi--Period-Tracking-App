@@ -129,11 +129,14 @@ class _TithiAppState extends ConsumerState<TithiApp>
     final localeCode = ref.watch(
       settingsProvider.select((s) => s.value?.localeCode),
     );
+    final palette = ref.watch(
+      settingsProvider.select((s) => s.value?.theme ?? ThemeChoice.dustyRose),
+    );
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,
-      theme: TithiTheme.light(),
-      darkTheme: TithiTheme.dark(),
+      theme: TithiTheme.light(palette),
+      darkTheme: TithiTheme.dark(palette),
       themeMode: themeMode,
       locale: localeCode == null ? null : Locale(localeCode),
       localizationsDelegates: AppLocalizations.localizationsDelegates,

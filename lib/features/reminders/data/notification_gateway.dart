@@ -3,6 +3,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
+import 'package:tithi/core/theme/tithi_tokens.dart';
 import 'package:tithi/features/reminders/domain/reminder.dart';
 import 'package:tithi/features/reminders/domain/reminder_planner.dart';
 
@@ -62,6 +63,7 @@ class LocalNotificationsGateway implements NotificationGateway {
     importance: Importance.high,
     priority: Priority.high,
     icon: _icon,
+    color: TithiTokens.notificationAccent,
     category: AndroidNotificationCategory.reminder,
     // Content is hidden on a secure lock screen unless the user allows it
     // in system settings. Discreet mode also makes the text neutral.

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -38,13 +39,17 @@ void main() {
     );
   }
 
-  WidgetPayload build(CycleSnapshot? s, {bool discreet = false}) =>
-      WidgetPayload.build(
-        snapshot: s,
-        discreet: discreet,
-        today: today,
-        copy: copy,
-      );
+  WidgetPayload build(
+    CycleSnapshot? s, {
+    bool discreet = false,
+    ThemeChoice palette = ThemeChoice.dustyRose,
+  }) => WidgetPayload.build(
+    snapshot: s,
+    discreet: discreet,
+    today: today,
+    copy: copy,
+    palette: palette,
+  );
 
   group('WidgetPayload', () {
     test('today: cycle day, phase and days until the period', () {
@@ -121,6 +126,27 @@ void main() {
         p.days[today.epochDay]!.title,
         p.days[today.epochDay]!.body,
       ]);
+    });
+
+    test('the JSON names the palette so the widget can match the app', () {
+      for (final choice in ThemeChoice.values) {
+        final map = jsonDecode(
+          build(snapshot(), palette: choice).toJson(),
+        ) as Map<String, dynamic>;
+        expect(map['palette'], choice.name);
+      }
+      // The native side picks a layout by these exact names.
+      final kotlin = File(
+        'android/app/src/main/kotlin/com/tithi/periodtracker/'
+        'TithiWidgetProvider.kt',
+      ).readAsStringSync();
+      for (final choice in ThemeChoice.values) {
+        expect(kotlin, contains('"${choice.name}"'));
+      }
+      expect(
+        build(snapshot(), palette: ThemeChoice.plum),
+        isNot(build(snapshot())),
+      );
     });
 
     test('equal payloads compare equal', () {

@@ -5,6 +5,7 @@ import 'package:tithi/app/router.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/widgets/name_field.dart';
+import 'package:tithi/core/widgets/palette_picker.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/core/widgets/stepper_field.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
@@ -42,6 +43,15 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           _Header(l10n.settingsAppearance),
+          Text(l10n.settingsPalette, style: text.titleSmall),
+          const SizedBox(height: 4),
+          Text(l10n.settingsPaletteHint, style: text.bodySmall),
+          const SizedBox(height: 8),
+          PalettePicker(
+            selected: settings.theme,
+            onSelected: (p) => save(settings.copyWith(theme: p)),
+          ),
+          const SizedBox(height: 16),
           Text(l10n.settingsTheme, style: text.titleSmall),
           const SizedBox(height: 8),
           SegmentedButton<AppThemeMode>(

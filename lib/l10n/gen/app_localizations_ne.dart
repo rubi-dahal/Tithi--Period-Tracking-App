@@ -784,6 +784,21 @@ class AppLocalizationsNe extends AppLocalizations {
   String get settingsAppearance => 'रूप';
 
   @override
+  String get settingsPalette => 'रङ';
+
+  @override
+  String get settingsPaletteHint => 'एउटै नरम रङका हल्का र गाढा टोनहरू।';
+
+  @override
+  String get paletteDustyRose => 'धूमिल गुलाबी';
+
+  @override
+  String get palettePlum => 'प्लम';
+
+  @override
+  String get paletteLavender => 'ल्याभेन्डर';
+
+  @override
   String get settingsName => 'तपाईंको नाम';
 
   @override

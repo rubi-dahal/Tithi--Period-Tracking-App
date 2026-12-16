@@ -32,9 +32,9 @@ class MoonPhase extends StatelessWidget {
           painter: MoonPainter(
             fraction: fraction,
             litColor: isDark
-                ? const Color(0xFFF3EDE2)
-                : const Color(0xFFFFF8EA),
-            darkColor: isDark ? const Color(0xFF302E52) : scheme.primary,
+                ? scheme.inverseSurface
+                : scheme.surfaceContainerLowest,
+            darkColor: isDark ? scheme.surfaceContainerHighest : scheme.primary,
             glowColor: scheme.primary.withValues(alpha: isDark ? 0.30 : 0.18),
           ),
           child: child == null ? null : Center(child: child),

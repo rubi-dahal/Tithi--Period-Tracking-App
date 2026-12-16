@@ -16,7 +16,10 @@ enum LifeStage {
 /// Health conditions that change symptoms, tips and irregularity limits.
 enum ConditionMode { pcos, endometriosis, fibroids, perimenopause, menopause }
 
-enum ThemeChoice { dusk, sageNight, highContrast }
+/// The colour palette: one hue in tints and shades, with warm neutrals.
+/// Dusty Rose is the default. (Before schema v8 the values were dusk,
+/// sageNight and highContrast; they all become dustyRose.)
+enum ThemeChoice { dustyRose, plum, lavender }
 
 enum AppThemeMode { system, light, dark }
 
@@ -35,7 +38,7 @@ class AppSettings {
     this.averagePeriodLength = defaultPeriodLength,
     this.lifeStage = LifeStage.track,
     this.conditionModes = const {},
-    this.theme = ThemeChoice.dusk,
+    this.theme = ThemeChoice.dustyRose,
     this.themeMode = AppThemeMode.system,
     this.discreetMode = false,
     this.lockType = LockType.none,

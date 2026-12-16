@@ -3,9 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/local_date.dart';
-import 'package:tithi/core/widgets/moon_phase.dart';
 import 'package:tithi/core/widgets/name_field.dart';
 import 'package:tithi/core/widgets/stepper_field.dart';
+import 'package:tithi/core/widgets/tithi_mark.dart';
 import 'package:tithi/features/onboarding/domain/onboarding_service.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
@@ -168,7 +168,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     return _pageLayout(context, [
-      const Center(child: MoonPhase(fraction: 0.32, size: 120)),
+      const Center(child: TithiMark(size: 112)),
       const SizedBox(height: 24),
       Text(l10n.onboardingWelcomeTitle, style: text.headlineMedium),
       const SizedBox(height: 8),

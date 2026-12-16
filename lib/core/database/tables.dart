@@ -152,8 +152,9 @@ class SettingsEntries extends Table {
   TextColumn get conditionModes => text()
       .map(const ConditionModesConverter())
       .withDefault(const Constant(''))();
-  TextColumn get theme =>
-      textEnum<ThemeChoice>().withDefault(Constant(ThemeChoice.dusk.name))();
+  TextColumn get theme => textEnum<ThemeChoice>().withDefault(
+    Constant(ThemeChoice.dustyRose.name),
+  )();
   TextColumn get themeMode => textEnum<AppThemeMode>().withDefault(
     Constant(AppThemeMode.system.name),
   )();

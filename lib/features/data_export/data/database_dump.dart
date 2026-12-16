@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:drift/drift.dart';
 import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/features/data_export/domain/backup_codec.dart';
+import 'package:tithi/features/settings/domain/app_settings.dart';
 
 /// Reads every table of the database into a plain JSON document, and writes
 /// one back.
@@ -91,6 +92,15 @@ class DatabaseDump {
         // A backup from an older version may lack newer tables or rows:
         // add the defaults (this changes nothing for a current backup).
         await db.seedDefaults();
+        // Backups made before schema v8 use the old palette names.
+        await db.customStatement(
+          'UPDATE settings SET theme = ? WHERE id = 1 AND theme NOT IN '
+          '(${List.filled(ThemeChoice.values.length, '?').join(', ')})',
+          [
+            ThemeChoice.dustyRose.name,
+            for (final t in ThemeChoice.values) t.name,
+          ],
+        );
         if (tipsSeen) {
           await db.customStatement(
             'UPDATE settings SET ask_tithi_suggestions_seen = 1 WHERE id = 1',

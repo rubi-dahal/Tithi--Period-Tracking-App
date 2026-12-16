@@ -133,7 +133,7 @@ void main() {
       expect(saved.mimeType, 'application/pdf');
       expect(latin1.decode(saved.bytes.sublist(0, 5)), '%PDF-');
       // The app's own font is embedded (not the built-in Helvetica).
-      expect(latin1.decode(saved.bytes), contains('/Inter'));
+      expect(latin1.decode(saved.bytes), contains('/Nunito'));
     });
 
     testWidgets('says so when nothing is logged', (tester) async {
