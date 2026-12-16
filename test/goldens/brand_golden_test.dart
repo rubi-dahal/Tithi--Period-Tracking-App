@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/app/app.dart';
@@ -13,7 +15,20 @@ import '../helpers/test_database.dart';
 
 /// Pictures of the brand and the calendar. If a change is intended, look at
 /// the new pictures and run `flutter test --update-goldens test/goldens`.
+///
+/// The calendar pictures contain text, and each operating system draws the
+/// edges of letters a little differently, so they are compared pixel for
+/// pixel only on Windows, where they are made. Elsewhere (CI runs on Linux)
+/// the same screens are still built and painted, so a crash or an overflow
+/// still fails. The mark has no text and is compared everywhere.
 void main() {
+  Future<void> expectTextGolden(Finder finder, String file) async {
+    expect(finder, findsOneWidget);
+    if (Platform.isWindows) {
+      await expectLater(finder, matchesGoldenFile(file));
+    }
+  }
+
   late AppDatabase db;
 
   setUpAll(loadAppFonts);
@@ -69,9 +84,9 @@ void main() {
     for (final mode in [AppThemeMode.light, AppThemeMode.dark]) {
       testWidgets('calendar, ${palette.name}, ${mode.name}', (tester) async {
         await calendar(tester, palette: palette, mode: mode);
-        await expectLater(
+        await expectTextGolden(
           find.byType(TithiApp),
-          matchesGoldenFile('calendar_${palette.name}_${mode.name}.png'),
+          'calendar_${palette.name}_${mode.name}.png',
         );
       });
     }
@@ -93,9 +108,9 @@ void main() {
         child: ColorFiltered(colorFilter: gray, child: app),
       ),
     );
-    await expectLater(
+    await expectTextGolden(
       find.byKey(const Key('grayscale')),
-      matchesGoldenFile('calendar_grayscale.png'),
+      'calendar_grayscale.png',
     );
   });
 }
