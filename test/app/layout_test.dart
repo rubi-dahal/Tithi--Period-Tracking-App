@@ -400,17 +400,21 @@ void main() {
         await pumpTithi(tester, db, localeCode: localeCode);
         goTo(tester, '/insights/ask');
         await tester.pumpAndSettle();
-        for (final q in ['ask_nextPeriod', 'ask_late', 'ask_doctor']) {
-          await scrollTo(tester, find.byKey(Key(q)));
-          await tester.tap(find.byKey(Key(q)));
+        // An empty chat with every suggestion.
+        await scrollThrough(tester);
+        // One suggestion (the rest then go), then typed questions.
+        await scrollTo(tester, find.byKey(const Key('ask_nextPeriod')));
+        await tester.tap(find.byKey(const Key('ask_nextPeriod')));
+        await tester.pumpAndSettle();
+        for (final q in [
+          'Why is my period late?',
+          'What should I tell my doctor?',
+          'I feel faint',
+        ]) {
+          await tester.enterText(find.byKey(const Key('askField')), q);
+          await tester.tap(find.byKey(const Key('askSend')));
           await tester.pumpAndSettle();
         }
-        await tester.enterText(
-          find.byKey(const Key('askField')),
-          'I feel faint',
-        );
-        await tester.tap(find.byKey(const Key('askSend')));
-        await tester.pumpAndSettle();
         await scrollThrough(tester);
         expect(find.byKey(const Key('askField')), findsOneWidget);
       });

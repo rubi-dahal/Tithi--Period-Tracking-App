@@ -3922,24 +3922,6 @@ abstract class AppLocalizations {
   /// **'Answers questions from your own data, on your phone'**
   String get settingsAskTithiHint;
 
-  /// No description provided for @settingsAskTipsAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Show Ask Tithi tips again'**
-  String get settingsAskTipsAgain;
-
-  /// No description provided for @settingsAskTipsAgainHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The suggested questions appear the next time you open Ask Tithi'**
-  String get settingsAskTipsAgainHint;
-
-  /// No description provided for @settingsAskTipsAgainDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Tips will show the next time you open Ask Tithi.'**
-  String get settingsAskTipsAgainDone;
-
   /// No description provided for @settingsYourData.
   ///
   /// In en, this message translates to:

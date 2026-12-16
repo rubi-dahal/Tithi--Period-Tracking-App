@@ -262,22 +262,6 @@ class SettingsScreen extends ConsumerWidget {
                   save(settings.copyWith(aiAssistantEnabled: on)),
             ),
           ),
-          if (settings.askTithiSuggestionsSeen)
-            Card(
-              child: ListTile(
-                key: const Key('resetAskTips'),
-                leading: const Icon(Icons.lightbulb_outline),
-                title: Text(l10n.settingsAskTipsAgain),
-                subtitle: Text(l10n.settingsAskTipsAgainHint),
-                onTap: () async {
-                  final messenger = ScaffoldMessenger.of(context);
-                  await save(settings.copyWith(askTithiSuggestionsSeen: false));
-                  messenger.showSnackBar(
-                    SnackBar(content: Text(l10n.settingsAskTipsAgainDone)),
-                  );
-                },
-              ),
-            ),
           Card(
             child: ListTile(
               key: const Key('openSecurity'),

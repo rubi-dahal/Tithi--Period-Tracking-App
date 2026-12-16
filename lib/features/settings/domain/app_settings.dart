@@ -50,7 +50,6 @@ class AppSettings {
     this.hideInRecents = true,
     this.discreetIcon = false,
     this.userName,
-    this.askTithiSuggestionsSeen = false,
     this.weightEnabled = false,
     this.weightUnit = WeightUnit.kg,
     this.goalWeightKg,
@@ -126,10 +125,6 @@ class AppSettings {
   /// anything Ask Tithi reads.
   final String? userName;
 
-  /// The Ask Tithi suggestions were shown once (schema v6). Kept through a
-  /// restore, so they never come back by surprise.
-  final bool askTithiSuggestionsSeen;
-
   /// Weight tracking (schema v7). Off until the user turns it on; when off,
   /// every weight screen, field and card is hidden.
   final bool weightEnabled;
@@ -186,7 +181,6 @@ class AppSettings {
     bool? hideInRecents,
     bool? discreetIcon,
     Object? userName = unset,
-    bool? askTithiSuggestionsSeen,
     bool? weightEnabled,
     WeightUnit? weightUnit,
     Object? goalWeightKg = unset,
@@ -211,8 +205,6 @@ class AppSettings {
       hideInRecents: hideInRecents ?? this.hideInRecents,
       discreetIcon: discreetIcon ?? this.discreetIcon,
       userName: pick<String?>(userName, this.userName),
-      askTithiSuggestionsSeen:
-          askTithiSuggestionsSeen ?? this.askTithiSuggestionsSeen,
       weightEnabled: weightEnabled ?? this.weightEnabled,
       weightUnit: weightUnit ?? this.weightUnit,
       // Accept a whole number too (`goalWeightKg: 58`).
@@ -249,7 +241,6 @@ class AppSettings {
       other.hideInRecents == hideInRecents &&
       other.discreetIcon == discreetIcon &&
       other.userName == userName &&
-      other.askTithiSuggestionsSeen == askTithiSuggestionsSeen &&
       other.weightEnabled == weightEnabled &&
       other.weightUnit == weightUnit &&
       other.goalWeightKg == goalWeightKg &&
@@ -275,7 +266,6 @@ class AppSettings {
     hideInRecents,
     discreetIcon,
     userName,
-    askTithiSuggestionsSeen,
     weightEnabled,
     weightUnit,
     goalWeightKg,

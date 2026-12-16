@@ -154,12 +154,16 @@ void main() {
         AssistantIntent.doctor: 'Nothing in your logs stands out',
         AssistantIntent.howItWorks: '3 or more cycles',
       };
-      for (final (i, MapEntry(key: intent, value: text))
-          in expected.entries.indexed) {
+      // The suggestions go after one question, so each one gets a new
+      // chat: leave the screen and open it again.
+      for (final MapEntry(key: intent, value: text) in expected.entries) {
+        goTo(tester, '/insights');
+        await tester.pumpAndSettle();
+        await open(tester);
         await tester.ensureVisible(find.byKey(Key('ask_${intent.name}')));
         await tester.tap(find.byKey(Key('ask_${intent.name}')));
         await tester.pumpAndSettle();
-        expect(answer(tester, i), contains(text), reason: intent.name);
+        expect(answer(tester, 0), contains(text), reason: intent.name);
       }
     });
 

@@ -16,8 +16,9 @@ import 'package:tithi/features/ml/presentation/ml_cards.dart';
 
 /// Ask Tithi (Layer F): opt-in questions and answers about the user's own
 /// data, worked out on the phone with rules and templates. Questions are
-/// kept only while the screen is open. The suggested questions appear on
-/// the first visit only, and each one goes away once it has been asked.
+/// kept only while the screen is open. The suggested questions show while
+/// the chat is empty and all go away after the first question; leaving the
+/// screen clears the chat, so they are back the next time it opens.
 class AssistantScreen extends ConsumerStatefulWidget {
   const AssistantScreen({this.initialIntent, super.key});
 
@@ -33,11 +34,6 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   final _turns = <({String question, AssistantAnswer answer})>[];
   final _field = TextEditingController();
   final _scroll = ScrollController();
-
-  /// Whether the suggestion chips are shown on this visit: only when they
-  /// were never seen before (or Settings asked to show them again).
-  bool? _showTips;
-  bool _savingSeen = false;
   bool _askedInitial = false;
 
   @override
@@ -45,27 +41,6 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
     _field.dispose();
     _scroll.dispose();
     super.dispose();
-  }
-
-  /// Saves that the suggestions were seen. It happens as soon as they are
-  /// shown, not when the screen closes: closing Tithi from recent apps
-  /// never runs closing code, and the tabs keep this screen alive. They
-  /// stay for the rest of this visit. A failure only means they may show
-  /// once more, so it is ignored.
-  Future<void> _markTipsSeen() async {
-    if (_savingSeen) return;
-    _savingSeen = true;
-    try {
-      final repo = ref.read(settingsRepositoryProvider);
-      final current = await repo.get();
-      if (!current.askTithiSuggestionsSeen) {
-        await repo.save(current.copyWith(askTithiSuggestionsSeen: true));
-      }
-    } on Object {
-      return;
-    } finally {
-      _savingSeen = false;
-    }
   }
 
   Future<void> _setEnabled(bool on) async {
@@ -138,23 +113,9 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
       );
     }
 
-    final seen = settings.askTithiSuggestionsSeen;
-    // First build: show them if never seen. Later, a reset from Settings
-    // (seen turned back off) brings them back even on this same screen.
-    if (_showTips == null || (!seen && !_showTips!)) _showTips = !seen;
-    // A suggestion leaves once its question was asked on this visit, by
-    // tapping it or by typing the same question.
-    final asked = {for (final t in _turns) t.answer.intent};
-    final remaining = [
-      for (final intent in Assistant.suggestions)
-        if (!asked.contains(intent)) intent,
-    ];
-    final showTips = _showTips! && remaining.isNotEmpty;
-    if (_showTips! && !seen) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unawaited(_markTipsSeen());
-      });
-    }
+    // The suggestions belong to an empty chat: once anything is asked,
+    // they all go until the chat starts again.
+    final showTips = _turns.isEmpty;
 
     return Scaffold(
       appBar: AppBar(
@@ -197,7 +158,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
                     spacing: 8,
                     runSpacing: 4,
                     children: [
-                      for (final intent in remaining)
+                      for (final intent in Assistant.suggestions)
                         ActionChip(
                           key: Key('ask_${intent.name}'),
                           label: Text(suggestion(l10n, intent)),

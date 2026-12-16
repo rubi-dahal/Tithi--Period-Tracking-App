@@ -756,9 +756,6 @@
   "askYou": "You",
   "settingsAskTithi": "Ask Tithi",
   "settingsAskTithiHint": "Answers questions from your own data, on your phone",
-  "settingsAskTipsAgain": "Show Ask Tithi tips again",
-  "settingsAskTipsAgainHint": "The suggested questions appear the next time you open Ask Tithi",
-  "settingsAskTipsAgainDone": "Tips will show the next time you open Ask Tithi.",
 
   "settingsYourData": "Your data",
   "settingsReport": "Doctor report (PDF)",

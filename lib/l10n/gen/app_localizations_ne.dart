@@ -2405,18 +2405,6 @@ class AppLocalizationsNe extends AppLocalizations {
       'तपाईंकै डाटाबाट, तपाईंको फोनमै प्रश्नको जवाफ दिन्छ';
 
   @override
-  String get settingsAskTipsAgain =>
-      'तिथिलाई सोध्नुहोस्: सुझाव फेरि देखाउनुहोस्';
-
-  @override
-  String get settingsAskTipsAgainHint =>
-      'अर्को पटक तिथिलाई सोध्नुहोस् खोल्दा सुझाइएका प्रश्नहरू देखिन्छन्';
-
-  @override
-  String get settingsAskTipsAgainDone =>
-      'अर्को पटक तिथिलाई सोध्नुहोस् खोल्दा सुझावहरू देखिनेछन्।';
-
-  @override
   String get settingsYourData => 'तपाईंको डाटा';
 
   @override

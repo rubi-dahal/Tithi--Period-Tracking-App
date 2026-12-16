@@ -99,9 +99,9 @@ Follow [NOTIFICATIONS_TEST_STEPS.md](NOTIFICATIONS_TEST_STEPS.md) (10 sections: 
 | ☐ | Open Tithi at different times of day (05:00, 12:00, 17:00 and 21:00 are the changes) | The greeting matches the time. Coming back to the app updates it. |
 | ☐ | **Settings → Your name**: change it, then use **Remove name** | Today follows the change. Without a name it says just "Good evening". |
 | ☐ | With a name set, look at a reminder and the widget (discreet mode on and off) | Your name never appears. |
-| ☐ | Turn on Ask Tithi and open it for the first time | The "Try asking" chips show. |
-| ☐ | Leave, or close Tithi from recent apps, and open Ask Tithi again | No chips, just the question box. |
-| ☐ | **Settings → Show Ask Tithi tips again**, then open Ask Tithi | The chips show once more. |
+| ☐ | Turn on Ask Tithi and open it | The "Try asking" chips show. |
+| ☐ | Tap one chip, or type any question | It's answered and **all** the chips disappear. Switching tabs and coming back keeps the chat without chips. |
+| ☐ | Go back out of Ask Tithi (or close Tithi from recent apps), then open it again | The old chat is gone and the chips show again. |
 | ☐ | Open **Planner** | Only an **Add plan** button and your plans (title, note, its own date). No list of days, phases or "Period likely" notes. |
 | ☐ | Add a plan: pick the day inside the form | Suggested days still appear in the form. The plan shows in the list with its date. Tap it to edit or delete. |
 

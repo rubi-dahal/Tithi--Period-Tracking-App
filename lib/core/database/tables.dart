@@ -188,8 +188,9 @@ class SettingsEntries extends Table {
   BoolColumn get discreetIcon => boolean().withDefault(const Constant(false))();
 
   /// Added in schema v6 (revision Phase 2): what the user likes to be
-  /// called (null when skipped), and whether the Ask Tithi suggestions
-  /// were already shown once.
+  /// called (null when skipped). `ask_tithi_suggestions_seen` is no longer
+  /// read: the suggestions now follow each chat instead of the install. It
+  /// stays so the schema (and older backups) need no migration.
   TextColumn get userName =>
       text().withLength(max: AppSettings.maxNameLength).nullable()();
   BoolColumn get askTithiSuggestionsSeen =>

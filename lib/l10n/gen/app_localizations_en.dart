@@ -2405,17 +2405,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Answers questions from your own data, on your phone';
 
   @override
-  String get settingsAskTipsAgain => 'Show Ask Tithi tips again';
-
-  @override
-  String get settingsAskTipsAgainHint =>
-      'The suggested questions appear the next time you open Ask Tithi';
-
-  @override
-  String get settingsAskTipsAgainDone =>
-      'Tips will show the next time you open Ask Tithi.';
-
-  @override
   String get settingsYourData => 'Your data';
 
   @override
