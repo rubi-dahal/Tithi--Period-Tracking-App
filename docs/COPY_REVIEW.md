@@ -157,6 +157,22 @@ Checked: none of the new strings contain BMI, ideal, healthy, overweight, obese,
 - **No colour words in instructions.** With one hue, no string says "the pink days" or similar. The calendar legend names each marker by meaning (period, predicted period, fertile window, today), and the shapes do the rest.
 - The lock screen keeps its plain lock icon, not the logo, so a locked phone shows nothing about the app's topic.
 
+## Revision Phase 7 strings (import, late prompt, Today card, haptics)
+
+About 100 new strings (English and Nepali). Choices made:
+
+- **"Is your period here?", not "Your period is late".** The question invites an answer instead of announcing a problem. The body states a fact with "about": "It was expected about 5 days ago." There is no "missed" or "overdue" (a test checks the card), and no count of days in the notification.
+- **The answers are everyday words:** "Yes, it started today", "It started earlier", "Not yet", "Remind me tomorrow". The confirmations say what happens next: "Okay. Tithi will ask again in 2 days."
+- **The info card is calm and complete:** "Cycles can be late for many reasons", then stress, poor sleep, travel, illness, weight or exercise changes, hormones and pregnancy in one list, with none singled out. It suggests a home pregnancy test only "if you could be pregnant", and a doctor only "if your period is often late or doesn't come". It ends with "This is not a diagnosis." and offers "Ask Tithi about this".
+- **When the card appears:** 7 days past the expected date (10 when the prediction is unsure). Before that, only the question. Pregnancy, postpartum, menopause, and a hormonal patch, ring or injection never see it.
+- **The notification is off until turned on**, comes at most once a day, and stops once a period is logged. Its words are "Is your period here?" and "Tap to log it, or let Tithi know it hasn't started yet." In discreet mode it uses the same neutral title and body as every other reminder, and it never includes the user's name.
+- **Discreet mode on the Today card:** "Has it started?", "About 5 days past the usual date.", "Add a date", "Something to take today" (no medication name), and a general wellbeing tip instead of the phase tip. The info card stays folded behind "Learn more", because it names pregnancy. A test checks the card for "period", "phase" and "pregnan".
+- **The planner note uses "may":** "Your period may start around then." and "This may be in your estimated fertile window. It is not a method of contraception." It adds "This is a rough estimate." when confidence is low or the day is beyond the next prediction. It never blocks saving.
+- **Import copy promises only what is true:** "The file is read on this phone and never uploaded. Nothing already in Tithi is changed." Each skipped row gets a plain reason ("date not recognised", "overlaps a period already in Tithi, which is kept as it is"). An estimated end date is announced: "…saved with your typical length (5 days). You can change it in the calendar." Undo explains that "Anything you have changed or logged yourself since stays."
+- **The ambiguous date question shows, never guesses:** "These dates can be read two ways. Which is right?", with examples "Day first (31/12/2025)" and "Month first (12/31/2025)" and a live reading of the file's first dates.
+- **Haptics are "Gentle vibrations"**, with the hint "A light tap when you save a log, add a period or flip a switch."
+- **Nepali** keeps "महिनावारी" in the full wording and "के सुरु भयो?" in discreet mode. The info card uses "गर्भ परीक्षण" and "डाक्टरसँग कुरा गर्ने विचार गर्नुहोस्", and ends with "यो रोग निदान होइन।", as the other alerts do.
+
 ## Result
 
 **Pass.** No gendered or judging words were found. Every alert describes what was logged, suggests a sensible next step and shows "This is not a diagnosis." Every fertility-related string, including the fertile-window notification, says it is not a method of contraception.

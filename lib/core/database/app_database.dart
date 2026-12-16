@@ -28,6 +28,7 @@ part 'app_database.g.dart';
     Reminders,
     PlannerEvents,
     WeightLogs,
+    ImportBatches,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -36,7 +37,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -105,6 +106,16 @@ class AppDatabase extends _$AppDatabase {
           ),
         );
       },
+      from8To9: (m, schema) async {
+        // Revision Phase 7: CSV import with undo, haptics, the late-period
+        // snooze, and the late-period reminder (seeded switched off).
+        await m.createTable(schema.importBatches);
+        await m.addColumn(schema.cycles, schema.cycles.importBatchId);
+        await m.addColumn(schema.dayLogs, schema.dayLogs.importBatchId);
+        await m.addColumn(schema.settings, schema.settings.hapticsEnabled);
+        await m.addColumn(schema.settings, schema.settings.lateSnoozedUntil);
+        await seedReminders();
+      },
     ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -148,6 +159,7 @@ class AppDatabase extends _$AppDatabase {
           reminders,
           RemindersCompanion.insert(
             type: type,
+            minuteOfDay: Value(d.time.hour * 60 + d.time.minute),
             leadDays: Value(d.leadDays),
             intervalHours: Value(d.intervalHours),
           ),

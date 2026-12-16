@@ -7,6 +7,7 @@ import 'package:tithi/app/app.dart';
 import 'package:tithi/app/router.dart';
 import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/core/l10n/l10n.dart';
+import 'package:tithi/core/widgets/tithi_switch_tile.dart';
 import 'package:tithi/features/calendar/presentation/calendar_screen.dart';
 import 'package:tithi/features/data_export/domain/backup_codec.dart';
 import 'package:tithi/features/security/app_lock.dart';
@@ -356,7 +357,7 @@ void main() {
       expect(env.memory.values[LockStore.pinKey], isNot(contains('1234')));
       // Hidden in recent apps while the lock is on, whatever the switch.
       expect(privacy.hideInRecents, isTrue);
-      final recents = tester.widget<SwitchListTile>(
+      final recents = tester.widget<TithiSwitchTile>(
         find.byKey(const Key('hideInRecents')),
       );
       expect(recents.value, isTrue);

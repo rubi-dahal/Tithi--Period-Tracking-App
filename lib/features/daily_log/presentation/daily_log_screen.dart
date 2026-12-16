@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
+import 'package:tithi/core/motion/motion.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
@@ -97,6 +98,7 @@ class _DailyLogScreenState extends ConsumerState<DailyLogScreen> {
   }
 
   void _close() {
+    unawaited(ref.read(hapticsProvider).tap());
     if (context.canPop()) {
       context.pop();
     } else {

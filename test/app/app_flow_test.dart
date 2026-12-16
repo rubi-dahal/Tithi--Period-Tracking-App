@@ -38,7 +38,7 @@ void main() {
     await pumpTithi(tester, db);
     await tester.tap(find.byKey(const Key('onboardingSkipAll')));
     await tester.pumpAndSettle();
-    expect(find.text('Log your period to begin'), findsOneWidget);
+    expect(find.text('Welcome to Tithi'), findsOneWidget);
     expect(find.byType(NavigationBar), findsOneWidget);
     expect((await savedSettings(tester)).onboardingDone, isTrue);
   });
@@ -76,7 +76,7 @@ void main() {
     await tester.tap(find.byKey(const Key('onboardingFinish')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Log your period to begin'), findsOneWidget);
+    expect(find.text('Welcome to Tithi'), findsOneWidget);
     expect(find.text('Good morning, Asha'), findsOneWidget);
     final s = await savedSettings(tester);
     expect(s.onboardingDone, isTrue);

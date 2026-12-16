@@ -11,9 +11,11 @@ import 'package:tithi/features/data_export/presentation/backup_screen.dart';
 import 'package:tithi/features/data_export/presentation/csv_export_screen.dart';
 import 'package:tithi/features/data_export/presentation/partner_share_screen.dart';
 import 'package:tithi/features/data_export/presentation/report_screen.dart';
+import 'package:tithi/features/data_import/presentation/import_screen.dart';
 import 'package:tithi/features/home/presentation/home_screen.dart';
 import 'package:tithi/features/insights/presentation/insights_screen.dart';
 import 'package:tithi/features/medications/presentation/medications_screen.dart';
+import 'package:tithi/features/ml/domain/assistant.dart';
 import 'package:tithi/features/ml/presentation/assistant_screen.dart';
 import 'package:tithi/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:tithi/features/planner/presentation/planner_screen.dart';
@@ -35,6 +37,7 @@ abstract final class Routes {
   static const reminders = '/settings/reminders';
   static const report = '/settings/report';
   static const csvExport = '/settings/export';
+  static const csvImport = '/settings/import';
   static const backup = '/settings/backup';
   static const partner = '/settings/partner';
   static const security = '/settings/security';
@@ -126,7 +129,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'ask',
-                    builder: (context, state) => const AssistantScreen(),
+                    builder: (context, state) => AssistantScreen(
+                      initialIntent: AssistantIntent.values
+                          .asNameMap()[state.uri.queryParameters['q']],
+                    ),
                   ),
                 ],
               ),
@@ -153,6 +159,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'export',
                     builder: (context, state) => const CsvExportScreen(),
+                  ),
+                  GoRoute(
+                    path: 'import',
+                    builder: (context, state) => const ImportScreen(),
                   ),
                   GoRoute(
                     path: 'backup',

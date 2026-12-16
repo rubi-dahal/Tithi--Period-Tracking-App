@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/core/time/clock.dart';
 import 'package:tithi/core/time/local_date.dart';
+import 'package:tithi/core/widgets/tithi_switch_tile.dart';
 import 'package:tithi/features/cycle_engine/data/drift_cycle_repository.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
 import 'package:tithi/features/daily_log/data/drift_day_log_repository.dart';
@@ -252,7 +253,7 @@ void main() {
     // It would reach past today, so it starts as still going.
     expect(
       tester
-          .widget<SwitchListTile>(find.byKey(const Key('periodOngoing')))
+          .widget<TithiSwitchTile>(find.byKey(const Key('periodOngoing')))
           .value,
       isTrue,
     );

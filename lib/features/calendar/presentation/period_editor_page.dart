@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
+import 'package:tithi/core/motion/motion.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
+import 'package:tithi/core/widgets/tithi_switch_tile.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
 import 'package:tithi/features/cycle_engine/domain/period_editor.dart';
 
@@ -204,6 +208,7 @@ class _PeriodEditorPageState extends ConsumerState<PeriodEditorPage> {
         if (yes) clear = plan.orphanedFlowDays;
       }
       await ref.read(periodServiceProvider).save(plan, clearFlowOn: clear);
+      unawaited(ref.read(hapticsProvider).tap());
       if (mounted) Navigator.of(context).pop(PeriodEditResult.saved);
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -291,7 +296,7 @@ class _PeriodEditorPageState extends ConsumerState<PeriodEditorPage> {
             ),
           ),
           Card(
-            child: SwitchListTile(
+            child: TithiSwitchTile(
               key: const Key('periodOngoing'),
               secondary: const Icon(Icons.more_horiz),
               title: Text(l10n.periodOngoing),

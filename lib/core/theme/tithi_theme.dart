@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tithi/core/motion/motion.dart';
 import 'package:tithi/core/theme/tithi_tokens.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
@@ -188,9 +189,7 @@ abstract final class TithiTheme {
         borderRadius: BorderRadius.circular(TithiTokens.radiusSmall),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
-        builders: {
-          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-        },
+        builders: {TargetPlatform.android: MotionAwarePageTransitionsBuilder()},
       ),
     );
   }

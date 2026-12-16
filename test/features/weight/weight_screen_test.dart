@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/core/time/local_date.dart';
+import 'package:tithi/core/widgets/tithi_switch_tile.dart';
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/weight/data/drift_weight_repository.dart';
@@ -55,7 +56,7 @@ void main() {
       await scrollTo(tester, find.byKey(const Key('weightSwitch')));
       expect(
         tester
-            .widget<SwitchListTile>(find.byKey(const Key('weightSwitch')))
+            .widget<TithiSwitchTile>(find.byKey(const Key('weightSwitch')))
             .value,
         isFalse,
       );
@@ -398,7 +399,7 @@ void main() {
     await scrollTo(tester, find.byKey(const Key('reportWeight')));
     expect(
       tester
-          .widget<SwitchListTile>(find.byKey(const Key('reportWeight')))
+          .widget<TithiSwitchTile>(find.byKey(const Key('reportWeight')))
           .value,
       isFalse,
     );

@@ -226,24 +226,6 @@ class AppLocalizationsNe extends AppLocalizations {
       'तपाईंका हालका चक्र फरक-फरक छन्, त्यसैले दायरा फराकिलो छ।';
 
   @override
-  String homeLateTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count दिन',
-      one: '1 दिन',
-    );
-    return 'तपाईंको महिनावारी अनुमानभन्दा $_temp0 ढिला छ';
-  }
-
-  @override
-  String get homeLateBody =>
-      'चक्र स्वाभाविक रूपमा फरक पर्छ। चिन्ता लागेमा वा यस्तो भइरहेमा डाक्टरसँग कुरा गर्ने विचार गर्नुहोस्। यो निदान होइन।';
-
-  @override
-  String get homeNoDataTitle => 'सुरु गर्न महिनावारी लेख्नुहोस्';
-
-  @override
   String get homeNoDataBody =>
       '\"आज लेख्नुहोस्\" थिच्नुहोस् वा पात्रोमा कुनै दिन छान्नुहोस्। पहिलो महिनावारी लेखेपछि अनुमान देखिन्छ।';
 
@@ -296,7 +278,122 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String get homeEditToday => 'आजको लेखाइ बदल्नुहोस्';
+  String get todayCardLabel => 'आज';
+
+  @override
+  String get lateAskTitle => 'के महिनावारी सुरु भयो?';
+
+  @override
+  String lateAskBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'यो करिब $count दिनअघि आउने अनुमान थियो।',
+      one: 'यो करिब १ दिनअघि आउने अनुमान थियो।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lateAskBodyDiscreet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'सामान्य मितिभन्दा करिब $count दिन ढिला।',
+      one: 'सामान्य मितिभन्दा करिब १ दिन ढिला।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lateAskTitleDiscreet => 'के सुरु भयो?';
+
+  @override
+  String get lateYesToday => 'हो, आज सुरु भयो';
+
+  @override
+  String get lateYesEarlier => 'पहिले नै सुरु भएको थियो';
+
+  @override
+  String get lateNotYet => 'अहिलेसम्म छैन';
+
+  @override
+  String get lateTomorrow => 'भोलि सम्झाउनुहोस्';
+
+  @override
+  String get lateEarlierHelp => 'कहिले सुरु भयो?';
+
+  @override
+  String get lateSaved => 'सेभ भयो। तपाईंको अनुमान अपडेट भयो।';
+
+  @override
+  String get lateNotYetDone => 'ठिक छ। Tithi ले २ दिनपछि फेरि सोध्नेछ।';
+
+  @override
+  String get lateTomorrowDone => 'ठिक छ। Tithi ले भोलि फेरि सोध्नेछ।';
+
+  @override
+  String get lateInfoTitle => 'चक्र धेरै कारणले ढिला हुन सक्छ';
+
+  @override
+  String get lateInfoBody =>
+      'तनाव, कम निद्रा, यात्रा, बिरामी, तौल वा व्यायाममा परिवर्तन, हर्मोन र गर्भावस्थाले महिनावारी ढिला गराउन सक्छ। यदि तपाईं गर्भवती हुन सक्नुहुन्छ भने घरमै गर्ने गर्भ परीक्षणले थाहा दिन सक्छ। महिनावारी प्रायः ढिला हुन्छ वा आउँदैन भने डाक्टरसँग कुरा गर्ने विचार गर्नुहोस्। यो रोग निदान होइन।';
+
+  @override
+  String get lateInfoAsk => 'यसबारे Tithi लाई सोध्नुहोस्';
+
+  @override
+  String get lateInfoShow => 'थप जान्नुहोस्';
+
+  @override
+  String get todayLogTitle => 'आज कस्तो महसुस गर्दै हुनुहुन्छ?';
+
+  @override
+  String get todayLogBody => 'केही ट्यापमै रक्तस्राव, मुड वा लक्षण लेख्नुहोस्।';
+
+  @override
+  String get todayLogBodyDiscreet => 'केही ट्यापमै आजको नोट थप्नुहोस्।';
+
+  @override
+  String get todayLoggedLink => 'आजको लग सम्पादन गर्नुहोस्';
+
+  @override
+  String todayMedTitle(String name) {
+    return 'आज $name लिनुपर्ने छ';
+  }
+
+  @override
+  String get todayMedTitleDiscreet => 'आज लिनुपर्ने केही छ';
+
+  @override
+  String get todayMedTaken => 'लिएँ भनी चिन्ह लगाउनुहोस्';
+
+  @override
+  String get todayMedDone => 'लिएको भनी चिन्ह लगाइयो।';
+
+  @override
+  String get todayTipDiscreet =>
+      'पानी पिउनुहोस्, अलिकति हिँडडुल गर्नुहोस् र सकेसम्म आराम गर्नुहोस्।';
+
+  @override
+  String get todayNewTitle => 'Tithi मा स्वागत छ';
+
+  @override
+  String get todayNewBody =>
+      'आफ्नो चक्रको दिन र अनुमान हेर्न पछिल्लो महिनावारीको पहिलो दिन थप्नुहोस्।';
+
+  @override
+  String get todayNewBodyDiscreet => 'सुरु गर्न आफ्नो पहिलो मिति थप्नुहोस्।';
+
+  @override
+  String get todayNewButton => 'महिनावारी थप्नुहोस्';
+
+  @override
+  String get todayNewButtonDiscreet => 'मिति थप्नुहोस्';
+
+  @override
+  String get todayPausedBody =>
+      'जुनसुकै बेला आफू कस्तो महसुस गर्दै हुनुहुन्छ लेख्नुहोस्।';
 
   @override
   String get tipCategoryMove => 'चलफल';
@@ -1615,6 +1712,13 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
+  String get notifLateTitle => 'के महिनावारी सुरु भयो?';
+
+  @override
+  String get notifLateBody =>
+      'लेख्न ट्याप गर्नुहोस्, वा अहिलेसम्म सुरु नभएको Tithi लाई बताउनुहोस्।';
+
+  @override
   String get notifTestTitle => 'परीक्षण रिमाइन्डर';
 
   @override
@@ -1653,6 +1757,13 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get reminderProductHint =>
       'आज प्याड, ट्याम्पोन, कप वा अन्य सामग्री लेखेको केही घण्टापछि';
+
+  @override
+  String get reminderLate => 'के महिनावारी सुरु भयो?';
+
+  @override
+  String get reminderLateHint =>
+      'महिनावारी ढिला भएजस्तो लागे दिनमा एक पटक। लेख्नेबित्तिकै रोकिन्छ।';
 
   @override
   String get reminderTime => 'समय';
@@ -1715,6 +1826,13 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get settingsDiscreet => 'गोप्य मोड';
+
+  @override
+  String get settingsHaptics => 'हल्का कम्पन';
+
+  @override
+  String get settingsHapticsHint =>
+      'लग सेभ गर्दा, महिनावारी थप्दा वा स्विच फेर्दा हल्का ट्याप।';
 
   @override
   String get settingsDiscreetHint =>
@@ -1846,6 +1964,16 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get plannerDay => 'दिन';
+
+  @override
+  String get planNotePeriod => 'त्यतिबेला तपाईंको महिनावारी सुरु हुन सक्छ।';
+
+  @override
+  String get planNoteFertile =>
+      'यो तपाईंको अनुमानित गर्भधारण हुन सक्ने समयमा पर्न सक्छ। यो गर्भनिरोधको उपाय होइन।';
+
+  @override
+  String get planNoteRough => 'यो मोटामोटी अनुमान हो।';
 
   @override
   String get plannerNotes => 'टिपोट (ऐच्छिक)';
@@ -2303,6 +2431,272 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get settingsExportHint => 'लेखिएका सबै दिन एउटै फाइलमा';
+
+  @override
+  String get settingsImport => 'महिनावारीको इतिहास इम्पोर्ट गर्नुहोस् (CSV)';
+
+  @override
+  String get settingsImportHint => 'अर्को एप वा Tithi को एक्सपोर्टबाट';
+
+  @override
+  String get importTitle => 'महिनावारीको इतिहास इम्पोर्ट';
+
+  @override
+  String get importIntro =>
+      'CSV फाइलबाट पुराना महिनावारी ल्याउनुहोस्, जस्तै अर्को एप वा Tithi बाट एक्सपोर्ट गरिएको फाइल। फाइल यही फोनमा पढिन्छ, कहीँ अपलोड हुँदैन। Tithi मा पहिलेदेखि भएको केही पनि बदलिँदैन।';
+
+  @override
+  String get importPick => 'CSV फाइल छान्नुहोस्';
+
+  @override
+  String importLast(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'पछिल्लो इम्पोर्ट: $date, $count महिनावारी',
+      one: 'पछिल्लो इम्पोर्ट: $date, १ महिनावारी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importUndo => 'पछिल्लो इम्पोर्ट रद्द गर्नुहोस्';
+
+  @override
+  String get importUndoTitle => 'पछिल्लो इम्पोर्ट रद्द गर्ने?';
+
+  @override
+  String get importUndoBody =>
+      'यसले इम्पोर्टले थपेका महिनावारी र रक्तस्राव हटाउँछ। त्यसपछि तपाईंले आफैं बदलेको वा लेखेको कुरा रहन्छ।';
+
+  @override
+  String get importUndoConfirm => 'इम्पोर्ट रद्द गर्नुहोस्';
+
+  @override
+  String get importUndoDone => 'पछिल्लो इम्पोर्ट रद्द गरियो।';
+
+  @override
+  String get importErrorEmpty => 'यो फाइल खाली छ।';
+
+  @override
+  String get importErrorTooLarge =>
+      'यो फाइल धेरै ठूलो छ। Tithi ले ५ MB र ५०,००० पङ्क्तिसम्मका CSV फाइल पढ्छ।';
+
+  @override
+  String get importErrorMalformed => 'यो फाइल CSV को रूपमा पढ्न सकिएन।';
+
+  @override
+  String get importErrorOpen => 'फाइल खोल्न सकिएन।';
+
+  @override
+  String get importErrorSave => 'इम्पोर्ट सेभ गर्न सकिएन। केही पनि बदलिएन।';
+
+  @override
+  String importFile(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name: $count पङ्क्ति',
+      one: '$name: १ पङ्क्ति',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importTithiPreset =>
+      'यो Tithi कै एक्सपोर्ट हो: स्तम्भहरू तपाईंका लागि मिलाइएका छन्।';
+
+  @override
+  String get importLayout => 'यस फाइलको हरेक पङ्क्ति';
+
+  @override
+  String get importLayoutPeriods => 'एउटा महिनावारी';
+
+  @override
+  String get importLayoutDays => 'एउटा दिन';
+
+  @override
+  String get importColStart => 'सुरु मिति';
+
+  @override
+  String get importColEnd => 'अन्त्य मिति (ऐच्छिक)';
+
+  @override
+  String get importColDate => 'मिति';
+
+  @override
+  String get importColFlow => 'रक्तस्राव (ऐच्छिक)';
+
+  @override
+  String get importColPeriod => 'महिनावारी हो/होइन (ऐच्छिक)';
+
+  @override
+  String get importColNone => 'यो फाइलमा छैन';
+
+  @override
+  String get importNeedFlow =>
+      'कुन दिन महिनावारी थियो भनी Tithi ले थाहा पाउन रक्तस्राव वा महिनावारीको स्तम्भ छान्नुहोस्।';
+
+  @override
+  String get importDateFormat => 'मितिहरू';
+
+  @override
+  String get importDateAsk => 'यी मिति दुई तरिकाले पढ्न सकिन्छ। कुन सही हो?';
+
+  @override
+  String get importDayFirst => 'पहिले दिन (31/12/2025)';
+
+  @override
+  String get importMonthFirst => 'पहिले महिना (12/31/2025)';
+
+  @override
+  String get importDateNone =>
+      'यस स्तम्भमा कुनै मिति चिनिएन। स्तम्भ जाँच्नुहोस्, वा 2025-12-31 जस्ता मिति प्रयोग गर्नुहोस्।';
+
+  @override
+  String importDateRead(String raw, String date) {
+    return '$raw → $date';
+  }
+
+  @override
+  String get importNotADate => 'मिति होइन';
+
+  @override
+  String get importPreviewButton => 'पूर्वावलोकन';
+
+  @override
+  String importWillAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count नयाँ महिनावारी',
+      one: '१ नयाँ महिनावारी',
+      zero: 'कुनै नयाँ महिनावारी छैन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWillFlow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिनको रक्तस्राव',
+      one: '१ दिनको रक्तस्राव',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importRange(String start, String end) {
+    return '$start देखि $end सम्म';
+  }
+
+  @override
+  String importNoEnd(String start) {
+    return '$start (अन्त्य मिति छैन)';
+  }
+
+  @override
+  String importMorePeriods(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'र अरू $count',
+      one: 'र अरू १',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importFlowKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count दिनमा पहिले नै केही लेखिएको थियो: तपाईंका लेखाइ राखिएका छन्।',
+      one: '१ दिनमा पहिले नै केही लेखिएको थियो: तपाईंको लेखाइ राखिएको छ।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importUnknownFlow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'रक्तस्रावका $count मान चिनिएनन् र छोडिए।',
+      one: 'रक्तस्रावको १ मान चिनिएन र छोडियो।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importEstimated(int days) {
+    return 'सबैभन्दा नयाँ महिनावारीको अन्त्य मिति छैन, त्यसैले यसलाई तपाईंको सामान्य अवधि ($days दिन) सहित सेभ गरिन्छ। तपाईं क्यालेन्डरमा यसलाई बदल्न सक्नुहुन्छ।';
+  }
+
+  @override
+  String importSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पङ्क्ति छोडिए',
+      one: '१ पङ्क्ति छोडियो',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importSkipLine(int line, String reason) {
+    return 'पङ्क्ति $line: $reason';
+  }
+
+  @override
+  String get importReasonNoDate => 'मिति छैन';
+
+  @override
+  String get importReasonBadDate => 'मिति चिनिएन';
+
+  @override
+  String get importReasonEndBeforeStart => 'सुरु हुनुअघि नै अन्त्य';
+
+  @override
+  String get importReasonFuture => 'भविष्यको मिति';
+
+  @override
+  String get importReasonDuplicateInFile => 'अघिल्लो पङ्क्ति दोहोरिएको';
+
+  @override
+  String get importReasonOverlapsInFile => 'अघिल्लो पङ्क्तिसँग खप्टिएको';
+
+  @override
+  String get importReasonAlreadyInTithi => 'Tithi मा पहिले नै छ';
+
+  @override
+  String get importReasonOverlapsTithi =>
+      'Tithi मा भएको महिनावारीसँग खप्टिएको, जुन जस्ताको तस्तै राखिएको छ';
+
+  @override
+  String get importNothing => 'इम्पोर्ट गर्न केही नयाँ छैन।';
+
+  @override
+  String get importConfirm => 'इम्पोर्ट गर्नुहोस्';
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count महिनावारी इम्पोर्ट भए। तपाईंको अनुमान अपडेट भयो।',
+      one: '१ महिनावारी इम्पोर्ट भयो। तपाईंको अनुमान अपडेट भयो।',
+      zero: 'केही पनि इम्पोर्ट भएन।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importDoneButton => 'सकियो';
 
   @override
   String get settingsBackup => 'इन्क्रिप्टेड ब्याकअप';
@@ -3148,7 +3542,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get privacyFiles =>
-      'रिपोर्ट, स्प्रेडसिट र ब्याकअप तपाईंले छानेको ठाउँमा मात्र सेभ हुन्छन्, र तिथिले कुनै प्रति राख्दैन। ब्याकअप तपाईंको पासवर्डले बन्द हुन्छ; रिपोर्ट र स्प्रेडसिट इन्क्रिप्ट गरिँदैनन्।';
+      'रिपोर्ट, स्प्रेडसिट र ब्याकअप तपाईंले छानेको ठाउँमा मात्र सेभ हुन्छन्, र तिथिले कुनै प्रति राख्दैन। ब्याकअप तपाईंको पासवर्डले बन्द हुन्छ; रिपोर्ट र स्प्रेडसिट इन्क्रिप्ट गरिँदैनन्। तपाईंले इम्पोर्ट गर्ने CSV फाइल यही फोनमा पढिन्छ र राखिँदैन: इम्पोर्ट गरिएका महिनावारी र फ्लो मात्र सेभ हुन्छन्।';
 
   @override
   String get deleteTitle => 'सबै डाटा मेटाउनुहोस्';

@@ -62,6 +62,8 @@ class DriftSettingsRepository implements SettingsRepository {
             weightEnabled: Value(settings.weightEnabled),
             weightUnit: Value(settings.weightUnit),
             goalWeightKg: Value(settings.goalWeightKg),
+            hapticsEnabled: Value(settings.hapticsEnabled),
+            lateSnoozedUntil: Value(settings.lateSnoozedUntil),
           ),
         );
   }
@@ -88,5 +90,7 @@ class DriftSettingsRepository implements SettingsRepository {
     weightEnabled: row.weightEnabled,
     weightUnit: row.weightUnit,
     goalWeightKg: row.goalWeightKg,
+    hapticsEnabled: row.hapticsEnabled,
+    lateSnoozedUntil: row.lateSnoozedUntil,
   );
 }

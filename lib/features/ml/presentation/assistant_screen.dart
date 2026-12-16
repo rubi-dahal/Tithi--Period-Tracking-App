@@ -19,7 +19,11 @@ import 'package:tithi/features/ml/presentation/ml_cards.dart';
 /// kept only while the screen is open. The suggested questions appear on
 /// the first visit only.
 class AssistantScreen extends ConsumerStatefulWidget {
-  const AssistantScreen({super.key});
+  const AssistantScreen({this.initialIntent, super.key});
+
+  /// A question to answer as soon as the screen opens, e.g. "Why is my
+  /// period late?" from the Today card.
+  final AssistantIntent? initialIntent;
 
   @override
   ConsumerState<AssistantScreen> createState() => _AssistantScreenState();
@@ -34,6 +38,7 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   /// were never seen before (or Settings asked to show them again).
   bool? _showTips;
   bool _savingSeen = false;
+  bool _askedInitial = false;
 
   @override
   void dispose() {
@@ -93,6 +98,15 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final initial = widget.initialIntent;
+    if (initial != null &&
+        !_askedInitial &&
+        ref.watch(assistantContextProvider) != null) {
+      _askedInitial = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _ask(suggestion(l10n, initial), intent: initial);
+      });
+    }
     final settings = ref.watch(settingsProvider).value;
     // Keep the answers' inputs computed while the screen is open.
     ref.watch(assistantContextProvider);

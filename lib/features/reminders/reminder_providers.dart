@@ -3,6 +3,7 @@ import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/time/clock.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
+import 'package:tithi/features/cycle_engine/domain/late_period.dart';
 import 'package:tithi/features/reminders/data/notification_gateway.dart';
 import 'package:tithi/features/reminders/domain/reminder_planner.dart';
 import 'package:tithi/features/reminders/reminder_sync.dart';
@@ -33,6 +34,10 @@ class L10nReminderCopy implements ReminderCopy {
   String get productTitle => _l10n.notifProductTitle;
   @override
   String productBody(int hours) => _l10n.notifProductBody(hours);
+  @override
+  String get lateTitle => _l10n.notifLateTitle;
+  @override
+  String get lateBody => _l10n.notifLateBody;
 }
 
 /// The app's language outside the widget tree.
@@ -96,6 +101,12 @@ final reminderPlanProvider = Provider<List<PlannedNotification>?>((ref) {
       medications: medications,
       dosesToday: doses,
       lastProductChange: lastChange.value,
+      lateAskFrom: LatePeriod.firstAskDay(
+        snapshot,
+        graceDays: ref.watch(modeRulesProvider).lateGraceDays,
+        snoozedUntil: settings.lateSnoozedUntil,
+        hormonal: LatePeriod.onHormonalContraception(medications),
+      ),
     ),
     L10nReminderCopy(ref.watch(appL10nProvider)),
   );

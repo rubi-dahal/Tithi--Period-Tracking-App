@@ -64,6 +64,17 @@ class $CyclesTable extends Cycles with TableInfo<$CyclesTable, CycleRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _importBatchIdMeta = const VerificationMeta(
+    'importBatchId',
+  );
+  @override
+  late final GeneratedColumn<int> importBatchId = GeneratedColumn<int>(
+    'import_batch_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -71,6 +82,7 @@ class $CyclesTable extends Cycles with TableInfo<$CyclesTable, CycleRow> {
     periodEndDate,
     excludeFromStats,
     note,
+    importBatchId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -100,6 +112,15 @@ class $CyclesTable extends Cycles with TableInfo<$CyclesTable, CycleRow> {
       context.handle(
         _noteMeta,
         note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('import_batch_id')) {
+      context.handle(
+        _importBatchIdMeta,
+        importBatchId.isAcceptableOrUnknown(
+          data['import_batch_id']!,
+          _importBatchIdMeta,
+        ),
       );
     }
     return context;
@@ -135,6 +156,10 @@ class $CyclesTable extends Cycles with TableInfo<$CyclesTable, CycleRow> {
         DriftSqlType.string,
         data['${effectivePrefix}note'],
       ),
+      importBatchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}import_batch_id'],
+      ),
     );
   }
 
@@ -157,12 +182,18 @@ class CycleRow extends DataClass implements Insertable<CycleRow> {
   final LocalDate? periodEndDate;
   final bool excludeFromStats;
   final String? note;
+
+  /// Added in schema v9 (revision Phase 7): the CSV import that added this
+  /// period, so "Undo last import" can take it out again. Null for
+  /// periods the user added.
+  final int? importBatchId;
   const CycleRow({
     required this.id,
     required this.startDate,
     this.periodEndDate,
     required this.excludeFromStats,
     this.note,
+    this.importBatchId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -182,6 +213,9 @@ class CycleRow extends DataClass implements Insertable<CycleRow> {
     if (!nullToAbsent || note != null) {
       map['note'] = Variable<String>(note);
     }
+    if (!nullToAbsent || importBatchId != null) {
+      map['import_batch_id'] = Variable<int>(importBatchId);
+    }
     return map;
   }
 
@@ -194,6 +228,9 @@ class CycleRow extends DataClass implements Insertable<CycleRow> {
           : Value(periodEndDate),
       excludeFromStats: Value(excludeFromStats),
       note: note == null && nullToAbsent ? const Value.absent() : Value(note),
+      importBatchId: importBatchId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(importBatchId),
     );
   }
 
@@ -208,6 +245,7 @@ class CycleRow extends DataClass implements Insertable<CycleRow> {
       periodEndDate: serializer.fromJson<LocalDate?>(json['periodEndDate']),
       excludeFromStats: serializer.fromJson<bool>(json['excludeFromStats']),
       note: serializer.fromJson<String?>(json['note']),
+      importBatchId: serializer.fromJson<int?>(json['importBatchId']),
     );
   }
   @override
@@ -219,6 +257,7 @@ class CycleRow extends DataClass implements Insertable<CycleRow> {
       'periodEndDate': serializer.toJson<LocalDate?>(periodEndDate),
       'excludeFromStats': serializer.toJson<bool>(excludeFromStats),
       'note': serializer.toJson<String?>(note),
+      'importBatchId': serializer.toJson<int?>(importBatchId),
     };
   }
 
@@ -228,6 +267,7 @@ class CycleRow extends DataClass implements Insertable<CycleRow> {
     Value<LocalDate?> periodEndDate = const Value.absent(),
     bool? excludeFromStats,
     Value<String?> note = const Value.absent(),
+    Value<int?> importBatchId = const Value.absent(),
   }) => CycleRow(
     id: id ?? this.id,
     startDate: startDate ?? this.startDate,
@@ -236,6 +276,9 @@ class CycleRow extends DataClass implements Insertable<CycleRow> {
         : this.periodEndDate,
     excludeFromStats: excludeFromStats ?? this.excludeFromStats,
     note: note.present ? note.value : this.note,
+    importBatchId: importBatchId.present
+        ? importBatchId.value
+        : this.importBatchId,
   );
   CycleRow copyWithCompanion(CyclesCompanion data) {
     return CycleRow(
@@ -248,6 +291,9 @@ class CycleRow extends DataClass implements Insertable<CycleRow> {
           ? data.excludeFromStats.value
           : this.excludeFromStats,
       note: data.note.present ? data.note.value : this.note,
+      importBatchId: data.importBatchId.present
+          ? data.importBatchId.value
+          : this.importBatchId,
     );
   }
 
@@ -258,14 +304,21 @@ class CycleRow extends DataClass implements Insertable<CycleRow> {
           ..write('startDate: $startDate, ')
           ..write('periodEndDate: $periodEndDate, ')
           ..write('excludeFromStats: $excludeFromStats, ')
-          ..write('note: $note')
+          ..write('note: $note, ')
+          ..write('importBatchId: $importBatchId')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, startDate, periodEndDate, excludeFromStats, note);
+  int get hashCode => Object.hash(
+    id,
+    startDate,
+    periodEndDate,
+    excludeFromStats,
+    note,
+    importBatchId,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -274,7 +327,8 @@ class CycleRow extends DataClass implements Insertable<CycleRow> {
           other.startDate == this.startDate &&
           other.periodEndDate == this.periodEndDate &&
           other.excludeFromStats == this.excludeFromStats &&
-          other.note == this.note);
+          other.note == this.note &&
+          other.importBatchId == this.importBatchId);
 }
 
 class CyclesCompanion extends UpdateCompanion<CycleRow> {
@@ -283,12 +337,14 @@ class CyclesCompanion extends UpdateCompanion<CycleRow> {
   final Value<LocalDate?> periodEndDate;
   final Value<bool> excludeFromStats;
   final Value<String?> note;
+  final Value<int?> importBatchId;
   const CyclesCompanion({
     this.id = const Value.absent(),
     this.startDate = const Value.absent(),
     this.periodEndDate = const Value.absent(),
     this.excludeFromStats = const Value.absent(),
     this.note = const Value.absent(),
+    this.importBatchId = const Value.absent(),
   });
   CyclesCompanion.insert({
     this.id = const Value.absent(),
@@ -296,6 +352,7 @@ class CyclesCompanion extends UpdateCompanion<CycleRow> {
     this.periodEndDate = const Value.absent(),
     this.excludeFromStats = const Value.absent(),
     this.note = const Value.absent(),
+    this.importBatchId = const Value.absent(),
   }) : startDate = Value(startDate);
   static Insertable<CycleRow> custom({
     Expression<int>? id,
@@ -303,6 +360,7 @@ class CyclesCompanion extends UpdateCompanion<CycleRow> {
     Expression<int>? periodEndDate,
     Expression<bool>? excludeFromStats,
     Expression<String>? note,
+    Expression<int>? importBatchId,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -310,6 +368,7 @@ class CyclesCompanion extends UpdateCompanion<CycleRow> {
       if (periodEndDate != null) 'period_end_date': periodEndDate,
       if (excludeFromStats != null) 'exclude_from_stats': excludeFromStats,
       if (note != null) 'note': note,
+      if (importBatchId != null) 'import_batch_id': importBatchId,
     });
   }
 
@@ -319,6 +378,7 @@ class CyclesCompanion extends UpdateCompanion<CycleRow> {
     Value<LocalDate?>? periodEndDate,
     Value<bool>? excludeFromStats,
     Value<String?>? note,
+    Value<int?>? importBatchId,
   }) {
     return CyclesCompanion(
       id: id ?? this.id,
@@ -326,6 +386,7 @@ class CyclesCompanion extends UpdateCompanion<CycleRow> {
       periodEndDate: periodEndDate ?? this.periodEndDate,
       excludeFromStats: excludeFromStats ?? this.excludeFromStats,
       note: note ?? this.note,
+      importBatchId: importBatchId ?? this.importBatchId,
     );
   }
 
@@ -351,6 +412,9 @@ class CyclesCompanion extends UpdateCompanion<CycleRow> {
     if (note.present) {
       map['note'] = Variable<String>(note.value);
     }
+    if (importBatchId.present) {
+      map['import_batch_id'] = Variable<int>(importBatchId.value);
+    }
     return map;
   }
 
@@ -361,7 +425,8 @@ class CyclesCompanion extends UpdateCompanion<CycleRow> {
           ..write('startDate: $startDate, ')
           ..write('periodEndDate: $periodEndDate, ')
           ..write('excludeFromStats: $excludeFromStats, ')
-          ..write('note: $note')
+          ..write('note: $note, ')
+          ..write('importBatchId: $importBatchId')
           ..write(')'))
         .toString();
   }
@@ -504,6 +569,17 @@ class $DayLogsTable extends DayLogs with TableInfo<$DayLogsTable, DayLogRow> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _importBatchIdMeta = const VerificationMeta(
+    'importBatchId',
+  );
+  @override
+  late final GeneratedColumn<int> importBatchId = GeneratedColumn<int>(
+    'import_batch_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     date,
@@ -519,6 +595,7 @@ class $DayLogsTable extends DayLogs with TableInfo<$DayLogsTable, DayLogRow> {
     ovulationTest,
     notes,
     updatedAt,
+    importBatchId,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -591,6 +668,15 @@ class $DayLogsTable extends DayLogs with TableInfo<$DayLogsTable, DayLogRow> {
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
+    if (data.containsKey('import_batch_id')) {
+      context.handle(
+        _importBatchIdMeta,
+        importBatchId.isAcceptableOrUnknown(
+          data['import_batch_id']!,
+          _importBatchIdMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -660,6 +746,10 @@ class $DayLogsTable extends DayLogs with TableInfo<$DayLogsTable, DayLogRow> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
       )!,
+      importBatchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}import_batch_id'],
+      ),
     );
   }
 
@@ -702,6 +792,11 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
   final OvulationTestResult? ovulationTest;
   final String? notes;
   final DateTime updatedAt;
+
+  /// Added in schema v9: the CSV import that created this day's row (only
+  /// ever its flow). Undo clears that flow and removes the row if nothing
+  /// else was logged on the day since.
+  final int? importBatchId;
   const DayLogRow({
     required this.date,
     this.flow,
@@ -716,6 +811,7 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
     this.ovulationTest,
     this.notes,
     required this.updatedAt,
+    this.importBatchId,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -761,6 +857,9 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
       map['notes'] = Variable<String>(notes);
     }
     map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || importBatchId != null) {
+      map['import_batch_id'] = Variable<int>(importBatchId);
+    }
     return map;
   }
 
@@ -797,6 +896,9 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
           ? const Value.absent()
           : Value(notes),
       updatedAt: Value(updatedAt),
+      importBatchId: importBatchId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(importBatchId),
     );
   }
 
@@ -825,6 +927,7 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
       ),
       notes: serializer.fromJson<String?>(json['notes']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      importBatchId: serializer.fromJson<int?>(json['importBatchId']),
     );
   }
   @override
@@ -850,6 +953,7 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
       ),
       'notes': serializer.toJson<String?>(notes),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'importBatchId': serializer.toJson<int?>(importBatchId),
     };
   }
 
@@ -867,6 +971,7 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
     Value<OvulationTestResult?> ovulationTest = const Value.absent(),
     Value<String?> notes = const Value.absent(),
     DateTime? updatedAt,
+    Value<int?> importBatchId = const Value.absent(),
   }) => DayLogRow(
     date: date ?? this.date,
     flow: flow.present ? flow.value : this.flow,
@@ -883,6 +988,9 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
         : this.ovulationTest,
     notes: notes.present ? notes.value : this.notes,
     updatedAt: updatedAt ?? this.updatedAt,
+    importBatchId: importBatchId.present
+        ? importBatchId.value
+        : this.importBatchId,
   );
   DayLogRow copyWithCompanion(DayLogsCompanion data) {
     return DayLogRow(
@@ -907,6 +1015,9 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
           : this.ovulationTest,
       notes: data.notes.present ? data.notes.value : this.notes,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      importBatchId: data.importBatchId.present
+          ? data.importBatchId.value
+          : this.importBatchId,
     );
   }
 
@@ -925,7 +1036,8 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
           ..write('bbtCelsius: $bbtCelsius, ')
           ..write('ovulationTest: $ovulationTest, ')
           ..write('notes: $notes, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('importBatchId: $importBatchId')
           ..write(')'))
         .toString();
   }
@@ -945,6 +1057,7 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
     ovulationTest,
     notes,
     updatedAt,
+    importBatchId,
   );
   @override
   bool operator ==(Object other) =>
@@ -962,7 +1075,8 @@ class DayLogRow extends DataClass implements Insertable<DayLogRow> {
           other.bbtCelsius == this.bbtCelsius &&
           other.ovulationTest == this.ovulationTest &&
           other.notes == this.notes &&
-          other.updatedAt == this.updatedAt);
+          other.updatedAt == this.updatedAt &&
+          other.importBatchId == this.importBatchId);
 }
 
 class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
@@ -979,6 +1093,7 @@ class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
   final Value<OvulationTestResult?> ovulationTest;
   final Value<String?> notes;
   final Value<DateTime> updatedAt;
+  final Value<int?> importBatchId;
   const DayLogsCompanion({
     this.date = const Value.absent(),
     this.flow = const Value.absent(),
@@ -993,6 +1108,7 @@ class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
     this.ovulationTest = const Value.absent(),
     this.notes = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.importBatchId = const Value.absent(),
   });
   DayLogsCompanion.insert({
     this.date = const Value.absent(),
@@ -1008,6 +1124,7 @@ class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
     this.ovulationTest = const Value.absent(),
     this.notes = const Value.absent(),
     required DateTime updatedAt,
+    this.importBatchId = const Value.absent(),
   }) : updatedAt = Value(updatedAt);
   static Insertable<DayLogRow> custom({
     Expression<int>? date,
@@ -1023,6 +1140,7 @@ class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
     Expression<String>? ovulationTest,
     Expression<String>? notes,
     Expression<DateTime>? updatedAt,
+    Expression<int>? importBatchId,
   }) {
     return RawValuesInsertable({
       if (date != null) 'date': date,
@@ -1038,6 +1156,7 @@ class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
       if (ovulationTest != null) 'ovulation_test': ovulationTest,
       if (notes != null) 'notes': notes,
       if (updatedAt != null) 'updated_at': updatedAt,
+      if (importBatchId != null) 'import_batch_id': importBatchId,
     });
   }
 
@@ -1055,6 +1174,7 @@ class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
     Value<OvulationTestResult?>? ovulationTest,
     Value<String?>? notes,
     Value<DateTime>? updatedAt,
+    Value<int?>? importBatchId,
   }) {
     return DayLogsCompanion(
       date: date ?? this.date,
@@ -1070,6 +1190,7 @@ class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
       ovulationTest: ovulationTest ?? this.ovulationTest,
       notes: notes ?? this.notes,
       updatedAt: updatedAt ?? this.updatedAt,
+      importBatchId: importBatchId ?? this.importBatchId,
     );
   }
 
@@ -1123,6 +1244,9 @@ class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
+    if (importBatchId.present) {
+      map['import_batch_id'] = Variable<int>(importBatchId.value);
+    }
     return map;
   }
 
@@ -1141,7 +1265,8 @@ class DayLogsCompanion extends UpdateCompanion<DayLogRow> {
           ..write('bbtCelsius: $bbtCelsius, ')
           ..write('ovulationTest: $ovulationTest, ')
           ..write('notes: $notes, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('importBatchId: $importBatchId')
           ..write(')'))
         .toString();
   }
@@ -3136,6 +3261,33 @@ class $SettingsEntriesTable extends SettingsEntries
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _hapticsEnabledMeta = const VerificationMeta(
+    'hapticsEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> hapticsEnabled = GeneratedColumn<bool>(
+    'haptics_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("haptics_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<LocalDate?, int>
+  lateSnoozedUntil =
+      GeneratedColumn<int>(
+        'late_snoozed_until',
+        aliasedName,
+        true,
+        type: DriftSqlType.int,
+        requiredDuringInsert: false,
+      ).withConverter<LocalDate?>(
+        $SettingsEntriesTable.$converterlateSnoozedUntiln,
+      );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -3160,6 +3312,8 @@ class $SettingsEntriesTable extends SettingsEntries
     weightEnabled,
     weightUnit,
     goalWeightKg,
+    hapticsEnabled,
+    lateSnoozedUntil,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -3287,6 +3441,15 @@ class $SettingsEntriesTable extends SettingsEntries
         ),
       );
     }
+    if (data.containsKey('haptics_enabled')) {
+      context.handle(
+        _hapticsEnabledMeta,
+        hapticsEnabled.isAcceptableOrUnknown(
+          data['haptics_enabled']!,
+          _hapticsEnabledMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -3400,6 +3563,17 @@ class $SettingsEntriesTable extends SettingsEntries
         DriftSqlType.double,
         data['${effectivePrefix}goal_weight_kg'],
       ),
+      hapticsEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}haptics_enabled'],
+      )!,
+      lateSnoozedUntil: $SettingsEntriesTable.$converterlateSnoozedUntiln
+          .fromSql(
+            attachedDatabase.typeMapping.read(
+              DriftSqlType.int,
+              data['${effectivePrefix}late_snoozed_until'],
+            ),
+          ),
     );
   }
 
@@ -3428,6 +3602,10 @@ class $SettingsEntriesTable extends SettingsEntries
       NullAwareTypeConverter.wrap($converterstageStartedOn);
   static JsonTypeConverter2<WeightUnit, String, String> $converterweightUnit =
       const EnumNameConverter<WeightUnit>(WeightUnit.values);
+  static TypeConverter<LocalDate, int> $converterlateSnoozedUntil =
+      const LocalDateConverter();
+  static TypeConverter<LocalDate?, int?> $converterlateSnoozedUntiln =
+      NullAwareTypeConverter.wrap($converterlateSnoozedUntil);
 }
 
 class SettingsRow extends DataClass implements Insertable<SettingsRow> {
@@ -3463,6 +3641,12 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
   final bool weightEnabled;
   final WeightUnit weightUnit;
   final double? goalWeightKg;
+
+  /// Added in schema v9 (revision Phase 7): light haptic feedback (on by
+  /// default), and the day the "Is your period here?" question may come
+  /// back after "Not yet" or "Remind me tomorrow".
+  final bool hapticsEnabled;
+  final LocalDate? lateSnoozedUntil;
   const SettingsRow({
     required this.id,
     required this.onboardingDone,
@@ -3486,6 +3670,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     required this.weightEnabled,
     required this.weightUnit,
     this.goalWeightKg,
+    required this.hapticsEnabled,
+    this.lateSnoozedUntil,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -3550,6 +3736,14 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     if (!nullToAbsent || goalWeightKg != null) {
       map['goal_weight_kg'] = Variable<double>(goalWeightKg);
     }
+    map['haptics_enabled'] = Variable<bool>(hapticsEnabled);
+    if (!nullToAbsent || lateSnoozedUntil != null) {
+      map['late_snoozed_until'] = Variable<int>(
+        $SettingsEntriesTable.$converterlateSnoozedUntiln.toSql(
+          lateSnoozedUntil,
+        ),
+      );
+    }
     return map;
   }
 
@@ -3585,6 +3779,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       goalWeightKg: goalWeightKg == null && nullToAbsent
           ? const Value.absent()
           : Value(goalWeightKg),
+      hapticsEnabled: Value(hapticsEnabled),
+      lateSnoozedUntil: lateSnoozedUntil == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lateSnoozedUntil),
     );
   }
 
@@ -3634,6 +3832,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
         serializer.fromJson<String>(json['weightUnit']),
       ),
       goalWeightKg: serializer.fromJson<double?>(json['goalWeightKg']),
+      hapticsEnabled: serializer.fromJson<bool>(json['hapticsEnabled']),
+      lateSnoozedUntil: serializer.fromJson<LocalDate?>(
+        json['lateSnoozedUntil'],
+      ),
     );
   }
   @override
@@ -3676,6 +3878,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
         $SettingsEntriesTable.$converterweightUnit.toJson(weightUnit),
       ),
       'goalWeightKg': serializer.toJson<double?>(goalWeightKg),
+      'hapticsEnabled': serializer.toJson<bool>(hapticsEnabled),
+      'lateSnoozedUntil': serializer.toJson<LocalDate?>(lateSnoozedUntil),
     };
   }
 
@@ -3702,6 +3906,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     bool? weightEnabled,
     WeightUnit? weightUnit,
     Value<double?> goalWeightKg = const Value.absent(),
+    bool? hapticsEnabled,
+    Value<LocalDate?> lateSnoozedUntil = const Value.absent(),
   }) => SettingsRow(
     id: id ?? this.id,
     onboardingDone: onboardingDone ?? this.onboardingDone,
@@ -3728,6 +3934,10 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     weightEnabled: weightEnabled ?? this.weightEnabled,
     weightUnit: weightUnit ?? this.weightUnit,
     goalWeightKg: goalWeightKg.present ? goalWeightKg.value : this.goalWeightKg,
+    hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
+    lateSnoozedUntil: lateSnoozedUntil.present
+        ? lateSnoozedUntil.value
+        : this.lateSnoozedUntil,
   );
   SettingsRow copyWithCompanion(SettingsEntriesCompanion data) {
     return SettingsRow(
@@ -3785,6 +3995,12 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
       goalWeightKg: data.goalWeightKg.present
           ? data.goalWeightKg.value
           : this.goalWeightKg,
+      hapticsEnabled: data.hapticsEnabled.present
+          ? data.hapticsEnabled.value
+          : this.hapticsEnabled,
+      lateSnoozedUntil: data.lateSnoozedUntil.present
+          ? data.lateSnoozedUntil.value
+          : this.lateSnoozedUntil,
     );
   }
 
@@ -3812,7 +4028,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           ..write('askTithiSuggestionsSeen: $askTithiSuggestionsSeen, ')
           ..write('weightEnabled: $weightEnabled, ')
           ..write('weightUnit: $weightUnit, ')
-          ..write('goalWeightKg: $goalWeightKg')
+          ..write('goalWeightKg: $goalWeightKg, ')
+          ..write('hapticsEnabled: $hapticsEnabled, ')
+          ..write('lateSnoozedUntil: $lateSnoozedUntil')
           ..write(')'))
         .toString();
   }
@@ -3841,6 +4059,8 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
     weightEnabled,
     weightUnit,
     goalWeightKg,
+    hapticsEnabled,
+    lateSnoozedUntil,
   ]);
   @override
   bool operator ==(Object other) =>
@@ -3867,7 +4087,9 @@ class SettingsRow extends DataClass implements Insertable<SettingsRow> {
           other.askTithiSuggestionsSeen == this.askTithiSuggestionsSeen &&
           other.weightEnabled == this.weightEnabled &&
           other.weightUnit == this.weightUnit &&
-          other.goalWeightKg == this.goalWeightKg);
+          other.goalWeightKg == this.goalWeightKg &&
+          other.hapticsEnabled == this.hapticsEnabled &&
+          other.lateSnoozedUntil == this.lateSnoozedUntil);
 }
 
 class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
@@ -3893,6 +4115,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
   final Value<bool> weightEnabled;
   final Value<WeightUnit> weightUnit;
   final Value<double?> goalWeightKg;
+  final Value<bool> hapticsEnabled;
+  final Value<LocalDate?> lateSnoozedUntil;
   const SettingsEntriesCompanion({
     this.id = const Value.absent(),
     this.onboardingDone = const Value.absent(),
@@ -3916,6 +4140,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     this.weightEnabled = const Value.absent(),
     this.weightUnit = const Value.absent(),
     this.goalWeightKg = const Value.absent(),
+    this.hapticsEnabled = const Value.absent(),
+    this.lateSnoozedUntil = const Value.absent(),
   });
   SettingsEntriesCompanion.insert({
     this.id = const Value.absent(),
@@ -3940,6 +4166,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     this.weightEnabled = const Value.absent(),
     this.weightUnit = const Value.absent(),
     this.goalWeightKg = const Value.absent(),
+    this.hapticsEnabled = const Value.absent(),
+    this.lateSnoozedUntil = const Value.absent(),
   });
   static Insertable<SettingsRow> custom({
     Expression<int>? id,
@@ -3964,6 +4192,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     Expression<bool>? weightEnabled,
     Expression<String>? weightUnit,
     Expression<double>? goalWeightKg,
+    Expression<bool>? hapticsEnabled,
+    Expression<int>? lateSnoozedUntil,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -3992,6 +4222,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
       if (weightEnabled != null) 'weight_enabled': weightEnabled,
       if (weightUnit != null) 'weight_unit': weightUnit,
       if (goalWeightKg != null) 'goal_weight_kg': goalWeightKg,
+      if (hapticsEnabled != null) 'haptics_enabled': hapticsEnabled,
+      if (lateSnoozedUntil != null) 'late_snoozed_until': lateSnoozedUntil,
     });
   }
 
@@ -4018,6 +4250,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     Value<bool>? weightEnabled,
     Value<WeightUnit>? weightUnit,
     Value<double?>? goalWeightKg,
+    Value<bool>? hapticsEnabled,
+    Value<LocalDate?>? lateSnoozedUntil,
   }) {
     return SettingsEntriesCompanion(
       id: id ?? this.id,
@@ -4043,6 +4277,8 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
       weightEnabled: weightEnabled ?? this.weightEnabled,
       weightUnit: weightUnit ?? this.weightUnit,
       goalWeightKg: goalWeightKg ?? this.goalWeightKg,
+      hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
+      lateSnoozedUntil: lateSnoozedUntil ?? this.lateSnoozedUntil,
     );
   }
 
@@ -4139,6 +4375,16 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
     if (goalWeightKg.present) {
       map['goal_weight_kg'] = Variable<double>(goalWeightKg.value);
     }
+    if (hapticsEnabled.present) {
+      map['haptics_enabled'] = Variable<bool>(hapticsEnabled.value);
+    }
+    if (lateSnoozedUntil.present) {
+      map['late_snoozed_until'] = Variable<int>(
+        $SettingsEntriesTable.$converterlateSnoozedUntiln.toSql(
+          lateSnoozedUntil.value,
+        ),
+      );
+    }
     return map;
   }
 
@@ -4166,7 +4412,9 @@ class SettingsEntriesCompanion extends UpdateCompanion<SettingsRow> {
           ..write('askTithiSuggestionsSeen: $askTithiSuggestionsSeen, ')
           ..write('weightEnabled: $weightEnabled, ')
           ..write('weightUnit: $weightUnit, ')
-          ..write('goalWeightKg: $goalWeightKg')
+          ..write('goalWeightKg: $goalWeightKg, ')
+          ..write('hapticsEnabled: $hapticsEnabled, ')
+          ..write('lateSnoozedUntil: $lateSnoozedUntil')
           ..write(')'))
         .toString();
   }
@@ -5810,6 +6058,366 @@ class WeightLogsCompanion extends UpdateCompanion<WeightLogRow> {
   }
 }
 
+class $ImportBatchesTable extends ImportBatches
+    with TableInfo<$ImportBatchesTable, ImportBatchRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ImportBatchesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fileNameMeta = const VerificationMeta(
+    'fileName',
+  );
+  @override
+  late final GeneratedColumn<String> fileName = GeneratedColumn<String>(
+    'file_name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(maxTextLength: 255),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _periodCountMeta = const VerificationMeta(
+    'periodCount',
+  );
+  @override
+  late final GeneratedColumn<int> periodCount = GeneratedColumn<int>(
+    'period_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _flowDayCountMeta = const VerificationMeta(
+    'flowDayCount',
+  );
+  @override
+  late final GeneratedColumn<int> flowDayCount = GeneratedColumn<int>(
+    'flow_day_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    fileName,
+    periodCount,
+    flowDayCount,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'import_batches';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ImportBatchRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('file_name')) {
+      context.handle(
+        _fileNameMeta,
+        fileName.isAcceptableOrUnknown(data['file_name']!, _fileNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fileNameMeta);
+    }
+    if (data.containsKey('period_count')) {
+      context.handle(
+        _periodCountMeta,
+        periodCount.isAcceptableOrUnknown(
+          data['period_count']!,
+          _periodCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('flow_day_count')) {
+      context.handle(
+        _flowDayCountMeta,
+        flowDayCount.isAcceptableOrUnknown(
+          data['flow_day_count']!,
+          _flowDayCountMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ImportBatchRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ImportBatchRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      fileName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_name'],
+      )!,
+      periodCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}period_count'],
+      )!,
+      flowDayCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}flow_day_count'],
+      )!,
+    );
+  }
+
+  @override
+  $ImportBatchesTable createAlias(String alias) {
+    return $ImportBatchesTable(attachedDatabase, alias);
+  }
+}
+
+class ImportBatchRow extends DataClass implements Insertable<ImportBatchRow> {
+  final int id;
+  final DateTime createdAt;
+  final String fileName;
+  final int periodCount;
+  final int flowDayCount;
+  const ImportBatchRow({
+    required this.id,
+    required this.createdAt,
+    required this.fileName,
+    required this.periodCount,
+    required this.flowDayCount,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['file_name'] = Variable<String>(fileName);
+    map['period_count'] = Variable<int>(periodCount);
+    map['flow_day_count'] = Variable<int>(flowDayCount);
+    return map;
+  }
+
+  ImportBatchesCompanion toCompanion(bool nullToAbsent) {
+    return ImportBatchesCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      fileName: Value(fileName),
+      periodCount: Value(periodCount),
+      flowDayCount: Value(flowDayCount),
+    );
+  }
+
+  factory ImportBatchRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ImportBatchRow(
+      id: serializer.fromJson<int>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      fileName: serializer.fromJson<String>(json['fileName']),
+      periodCount: serializer.fromJson<int>(json['periodCount']),
+      flowDayCount: serializer.fromJson<int>(json['flowDayCount']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'fileName': serializer.toJson<String>(fileName),
+      'periodCount': serializer.toJson<int>(periodCount),
+      'flowDayCount': serializer.toJson<int>(flowDayCount),
+    };
+  }
+
+  ImportBatchRow copyWith({
+    int? id,
+    DateTime? createdAt,
+    String? fileName,
+    int? periodCount,
+    int? flowDayCount,
+  }) => ImportBatchRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    fileName: fileName ?? this.fileName,
+    periodCount: periodCount ?? this.periodCount,
+    flowDayCount: flowDayCount ?? this.flowDayCount,
+  );
+  ImportBatchRow copyWithCompanion(ImportBatchesCompanion data) {
+    return ImportBatchRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      fileName: data.fileName.present ? data.fileName.value : this.fileName,
+      periodCount: data.periodCount.present
+          ? data.periodCount.value
+          : this.periodCount,
+      flowDayCount: data.flowDayCount.present
+          ? data.flowDayCount.value
+          : this.flowDayCount,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportBatchRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('fileName: $fileName, ')
+          ..write('periodCount: $periodCount, ')
+          ..write('flowDayCount: $flowDayCount')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, createdAt, fileName, periodCount, flowDayCount);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ImportBatchRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.fileName == this.fileName &&
+          other.periodCount == this.periodCount &&
+          other.flowDayCount == this.flowDayCount);
+}
+
+class ImportBatchesCompanion extends UpdateCompanion<ImportBatchRow> {
+  final Value<int> id;
+  final Value<DateTime> createdAt;
+  final Value<String> fileName;
+  final Value<int> periodCount;
+  final Value<int> flowDayCount;
+  const ImportBatchesCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.fileName = const Value.absent(),
+    this.periodCount = const Value.absent(),
+    this.flowDayCount = const Value.absent(),
+  });
+  ImportBatchesCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime createdAt,
+    required String fileName,
+    this.periodCount = const Value.absent(),
+    this.flowDayCount = const Value.absent(),
+  }) : createdAt = Value(createdAt),
+       fileName = Value(fileName);
+  static Insertable<ImportBatchRow> custom({
+    Expression<int>? id,
+    Expression<DateTime>? createdAt,
+    Expression<String>? fileName,
+    Expression<int>? periodCount,
+    Expression<int>? flowDayCount,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (fileName != null) 'file_name': fileName,
+      if (periodCount != null) 'period_count': periodCount,
+      if (flowDayCount != null) 'flow_day_count': flowDayCount,
+    });
+  }
+
+  ImportBatchesCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime>? createdAt,
+    Value<String>? fileName,
+    Value<int>? periodCount,
+    Value<int>? flowDayCount,
+  }) {
+    return ImportBatchesCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      fileName: fileName ?? this.fileName,
+      periodCount: periodCount ?? this.periodCount,
+      flowDayCount: flowDayCount ?? this.flowDayCount,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (fileName.present) {
+      map['file_name'] = Variable<String>(fileName.value);
+    }
+    if (periodCount.present) {
+      map['period_count'] = Variable<int>(periodCount.value);
+    }
+    if (flowDayCount.present) {
+      map['flow_day_count'] = Variable<int>(flowDayCount.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ImportBatchesCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('fileName: $fileName, ')
+          ..write('periodCount: $periodCount, ')
+          ..write('flowDayCount: $flowDayCount')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5827,6 +6435,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RemindersTable reminders = $RemindersTable(this);
   late final $PlannerEventsTable plannerEvents = $PlannerEventsTable(this);
   late final $WeightLogsTable weightLogs = $WeightLogsTable(this);
+  late final $ImportBatchesTable importBatches = $ImportBatchesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5844,6 +6453,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     reminders,
     plannerEvents,
     weightLogs,
+    importBatches,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -5863,6 +6473,7 @@ typedef $$CyclesTableCreateCompanionBuilder = CyclesCompanion Function({
   Value<LocalDate?> periodEndDate,
   Value<bool> excludeFromStats,
   Value<String?> note,
+  Value<int?> importBatchId,
 });
 typedef $$CyclesTableUpdateCompanionBuilder = CyclesCompanion Function({
   Value<int> id,
@@ -5870,6 +6481,7 @@ typedef $$CyclesTableUpdateCompanionBuilder = CyclesCompanion Function({
   Value<LocalDate?> periodEndDate,
   Value<bool> excludeFromStats,
   Value<String?> note,
+  Value<int?> importBatchId,
 });
 
 class $$CyclesTableFilterComposer
@@ -5907,6 +6519,11 @@ class $$CyclesTableFilterComposer
     column: $table.note,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<int> get importBatchId => $composableBuilder(
+    column: $table.importBatchId,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$CyclesTableOrderingComposer
@@ -5942,6 +6559,11 @@ class $$CyclesTableOrderingComposer
     column: $table.note,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get importBatchId => $composableBuilder(
+    column: $table.importBatchId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$CyclesTableAnnotationComposer
@@ -5972,6 +6594,11 @@ class $$CyclesTableAnnotationComposer
 
   GeneratedColumn<String> get note =>
       $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<int> get importBatchId => $composableBuilder(
+    column: $table.importBatchId,
+    builder: (column) => column,
+  );
 }
 
 class $$CyclesTableTableManager
@@ -6007,12 +6634,14 @@ class $$CyclesTableTableManager
                 Value<LocalDate?> periodEndDate = const Value.absent(),
                 Value<bool> excludeFromStats = const Value.absent(),
                 Value<String?> note = const Value.absent(),
+                Value<int?> importBatchId = const Value.absent(),
               }) => CyclesCompanion(
                 id: id,
                 startDate: startDate,
                 periodEndDate: periodEndDate,
                 excludeFromStats: excludeFromStats,
                 note: note,
+                importBatchId: importBatchId,
               ),
           createCompanionCallback:
               ({
@@ -6021,12 +6650,14 @@ class $$CyclesTableTableManager
                 Value<LocalDate?> periodEndDate = const Value.absent(),
                 Value<bool> excludeFromStats = const Value.absent(),
                 Value<String?> note = const Value.absent(),
+                Value<int?> importBatchId = const Value.absent(),
               }) => CyclesCompanion.insert(
                 id: id,
                 startDate: startDate,
                 periodEndDate: periodEndDate,
                 excludeFromStats: excludeFromStats,
                 note: note,
+                importBatchId: importBatchId,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -6073,6 +6704,7 @@ typedef $$DayLogsTableCreateCompanionBuilder = DayLogsCompanion Function({
   Value<OvulationTestResult?> ovulationTest,
   Value<String?> notes,
   required DateTime updatedAt,
+  Value<int?> importBatchId,
 });
 typedef $$DayLogsTableUpdateCompanionBuilder = DayLogsCompanion Function({
   Value<LocalDate> date,
@@ -6088,6 +6720,7 @@ typedef $$DayLogsTableUpdateCompanionBuilder = DayLogsCompanion Function({
   Value<OvulationTestResult?> ovulationTest,
   Value<String?> notes,
   Value<DateTime> updatedAt,
+  Value<int?> importBatchId,
 });
 
 class $$DayLogsTableFilterComposer
@@ -6171,6 +6804,11 @@ class $$DayLogsTableFilterComposer
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<int> get importBatchId => $composableBuilder(
+    column: $table.importBatchId,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$DayLogsTableOrderingComposer
@@ -6246,6 +6884,11 @@ class $$DayLogsTableOrderingComposer
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get importBatchId => $composableBuilder(
+    column: $table.importBatchId,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$DayLogsTableAnnotationComposer
@@ -6304,6 +6947,11 @@ class $$DayLogsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get importBatchId => $composableBuilder(
+    column: $table.importBatchId,
+    builder: (column) => column,
+  );
 }
 
 class $$DayLogsTableTableManager
@@ -6348,6 +6996,7 @@ class $$DayLogsTableTableManager
                     const Value.absent(),
                 Value<String?> notes = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
+                Value<int?> importBatchId = const Value.absent(),
               }) => DayLogsCompanion(
                 date: date,
                 flow: flow,
@@ -6362,6 +7011,7 @@ class $$DayLogsTableTableManager
                 ovulationTest: ovulationTest,
                 notes: notes,
                 updatedAt: updatedAt,
+                importBatchId: importBatchId,
               ),
           createCompanionCallback:
               ({
@@ -6379,6 +7029,7 @@ class $$DayLogsTableTableManager
                     const Value.absent(),
                 Value<String?> notes = const Value.absent(),
                 required DateTime updatedAt,
+                Value<int?> importBatchId = const Value.absent(),
               }) => DayLogsCompanion.insert(
                 date: date,
                 flow: flow,
@@ -6393,6 +7044,7 @@ class $$DayLogsTableTableManager
                 ovulationTest: ovulationTest,
                 notes: notes,
                 updatedAt: updatedAt,
+                importBatchId: importBatchId,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -7776,6 +8428,8 @@ typedef $$SettingsEntriesTableCreateCompanionBuilder =
       Value<bool> weightEnabled,
       Value<WeightUnit> weightUnit,
       Value<double?> goalWeightKg,
+      Value<bool> hapticsEnabled,
+      Value<LocalDate?> lateSnoozedUntil,
     });
 typedef $$SettingsEntriesTableUpdateCompanionBuilder =
     SettingsEntriesCompanion Function({
@@ -7801,6 +8455,8 @@ typedef $$SettingsEntriesTableUpdateCompanionBuilder =
       Value<bool> weightEnabled,
       Value<WeightUnit> weightUnit,
       Value<double?> goalWeightKg,
+      Value<bool> hapticsEnabled,
+      Value<LocalDate?> lateSnoozedUntil,
     });
 
 class $$SettingsEntriesTableFilterComposer
@@ -7929,6 +8585,17 @@ class $$SettingsEntriesTableFilterComposer
     column: $table.goalWeightKg,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<bool> get hapticsEnabled => $composableBuilder(
+    column: $table.hapticsEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<LocalDate?, LocalDate, int>
+  get lateSnoozedUntil => $composableBuilder(
+    column: $table.lateSnoozedUntil,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
 }
 
 class $$SettingsEntriesTableOrderingComposer
@@ -8049,6 +8716,16 @@ class $$SettingsEntriesTableOrderingComposer
     column: $table.goalWeightKg,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<bool> get hapticsEnabled => $composableBuilder(
+    column: $table.hapticsEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lateSnoozedUntil => $composableBuilder(
+    column: $table.lateSnoozedUntil,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettingsEntriesTableAnnotationComposer
@@ -8161,6 +8838,17 @@ class $$SettingsEntriesTableAnnotationComposer
     column: $table.goalWeightKg,
     builder: (column) => column,
   );
+
+  GeneratedColumn<bool> get hapticsEnabled => $composableBuilder(
+    column: $table.hapticsEnabled,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<LocalDate?, int> get lateSnoozedUntil =>
+      $composableBuilder(
+        column: $table.lateSnoozedUntil,
+        builder: (column) => column,
+      );
 }
 
 class $$SettingsEntriesTableTableManager
@@ -8218,6 +8906,8 @@ class $$SettingsEntriesTableTableManager
                 Value<bool> weightEnabled = const Value.absent(),
                 Value<WeightUnit> weightUnit = const Value.absent(),
                 Value<double?> goalWeightKg = const Value.absent(),
+                Value<bool> hapticsEnabled = const Value.absent(),
+                Value<LocalDate?> lateSnoozedUntil = const Value.absent(),
               }) => SettingsEntriesCompanion(
                 id: id,
                 onboardingDone: onboardingDone,
@@ -8241,6 +8931,8 @@ class $$SettingsEntriesTableTableManager
                 weightEnabled: weightEnabled,
                 weightUnit: weightUnit,
                 goalWeightKg: goalWeightKg,
+                hapticsEnabled: hapticsEnabled,
+                lateSnoozedUntil: lateSnoozedUntil,
               ),
           createCompanionCallback:
               ({
@@ -8266,6 +8958,8 @@ class $$SettingsEntriesTableTableManager
                 Value<bool> weightEnabled = const Value.absent(),
                 Value<WeightUnit> weightUnit = const Value.absent(),
                 Value<double?> goalWeightKg = const Value.absent(),
+                Value<bool> hapticsEnabled = const Value.absent(),
+                Value<LocalDate?> lateSnoozedUntil = const Value.absent(),
               }) => SettingsEntriesCompanion.insert(
                 id: id,
                 onboardingDone: onboardingDone,
@@ -8289,6 +8983,8 @@ class $$SettingsEntriesTableTableManager
                 weightEnabled: weightEnabled,
                 weightUnit: weightUnit,
                 goalWeightKg: goalWeightKg,
+                hapticsEnabled: hapticsEnabled,
+                lateSnoozedUntil: lateSnoozedUntil,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -9279,6 +9975,213 @@ typedef $$WeightLogsTableProcessedTableManager =
       WeightLogRow,
       PrefetchHooks Function()
     >;
+typedef $$ImportBatchesTableCreateCompanionBuilder =
+    ImportBatchesCompanion Function({
+      Value<int> id,
+      required DateTime createdAt,
+      required String fileName,
+      Value<int> periodCount,
+      Value<int> flowDayCount,
+    });
+typedef $$ImportBatchesTableUpdateCompanionBuilder =
+    ImportBatchesCompanion Function({
+      Value<int> id,
+      Value<DateTime> createdAt,
+      Value<String> fileName,
+      Value<int> periodCount,
+      Value<int> flowDayCount,
+    });
+
+class $$ImportBatchesTableFilterComposer
+    extends Composer<_$AppDatabase, $ImportBatchesTable> {
+  $$ImportBatchesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fileName => $composableBuilder(
+    column: $table.fileName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get periodCount => $composableBuilder(
+    column: $table.periodCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get flowDayCount => $composableBuilder(
+    column: $table.flowDayCount,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ImportBatchesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ImportBatchesTable> {
+  $$ImportBatchesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fileName => $composableBuilder(
+    column: $table.fileName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get periodCount => $composableBuilder(
+    column: $table.periodCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get flowDayCount => $composableBuilder(
+    column: $table.flowDayCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ImportBatchesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ImportBatchesTable> {
+  $$ImportBatchesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get fileName =>
+      $composableBuilder(column: $table.fileName, builder: (column) => column);
+
+  GeneratedColumn<int> get periodCount => $composableBuilder(
+    column: $table.periodCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get flowDayCount => $composableBuilder(
+    column: $table.flowDayCount,
+    builder: (column) => column,
+  );
+}
+
+class $$ImportBatchesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ImportBatchesTable,
+          ImportBatchRow,
+          $$ImportBatchesTableFilterComposer,
+          $$ImportBatchesTableOrderingComposer,
+          $$ImportBatchesTableAnnotationComposer,
+          $$ImportBatchesTableCreateCompanionBuilder,
+          $$ImportBatchesTableUpdateCompanionBuilder,
+          (
+            ImportBatchRow,
+            BaseReferences<_$AppDatabase, $ImportBatchesTable, ImportBatchRow>,
+          ),
+          ImportBatchRow,
+          PrefetchHooks Function()
+        > {
+  $$ImportBatchesTableTableManager(_$AppDatabase db, $ImportBatchesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ImportBatchesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ImportBatchesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ImportBatchesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<String> fileName = const Value.absent(),
+                Value<int> periodCount = const Value.absent(),
+                Value<int> flowDayCount = const Value.absent(),
+              }) => ImportBatchesCompanion(
+                id: id,
+                createdAt: createdAt,
+                fileName: fileName,
+                periodCount: periodCount,
+                flowDayCount: flowDayCount,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required DateTime createdAt,
+                required String fileName,
+                Value<int> periodCount = const Value.absent(),
+                Value<int> flowDayCount = const Value.absent(),
+              }) => ImportBatchesCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                fileName: fileName,
+                periodCount: periodCount,
+                flowDayCount: flowDayCount,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ImportBatchesTable, ImportBatchRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ImportBatchesTable,
+                    ImportBatchRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ImportBatchesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ImportBatchesTable,
+      ImportBatchRow,
+      $$ImportBatchesTableFilterComposer,
+      $$ImportBatchesTableOrderingComposer,
+      $$ImportBatchesTableAnnotationComposer,
+      $$ImportBatchesTableCreateCompanionBuilder,
+      $$ImportBatchesTableUpdateCompanionBuilder,
+      (
+        ImportBatchRow,
+        BaseReferences<_$AppDatabase, $ImportBatchesTable, ImportBatchRow>,
+      ),
+      ImportBatchRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -9307,4 +10210,6 @@ class $AppDatabaseManager {
       $$PlannerEventsTableTableManager(_db, _db.plannerEvents);
   $$WeightLogsTableTableManager get weightLogs =>
       $$WeightLogsTableTableManager(_db, _db.weightLogs);
+  $$ImportBatchesTableTableManager get importBatches =>
+      $$ImportBatchesTableTableManager(_db, _db.importBatches);
 }

@@ -5,6 +5,7 @@ import 'package:tithi/app/router.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
+import 'package:tithi/core/widgets/tithi_switch_tile.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
 import 'package:tithi/features/medications/domain/medication_schedule.dart';
 import 'package:tithi/features/reminders/domain/reminder.dart';
@@ -215,14 +216,20 @@ class _ReminderCard extends StatelessWidget {
         l10n.reminderProductHint,
         Icons.schedule,
       ),
+      ReminderType.latePeriod => (
+        l10n.reminderLate,
+        l10n.reminderLateHint,
+        Icons.help_outline,
+      ),
     };
-    final timed =
+    final ahead =
         s.type == ReminderType.period || s.type == ReminderType.fertileWindow;
+    final timed = ahead || s.type == ReminderType.latePeriod;
 
     return Card(
       child: Column(
         children: [
-          SwitchListTile(
+          TithiSwitchTile(
             key: Key('reminder_$name'),
             secondary: Icon(icon),
             title: Text(title),
@@ -256,25 +263,26 @@ class _ReminderCard extends StatelessWidget {
                 }
               },
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final d in const [0, 1, 2, 3, 5, 7])
-                      ChoiceChip(
-                        key: Key('lead_${name}_$d'),
-                        label: Text(l10n.reminderDaysBefore(d)),
-                        selected: s.leadDays == d,
-                        onSelected: (_) => onChanged(s.copyWith(leadDays: d)),
-                      ),
-                  ],
+            if (ahead)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final d in const [0, 1, 2, 3, 5, 7])
+                        ChoiceChip(
+                          key: Key('lead_${name}_$d'),
+                          label: Text(l10n.reminderDaysBefore(d)),
+                          selected: s.leadDays == d,
+                          onSelected: (_) => onChanged(s.copyWith(leadDays: d)),
+                        ),
+                    ],
+                  ),
                 ),
               ),
-            ),
           ],
           if (s.enabled && s.type == ReminderType.productChange)
             Padding(

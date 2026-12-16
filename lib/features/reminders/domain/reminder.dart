@@ -3,7 +3,16 @@ import 'package:tithi/core/model_utils.dart';
 import 'package:tithi/features/medications/domain/medication_schedule.dart';
 
 /// The reminders Tithi can send. Each has one settings row.
-enum ReminderType { period, fertileWindow, medication, productChange }
+///
+/// [latePeriod] (schema v9) asks "Is your period here?" once a day when a
+/// period seems late. Like every reminder it starts switched off.
+enum ReminderType {
+  period,
+  fertileWindow,
+  medication,
+  productChange,
+  latePeriod,
+}
 
 /// How one kind of reminder is set up. All reminders are off until the user
 /// turns them on (and grants the notification permission).
@@ -32,6 +41,10 @@ class ReminderSetting {
     ),
     ReminderType.productChange => const ReminderSetting(
       type: ReminderType.productChange,
+    ),
+    ReminderType.latePeriod => const ReminderSetting(
+      type: ReminderType.latePeriod,
+      time: TimeOfDayValue(19, 0),
     ),
   };
 

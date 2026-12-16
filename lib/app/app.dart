@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/app/router.dart';
 import 'package:tithi/core/l10n/l10n.dart';
+import 'package:tithi/core/motion/motion.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/theme/tithi_theme.dart';
 import 'package:tithi/features/home/domain/greeting.dart';
@@ -104,6 +105,7 @@ class _TithiAppState extends ConsumerState<TithiApp>
     ref
       ..invalidate(todayProvider)
       ..invalidate(dayPartProvider)
+      ..invalidate(powerSaveProvider)
       ..invalidate(reminderPlanProvider);
     final plan = ref.read(reminderPlanProvider);
     if (plan != null) ref.read(reminderSyncProvider).refresh(plan);
@@ -142,7 +144,7 @@ class _TithiAppState extends ConsumerState<TithiApp>
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => LockGate(child: child!),
+      builder: (context, child) => MotionScope(child: LockGate(child: child!)),
     );
   }
 }

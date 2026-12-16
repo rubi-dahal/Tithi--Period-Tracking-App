@@ -68,6 +68,18 @@ It is built on three promises:
 
 ### 2.2 Smart features
 
+- **The Today card.** One card under the greeting shows your cycle day, the phase (a moon and its name) and **one next step**, chosen in this order:
+  1. confirm a late period;
+  2. log today, if you haven't;
+  3. a medication due today ("Mark as taken");
+  4. the phase tip.
+
+  New users get a friendly "Add a period" start, and discreet mode uses neutral words.
+- **"Is your period here?"** When a period is past its predicted range, Today asks, with four answers: *Yes, it started today*, *It started earlier*, *Not yet* (asks again in 2 days) and *Remind me tomorrow*.
+  - **When it asks:** after the predicted range ends, plus your condition mode's grace days, plus a margin that widens with uncertainty (high confidence 0 days, medium 2, low or irregular 4).
+  - **The calm info card:** at 7 days past the expected date (10 when unsure), with reasons a cycle can be late, a pregnancy-test and doctor suggestion, and a link to Ask Tithi.
+  - **Never asked in** pregnancy, postpartum or menopause, or with a hormonal patch, ring or injection.
+  - **The notification is optional** (off by default), at most once a day, and neutral in discreet mode.
 - **Phase-based daily tips** for movement, food, focus and social energy, matched to your current phase.
 - **Pattern detection.** For example: *"Your headaches usually start 2 days before your period (based on your last 6 cycles, confidence: Medium)."*
 - **PMS / PMDD tracker** with severity scoring and a printable report.
@@ -77,7 +89,15 @@ It is built on three promises:
 - **Pain map.** Tap a body diagram to log where it hurts and how much.
 - **Product tracking.** Pad, tampon, cup, disc and period underwear counts, plus a change reminder.
 - **Mood and energy forecast** that predicts your likely good and low days.
-- **Cycle-synced planner** for scheduling workouts, meetings and events around your phases.
+- **Cycle-synced planner** for scheduling workouts, meetings and events around your phases. The planner list shows only your plans. Inside the Add plan form, a soft note says when a day *may* fall in a predicted period or the fertile window; it never blocks saving.
+- **Import period history (CSV).** Bring in past periods from another app's CSV export or from Tithi's own spreadsheet.
+  - **Picking the file:** you choose it in Android's system file picker, so no storage permission is needed.
+  - **Columns:** you say which column holds which date (Tithi's own export is set up automatically).
+  - **Dates:** when a date like 03/04/2025 can be read two ways, Tithi asks, with a live preview.
+  - **Before saving:** you see what will be added and which rows are skipped, and why.
+  - **Safe merging:** existing periods are never changed; duplicates and overlaps are skipped.
+  - **Undo:** *Undo last import* removes exactly what the import added; anything you edited since stays.
+  - **Limits:** files up to 5 MB and 50,000 rows, read on the phone, never uploaded.
 - **Doctor report.** A clean PDF of cycle history, symptoms, PMS/PMDD scores and irregularities.
 - **Partner sharing (optional).** You choose exactly which fields to share, and the export is encrypted.
 - **On-device assistant (optional).** Ask questions like *"Why is my cycle late?"* and get answers built from your own summarized data.
@@ -90,6 +110,7 @@ It is built on three promises:
 - English and Nepali (more languages can be added later).
 - Inclusive language throughout, which works for irregular cycles and non-binary users.
 - **Logging a day takes under 10 seconds:** open the app, tap a flow chip, then save.
+- **Gentle haptics and motion.** A light tap when you save a log, add a period, confirm "it started" or flip a switch (Settings → *Gentle vibrations* turns it off). The moon eases into today's shape, and screens fade in 250 ms. With Android's *Remove animations* or battery saver on, motion stops.
 
 ---
 
@@ -286,8 +307,9 @@ Each feature folder is split into `data/` (storage), `domain/` (logic) and `pres
 | `product_logs` | Period product counts and last change time. |
 | `life_stage_periods` | Pregnancy, postpartum and other stages with dates, which pause predictions. |
 | `planner_events` | Your cycle-synced plans. |
-| `reminders` | Reminder types, times and on/off state. |
-| `settings` | Onboarding answers, modes, theme, discreet mode, lock and language. |
+| `reminders` | Reminder types, times and on/off state (including the optional "Is your period here?" notification). |
+| `import_batches` | One row per CSV import (date, file name, counts). Imported periods and flow days carry its id, so *Undo last import* removes exactly them. |
+| `settings` | Onboarding answers, modes, palette, discreet mode, haptics, lock, language and the late-question snooze date. |
 | `health_samples` | *(v1.1)* Wearable data with source labels and duplicate protection. |
 
 Every change to the database layout ships with a tested migration, so updates never lose data.
@@ -381,7 +403,7 @@ Tithi asks only for what it needs:
 | Run at startup | Restores reminders after the phone restarts |
 | Exact alarms *(only if you turn on precise pill reminders)* | On-time pill reminders |
 
-Tithi **never** asks for location, contacts, camera, microphone or storage. Health Connect permissions arrive in v1.1 and are optional.
+Tithi **never** asks for location, contacts, camera, microphone or storage. Importing a CSV file uses Android's system file picker, which hands over only the one file you choose; a test checks that the manifest has no storage permission. Health Connect permissions arrive in v1.1 and are optional.
 
 ---
 

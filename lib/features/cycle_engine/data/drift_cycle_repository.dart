@@ -78,6 +78,9 @@ class DriftCycleRepository implements CycleRepository {
             periodEndDate: Value(cycle.periodEndDate),
             excludeFromStats: Value(cycle.excludeFromStats),
             note: Value(cycle.note),
+            // Changed by the user: no longer part of an import, so "Undo
+            // last import" keeps it.
+            importBatchId: const Value(null),
           ),
         );
     if (changed == 0) throw StateError('No cycle with id $id');

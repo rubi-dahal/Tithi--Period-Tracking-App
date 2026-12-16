@@ -8,6 +8,7 @@ import 'package:tithi/app/router.dart';
 import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/theme/tithi_theme.dart';
+import 'package:tithi/core/widgets/tithi_switch_tile.dart';
 import 'package:tithi/features/data_export/presentation/partner_share_screen.dart';
 import 'package:tithi/features/settings/data/drift_settings_repository.dart';
 
@@ -58,7 +59,7 @@ void main() {
   }
 
   bool switchOn(WidgetTester tester, String key) =>
-      tester.widget<SwitchListTile>(find.byKey(Key(key))).value;
+      tester.widget<TithiSwitchTile>(find.byKey(Key(key))).value;
 
   testWidgets('nothing is picked by default, so nothing can be sent', (
     tester,
@@ -221,7 +222,7 @@ void main() {
     // No name saved: the switch is off and explains why.
     expect(
       tester
-          .widget<SwitchListTile>(find.byKey(const Key('partnerName')))
+          .widget<TithiSwitchTile>(find.byKey(const Key('partnerName')))
           .onChanged,
       isNull,
     );

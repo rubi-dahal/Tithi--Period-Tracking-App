@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
+import 'package:tithi/core/theme/tithi_tokens.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
@@ -10,6 +11,7 @@ import 'package:tithi/features/insights/domain/pattern_detector.dart';
 import 'package:tithi/features/insights/insights_providers.dart';
 import 'package:tithi/features/planner/domain/phase_forecast.dart';
 import 'package:tithi/features/planner/domain/plan_event.dart';
+import 'package:tithi/features/planner/domain/plan_note.dart';
 import 'package:tithi/features/planner/domain/plan_suggestions.dart';
 
 /// How far ahead plans can be made.
@@ -262,6 +264,44 @@ class _PlanEditorState extends ConsumerState<PlanEditor> {
     }
   }
 
+  /// A soft "may" note when the picked day falls in a predicted period or
+  /// the fertile window. Never blocks saving; only shown in this form.
+  Widget? _note(BuildContext context, CycleSnapshot? snapshot) {
+    if (snapshot == null) return null;
+    final note = PlanNote.forDate(snapshot, _date);
+    if (note == null) return null;
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final text = [
+      switch (note.kind) {
+        PlanNoteKind.period => l10n.planNotePeriod,
+        PlanNoteKind.fertile => l10n.planNoteFertile,
+      },
+      if (note.rough) l10n.planNoteRough,
+    ].join(' ');
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: DecoratedBox(
+        key: const Key('planNote'),
+        decoration: BoxDecoration(
+          color: scheme.surfaceContainerHigh,
+          borderRadius: BorderRadius.circular(TithiTokens.radiusField),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.info_outline, size: 20, color: scheme.primary),
+              const SizedBox(width: 12),
+              Expanded(child: Text(text)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -351,6 +391,7 @@ class _PlanEditorState extends ConsumerState<PlanEditor> {
             subtitle: Text(context.longDate(_date)),
             onTap: _pickDate,
           ),
+          ?_note(context, snapshot),
           if (suggestions.isNotEmpty) ...[
             Text(l10n.plannerGoodDays, style: text.titleSmall),
             const SizedBox(height: 4),

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
+import 'package:tithi/core/widgets/tithi_switch_tile.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
 import 'package:tithi/features/data_export/data/pdf_report_renderer.dart';
 import 'package:tithi/features/data_export/domain/doctor_report.dart';
@@ -106,7 +107,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
               helperText: l10n.reportNameHint,
             ),
           ),
-          SwitchListTile(
+          TithiSwitchTile(
             key: const Key('reportNotes'),
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.reportIncludeNotes),
@@ -115,7 +116,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
             onChanged: (on) => setState(() => _includeNotes = on),
           ),
           if (weightOn)
-            SwitchListTile(
+            TithiSwitchTile(
               key: const Key('reportWeight'),
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.reportIncludeWeight),

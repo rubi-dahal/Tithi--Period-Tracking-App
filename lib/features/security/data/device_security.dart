@@ -48,6 +48,9 @@ abstract interface class PrivacyPlatform {
 
   /// Switch the launcher to the neutral "Planner" icon and name.
   Future<void> setDiscreetIcon(bool discreet);
+
+  /// Whether battery saver is on (animations are then reduced).
+  Future<bool> isPowerSaveMode();
 }
 
 class ChannelPrivacyPlatform implements PrivacyPlatform {
@@ -62,4 +65,8 @@ class ChannelPrivacyPlatform implements PrivacyPlatform {
   @override
   Future<void> setDiscreetIcon(bool discreet) =>
       _channel.invokeMethod<void>('setDiscreetIcon', discreet);
+
+  @override
+  Future<bool> isPowerSaveMode() async =>
+      await _channel.invokeMethod<bool>('isPowerSaveMode') ?? false;
 }

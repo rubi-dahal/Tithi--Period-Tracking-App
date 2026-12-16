@@ -5,6 +5,7 @@ import 'package:tithi/app/router.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
+import 'package:tithi/core/widgets/tithi_switch_tile.dart';
 import 'package:tithi/features/security/app_lock.dart';
 import 'package:tithi/features/security/presentation/delete_all.dart';
 import 'package:tithi/features/security/presentation/pin_pages.dart';
@@ -152,7 +153,7 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
             ),
           ],
           const Divider(height: 32),
-          SwitchListTile(
+          TithiSwitchTile(
             key: const Key('hideInRecents'),
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.recentsTitle),
@@ -162,7 +163,7 @@ class _SecurityScreenState extends ConsumerState<SecurityScreen> {
                 ? null
                 : (on) => _save(settings.copyWith(hideInRecents: on)),
           ),
-          SwitchListTile(
+          TithiSwitchTile(
             key: const Key('discreetIcon'),
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.discreetIconTitle),

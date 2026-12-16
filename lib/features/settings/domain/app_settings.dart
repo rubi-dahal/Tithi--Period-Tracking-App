@@ -54,6 +54,8 @@ class AppSettings {
     this.weightEnabled = false,
     this.weightUnit = WeightUnit.kg,
     this.goalWeightKg,
+    this.hapticsEnabled = true,
+    this.lateSnoozedUntil,
   });
 
   static const int defaultCycleLength = 28;
@@ -136,6 +138,13 @@ class AppSettings {
   /// Optional goal, in kg; null for none.
   final double? goalWeightKg;
 
+  /// Light haptic feedback on key moments (schema v9). On by default.
+  final bool hapticsEnabled;
+
+  /// "Is your period here?" stays quiet before this day, after "Not yet"
+  /// or "Remind me tomorrow" (schema v9).
+  final LocalDate? lateSnoozedUntil;
+
   /// Auto-lock choices offered in Settings, in seconds.
   static const List<int> autoLockChoices = [0, 60, 300, 900];
 
@@ -181,6 +190,8 @@ class AppSettings {
     bool? weightEnabled,
     WeightUnit? weightUnit,
     Object? goalWeightKg = unset,
+    bool? hapticsEnabled,
+    Object? lateSnoozedUntil = unset,
   }) {
     return AppSettings(
       onboardingDone: onboardingDone ?? this.onboardingDone,
@@ -209,6 +220,11 @@ class AppSettings {
         goalWeightKg is int ? goalWeightKg.toDouble() : goalWeightKg,
         this.goalWeightKg,
       ),
+      hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
+      lateSnoozedUntil: pick<LocalDate?>(
+        lateSnoozedUntil,
+        this.lateSnoozedUntil,
+      ),
     );
   }
 
@@ -236,7 +252,9 @@ class AppSettings {
       other.askTithiSuggestionsSeen == askTithiSuggestionsSeen &&
       other.weightEnabled == weightEnabled &&
       other.weightUnit == weightUnit &&
-      other.goalWeightKg == goalWeightKg;
+      other.goalWeightKg == goalWeightKg &&
+      other.hapticsEnabled == hapticsEnabled &&
+      other.lateSnoozedUntil == lateSnoozedUntil;
 
   @override
   int get hashCode => Object.hashAll([
@@ -261,5 +279,7 @@ class AppSettings {
     weightEnabled,
     weightUnit,
     goalWeightKg,
+    hapticsEnabled,
+    lateSnoozedUntil,
   ]);
 }

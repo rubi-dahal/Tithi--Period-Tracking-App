@@ -249,4 +249,46 @@ void main() {
     expect(await saved(tester), isEmpty);
     expect(find.byKey(const Key('plannerEmpty')), findsOneWidget);
   });
+  testWidgets('the form notes a fertile day softly; it never blocks saving '
+      'and never shows on the planner', (tester) async {
+    await openPlanner(tester);
+    await tester.tap(find.byKey(const Key('addPlan')));
+    await tester.pumpAndSettle();
+    // Today (cycle day 11) is in the estimated fertile window.
+    expect(find.byKey(const Key('planNote')), findsOneWidget);
+    expect(
+      find.textContaining('not a method of contraception'),
+      findsOneWidget,
+    );
+
+    // A quiet luteal day: no note.
+    await scrollTo(tester, find.byKey(const Key('planDate')));
+    await tester.tap(find.byKey(const Key('planDate')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('28'));
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('planNote')), findsNothing);
+
+    // Back to a fertile day, and save anyway.
+    await tester.tap(find.byKey(const Key('planDate')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('16'));
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('planNote')), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('planTitle')), 'Trip');
+    await tester.tap(find.byKey(const Key('savePlan')));
+    await tester.pumpAndSettle();
+    expect((await saved(tester)).single.date, testToday.addDays(1));
+    expect(find.byKey(const Key('planNote')), findsNothing);
+    expectNoForecast(tester);
+  });
+
+  testWidgets('no note in the form without predictions', (tester) async {
+    await openPlanner(tester, history: false);
+    await tester.tap(find.byKey(const Key('addPlan')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('planNote')), findsNothing);
+  });
 }

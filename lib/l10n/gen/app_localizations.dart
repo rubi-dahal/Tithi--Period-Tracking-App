@@ -437,24 +437,6 @@ abstract class AppLocalizations {
   /// **'Your recent cycles vary, so the range is wider.'**
   String get whyIrregular;
 
-  /// No description provided for @homeLateTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your period is {count, plural, =1{1 day} other{{count} days}} later than expected'**
-  String homeLateTitle(int count);
-
-  /// No description provided for @homeLateBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Cycles naturally vary. If you\'re concerned, or this keeps happening, consider talking to a doctor. This is not a diagnosis.'**
-  String get homeLateBody;
-
-  /// No description provided for @homeNoDataTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Log your period to begin'**
-  String get homeNoDataTitle;
-
   /// No description provided for @homeNoDataBody.
   ///
   /// In en, this message translates to:
@@ -545,11 +527,197 @@ abstract class AppLocalizations {
   /// **'{greeting}, {name}'**
   String greetingWithName(String greeting, String name);
 
-  /// No description provided for @homeEditToday.
+  /// No description provided for @todayCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get todayCardLabel;
+
+  /// No description provided for @lateAskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is your period here?'**
+  String get lateAskTitle;
+
+  /// No description provided for @lateAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{It was expected about 1 day ago.} other{It was expected about {count} days ago.}}'**
+  String lateAskBody(int count);
+
+  /// No description provided for @lateAskBodyDiscreet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{About 1 day past the usual date.} other{About {count} days past the usual date.}}'**
+  String lateAskBodyDiscreet(int count);
+
+  /// No description provided for @lateAskTitleDiscreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Has it started?'**
+  String get lateAskTitleDiscreet;
+
+  /// No description provided for @lateYesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it started today'**
+  String get lateYesToday;
+
+  /// No description provided for @lateYesEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'It started earlier'**
+  String get lateYesEarlier;
+
+  /// No description provided for @lateNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get lateNotYet;
+
+  /// No description provided for @lateTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me tomorrow'**
+  String get lateTomorrow;
+
+  /// No description provided for @lateEarlierHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'When did it start?'**
+  String get lateEarlierHelp;
+
+  /// No description provided for @lateSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Your predictions are updated.'**
+  String get lateSaved;
+
+  /// No description provided for @lateNotYetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay. Tithi will ask again in 2 days.'**
+  String get lateNotYetDone;
+
+  /// No description provided for @lateTomorrowDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay. Tithi will ask again tomorrow.'**
+  String get lateTomorrowDone;
+
+  /// No description provided for @lateInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles can be late for many reasons'**
+  String get lateInfoTitle;
+
+  /// No description provided for @lateInfoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress, poor sleep, travel, illness, changes in weight or exercise, hormones and pregnancy can all delay a period. If you could be pregnant, a home pregnancy test can tell you. If your period is often late or doesn\'t come, consider talking to a doctor. This is not a diagnosis.'**
+  String get lateInfoBody;
+
+  /// No description provided for @lateInfoAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Tithi about this'**
+  String get lateInfoAsk;
+
+  /// No description provided for @lateInfoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more'**
+  String get lateInfoShow;
+
+  /// No description provided for @todayLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How are you today?'**
+  String get todayLogTitle;
+
+  /// No description provided for @todayLogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your flow, mood or symptoms in a few taps.'**
+  String get todayLogBody;
+
+  /// No description provided for @todayLogBodyDiscreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add today\'s notes in a few taps.'**
+  String get todayLogBodyDiscreet;
+
+  /// No description provided for @todayLoggedLink.
   ///
   /// In en, this message translates to:
   /// **'Edit today\'s log'**
-  String get homeEditToday;
+  String get todayLoggedLink;
+
+  /// No description provided for @todayMedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due today'**
+  String todayMedTitle(String name);
+
+  /// No description provided for @todayMedTitleDiscreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Something to take today'**
+  String get todayMedTitleDiscreet;
+
+  /// No description provided for @todayMedTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as taken'**
+  String get todayMedTaken;
+
+  /// No description provided for @todayMedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as taken.'**
+  String get todayMedDone;
+
+  /// No description provided for @todayTipDiscreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink some water, move a little and rest when you can.'**
+  String get todayTipDiscreet;
+
+  /// No description provided for @todayNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Tithi'**
+  String get todayNewTitle;
+
+  /// No description provided for @todayNewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the first day of your last period to see your cycle day and predictions.'**
+  String get todayNewBody;
+
+  /// No description provided for @todayNewBodyDiscreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first date to get started.'**
+  String get todayNewBodyDiscreet;
+
+  /// No description provided for @todayNewButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a period'**
+  String get todayNewButton;
+
+  /// No description provided for @todayNewButtonDiscreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a date'**
+  String get todayNewButtonDiscreet;
+
+  /// No description provided for @todayPausedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log how you feel whenever you like.'**
+  String get todayPausedBody;
 
   /// No description provided for @tipCategoryMove.
   ///
@@ -2729,6 +2897,18 @@ abstract class AppLocalizations {
   /// **'It has been about {hours} hours. Changing regularly helps prevent irritation and infection.'**
   String notifProductBody(int hours);
 
+  /// No description provided for @notifLateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Is your period here?'**
+  String get notifLateTitle;
+
+  /// No description provided for @notifLateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to log it, or let Tithi know it hasn\'t started yet.'**
+  String get notifLateBody;
+
   /// No description provided for @notifTestTitle.
   ///
   /// In en, this message translates to:
@@ -2800,6 +2980,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A few hours after you log a pad, tampon, cup or other product today'**
   String get reminderProductHint;
+
+  /// No description provided for @reminderLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Is your period here?'**
+  String get reminderLate;
+
+  /// No description provided for @reminderLateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day when your period seems late. Stops as soon as you log it.'**
+  String get reminderLateHint;
 
   /// No description provided for @reminderTime.
   ///
@@ -2890,6 +3082,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discreet mode'**
   String get settingsDiscreet;
+
+  /// No description provided for @settingsHaptics.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle vibrations'**
+  String get settingsHaptics;
+
+  /// No description provided for @settingsHapticsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A light tap when you save a log, add a period or flip a switch.'**
+  String get settingsHapticsHint;
 
   /// No description provided for @settingsDiscreetHint.
   ///
@@ -3069,6 +3273,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Day'**
   String get plannerDay;
+
+  /// No description provided for @planNotePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Your period may start around then.'**
+  String get planNotePeriod;
+
+  /// No description provided for @planNoteFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'This may be in your estimated fertile window. It is not a method of contraception.'**
+  String get planNoteFertile;
+
+  /// No description provided for @planNoteRough.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a rough estimate.'**
+  String get planNoteRough;
 
   /// No description provided for @plannerNotes.
   ///
@@ -3747,6 +3969,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every logged day in one file'**
   String get settingsExportHint;
+
+  /// No description provided for @settingsImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import period history (CSV)'**
+  String get settingsImport;
+
+  /// No description provided for @settingsImportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From another app or a Tithi export'**
+  String get settingsImportHint;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import period history'**
+  String get importTitle;
+
+  /// No description provided for @importIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring in past periods from a CSV file, for example one exported from another app or from Tithi. The file is read on this phone and never uploaded. Nothing already in Tithi is changed.'**
+  String get importIntro;
+
+  /// No description provided for @importPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a CSV file'**
+  String get importPick;
+
+  /// No description provided for @importLast.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Last import: {date}, 1 period} other{Last import: {date}, {count} periods}}'**
+  String importLast(int count, String date);
+
+  /// No description provided for @importUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last import'**
+  String get importUndo;
+
+  /// No description provided for @importUndoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the last import?'**
+  String get importUndoTitle;
+
+  /// No description provided for @importUndoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the periods and the flow it added. Anything you have changed or logged yourself since stays.'**
+  String get importUndoBody;
+
+  /// No description provided for @importUndoConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo import'**
+  String get importUndoConfirm;
+
+  /// No description provided for @importUndoDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The last import was undone.'**
+  String get importUndoDone;
+
+  /// No description provided for @importErrorEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is empty.'**
+  String get importErrorEmpty;
+
+  /// No description provided for @importErrorTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is too large. Tithi reads CSV files up to 5 MB and 50,000 rows.'**
+  String get importErrorTooLarge;
+
+  /// No description provided for @importErrorMalformed.
+  ///
+  /// In en, this message translates to:
+  /// **'This file couldn\'t be read as a CSV file.'**
+  String get importErrorMalformed;
+
+  /// No description provided for @importErrorOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'The file couldn\'t be opened.'**
+  String get importErrorOpen;
+
+  /// No description provided for @importErrorSave.
+  ///
+  /// In en, this message translates to:
+  /// **'The import couldn\'t be saved. Nothing was changed.'**
+  String get importErrorSave;
+
+  /// No description provided for @importFile.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{name}: 1 row} other{{name}: {count} rows}}'**
+  String importFile(int count, String name);
+
+  /// No description provided for @importTithiPreset.
+  ///
+  /// In en, this message translates to:
+  /// **'This is Tithi\'s own export: the columns are set for you.'**
+  String get importTithiPreset;
+
+  /// No description provided for @importLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Each row in this file is'**
+  String get importLayout;
+
+  /// No description provided for @importLayoutPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'A period'**
+  String get importLayoutPeriods;
+
+  /// No description provided for @importLayoutDays.
+  ///
+  /// In en, this message translates to:
+  /// **'A day'**
+  String get importLayoutDays;
+
+  /// No description provided for @importColStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get importColStart;
+
+  /// No description provided for @importColEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End date (optional)'**
+  String get importColEnd;
+
+  /// No description provided for @importColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get importColDate;
+
+  /// No description provided for @importColFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow (optional)'**
+  String get importColFlow;
+
+  /// No description provided for @importColPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period yes/no (optional)'**
+  String get importColPeriod;
+
+  /// No description provided for @importColNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in this file'**
+  String get importColNone;
+
+  /// No description provided for @importNeedFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a flow or a period column, so Tithi can tell which days were period days.'**
+  String get importNeedFlow;
+
+  /// No description provided for @importDateFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates'**
+  String get importDateFormat;
+
+  /// No description provided for @importDateAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'These dates can be read two ways. Which is right?'**
+  String get importDateAsk;
+
+  /// No description provided for @importDayFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Day first (31/12/2025)'**
+  String get importDayFirst;
+
+  /// No description provided for @importMonthFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Month first (12/31/2025)'**
+  String get importMonthFirst;
+
+  /// No description provided for @importDateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No dates were recognised in this column. Check the column, or use dates like 2025-12-31.'**
+  String get importDateNone;
+
+  /// No description provided for @importDateRead.
+  ///
+  /// In en, this message translates to:
+  /// **'{raw} → {date}'**
+  String importDateRead(String raw, String date);
+
+  /// No description provided for @importNotADate.
+  ///
+  /// In en, this message translates to:
+  /// **'not a date'**
+  String get importNotADate;
+
+  /// No description provided for @importPreviewButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get importPreviewButton;
+
+  /// No description provided for @importWillAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No new periods} =1{1 new period} other{{count} new periods}}'**
+  String importWillAdd(int count);
+
+  /// No description provided for @importWillFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Flow for 1 day} other{Flow for {count} days}}'**
+  String importWillFlow(int count);
+
+  /// No description provided for @importRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} to {end}'**
+  String importRange(String start, String end);
+
+  /// No description provided for @importNoEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} (no end date)'**
+  String importNoEnd(String start);
+
+  /// No description provided for @importMorePeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{and 1 more} other{and {count} more}}'**
+  String importMorePeriods(int count);
+
+  /// No description provided for @importFlowKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day already had something logged: your entry is kept.} other{{count} days already had something logged: your entries are kept.}}'**
+  String importFlowKept(int count);
+
+  /// No description provided for @importUnknownFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 flow value wasn\'t recognised and was left out.} other{{count} flow values weren\'t recognised and were left out.}}'**
+  String importUnknownFlow(int count);
+
+  /// No description provided for @importEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'The newest period has no end date, so it is saved with your typical length ({days} days). You can change it in the calendar.'**
+  String importEstimated(int days);
+
+  /// No description provided for @importSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row skipped} other{{count} rows skipped}}'**
+  String importSkipped(int count);
+
+  /// No description provided for @importSkipLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {line}: {reason}'**
+  String importSkipLine(int line, String reason);
+
+  /// No description provided for @importReasonNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'no date'**
+  String get importReasonNoDate;
+
+  /// No description provided for @importReasonBadDate.
+  ///
+  /// In en, this message translates to:
+  /// **'date not recognised'**
+  String get importReasonBadDate;
+
+  /// No description provided for @importReasonEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'ends before it starts'**
+  String get importReasonEndBeforeStart;
+
+  /// No description provided for @importReasonFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'in the future'**
+  String get importReasonFuture;
+
+  /// No description provided for @importReasonDuplicateInFile.
+  ///
+  /// In en, this message translates to:
+  /// **'repeats an earlier row'**
+  String get importReasonDuplicateInFile;
+
+  /// No description provided for @importReasonOverlapsInFile.
+  ///
+  /// In en, this message translates to:
+  /// **'overlaps an earlier row'**
+  String get importReasonOverlapsInFile;
+
+  /// No description provided for @importReasonAlreadyInTithi.
+  ///
+  /// In en, this message translates to:
+  /// **'already in Tithi'**
+  String get importReasonAlreadyInTithi;
+
+  /// No description provided for @importReasonOverlapsTithi.
+  ///
+  /// In en, this message translates to:
+  /// **'overlaps a period already in Tithi, which is kept as it is'**
+  String get importReasonOverlapsTithi;
+
+  /// No description provided for @importNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new to import.'**
+  String get importNothing;
+
+  /// No description provided for @importConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get importConfirm;
+
+  /// No description provided for @importDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing was imported.} =1{Imported 1 period. Your predictions are updated.} other{Imported {count} periods. Your predictions are updated.}}'**
+  String importDone(int count);
+
+  /// No description provided for @importDoneButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get importDoneButton;
 
   /// No description provided for @settingsBackup.
   ///
@@ -5155,7 +5725,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyFiles.
   ///
   /// In en, this message translates to:
-  /// **'Reports, spreadsheets and backups are saved only where you choose, and Tithi keeps no copy. Backups are locked with your password; reports and spreadsheets are not encrypted.'**
+  /// **'Reports, spreadsheets and backups are saved only where you choose, and Tithi keeps no copy. Backups are locked with your password; reports and spreadsheets are not encrypted. A CSV file you import is read on this phone and not kept: only the periods and flow you import are saved.'**
   String get privacyFiles;
 
   /// No description provided for @deleteTitle.

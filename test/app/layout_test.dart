@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +8,7 @@ import 'package:tithi/app/router.dart';
 import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/core/l10n/l10n.dart';
 import 'package:tithi/core/time/clock.dart';
+import 'package:tithi/features/data_export/data/file_gateway.dart';
 import 'package:tithi/features/data_export/domain/backup_codec.dart';
 import 'package:tithi/features/planner/data/drift_planner_repository.dart';
 import 'package:tithi/features/planner/domain/plan_event.dart';
@@ -115,8 +119,12 @@ void main() {
           );
         });
         await pumpTithi(tester, db, localeCode: localeCode);
+        // The greeting at the top, before scrolling.
+        expectNoClippedText(tester);
+        // At 200% the long greeting can push the card below the first screen.
+        await scrollTo(tester, find.byKey(const Key('todayCard')));
+        expect(find.byKey(const Key('todayCard')), findsOneWidget);
         await scrollThrough(tester);
-        expect(find.byKey(const Key('tipsCard')), findsOneWidget);
       });
 
       testWidgets('Today, late', (tester) async {
@@ -509,6 +517,44 @@ void main() {
           await scrollThrough(tester);
         }
         expect(find.byKey(const Key('partnerNothing')), findsOneWidget);
+      });
+
+      testWidgets('import: start, columns, dates, preview and done', (
+        tester,
+      ) async {
+        await setUpScreen(tester);
+        await seed(tester, db, periodStarts: regularStarts());
+        final files = FakeFileGateway()
+          ..toOpen = PickedFile(
+            'period-history-exported-from-another-app-2026.csv',
+            Uint8List.fromList(
+              utf8.encode(
+                'Start date,End date\n03/04/2026,07/04/2026\n'
+                '02/05/2026,06/05/2026\nsoon,\n',
+              ),
+            ),
+          );
+        await pumpTithi(tester, db, localeCode: localeCode, files: files);
+        goTo(tester, Routes.csvImport);
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        await tester.tap(find.byKey(const Key('importPick')));
+        await settleReal(tester);
+        await scrollThrough(tester);
+        await scrollTo(tester, find.byKey(const Key('importDayFirst')));
+        await tester.tap(find.byKey(const Key('importDayFirst')));
+        await tester.pumpAndSettle();
+        await scrollThrough(tester);
+        await scrollTo(tester, find.byKey(const Key('importPreview')));
+        await tester.tap(find.byKey(const Key('importPreview')));
+        await settleReal(tester);
+        await scrollThrough(tester);
+        expect(find.byKey(const Key('importSkipped')), findsOneWidget);
+        await scrollTo(tester, find.byKey(const Key('importConfirm')));
+        await tester.tap(find.byKey(const Key('importConfirm')));
+        await settleReal(tester);
+        await scrollThrough(tester);
+        expect(find.byKey(const Key('importDone')), findsOneWidget);
       });
 
       testWidgets('partner share with every field, the name and support', (

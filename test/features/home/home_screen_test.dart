@@ -16,7 +16,8 @@ void main() {
     await seed(tester, db);
     await pumpTithi(tester, db);
     expect(find.text('Tuesday, December 15'), findsOneWidget);
-    expect(find.text('Log your period to begin'), findsOneWidget);
+    expect(find.text('Welcome to Tithi'), findsOneWidget);
+    expect(find.byKey(const Key('todayAddPeriod')), findsOneWidget);
     expect(find.byKey(const Key('logToday')), findsOneWidget);
     expect(find.text('Log today'), findsOneWidget);
     expect(find.byKey(const Key('nextPeriodCard')), findsNothing);
@@ -40,8 +41,8 @@ void main() {
       find.text('An estimate only. Not a method of contraception.'),
       findsOneWidget,
     );
-    await tester.scrollUntilVisible(find.byKey(const Key('tipsCard')), 200);
-    expect(find.text('For this phase'), findsOneWidget);
+    // Nothing logged today: the Today card's next step is to log.
+    expect(find.byKey(const Key('todayLog')), findsOneWidget);
   });
 
   testWidgets('the moon carries a screen-reader description', (tester) async {
@@ -76,8 +77,11 @@ void main() {
       ],
     );
     await pumpTithi(tester, db);
+    // 40 days after the last start: "Is your period here?" with the calm
+    // info card (12 days past the expected date).
     expect(find.byKey(const Key('lateCard')), findsOneWidget);
-    expect(find.textContaining('later than expected'), findsOneWidget);
+    expect(find.text('Is your period here?'), findsOneWidget);
+    await tester.scrollUntilVisible(find.byKey(const Key('lateInfo')), 200);
     expect(find.textContaining('This is not a diagnosis.'), findsOneWidget);
   });
 

@@ -9,6 +9,7 @@ import 'package:tithi/core/database/app_database.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/features/cycle_engine/data/drift_cycle_repository.dart';
 import 'package:tithi/features/cycle_engine/domain/cycle.dart';
+import 'package:tithi/features/daily_log/domain/day_log.dart';
 import 'package:tithi/features/reminders/domain/reminder.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 import 'package:tithi/features/tracking/domain/symptom.dart';
@@ -21,6 +22,7 @@ import 'generated/schema_v4.dart' as v4;
 import 'generated/schema_v5.dart' as v5;
 import 'generated/schema_v6.dart' as v6;
 import 'generated/schema_v7.dart' as v7;
+import 'generated/schema_v8.dart' as v8;
 
 /// Schema snapshots live in drift_schemas/. When the schema changes:
 ///   1. bump `schemaVersion`, run `dart run drift_dev make-migrations`
@@ -63,6 +65,9 @@ void main() {
     (1, 8),
     (6, 8),
     (7, 8),
+    (1, 9),
+    (6, 9),
+    (8, 9),
   ]) {
     test('schema upgrades cleanly from v$from to v$to', () async {
       final schema = await verifier.schemaAt(from);
@@ -489,20 +494,33 @@ void main() {
       addTearDown(db.close);
       await verifier.migrateAndValidate(db, 8);
 
-      final settings = await db.select(db.settingsEntries).getSingle();
-      expect(settings.theme, expected);
-      expect(settings.themeMode, AppThemeMode.dark);
-      expect(settings.onboardingDone, isTrue);
-      expect(settings.discreetMode, isTrue);
-      expect(settings.localeCode, 'ne');
-      expect(settings.userName, 'Asha');
-      expect(settings.weightEnabled, isTrue);
-      expect(settings.weightUnit, WeightUnit.lb);
-      expect(settings.goalWeightKg, 58.5);
-      final cycle = await db.select(db.cycles).getSingle();
-      expect(cycle.startDate, const LocalDate.fromEpochDay(20480));
-      final weight = await db.select(db.weightLogs).getSingle();
-      expect(weight.kg, 61.2);
+      // Plain SQL: the app's classes describe the newest schema.
+      final settings =
+          (await db
+                  .customSelect(
+                    'SELECT theme, theme_mode, onboarding_done, discreet_mode, '
+                    'locale_code, user_name, weight_enabled, weight_unit, '
+                    'goal_weight_kg FROM settings',
+                  )
+                  .getSingle())
+              .data;
+      expect(settings['theme'], expected.name);
+      expect(settings['theme_mode'], 'dark');
+      expect(settings['onboarding_done'], 1);
+      expect(settings['discreet_mode'], 1);
+      expect(settings['locale_code'], 'ne');
+      expect(settings['user_name'], 'Asha');
+      expect(settings['weight_enabled'], 1);
+      expect(settings['weight_unit'], 'lb');
+      expect(settings['goal_weight_kg'], 58.5);
+      final cycle =
+          (await db.customSelect('SELECT start_date FROM cycles').getSingle())
+              .data;
+      expect(cycle['start_date'], 20480);
+      final weight =
+          (await db.customSelect('SELECT kg FROM weight_logs').getSingle())
+              .data;
+      expect(weight['kg'], 61.2);
     });
   }
 
@@ -518,10 +536,82 @@ void main() {
       final db = AppDatabase(schema.newConnection());
       addTearDown(db.close);
       await verifier.migrateAndValidate(db, 8);
-      final settings = await db.select(db.settingsEntries).getSingle();
-      expect(settings.theme.name, kept);
+      final settings =
+          (await db.customSelect('SELECT theme FROM settings').getSingle())
+              .data;
+      expect(settings['theme'], kept);
     });
   }
+
+  test('upgrading v8 → v9 keeps every row; haptics on, no snooze, no '
+      'imports, and a switched-off late-period reminder at 19:00', () async {
+    final schema = await verifier.schemaAt(8);
+    final before = v8.DatabaseAtV8(schema.newConnection());
+    await before
+        .into(before.settings)
+        .insert(
+          v8.SettingsCompanion.insert(
+            onboardingDone: const Value(1),
+            theme: const Value('plum'),
+            userName: const Value('Asha'),
+            weightEnabled: const Value(1),
+          ),
+        );
+    await before
+        .into(before.cycles)
+        .insert(
+          v8.CyclesCompanion.insert(
+            startDate: 20480,
+            periodEndDate: const Value(20484),
+          ),
+        );
+    await before
+        .into(before.dayLogs)
+        .insert(
+          v8.DayLogsCompanion.insert(
+            date: const Value(20481),
+            flow: const Value('heavy'),
+            updatedAt: 1700000000,
+          ),
+        );
+    for (final type in ['period', 'fertileWindow', 'medication']) {
+      await before
+          .into(before.reminders)
+          .insert(
+            v8.RemindersCompanion.insert(
+              type: type,
+              enabled: Value(type == 'period' ? 1 : 0),
+            ),
+          );
+    }
+    await before.close();
+
+    final db = AppDatabase(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 9);
+
+    final settings = await db.select(db.settingsEntries).getSingle();
+    expect(settings.theme, ThemeChoice.plum);
+    expect(settings.userName, 'Asha');
+    expect(settings.weightEnabled, isTrue);
+    expect(settings.hapticsEnabled, isTrue);
+    expect(settings.lateSnoozedUntil, isNull);
+    final cycle = await db.select(db.cycles).getSingle();
+    expect(cycle.startDate, const LocalDate.fromEpochDay(20480));
+    expect(cycle.importBatchId, isNull);
+    final log = await db.select(db.dayLogs).getSingle();
+    expect(log.flow, FlowLevel.heavy);
+    expect(log.importBatchId, isNull);
+    expect(await db.select(db.importBatches).get(), isEmpty);
+    final reminders = {
+      for (final r in await db.select(db.reminders).get()) r.type: r,
+    };
+    expect(reminders[ReminderType.period]!.enabled, isTrue);
+    final late = reminders[ReminderType.latePeriod]!;
+    expect(late.enabled, isFalse);
+    expect(late.minuteOfDay, 19 * 60);
+    expect(reminders, hasLength(ReminderType.values.length));
+  });
 
   test(
     'reopening an existing database keeps data and does not re-seed',

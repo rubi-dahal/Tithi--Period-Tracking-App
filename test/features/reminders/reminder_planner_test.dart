@@ -76,6 +76,7 @@ void main() {
     List<MedicationLog> doses = const [],
     DateTime? lastProductChange,
     DateTime? at,
+    LocalDate? lateAskFrom,
   }) => ReminderPlanner.plan(
     ReminderPlanInput(
       now: at ?? now,
@@ -85,6 +86,7 @@ void main() {
       medications: meds,
       dosesToday: doses,
       lastProductChange: lastProductChange,
+      lateAskFrom: lateAskFrom,
     ),
     copy,
   );
@@ -354,6 +356,7 @@ void main() {
       settings: [for (final t in ReminderType.values) enabled(t)],
       meds: [pill(name: 'Birth control')],
       lastProductChange: now,
+      lateAskFrom: today,
     );
     expect(result.map((n) => n.type).toSet(), ReminderType.values.toSet());
     for (final n in result) {
@@ -361,7 +364,14 @@ void main() {
       expect(n.body, 'You have a reminder.');
     }
     final all = result.map((n) => '${n.title} ${n.body}').join(' ');
-    for (final word in ['period', 'Period', 'fertile', 'Birth', 'pill']) {
+    for (final word in [
+      'period',
+      'Period',
+      'fertile',
+      'Birth',
+      'pill',
+      'late',
+    ]) {
       expect(all, isNot(contains(word)));
     }
   });
@@ -371,6 +381,7 @@ void main() {
       settings: [for (final t in ReminderType.values) enabled(t)],
       meds: [pill()],
       lastProductChange: now,
+      lateAskFrom: today,
     );
     expect(result.map((n) => n.type).toSet(), ReminderType.values.toSet());
     for (var i = 1; i < result.length; i++) {
@@ -397,5 +408,77 @@ void main() {
               .validate(),
       throwsArgumentError,
     );
+  });
+
+  group('is your period here', () {
+    final late = enabled(ReminderType.latePeriod);
+
+    List<PlannedNotification> lateOnes(List<PlannedNotification> all) => [
+      for (final n in all)
+        if (n.type == ReminderType.latePeriod) n,
+    ];
+
+    test('off by default, at 19:00 when turned on', () {
+      expect(
+        ReminderSetting.defaults(ReminderType.latePeriod).enabled,
+        isFalse,
+      );
+      expect(lateOnes(plan(lateAskFrom: today.addDays(-1))), isEmpty);
+      expect(late.time, const TimeOfDayValue(19, 0));
+    });
+
+    test('exactly one, on the first day it applies', () {
+      final ask = today.addDays(3);
+      final out = lateOnes(plan(settings: [late], lateAskFrom: ask));
+      expect(out, hasLength(1));
+      expect(out.single.at, DateTime(ask.year, ask.month, ask.day, 19));
+      expect(out.single.id, ReminderPlanner.lateId);
+      expect(out.single.title, 'Is your period here?');
+    });
+
+    test('already due: today at its time, or tomorrow once it has passed', () {
+      final morning = DateTime(today.year, today.month, today.day, 8);
+      final evening = DateTime(today.year, today.month, today.day, 20);
+      expect(
+        lateOnes(
+          plan(settings: [late], lateAskFrom: today.addDays(-4), at: morning),
+        ).single.at,
+        DateTime(today.year, today.month, today.day, 19),
+      );
+      final tomorrow = today.addDays(1);
+      expect(
+        lateOnes(
+          plan(settings: [late], lateAskFrom: today.addDays(-4), at: evening),
+        ).single.at,
+        DateTime(tomorrow.year, tomorrow.month, tomorrow.day, 19),
+      );
+    });
+
+    test('never more than one a day, whatever the plan is rebuilt for', () {
+      for (var h = 0; h < 24; h++) {
+        final at = DateTime(today.year, today.month, today.day, h, 30);
+        final out = lateOnes(
+          plan(settings: [late], lateAskFrom: today.addDays(-2), at: at),
+        );
+        expect(out, hasLength(1), reason: 'at $h:30');
+        expect(out.single.at.isAfter(at), isTrue);
+      }
+    });
+
+    test('nothing when it does not apply (lateAskFrom null)', () {
+      expect(lateOnes(plan(settings: [late])), isEmpty);
+    });
+
+    test('discreet mode: neutral words; never the name', () {
+      final out = lateOnes(
+        plan(settings: [late], lateAskFrom: today, discreet: true),
+      ).single;
+      expect(out.title, copy.discreetTitle);
+      expect(out.body, copy.discreetBody);
+      expect(
+        '${copy.lateTitle} ${copy.lateBody}'.toLowerCase(),
+        isNot(contains('asha')),
+      );
+    });
   });
 }

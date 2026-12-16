@@ -33,8 +33,10 @@ abstract interface class FileGateway {
   /// Opens the share sheet with plain text.
   Future<void> shareText(String text);
 
-  /// Lets the user pick one file; null if they cancel.
-  Future<PickedFile?> pick();
+  /// Lets the user pick one file; null if they cancel. Throws
+  /// [FileTooLargeException], before reading it, for a file over
+  /// [maxBytes].
+  Future<PickedFile?> pick({int maxBytes = SystemFileGateway.maxOpenBytes});
 }
 
 class SystemFileGateway implements FileGateway {
@@ -78,11 +80,11 @@ class SystemFileGateway implements FileGateway {
   }
 
   @override
-  Future<PickedFile?> pick() async {
+  Future<PickedFile?> pick({int maxBytes = maxOpenBytes}) async {
     final file = await FilePicker.pickFile();
     if (file == null) return null;
     final length = await file.length();
-    if (length != null && length > maxOpenBytes) {
+    if (length != null && length > maxBytes) {
       throw const FileTooLargeException();
     }
     return PickedFile(file.name, await file.readAsBytes());
@@ -123,5 +125,6 @@ class LockAwareFileGateway implements FileGateway {
   Future<void> shareText(String text) => whileAway(() => inner.shareText(text));
 
   @override
-  Future<PickedFile?> pick() => whileAway(inner.pick);
+  Future<PickedFile?> pick({int maxBytes = SystemFileGateway.maxOpenBytes}) =>
+      whileAway(() => inner.pick(maxBytes: maxBytes));
 }

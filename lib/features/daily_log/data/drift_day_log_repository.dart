@@ -65,6 +65,8 @@ class DriftDayLogRepository implements DayLogRepository {
             ovulationTest: Value(log.ovulationTest),
             notes: Value(log.notes),
             updatedAt: _clock.now(),
+            // Saved by the user: no longer part of an import.
+            importBatchId: const Value(null),
           ),
         );
   }

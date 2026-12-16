@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tithi/core/database/app_database.dart';
+import 'package:tithi/core/widgets/tithi_switch_tile.dart';
 import 'package:tithi/features/medications/data/drift_medication_repository.dart';
 import 'package:tithi/features/medications/domain/medication.dart';
 import 'package:tithi/features/medications/domain/medication_schedule.dart';
@@ -47,7 +48,7 @@ void main() {
     await openReminders(tester, notifications: notifications);
     expect(currentLocation(tester), '/settings/reminders');
     for (final type in ReminderType.values) {
-      final tile = tester.widget<SwitchListTile>(
+      final tile = tester.widget<TithiSwitchTile>(
         find.byKey(Key('reminder_${type.name}')),
       );
       expect(tile.value, isFalse, reason: type.name);
@@ -104,7 +105,12 @@ void main() {
     }
     await tester.tap(find.byKey(const Key('interval_4')));
     await tester.pumpAndSettle();
-    expect((await saved(tester)).last.intervalHours, 4);
+    expect(
+      (await saved(tester))
+          .firstWhere((r) => r.type == ReminderType.productChange)
+          .intervalHours,
+      4,
+    );
   });
 
   testWidgets('medications: exact alarms can be allowed when missing', (

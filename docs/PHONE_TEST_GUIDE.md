@@ -164,6 +164,29 @@ Follow [NOTIFICATIONS_TEST_STEPS.md](NOTIFICATIONS_TEST_STEPS.md) (10 sections: 
 | ☐ | Phone font size at the largest, display size at the largest | No cut-off words on Today, Calendar, Settings, Weight or Partner share. |
 | ☐ | Scroll Calendar, Insights and History quickly | Scrolling feels smooth, with no stutter (the 60 fps check). |
 
+## 5f. Revision Phase 7: import, "Is your period here?", Today card, haptics
+
+| ✓ | Step | Expected |
+|---|---|---|
+| ☐ | Settings → Your data → **Import period history (CSV)** → Choose a CSV file | Android's own file picker opens. Tithi never asks for a storage permission. |
+| ☐ | Pick a Tithi spreadsheet export (Settings → Your data → Spreadsheet) | "This is Tithi's own export: the columns are set for you." Preview → the periods and flow days are listed. |
+| ☐ | Pick a file with dates like 03/04/2025 | Tithi asks "Day first" or "Month first" and shows how the first dates read with each choice. Preview stays off until you choose. |
+| ☐ | Import, then open Today and the Calendar | The new periods show at once and the predictions are updated. |
+| ☐ | Settings → Import → **Undo last import** | The imported periods disappear; anything you logged yourself stays. |
+| ☐ | Pick a photo or a very large file | A clear message; the app doesn't crash. |
+| ☐ | With a period a few days past the expected date (or set the phone date ahead), open Today | The Today card asks "Is your period here?" with Yes today / Earlier / Not yet / Remind me tomorrow. |
+| ☐ | Tap **Yes, it started today** | A light vibration, "Saved", and Today shows Day 1. |
+| ☐ | Tap **Not yet** | The question goes away and comes back in 2 days. |
+| ☐ | A week or more late | A calm card under the question: "Cycles can be late for many reasons", with "Ask Tithi about this". |
+| ☐ | Settings → Reminders → turn on **Is your period here?** | At most one notification a day at the chosen time; none once a period is logged. With discreet mode on, the notification uses neutral words. |
+| ☐ | Planner → Add plan → pick a day in the fertile window, then one near the next period | A small note inside the form only ("may…"). Saving still works. The planner list shows no dates or phases. |
+| ☐ | Today card on a new install, after logging today, and with a medication due | "Welcome to Tithi" → "How are you today?" → "Iron is due today" with **Mark as taken** → a tip. One card only. |
+| ☐ | Discreet mode on, then look at Today | Neutral words, no medication name, the info card folded behind "Learn more". |
+| ☐ | Save a log, add a period, flip any switch | A light tap each time. Settings → **Gentle vibrations** off → no taps. |
+| ☐ | Open Today | The moon eases into today's shape over about a second; screen changes fade quickly. |
+| ☐ | Turn on **battery saver**, or Accessibility → **Remove animations**, then reopen Tithi | No moon movement and instant screen changes. |
+| ☐ | Scroll Today, Calendar and Import quickly | Smooth, with no stutter (the 60 fps check). |
+
 ## 6. If something goes wrong
 
 - Note the step, what you expected and what happened; a screenshot helps.

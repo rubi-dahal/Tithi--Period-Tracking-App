@@ -28,6 +28,11 @@ class Cycles extends Table {
       boolean().withDefault(const Constant(false))();
   TextColumn get note => text().nullable()();
 
+  /// Added in schema v9 (revision Phase 7): the CSV import that added this
+  /// period, so "Undo last import" can take it out again. Null for
+  /// periods the user added.
+  IntColumn get importBatchId => integer().nullable()();
+
   @override
   List<String> get customConstraints => [
     'CHECK (period_end_date IS NULL OR period_end_date >= start_date)',
@@ -56,6 +61,11 @@ class DayLogs extends Table {
   TextColumn get ovulationTest => textEnum<OvulationTestResult>().nullable()();
   TextColumn get notes => text().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
+
+  /// Added in schema v9: the CSV import that created this day's row (only
+  /// ever its flow). Undo clears that flow and removes the row if nothing
+  /// else was logged on the day since.
+  IntColumn get importBatchId => integer().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {date};
@@ -197,6 +207,14 @@ class SettingsEntries extends Table {
     ),
   )();
 
+  /// Added in schema v9 (revision Phase 7): light haptic feedback (on by
+  /// default), and the day the "Is your period here?" question may come
+  /// back after "Not yet" or "Remind me tomorrow".
+  BoolColumn get hapticsEnabled =>
+      boolean().withDefault(const Constant(true))();
+  IntColumn get lateSnoozedUntil =>
+      integer().map(const LocalDateConverter()).nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -281,4 +299,15 @@ class WeightLogs extends Table {
 
   @override
   Set<Column<Object>> get primaryKey => {date};
+}
+
+/// Added in schema v9 (revision Phase 7): one row per CSV import, so the
+/// last one can be undone. Holds no health data, only counts.
+@DataClassName('ImportBatchRow')
+class ImportBatches extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get createdAt => dateTime()();
+  TextColumn get fileName => text().withLength(max: 255)();
+  IntColumn get periodCount => integer().withDefault(const Constant(0))();
+  IntColumn get flowDayCount => integer().withDefault(const Constant(0))();
 }

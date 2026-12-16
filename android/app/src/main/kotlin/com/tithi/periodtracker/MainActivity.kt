@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -15,7 +16,8 @@ import io.flutter.plugin.common.MethodChannel
  *
  * The "tithi/privacy" channel lets Dart:
  * - hide the app's content in the recent-apps screen, and
- * - switch the launcher between the normal and the discreet icon.
+ * - switch the launcher between the normal and the discreet icon, and
+ * - read whether battery saver is on (Tithi then reduces animation).
  *
  * The recent-apps choice is also saved here, so it applies from the very
  * first frame of the next start, before Dart has loaded the settings.
@@ -42,6 +44,10 @@ class MainActivity : FlutterFragmentActivity() {
                         result.success(null)
                     }
                     "isDiscreetIcon" -> result.success(isDiscreetIcon())
+                    "isPowerSaveMode" -> {
+                        val power = getSystemService(POWER_SERVICE) as PowerManager
+                        result.success(power.isPowerSaveMode)
+                    }
                     else -> result.notImplemented()
                 }
             }

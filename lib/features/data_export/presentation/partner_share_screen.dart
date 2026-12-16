@@ -10,6 +10,7 @@ import 'package:tithi/core/repository_providers.dart';
 import 'package:tithi/core/theme/tithi_tokens.dart';
 import 'package:tithi/core/time/local_date.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
+import 'package:tithi/core/widgets/tithi_switch_tile.dart';
 import 'package:tithi/features/cycle_engine/cycle_engine_providers.dart';
 import 'package:tithi/features/cycle_engine/domain/prediction.dart';
 import 'package:tithi/features/data_export/domain/partner_share.dart';
@@ -365,7 +366,7 @@ class _PartnerShareScreenState extends ConsumerState<PartnerShareScreen> {
               ),
           const SizedBox(height: 16),
           Text(l10n.partnerOptions, style: theme.textTheme.titleSmall),
-          SwitchListTile(
+          TithiSwitchTile(
             key: const Key('partnerNeutral'),
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.partnerNeutral),
@@ -375,7 +376,7 @@ class _PartnerShareScreenState extends ConsumerState<PartnerShareScreen> {
                 ? null
                 : (on) => setState(() => _neutral = on),
           ),
-          SwitchListTile(
+          TithiSwitchTile(
             key: const Key('partnerName'),
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.partnerIncludeName),
@@ -389,7 +390,7 @@ class _PartnerShareScreenState extends ConsumerState<PartnerShareScreen> {
                 ? null
                 : (on) => setState(() => _includeName = on),
           ),
-          SwitchListTile(
+          TithiSwitchTile(
             key: const Key('partnerSupport'),
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.partnerSupportSwitch),

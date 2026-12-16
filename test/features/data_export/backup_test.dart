@@ -12,6 +12,7 @@ import 'package:tithi/features/cycle_engine/domain/cycle.dart';
 import 'package:tithi/features/data_export/data/backup_service.dart';
 import 'package:tithi/features/data_export/data/database_dump.dart';
 import 'package:tithi/features/data_export/domain/backup_codec.dart';
+import 'package:tithi/features/reminders/domain/reminder.dart';
 
 import '../../helpers/rich_history.dart';
 import '../../helpers/test_database.dart';
@@ -138,7 +139,7 @@ void main() {
           .restore(Uint8List.fromList(utf8.encode(jsonEncode(json))));
       final after = await snapshot(fresh);
       expect(after['cycles'], hasLength(11));
-      expect(after['reminders'], hasLength(4));
+      expect(after['reminders'], hasLength(ReminderType.values.length));
       expect(after['planner_events'], isEmpty);
     });
 

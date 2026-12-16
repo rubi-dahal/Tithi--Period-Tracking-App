@@ -8,6 +8,7 @@ import 'package:tithi/core/widgets/name_field.dart';
 import 'package:tithi/core/widgets/palette_picker.dart';
 import 'package:tithi/core/widgets/screen_title.dart';
 import 'package:tithi/core/widgets/stepper_field.dart';
+import 'package:tithi/core/widgets/tithi_switch_tile.dart';
 import 'package:tithi/features/settings/domain/app_settings.dart';
 
 /// Appearance, cycle defaults, mode, medications, reminders, discreet mode,
@@ -164,7 +165,7 @@ class SettingsScreen extends ConsumerWidget {
           Card(
             child: Column(
               children: [
-                SwitchListTile(
+                TithiSwitchTile(
                   key: const Key('weightSwitch'),
                   secondary: const Icon(Icons.monitor_weight_outlined),
                   title: Text(l10n.settingsWeight),
@@ -231,7 +232,17 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           Card(
-            child: SwitchListTile(
+            child: TithiSwitchTile(
+              key: const Key('hapticsSwitch'),
+              secondary: const Icon(Icons.vibration),
+              title: Text(l10n.settingsHaptics),
+              subtitle: Text(l10n.settingsHapticsHint),
+              value: settings.hapticsEnabled,
+              onChanged: (on) => save(settings.copyWith(hapticsEnabled: on)),
+            ),
+          ),
+          Card(
+            child: TithiSwitchTile(
               key: const Key('discreetMode'),
               secondary: const Icon(Icons.visibility_off_outlined),
               title: Text(l10n.settingsDiscreet),
@@ -241,7 +252,7 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           Card(
-            child: SwitchListTile(
+            child: TithiSwitchTile(
               key: const Key('askTithiSwitch'),
               secondary: const Icon(Icons.chat_bubble_outline),
               title: Text(l10n.settingsAskTithi),
@@ -312,6 +323,13 @@ class SettingsScreen extends ConsumerWidget {
               l10n.settingsExport,
               l10n.settingsExportHint,
               Routes.csvExport,
+            ),
+            (
+              'openImport',
+              Icons.upload_file_outlined,
+              l10n.settingsImport,
+              l10n.settingsImportHint,
+              Routes.csvImport,
             ),
             (
               'openBackup',

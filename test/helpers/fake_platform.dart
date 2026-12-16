@@ -146,16 +146,27 @@ class FakeFileGateway implements FileGateway {
   }
 
   @override
-  Future<PickedFile?> pick() async {
+  Future<PickedFile?> pick({
+    int maxBytes = SystemFileGateway.maxOpenBytes,
+  }) async {
     if (fail) throw StateError('pick failed');
-    return toOpen;
+    final file = toOpen;
+    if (file != null && file.bytes.length > maxBytes) {
+      throw const FileTooLargeException();
+    }
+    return file;
   }
 }
 
 /// Records what the app asks of the Android privacy channel.
 class FakePrivacyPlatform implements PrivacyPlatform {
+  FakePrivacyPlatform({this.powerSave = false});
+
   bool? hideInRecents;
   bool? discreetIcon;
+
+  /// What isPowerSaveMode answers.
+  bool powerSave;
   final calls = <String>[];
 
   @override
@@ -169,6 +180,9 @@ class FakePrivacyPlatform implements PrivacyPlatform {
     discreetIcon = discreet;
     calls.add('icon:$discreet');
   }
+
+  @override
+  Future<bool> isPowerSaveMode() async => powerSave;
 }
 
 /// A fingerprint sensor the test controls.

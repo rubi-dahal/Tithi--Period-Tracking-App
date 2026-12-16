@@ -54,6 +54,10 @@ abstract interface class ReminderCopy {
   String get medicationBody;
   String get productTitle;
   String productBody(int hours);
+
+  /// "Is your period here?". Never includes the user's name.
+  String get lateTitle;
+  String get lateBody;
 }
 
 @immutable
@@ -66,6 +70,7 @@ class ReminderPlanInput {
     this.medications = const [],
     this.dosesToday = const [],
     this.lastProductChange,
+    this.lateAskFrom,
   });
 
   /// Local wall-clock time.
@@ -78,6 +83,10 @@ class ReminderPlanInput {
   /// Doses already marked today; those are not reminded again.
   final List<MedicationLog> dosesToday;
   final DateTime? lastProductChange;
+
+  /// The first day "Is your period here?" may be asked
+  /// ([LatePeriod.firstAskDay]); null when it does not apply.
+  final LocalDate? lateAskFrom;
 }
 
 /// Works out every reminder for the next [horizonDays] days. Pure: the
@@ -96,6 +105,7 @@ abstract final class ReminderPlanner {
   static const int periodId = 1;
   static const int fertileId = 2;
   static const int productId = 3;
+  static const int lateId = 4;
   static const int firstMedicationId = 100;
 
   static List<PlannedNotification> plan(
@@ -188,6 +198,29 @@ abstract final class ReminderPlanner {
             at,
             copy.productTitle,
             copy.productBody(product.intervalHours),
+          ),
+        );
+      }
+    }
+
+    // Is your period here: one notification at a time, on the first day it
+    // applies (or the next one, once today's time has passed). The plan is
+    // rebuilt on every change and when the app opens, so it can never come
+    // more than once a day, and stops as soon as a period is logged.
+    final late = settings[ReminderType.latePeriod];
+    final askFrom = input.lateAskFrom;
+    if (late != null && late.enabled && askFrom != null) {
+      final day = askFrom.isAfter(today) ? askFrom : today;
+      var at = _at(day, late.time);
+      if (!at.isAfter(now)) at = _at(day.addDays(1), late.time);
+      if (inWindow(at)) {
+        out.add(
+          make(
+            lateId,
+            ReminderType.latePeriod,
+            at,
+            copy.lateTitle,
+            copy.lateBody,
           ),
         );
       }

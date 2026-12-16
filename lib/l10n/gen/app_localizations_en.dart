@@ -225,24 +225,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whyIrregular => 'Your recent cycles vary, so the range is wider.';
 
   @override
-  String homeLateTitle(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count days',
-      one: '1 day',
-    );
-    return 'Your period is $_temp0 later than expected';
-  }
-
-  @override
-  String get homeLateBody =>
-      'Cycles naturally vary. If you\'re concerned, or this keeps happening, consider talking to a doctor. This is not a diagnosis.';
-
-  @override
-  String get homeNoDataTitle => 'Log your period to begin';
-
-  @override
   String get homeNoDataBody =>
       'Tap \"Log today\" or pick a day in the calendar. Predictions appear after your first logged period.';
 
@@ -296,7 +278,121 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeEditToday => 'Edit today\'s log';
+  String get todayCardLabel => 'Today';
+
+  @override
+  String get lateAskTitle => 'Is your period here?';
+
+  @override
+  String lateAskBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'It was expected about $count days ago.',
+      one: 'It was expected about 1 day ago.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lateAskBodyDiscreet(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'About $count days past the usual date.',
+      one: 'About 1 day past the usual date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lateAskTitleDiscreet => 'Has it started?';
+
+  @override
+  String get lateYesToday => 'Yes, it started today';
+
+  @override
+  String get lateYesEarlier => 'It started earlier';
+
+  @override
+  String get lateNotYet => 'Not yet';
+
+  @override
+  String get lateTomorrow => 'Remind me tomorrow';
+
+  @override
+  String get lateEarlierHelp => 'When did it start?';
+
+  @override
+  String get lateSaved => 'Saved. Your predictions are updated.';
+
+  @override
+  String get lateNotYetDone => 'Okay. Tithi will ask again in 2 days.';
+
+  @override
+  String get lateTomorrowDone => 'Okay. Tithi will ask again tomorrow.';
+
+  @override
+  String get lateInfoTitle => 'Cycles can be late for many reasons';
+
+  @override
+  String get lateInfoBody =>
+      'Stress, poor sleep, travel, illness, changes in weight or exercise, hormones and pregnancy can all delay a period. If you could be pregnant, a home pregnancy test can tell you. If your period is often late or doesn\'t come, consider talking to a doctor. This is not a diagnosis.';
+
+  @override
+  String get lateInfoAsk => 'Ask Tithi about this';
+
+  @override
+  String get lateInfoShow => 'Learn more';
+
+  @override
+  String get todayLogTitle => 'How are you today?';
+
+  @override
+  String get todayLogBody => 'Log your flow, mood or symptoms in a few taps.';
+
+  @override
+  String get todayLogBodyDiscreet => 'Add today\'s notes in a few taps.';
+
+  @override
+  String get todayLoggedLink => 'Edit today\'s log';
+
+  @override
+  String todayMedTitle(String name) {
+    return '$name is due today';
+  }
+
+  @override
+  String get todayMedTitleDiscreet => 'Something to take today';
+
+  @override
+  String get todayMedTaken => 'Mark as taken';
+
+  @override
+  String get todayMedDone => 'Marked as taken.';
+
+  @override
+  String get todayTipDiscreet =>
+      'Drink some water, move a little and rest when you can.';
+
+  @override
+  String get todayNewTitle => 'Welcome to Tithi';
+
+  @override
+  String get todayNewBody =>
+      'Add the first day of your last period to see your cycle day and predictions.';
+
+  @override
+  String get todayNewBodyDiscreet => 'Add your first date to get started.';
+
+  @override
+  String get todayNewButton => 'Add a period';
+
+  @override
+  String get todayNewButtonDiscreet => 'Add a date';
+
+  @override
+  String get todayPausedBody => 'Log how you feel whenever you like.';
 
   @override
   String get tipCategoryMove => 'Move';
@@ -1617,6 +1713,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get notifLateTitle => 'Is your period here?';
+
+  @override
+  String get notifLateBody =>
+      'Tap to log it, or let Tithi know it hasn\'t started yet.';
+
+  @override
   String get notifTestTitle => 'Test reminder';
 
   @override
@@ -1655,6 +1758,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderProductHint =>
       'A few hours after you log a pad, tampon, cup or other product today';
+
+  @override
+  String get reminderLate => 'Is your period here?';
+
+  @override
+  String get reminderLateHint =>
+      'Once a day when your period seems late. Stops as soon as you log it.';
 
   @override
   String get reminderTime => 'Time';
@@ -1717,6 +1827,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsDiscreet => 'Discreet mode';
+
+  @override
+  String get settingsHaptics => 'Gentle vibrations';
+
+  @override
+  String get settingsHapticsHint =>
+      'A light tap when you save a log, add a period or flip a switch.';
 
   @override
   String get settingsDiscreetHint =>
@@ -1849,6 +1966,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plannerDay => 'Day';
+
+  @override
+  String get planNotePeriod => 'Your period may start around then.';
+
+  @override
+  String get planNoteFertile =>
+      'This may be in your estimated fertile window. It is not a method of contraception.';
+
+  @override
+  String get planNoteRough => 'This is a rough estimate.';
 
   @override
   String get plannerNotes => 'Notes (optional)';
@@ -2303,6 +2430,274 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsExportHint => 'Every logged day in one file';
+
+  @override
+  String get settingsImport => 'Import period history (CSV)';
+
+  @override
+  String get settingsImportHint => 'From another app or a Tithi export';
+
+  @override
+  String get importTitle => 'Import period history';
+
+  @override
+  String get importIntro =>
+      'Bring in past periods from a CSV file, for example one exported from another app or from Tithi. The file is read on this phone and never uploaded. Nothing already in Tithi is changed.';
+
+  @override
+  String get importPick => 'Choose a CSV file';
+
+  @override
+  String importLast(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Last import: $date, $count periods',
+      one: 'Last import: $date, 1 period',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importUndo => 'Undo last import';
+
+  @override
+  String get importUndoTitle => 'Undo the last import?';
+
+  @override
+  String get importUndoBody =>
+      'This removes the periods and the flow it added. Anything you have changed or logged yourself since stays.';
+
+  @override
+  String get importUndoConfirm => 'Undo import';
+
+  @override
+  String get importUndoDone => 'The last import was undone.';
+
+  @override
+  String get importErrorEmpty => 'This file is empty.';
+
+  @override
+  String get importErrorTooLarge =>
+      'This file is too large. Tithi reads CSV files up to 5 MB and 50,000 rows.';
+
+  @override
+  String get importErrorMalformed =>
+      'This file couldn\'t be read as a CSV file.';
+
+  @override
+  String get importErrorOpen => 'The file couldn\'t be opened.';
+
+  @override
+  String get importErrorSave =>
+      'The import couldn\'t be saved. Nothing was changed.';
+
+  @override
+  String importFile(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$name: $count rows',
+      one: '$name: 1 row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importTithiPreset =>
+      'This is Tithi\'s own export: the columns are set for you.';
+
+  @override
+  String get importLayout => 'Each row in this file is';
+
+  @override
+  String get importLayoutPeriods => 'A period';
+
+  @override
+  String get importLayoutDays => 'A day';
+
+  @override
+  String get importColStart => 'Start date';
+
+  @override
+  String get importColEnd => 'End date (optional)';
+
+  @override
+  String get importColDate => 'Date';
+
+  @override
+  String get importColFlow => 'Flow (optional)';
+
+  @override
+  String get importColPeriod => 'Period yes/no (optional)';
+
+  @override
+  String get importColNone => 'Not in this file';
+
+  @override
+  String get importNeedFlow =>
+      'Pick a flow or a period column, so Tithi can tell which days were period days.';
+
+  @override
+  String get importDateFormat => 'Dates';
+
+  @override
+  String get importDateAsk =>
+      'These dates can be read two ways. Which is right?';
+
+  @override
+  String get importDayFirst => 'Day first (31/12/2025)';
+
+  @override
+  String get importMonthFirst => 'Month first (12/31/2025)';
+
+  @override
+  String get importDateNone =>
+      'No dates were recognised in this column. Check the column, or use dates like 2025-12-31.';
+
+  @override
+  String importDateRead(String raw, String date) {
+    return '$raw → $date';
+  }
+
+  @override
+  String get importNotADate => 'not a date';
+
+  @override
+  String get importPreviewButton => 'Preview';
+
+  @override
+  String importWillAdd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new periods',
+      one: '1 new period',
+      zero: 'No new periods',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importWillFlow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Flow for $count days',
+      one: 'Flow for 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importRange(String start, String end) {
+    return '$start to $end';
+  }
+
+  @override
+  String importNoEnd(String start) {
+    return '$start (no end date)';
+  }
+
+  @override
+  String importMorePeriods(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more',
+      one: 'and 1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importFlowKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days already had something logged: your entries are kept.',
+      one: '1 day already had something logged: your entry is kept.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importUnknownFlow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count flow values weren\'t recognised and were left out.',
+      one: '1 flow value wasn\'t recognised and was left out.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importEstimated(int days) {
+    return 'The newest period has no end date, so it is saved with your typical length ($days days). You can change it in the calendar.';
+  }
+
+  @override
+  String importSkipped(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows skipped',
+      one: '1 row skipped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importSkipLine(int line, String reason) {
+    return 'Line $line: $reason';
+  }
+
+  @override
+  String get importReasonNoDate => 'no date';
+
+  @override
+  String get importReasonBadDate => 'date not recognised';
+
+  @override
+  String get importReasonEndBeforeStart => 'ends before it starts';
+
+  @override
+  String get importReasonFuture => 'in the future';
+
+  @override
+  String get importReasonDuplicateInFile => 'repeats an earlier row';
+
+  @override
+  String get importReasonOverlapsInFile => 'overlaps an earlier row';
+
+  @override
+  String get importReasonAlreadyInTithi => 'already in Tithi';
+
+  @override
+  String get importReasonOverlapsTithi =>
+      'overlaps a period already in Tithi, which is kept as it is';
+
+  @override
+  String get importNothing => 'Nothing new to import.';
+
+  @override
+  String get importConfirm => 'Import';
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count periods. Your predictions are updated.',
+      one: 'Imported 1 period. Your predictions are updated.',
+      zero: 'Nothing was imported.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importDoneButton => 'Done';
 
   @override
   String get settingsBackup => 'Encrypted backup';
@@ -3148,7 +3543,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyFiles =>
-      'Reports, spreadsheets and backups are saved only where you choose, and Tithi keeps no copy. Backups are locked with your password; reports and spreadsheets are not encrypted.';
+      'Reports, spreadsheets and backups are saved only where you choose, and Tithi keeps no copy. Backups are locked with your password; reports and spreadsheets are not encrypted. A CSV file you import is read on this phone and not kept: only the periods and flow you import are saved.';
 
   @override
   String get deleteTitle => 'Delete all data';

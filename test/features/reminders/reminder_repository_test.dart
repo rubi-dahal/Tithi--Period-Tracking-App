@@ -38,19 +38,25 @@ void main() {
     await repo.save(changed);
     final all = await repo.getAll();
     expect(all.first, changed);
-    expect(await db.select(db.reminders).get(), hasLength(4));
+    expect(
+      await db.select(db.reminders).get(),
+      hasLength(ReminderType.values.length),
+    );
   });
 
   test('watchAll emits after a change', () async {
     final stream = repo.watchAll();
-    expect(await stream.first, hasLength(4));
+    expect(await stream.first, hasLength(ReminderType.values.length));
     await repo.save(
       ReminderSetting.defaults(ReminderType.productChange)
           .copyWith(enabled: true, intervalHours: 4),
     );
     final latest = await repo.watchAll().first;
-    expect(latest.last.enabled, isTrue);
-    expect(latest.last.intervalHours, 4);
+    final product = latest.firstWhere(
+      (r) => r.type == ReminderType.productChange,
+    );
+    expect(product.enabled, isTrue);
+    expect(product.intervalHours, 4);
   });
 
   test('a missing row reads as the defaults', () async {
